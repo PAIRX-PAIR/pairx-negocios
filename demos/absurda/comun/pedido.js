@@ -47,9 +47,9 @@
         <div class="p-foot"><div class="p-qty"><button data-q="-1" aria-label="Quitar uno">−</button><output id="pQ">1</output><button data-q="1" aria-label="Sumar uno">+</button></div><button class="p-btn p-btn-a" id="pAdd"></button></div>
       </div></div>`;
     updAdd(); $("#pOv").classList.add("on"); sh.classList.add("on"); lock(true);
-    setTimeout(() => $("#pAdd").focus(), 60);
+    setTimeout(() => $("#pAdd").focus({ preventScroll: true }), 60);
   }
-  function updAdd() { const b = $("#pAdd"); if (curSize < 0) { b.textContent = "Elige con o sin papas"; b.setAttribute("aria-disabled", "true"); } else { b.textContent = "Agregar · " + cop(cur.precios[curSize][1] * curQty); b.removeAttribute("aria-disabled"); } $("#pQ").textContent = curQty; }
+  function updAdd() { const b = $("#pAdd"); if (curSize < 0) { b.textContent = "Elige una opción"; b.setAttribute("aria-disabled", "true"); } else { b.textContent = "Agregar · " + cop(cur.precios[curSize][1] * curQty); b.removeAttribute("aria-disabled"); } $("#pQ").textContent = curQty; }
   function cerrar() { $("#pOv").classList.remove("on"); $("#pSheet").classList.remove("on"); $("#pDrawer").classList.remove("on"); lock(false); if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true }); }
 
   /* ---------- carrito ---------- */
@@ -135,7 +135,7 @@
       `${b("TOTAL: " + cop(total()))}${F.modo === "domicilio" ? "\n+ domicilio (te lo confirmamos)" : ""}`, ...(abiertoAhora().abierto ? [] : ["⏰ Pedido dejado con el local cerrado: para cuando abran"]), line,
       `👤 ${b("Cliente:")} ${F.nombre}`, `📱 ${b("Celular:")} ${cel}`, entrega, `💳 ${b("Pago:")} ${F.pago}`, ...(F.notas ? [`📝 ${b("Notas:")} ${F.notas}`] : []), line, "Pedido hecho desde la página web"].join("\n");
   }
-  function carrito() { lastFocus = document.activeElement; if (step === 4) { step = 1; render(); } $("#pOv").classList.add("on"); $("#pDrawer").classList.add("on"); lock(true); setTimeout(() => $("#pClose").focus(), 60); }
+  function carrito() { lastFocus = document.activeElement; if (step === 4) { step = 1; render(); } $("#pOv").classList.add("on"); $("#pDrawer").classList.add("on"); lock(true); setTimeout(() => $("#pClose").focus({ preventScroll: true }), 60); }
   let tt; function toast(m) { const t = $("#pToast"); t.textContent = m; t.classList.add("on"); clearTimeout(tt); tt = setTimeout(() => t.classList.remove("on"), 1800); }
 
   /* ---------- eventos ---------- */
@@ -149,7 +149,17 @@
     });
     $("#pOv").addEventListener("click", cerrar);
     $("#pClose").addEventListener("click", cerrar);
-    document.addEventListener("keydown", e => { if (e.key === "Escape" && locked) cerrar(); });
+    document.addEventListener("keydown", e => {
+      if (!locked) return;
+      if (e.key === "Escape") return cerrar();
+      if (e.key !== "Tab") return;
+      // mantener el foco dentro del panel abierto
+      const box = $("#pSheet").classList.contains("on") ? $("#pSheet") : $("#pDrawer");
+      const f = [...box.querySelectorAll("button,a[href],input,select,textarea,[tabindex]:not([tabindex='-1'])")].filter(x => !x.disabled && x.offsetParent !== null);
+      if (!f.length) return; const first = f[0], last = f[f.length - 1];
+      if (e.shiftKey && (document.activeElement === first || !box.contains(document.activeElement))) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && (document.activeElement === last || !box.contains(document.activeElement))) { e.preventDefault(); first.focus(); }
+    });
     $("#pBody").addEventListener("click", e => { const b = e.target.closest("[data-d]"); if (!b) return; const l = cart[+b.dataset.k]; l.qty += +b.dataset.d; if (l.qty < 1) cart.splice(+b.dataset.k, 1); save(); render(); });
     $("#pBody").addEventListener("change", e => {
       if (e.target.name === "modo") { leer(); dr.querySelectorAll("[data-show]").forEach(x => x.classList.toggle("p-hide", !x.dataset.show.split(" ").includes(F.modo))); }

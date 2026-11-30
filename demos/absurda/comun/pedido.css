@@ -8,9 +8,9 @@
 .p-ov.on{opacity:1;pointer-events:auto}
 .p-sheet,.p-drawer,.p-toast{font-family:var(--p-sans);color:var(--p-ink)}
 .p-sheet *,.p-drawer *{box-sizing:border-box}
-.p-sheet{position:fixed;z-index:901;left:50%;bottom:0;width:min(860px,100%);transform:translate(-50%,105%);background:var(--p-surface);border:1px solid var(--p-line);border-radius:22px 22px 0 0;transition:transform .45s var(--p-ease);max-height:92svh;overflow:auto;overscroll-behavior:contain}
-.p-sheet.on{transform:translate(-50%,0)}
-@media (min-width:861px){.p-sheet{bottom:auto;top:50%;border-radius:22px;transform:translate(-50%,-40%) scale(.96);opacity:0;pointer-events:none;transition:transform .4s var(--p-ease),opacity .3s}.p-sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto}}
+.p-sheet{position:fixed;z-index:901;left:50%;bottom:0;width:min(860px,100%);transform:translate(-50%,105%);background:var(--p-surface);border:1px solid var(--p-line);border-radius:22px 22px 0 0;transition:transform .45s var(--p-ease);max-height:92svh;overflow:auto;overscroll-behavior:contain;visibility:hidden}
+.p-sheet.on{transform:translate(-50%,0);visibility:visible}
+@media (min-width:861px){.p-sheet{bottom:auto;top:50%;border-radius:22px;transform:translate(-50%,-40%) scale(.96);opacity:0;pointer-events:none;transition:transform .4s var(--p-ease),opacity .3s}.p-sheet.on{transform:translate(-50%,-50%);opacity:1;pointer-events:auto;visibility:visible}}
 .p-pd{display:grid;grid-template-columns:1fr 1fr}
 @media (max-width:700px){.p-pd{grid-template-columns:1fr}}
 .p-ph{aspect-ratio:1;background:var(--p-bg);position:relative;overflow:hidden}
@@ -20,6 +20,7 @@
 .p-tx h3{font-family:var(--p-display);font-size:1.9rem;line-height:1.05;margin:0}
 .p-tx p{color:var(--p-muted);margin:0;line-height:1.5}
 .p-kick{font-size:.75rem;letter-spacing:.16em;text-transform:uppercase;color:var(--p-acc);font-weight:700}
+.p-sheet>.p-x{position:sticky;float:right;margin:12px 12px -54px 0}
 .p-x{position:absolute;top:12px;right:12px;width:42px;height:42px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;font-size:1.3rem;border:0;cursor:pointer;z-index:2}
 .p-sizes{display:grid;gap:8px}
 .p-size{display:flex;justify-content:space-between;align-items:center;padding:13px 14px;border:1.5px solid var(--p-line);border-radius:12px;background:none;color:inherit;font:inherit;cursor:pointer;transition:border-color .2s,background .2s;text-align:left}
@@ -28,14 +29,14 @@
 .p-qty button{width:40px;height:40px;font-size:1.2rem;background:none;border:0;color:inherit;cursor:pointer}
 .p-qty output{min-width:28px;text-align:center;font-weight:700}
 .p-foot{display:flex;gap:12px;align-items:center;margin-top:auto;padding-top:6px}
-.p-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:700 1rem/1 var(--p-sans);padding:15px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s var(--p-ease),filter .2s}
+.p-btn{white-space:nowrap;display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font:700 1rem/1 var(--p-sans);padding:15px 22px;border-radius:999px;border:0;cursor:pointer;transition:transform .2s var(--p-ease),filter .2s}
 .p-btn:active{transform:scale(.97)}
 .p-btn-a{background:var(--p-acc);color:var(--p-on-acc);flex:1}
 .p-btn-a:hover{filter:brightness(1.08)}
 .p-btn-g{background:none;border:1.5px solid var(--p-line);color:var(--p-ink)}
 .p-btn-wa{background:#25d366;color:#08331a}
-.p-drawer{position:fixed;z-index:902;top:0;right:0;height:100%;height:100dvh;max-height:100%;width:min(430px,100%);background:var(--p-surface);border-left:1px solid var(--p-line);transform:translateX(105%);transition:transform .45s var(--p-ease);display:flex;flex-direction:column;overscroll-behavior:contain}
-.p-drawer.on{transform:none}
+.p-drawer{position:fixed;z-index:902;top:0;right:0;height:100%;height:100dvh;max-height:100%;width:min(430px,100%);background:var(--p-surface);border-left:1px solid var(--p-line);transform:translateX(105%);transition:transform .45s var(--p-ease),visibility 0s .45s;display:flex;flex-direction:column;overscroll-behavior:contain;visibility:hidden}
+.p-drawer.on{transform:none;visibility:visible;transition:transform .45s var(--p-ease),visibility 0s}
 .p-dh{display:flex;justify-content:space-between;align-items:center;padding:18px 20px;border-bottom:1px solid var(--p-line)}
 .p-dh h3{font-family:var(--p-display);font-size:1.45rem;margin:0}
 .p-dh .p-x{position:static}

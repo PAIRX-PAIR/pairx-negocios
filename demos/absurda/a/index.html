@@ -116,7 +116,9 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 .af-hint{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.85rem}
 .af-bar{width:120px;height:5px;border-radius:9px;background:#2c2016;overflow:hidden}
 .af-bar i{display:block;height:100%;width:0;background:var(--yl)}
-@media (max-width:860px){.af-hint{display:none}}
+@media (max-width:860px){.af-hint{display:none}.af-name{display:none}.arma-foot .wrap{justify-content:center}.arma-head p{display:none}.lb span{padding:3px 7px}}
+@media (max-width:860px){.tabs{-webkit-mask:linear-gradient(90deg,#000 86%,transparent);mask:linear-gradient(90deg,#000 86%,transparent)}}
+.item .row{flex-wrap:wrap}
 .fallback3d{position:absolute;inset:0;display:none;place-items:center;padding:24px;text-align:center;color:var(--muted)}
 
 /* ---------- secciones normales ---------- */
@@ -258,7 +260,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-bet
 
   <section class="local" id="local" aria-labelledby="local-t">
     <img src="../comun/img/local.jpg" alt="El local de Absurda en La Julia, con el logo gigante en la pared" loading="lazy">
-    <div class="wrap reveal"><span class="kick">El local</span><h2 id="local-t">Ven a La Julia.</h2><p>Mesas, la cocina a la vista y el logo gigante en la pared. Ambiente familiar, como dicen quienes ya vinieron.</p></div>
+    <div class="wrap reveal"><span class="kick">El local</span><h2 id="local-t">Ven a La Julia.</h2><p>Mesas, la cocina a la vista y el logo gigante en la pared. Ambiente familiar, como dice una de sus reseñas en Google.</p></div>
   </section>
 
   <section class="sec" id="sedes" aria-labelledby="sedes-t"><div class="wrap">
@@ -317,17 +319,23 @@ const D = window.ABSURDA, $ = s => document.querySelector(s);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- pantalla de carga (progreso real) ---------- */
-const bar = $("#ldBar"), ldTxt = $("#ldTxt"); let loaded = 0; const need = 3;
+const bar = $("#ldBar"), ldTxt = $("#ldTxt"); let loaded = 0; const need = 2;
 const tick = t => { loaded++; bar.style.width = Math.round(loaded / need * 100) + "%"; if (t) ldTxt.textContent = t; if (loaded >= need) setTimeout(hideLoader, Math.max(250, 1500 - performance.now())); };
 let gone = false; function hideLoader() { if (gone) return; gone = true; $("#loader").classList.add("out"); }
 setTimeout(hideLoader, 4000);
 document.fonts.ready.then(() => tick("Calentando la plancha…"));
 const hi = new Image(); hi.onload = hi.onerror = () => tick("Derritiendo el queso…"); hi.src = "../comun/img/la-absurda.jpg";
+let started = false, pending = null;
+const start = () => { if (started) return; started = true; init3D(); if (pending) { window.ver3D(pending); pending = null; } };
+window.ver3D = id => { pending = id; start(); };
+new IntersectionObserver(es => { if (es[0].isIntersecting) start(); }, { rootMargin: "900px" }).observe($("#arma"));
+setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 3000 }) : start()), 2600);
+function init3D() {
 
 const canvas = $("#gl");
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); }
-catch (e) { canvas.remove(); $("#fb3d").style.display = "grid"; tick("Listo"); throw e; }
+catch (e) { canvas.remove(); $("#fb3d").style.display = "grid"; return; }
 renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 820 ? 1.5 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
@@ -448,7 +456,7 @@ function build(id) {
   burger.userData.height = y; buildT = performance.now();
   renderLabels();
   const item = BURGERS.find(b => b.id === id);
-  $("#afName").textContent = item.nombre; $("#afPedir").textContent = `Pedir ${item.nombre} · ${Pedido.cop(item.precios[0][1])}`;
+  $("#afName").textContent = item.nombre; $("#afPedir").textContent = innerWidth < 860 ? `Pedir esta · desde ${Pedido.cop(item.precios[0][1])}` : `Pedir ${item.nombre} · ${Pedido.cop(item.precios[0][1])}`;
   const pkEl = $("#picker"); pkEl.querySelectorAll(".pk").forEach(b => b.setAttribute("aria-selected", String(b.dataset.id === id)));
   const sel = pkEl.querySelector(`.pk[data-id="${id}"]`); if (sel) pkEl.scrollTo({ left: sel.offsetLeft - (pkEl.clientWidth - sel.offsetWidth) / 2, behavior: reduce ? "auto" : "smooth" });
 }
@@ -460,7 +468,6 @@ $("#picker").addEventListener("click", e => { const b = e.target.closest(".pk");
 $("#afPedir").addEventListener("click", () => Pedido.abrir(current));
 window.ver3D = id => { build(id); const s = $("#arma"); scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: reduce ? "auto" : "smooth" }); };
 build("la-absurda");
-tick("Listo");
 /* solo para generar ilustraciones de la carta (lo usa un script de PairX, no el cliente) */
 window.__foto3d = id => {
   build(id); const s = 640; renderer.setSize(s, s, false); camera.aspect = 1; camera.fov = 30; camera.clearViewOffset(); camera.updateProjectionMatrix();
@@ -498,17 +505,19 @@ function loop(now) {
   if (mobile) camera.setViewOffset(W, H, Math.round(W * .22 * smooth), -Math.round(H * .1), W, H); else camera.setViewOffset(W, H, Math.round(W * .1), -Math.round(H * .08), W, H);
   renderer.render(scene, camera);
   // etiquetas a la derecha de cada capa
-  const show = smooth > .55, ys = [], gap = mobile ? 24 : 30;
+  const show = smooth > .55, ys = [];
   labelsEl.querySelectorAll(".lb").forEach(el => {
     const g = layers[+el.dataset.i]; P3.set(0, g.position.y + .05, 0); burger.localToWorld(P3); P3.project(camera);
     const sx = (P3.x * .5 + .5) * W, sy = (-P3.y * .5 + .5) * H; ys.push([el, sx, sy]);
   });
   ys.sort((a, b) => a[2] - b[2]);
-  const pk = $("#picker").getBoundingClientRect(), ir = inner.getBoundingClientRect(), minY = pk.bottom - ir.top + 22, maxY = H - 96;
+  const pk = $("#picker").getBoundingClientRect(), ir = inner.getBoundingClientRect(), minY = pk.bottom - ir.top + 22, maxY = H - (mobile ? 130 : 104);
+  const gap = Math.min(mobile ? 24 : 30, (maxY - minY) / Math.max(1, ys.length - 1));
   let lastY = minY - gap;
   const rx = mobile ? W * .44 : W * .5 + W * .14;
   ys.forEach(([el, sx, sy]) => { const y = Math.min(maxY, Math.max(sy, lastY + gap)); lastY = y; el.style.transform = `translate(${Math.round(rx)}px,${Math.round(y - 12)}px)`; el.style.opacity = show ? String(clamp((smooth - .55) / .3)) : "0"; });
   requestAnimationFrame(loop);
+}
 }
 </script>
 </body>
