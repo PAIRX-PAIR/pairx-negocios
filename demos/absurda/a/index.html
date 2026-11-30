@@ -11,7 +11,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../comun/pedido.css">
+<link rel="stylesheet" href="../comun/pedido.css?v=4">
 <style>
 :root{
   --bg:#0d0d0d;--bg-2:#141414;--card:#161616;--line:#2b2b2b;--ink:#fff7e6;--muted:#b9ae9c;
@@ -34,12 +34,22 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{animation:none!important;transition:none!important}}
 
 /* ---------- pantalla de carga: solo el logo ---------- */
-#loader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;transition:opacity .45s var(--ease),visibility .45s}
-#loader.out{opacity:0;visibility:hidden}
-.ld{display:grid;justify-items:center;gap:20px}
-.ld img{width:132px;height:132px}
-.ld-bar{width:132px;height:3px;background:#262626;overflow:hidden}
+#loader{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;transition:transform .8s cubic-bezier(.76,0,.24,1),visibility 0s .8s}
+#loader::before{content:"";position:absolute;inset:0;background:var(--yl);opacity:.05;-webkit-mask:url(../comun/img/garabatos.svg) 0 0/260px 260px repeat;mask:url(../comun/img/garabatos.svg) 0 0/260px 260px repeat}
+#loader::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:var(--yl)}
+#loader.out{transform:translateY(-100%);visibility:hidden}
+.ld{position:relative;display:grid;justify-items:center;gap:22px}
+.ld-burger{width:min(52vw,230px);overflow:visible}
+.ld-burger g{transform-box:fill-box;transform-origin:50% 100%;animation:cae .5s var(--ease) both;animation-delay:var(--d)}
+.ld-burger path{fill:transparent;stroke:var(--s,var(--yl));stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:trazo .5s var(--ease) forwards,relleno .45s ease forwards;animation-delay:var(--d),calc(var(--d) + .4s)}
+@keyframes cae{from{transform:translateY(-26px);opacity:0}}
+@keyframes trazo{to{stroke-dashoffset:0}}
+@keyframes relleno{to{fill:var(--f,transparent)}}
+.ld-step{font:700 .8rem/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);min-height:1em;text-align:center}
+.ld-step b{color:var(--yl);margin-right:8px}
+.ld-bar{width:170px;height:3px;background:#262626;overflow:hidden}
 .ld-bar i{display:block;height:100%;width:0;background:var(--yl);transition:width .3s}
+@media (prefers-reduced-motion:reduce){.ld-burger path{stroke-dashoffset:0;fill:var(--f,transparent)}}
 
 /* ---------- barra demo + header ---------- */
 .demo{background:#000;color:var(--muted);font:500 .7rem/1.3 var(--mono);text-align:center;padding:5px 14px;border-bottom:1px solid var(--line)}
@@ -64,18 +74,42 @@ nav a:hover{color:var(--ink);text-decoration:underline;text-decoration-color:var
 .btn-g{border:2px solid currentColor}
 .btn-g:hover{background:rgba(255,255,255,.06)}
 
-/* ---------- inicio: amarillo como la pared del local ---------- */
-.hero{background:var(--yl);color:#0d0d0d;overflow:hidden}
-.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;min-height:calc(100svh - 92px);padding:48px 0}
-@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:28px;padding:30px 0 40px;min-height:0}}
-.hero h1{font-size:clamp(3.2rem,6.6vw,6rem);margin:0 0 20px}
+/* ---------- inicio: la pared amarilla, la foto entre las llaves del logo ---------- */
+.hero{background:var(--yl);color:#0d0d0d;overflow:hidden;--doodle:#0d0d0d;--doodle-o:.07}
+.hero .wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;min-height:calc(100svh - 92px - 58px);padding:40px 0 56px}
+@media (max-width:860px){.hero .wrap{grid-template-columns:1fr;gap:26px;padding:28px 0 44px;min-height:0}}
+.hero h1{font-size:clamp(3.2rem,6.6vw,6.2rem);margin:0 0 20px}
+.hero h1 .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.04em}
+.hero h1 .l{display:inline-block;transform:translateY(105%);transition:transform .7s var(--ease);transition-delay:calc(var(--i) * 28ms + .1s)}
+body.listo .hero h1 .l{transform:none}
 .hero p.lead{font-size:1.12rem;max-width:40ch;color:#2b2112}
 .cta{display:flex;flex-wrap:wrap;gap:14px;margin-top:26px}
-.hero .meta{margin-top:26px;font:500 .8rem/1.7 var(--mono);color:#3a2c16;display:flex;flex-wrap:wrap;gap:4px 16px}
+.hero .meta{margin-top:24px;font:500 .8rem/1.7 var(--mono);color:#3a2c16;display:flex;flex-wrap:wrap;gap:4px 16px}
 .hero .meta b{color:#0d0d0d}
-.hero figure{aspect-ratio:4/5;width:100%;max-width:500px;justify-self:end;border:3px solid #0d0d0d;border-radius:3px;overflow:hidden;box-shadow:10px 10px 0 #0d0d0d}
-.hero figure img{width:100%;height:100%;object-fit:cover}
-@media (max-width:860px){.hero figure{aspect-ratio:4/3;justify-self:stretch;max-width:none;box-shadow:6px 6px 0 #0d0d0d}}
+.frame{position:relative;justify-self:end;width:100%;max-width:560px;padding:0 12%}
+.frame .llave{position:absolute;top:-4%;height:108%;width:13%;color:var(--or);overflow:visible}
+.frame .llave.izq{left:0}
+.frame .llave.der{right:0;transform:scaleX(-1)}
+.frame .llave{clip-path:inset(0 0 100% 0);transition:clip-path 1s var(--ease) .45s}
+body.listo .frame .llave{clip-path:inset(0 0 0 0)}
+.frame figure{aspect-ratio:4/5;border:3px solid #0d0d0d;border-radius:3px;overflow:hidden;background:#0d0d0d}
+.frame figure img{width:100%;height:100%;object-fit:cover;transform:scale(1.08);transition:transform 1.4s var(--ease) .2s}
+body.listo .frame figure img{transform:none}
+.comanda{position:absolute;left:2%;bottom:-26px;z-index:2;display:grid;gap:6px;min-width:230px;padding:12px 18px 14px 14px;background:#fbf3e3;color:#16100a;font:500 .78rem/1.35 var(--mono);text-align:left;transform:rotate(-2.5deg);filter:drop-shadow(0 10px 18px rgba(0,0,0,.28));-webkit-mask:linear-gradient(#000 0 0) top/100% calc(100% - 5px) no-repeat,radial-gradient(circle 4px at 50% 100%,transparent 95%,#000) bottom/9px 5px repeat-x;mask:linear-gradient(#000 0 0) top/100% calc(100% - 5px) no-repeat,radial-gradient(circle 4px at 50% 100%,transparent 95%,#000) bottom/9px 5px repeat-x;transition:transform .2s var(--ease)}
+.comanda:hover{transform:rotate(-1deg) translateY(-3px)}
+.comanda .k{font-weight:700;letter-spacing:.12em;font-size:.68rem;color:#8a5a20}
+.comanda .row{display:flex;gap:8px;align-items:baseline}
+.comanda .row b{font:400 1.25rem/1 var(--disp);text-transform:uppercase}
+.comanda .row i{flex:1;border-bottom:2px dotted #a8977a;transform:translateY(-3px)}
+.comanda .go{font-weight:700;text-transform:uppercase;letter-spacing:.1em;color:#b65a12}
+@media (max-width:860px){.frame{justify-self:stretch;max-width:none;padding:0 11%}.frame figure{aspect-ratio:1}.comanda{left:4%;bottom:-22px;min-width:0;right:30%}}
+/* cinta que corre entre secciones */
+.cinta{background:#0d0d0d;color:var(--yl);overflow:hidden;border-block:1px solid #000;height:58px;display:flex;align-items:center}
+.cinta-in{display:flex;width:max-content;animation:corre 32s linear infinite}
+.cinta span{font:400 1.7rem/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;white-space:nowrap;padding-right:28px}
+.cinta span em{font-style:normal;color:var(--or);padding:0 18px}
+@keyframes corre{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.hero h1 .l{transform:none}.frame .llave{clip-path:none}}
 
 /* ---------- 3D: ¿qué tiene cada una? ---------- */
 .arma{position:relative;height:340vh;background:radial-gradient(70% 50% at 50% 58%,#1c150e,var(--bg) 70%)}
@@ -219,9 +253,16 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-bet
 </head>
 <body class="p-impreso">
 <div id="loader" role="status" aria-live="polite"><div class="ld">
-  <img src="../comun/img/logo.png" alt="Absurda">
+  <svg class="ld-burger" viewBox="-8 -6 96 86" aria-hidden="true">
+    <g style="--d:.1s"><path pathLength="1" style="--f:#E88A35" d="M2 62H78Q78 74 66 74H14Q2 74 2 62Z"/></g>
+    <g style="--d:.38s"><path pathLength="1" style="--f:#4a2a16" d="M8 46H72a6 6 0 0 1 0 12H8a6 6 0 0 1 0-12Z"/></g>
+    <g style="--d:.62s"><path pathLength="1" style="--f:#FBDD5E" d="M6 41H74l-8 7-6-5-8 8-8-8-10 6Z"/></g>
+    <g style="--d:.86s"><path pathLength="1" style="--s:#86c452" d="M-4 36q6-6 12 0t12 0 12 0 12 0 12 0 12 0 12 0"/></g>
+    <g style="--d:1.1s"><path pathLength="1" style="--f:#E88A35" d="M0 30Q0 0 40 0Q80 0 80 30Z"/></g>
+    <g style="--d:1.45s"><path pathLength="1" style="--s:#fff7e6" d="M24 12l5-2M44 8l5 1M58 17l3-3M34 21h4M16 22l3 2"/></g>
+  </svg>
+  <p class="ld-step" id="ldTxt"><b>01</b>Pan artesanal</p>
   <div class="ld-bar"><i id="ldBar"></i></div>
-  <p id="ldTxt" class="sr">Cargando</p>
 </div></div>
 
 <div class="demo">Demo de <a href="https://pairx-web.vercel.app" target="_blank" rel="noopener">PairX</a> para Absurda · no es la página oficial</div>
@@ -232,15 +273,21 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-bet
 </div></header>
 
 <main id="inicio">
-  <section class="hero" aria-labelledby="h1"><div class="wrap">
+  <section class="hero papel" aria-labelledby="h1"><div class="wrap">
     <div>
-      <h1 id="h1" class="t">Como Absurda,<br>solo Absurda.</h1>
+      <h1 id="h1" class="t" aria-label="Como Absurda, solo Absurda."><span aria-hidden="true" id="h1In">Como Absurda,<br>solo Absurda.</span></h1>
       <p class="lead">Pan artesanal, carne angus y salsa de la casa. Hamburguesas, perros y salchipapas en La Julia, Buga. También a domicilio.</p>
       <div class="cta"><a class="btn btn-a" href="#carta">Ver la carta</a></div>
       <p class="meta"><span><b>5,0</b> · 4 reseñas en Google</span><span id="openChip"><b>Abrimos</b> 5 p. m.</span><span>Domicilios <b>321 761 9176</b></span></p>
     </div>
-    <figure><img src="../comun/img/la-absurda.jpg" alt="La Absurda: hamburguesa con carne angus, queso y tocineta en pan artesanal"></figure>
+    <div class="frame">
+      <svg class="llave izq" viewBox="0 0 40 260" preserveAspectRatio="none" aria-hidden="true"><path d="M34 5C16 5 19 40 19 70S16 120 5 130C16 140 19 160 19 190S16 255 34 255" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+      <figure><img src="../comun/img/la-absurda.jpg" alt="La Absurda: hamburguesa con carne angus, queso y tocineta en pan artesanal"></figure>
+      <svg class="llave der" viewBox="0 0 40 260" preserveAspectRatio="none" aria-hidden="true"><path d="M34 5C16 5 19 40 19 70S16 120 5 130C16 140 19 160 19 190S16 255 34 255" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>
+      <button class="comanda" data-pedir="la-absurda"><span class="k">LA DE LA CASA</span><span class="row"><b>La Absurda</b><i></i><span>$26.000</span></span><span>200 g angus · queso · tocineta</span><span class="go">Pedir esta →</span></button>
+    </div>
   </div></section>
+  <div class="cinta" aria-hidden="true"><div class="cinta-in"><span>Hamburguesas<em>{ }</em>Perros<em>{ }</em>Salchipapas<em>{ }</em>La Julia, Buga<em>{ }</em>Domicilios 321 761 9176<em>{ }</em></span><span>Hamburguesas<em>{ }</em>Perros<em>{ }</em>Salchipapas<em>{ }</em>La Julia, Buga<em>{ }</em>Domicilios 321 761 9176<em>{ }</em></span></div></div>
 
   <section class="arma papel" id="arma" aria-labelledby="arma-t">
     <div class="arma-in">
@@ -292,13 +339,14 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-bet
 </div></footer>
 <a class="wm-badge" href="https://pairx-web.vercel.app" target="_blank" rel="noopener" aria-label="Demo hecha por PairX"><i></i>PairX · demo</a>
 
-<script src="../comun/datos.js"></script>
-<script src="../comun/pedido.js"></script>
+<script src="../comun/datos.js?v=4"></script>
+<script src="../comun/pedido.js?v=4"></script>
 <script>
 (() => {
   "use strict";
   const D = window.ABSURDA, $ = (s, r = document) => r.querySelector(s);
   Pedido.init({ imgBase: "../comun/img/" });
+  { let k = 0; const h = $("#h1In"); h.innerHTML = h.innerHTML.split("<br>").map(line => line.split(" ").map(w => `<span class="w">${[...w].map(c => `<span class="l" style="--i:${k++}">${c}</span>`).join("")}</span>`).join(" ")).join("<br>"); }
   Pedido.alCambiar(n => { const b = $("#cartBtn"); $("#cartN").textContent = n; b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump"); });
   $("#cartBtn").addEventListener("click", () => Pedido.carrito());
   document.addEventListener("click", e => {
@@ -337,9 +385,11 @@ const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 /* ---------- pantalla de carga (progreso real) ---------- */
 const bar = $("#ldBar"), ldTxt = $("#ldTxt"); let loaded = 0; const need = 2;
-const tick = t => { loaded++; bar.style.width = Math.round(loaded / need * 100) + "%"; if (t) ldTxt.textContent = t; if (loaded >= need) setTimeout(hideLoader, Math.max(250, 1500 - performance.now())); };
-let gone = false; function hideLoader() { if (gone) return; gone = true; $("#loader").classList.add("out"); }
-setTimeout(hideLoader, 4000);
+const pasos = [[0, "01", "Pan artesanal"], [380, "02", "Carne angus"], [620, "03", "Queso americano"], [860, "04", "Lechuga"], [1100, "05", "Pan artesanal"], [1550, "{ }", "Como Absurda, solo Absurda"]];
+if (!reduce) pasos.forEach(([ms, n, t]) => setTimeout(() => { ldTxt.innerHTML = `<b>${n}</b>${t}`; }, ms)); else ldTxt.innerHTML = "<b>{ }</b>Como Absurda, solo Absurda";
+const tick = t => { loaded++; bar.style.width = Math.round(loaded / need * 100) + "%"; if (loaded >= need) setTimeout(hideLoader, Math.max(250, (reduce ? 300 : 2100) - performance.now())); };
+let gone = false; function hideLoader() { if (gone) return; gone = true; $("#loader").classList.add("out"); document.body.classList.add("listo"); }
+setTimeout(hideLoader, 4500);
 document.fonts.ready.then(() => tick());
 const hi = new Image(); hi.onload = hi.onerror = () => tick(); hi.src = "../comun/img/la-absurda.jpg";
 let started = false, pending = null;
@@ -472,7 +522,7 @@ const BURGERS = D.carta[0].items;
 /* ---------- ingredientes modelados en Blender (si falla la descarga, quedan los de arriba) ---------- */
 let GLB = null; const glbMats = [];
 try {
-  const { GLTFLoader } = await import("../comun/vendor/GLTFLoader.js");
+  const { GLTFLoader } = await import("../comun/vendor/GLTFLoader.js?v=4");
   const gltf = await new GLTFLoader().loadAsync("../comun/hamburguesas.glb");
   const lite = new Map(), liteOf = m => { if (!LOW || !m.isMeshPhysicalMaterial) return m; if (!lite.has(m)) lite.set(m, new THREE.MeshStandardMaterial({ map: m.map, normalMap: m.normalMap, color: m.color, roughness: Math.max(.15, m.roughness * (m.clearcoat ? .7 : 1)), metalness: m.metalness, side: m.side })); return lite.get(m); };
   gltf.scene.traverse(o => { if (o.isMesh) { o.castShadow = o.receiveShadow = true; o.geometry.userData.shared = true; o.material = liteOf(o.material); glbMats.push(o.material); } });
