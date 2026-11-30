@@ -10,7 +10,6 @@
   const esc = t => String(t).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const ALL = new Map();
   D.carta.forEach(c => c.items.forEach(i => { i.cat = c.id; i.catNombre = c.nombre; ALL.set(i.id, i); }));
-  const EMOJI = { burgers: "🍔", perros: "🌭", salchipapas: "🍟" };
   let IMG = "img/", listeners = [], lastFocus = null;
 
   /* ---------- DOM ---------- */
@@ -25,7 +24,7 @@
       <div class="p-toast" id="pToast" role="status"></div>`);
   }
   const imgSrc = i => i.img ? IMG + i.img + ".jpg" : i.ilus ? IMG + i.ilus + ".webp" : null;
-  const thumb = (i, cls = "") => imgSrc(i) ? `<img class="${cls}" src="${imgSrc(i)}" alt="">` : `<div class="p-noimg ${cls}" aria-hidden="true">${EMOJI[i.cat]}</div>`;
+  const thumb = (i, cls = "") => imgSrc(i) ? `<img class="${cls}" src="${imgSrc(i)}" alt="">` : `<div class="p-noimg ${cls}" aria-hidden="true"><img src="${IMG}logo.png" alt="" style="width:70%;height:70%;object-fit:contain;opacity:.85"></div>`;
 
   /* ---------- bloqueo de scroll del fondo ---------- */
   let lockY = 0, locked = false;
@@ -41,7 +40,7 @@
     cur = ALL.get(id); if (!cur) return; curSize = cur.precios.length > 1 ? -1 : 0; curQty = 1; lastFocus = document.activeElement;
     const i = cur, sh = $("#pSheet");
     sh.innerHTML = `<button class="p-x" data-x aria-label="Cerrar">×</button><div class="p-pd">
-      <div class="p-ph">${imgSrc(i) ? `<img src="${imgSrc(i)}" alt="${esc(i.nombre)}"><small>${i.img ? "Foto de Absurda" : "Ilustración 3D · falta la foto real"}</small>` : `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:7rem">${EMOJI[i.cat]}</div><small>Aquí va la foto de este plato</small>`}</div>
+      <div class="p-ph">${imgSrc(i) ? `<img src="${imgSrc(i)}" alt="${esc(i.nombre)}"><small>${i.img ? "Foto de Absurda" : "Ilustración 3D · falta la foto real"}</small>` : `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:7rem"><img src="${IMG}logo.png" alt="" style="width:45%;opacity:.9"></div><small>Aquí va la foto de este plato</small>`}</div>
       <div class="p-tx"><span class="p-kick">${esc(i.catNombre)}${i.tag ? " · " + esc(i.tag) : ""}</span><h3 id="pName">${esc(i.nombre)}</h3><p>${esc(i.desc)}</p>
         ${i.precios.length > 1 ? `<p class="p-pick" id="pPick">¿Con o sin papas?</p>` : ""}<div class="p-sizes" role="radiogroup" aria-label="¿Con o sin papas?">${i.precios.map((p, k) => `<button class="p-size" role="radio" aria-checked="${k === curSize}" data-k="${k}"><span>${p[0]}</span><b>${cop(p[1])}</b></button>`).join("")}</div>
         <div class="p-foot"><div class="p-qty"><button data-q="-1" aria-label="Quitar uno">−</button><output id="pQ">1</output><button data-q="1" aria-label="Sumar uno">+</button></div><button class="p-btn p-btn-a" id="pAdd"></button></div>
@@ -65,7 +64,7 @@
   function agregar(id, size = 0, qty = 1) {
     const l = cart.find(x => x.id === id && x.size === size);
     l ? l.qty += qty : cart.push({ id, size, qty });
-    save(); step = 1; render(); toast(`${ALL.get(id).nombre} · al pedido ✓`);
+    save(); step = 1; render(); toast(`${ALL.get(id).nombre} agregada al pedido`);
   }
   const now = () => new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogota" }));
   const hhmm = d => { let h = d.getHours(), m = String(d.getMinutes()).padStart(2, "0"); const pm = h >= 12; h = h % 12 || 12; return `${h}:${m} ${pm ? "p. m." : "a. m."}`; };
@@ -77,15 +76,15 @@
     return out;
   }
   const STEPS = ["Pedido", "Tus datos", "Ticket"];
-  const stepper = () => `<ol class="p-steps" aria-label="Pasos">${STEPS.map((t, k) => `<li class="${k + 1 === step ? "on" : k + 1 < step ? "done" : ""}"><span>${k + 1 < step ? "✓" : k + 1}</span>${t}</li>`).join("")}</ol>`;
+  const stepper = () => `<ol class="p-steps" aria-label="Pasos">${STEPS.map((t, k) => `<li class="${k + 1 === step ? "on" : k + 1 < step ? "done" : ""}"><span>${String(k + 1).padStart(2, "0")}</span>${t}</li>`).join("")}</ol>`;
   const WA_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .3-3.3-.7-2.8-1.1-4.5-4-4.7-4.2-.1-.2-1.1-1.5-1.1-2.9s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.4 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.2.1.6-.1 1.1z"/></svg>`;
   function render() {
     listeners.forEach(f => f(count(), total()));
     $("#pDT").textContent = ["", "Tu pedido", "Tus datos", "Tu ticket", "¡Pedido listo!"][step];
     const body = $("#pBody"), foot = $("#pFoot");
-    if (!cart.length && step < 4) { step = 1; $("#pDT").textContent = "Tu pedido"; body.innerHTML = `<p class="p-empty">Tu pedido está vacío.<br>Elige algo de la carta. 🍔</p>`; foot.innerHTML = ""; return; }
+    if (!cart.length && step < 4) { step = 1; $("#pDT").textContent = "Tu pedido"; body.innerHTML = `<p class="p-empty">Tu pedido está vacío.<br>Elige algo de la carta.</p>`; foot.innerHTML = ""; return; }
     const tot = `<div class="p-tot"><span>Total</span><span>${cop(total())}</span></div>`;
-    const ab = abiertoAhora(), aviso = ab.abierto ? "" : `<p class="p-closed">🕔 ${ab.texto}. Puedes dejar tu pedido listo y lo preparamos cuando abramos.</p>`;
+    const ab = abiertoAhora(), aviso = ab.abierto ? "" : `<p class="p-closed">${ab.texto} Puedes dejar tu pedido listo y lo preparamos cuando abramos.</p>`;
     if (step === 1) {
       body.innerHTML = stepper() + cart.map((l, k) => { const { i, label, unit } = lineInfo(l); return `<div class="p-ci">${thumb(i)}<div><b>${esc(i.nombre)}</b><small>${label ? label + " · " : ""}${cop(unit * l.qty)}</small></div><div class="p-qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><output>${l.qty}</output><button data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div></div>`; }).join("");
       foot.innerHTML = `${aviso}${tot}<button class="p-btn p-btn-a" data-go="2">Continuar con mis datos →</button>`;
@@ -95,7 +94,7 @@
       body.innerHTML = stepper() + `<form class="p-ck" id="pCk" novalidate>
         <label class="p-fld"><span>Nombre *</span><input name="nombre" autocomplete="name" value="${esc(F.nombre)}" placeholder="¿A nombre de quién?"></label>
         <label class="p-fld"><span>Celular *</span><input name="cel" type="tel" inputmode="tel" autocomplete="tel" value="${esc(F.cel)}" placeholder="300 123 4567"></label>
-        <fieldset class="p-fld"><legend>¿Cómo lo quieres? *</legend><div class="p-opts">${opt("modo", "domicilio", "🛵 Domicilio")}${opt("modo", "recoger", "🛍️ Recoger")}${opt("modo", "mesa", "🍽️ Comer aquí")}</div></fieldset>
+        <fieldset class="p-fld"><legend>¿Cómo lo quieres? *</legend><div class="p-opts">${opt("modo", "domicilio", "Domicilio")}${opt("modo", "recoger", "Recoger")}${opt("modo", "mesa", "Comer aquí")}</div></fieldset>
         <div class="${F.modo === "domicilio" ? "" : "p-hide"}" data-show="domicilio" style="display:grid;gap:12px">
           <label class="p-fld"><span>Dirección *</span><input name="dir" autocomplete="street-address" value="${esc(F.dir)}" placeholder="Calle 5 Sur #10-20"></label>
           <div class="p-row2"><label class="p-fld"><span>Barrio *</span><input name="barrio" value="${esc(F.barrio)}" placeholder="La Julia"></label><label class="p-fld"><span>Referencia</span><input name="ref" value="${esc(F.ref)}" placeholder="Casa esquinera"></label></div>
@@ -103,7 +102,7 @@
         <label class="p-fld ${F.modo === "recoger" || F.modo === "mesa" ? "" : "p-hide"}" data-show="recoger mesa"><span>Sede</span><select name="sede">${sedes}</select></label>
         <label class="p-fld ${F.modo === "recoger" ? "" : "p-hide"}" data-show="recoger"><span>¿A qué hora pasas?</span><select name="hora">${horas().map(h => `<option ${F.hora === h ? "selected" : ""}>${h}</option>`).join("")}</select></label>
         <label class="p-fld ${F.modo === "mesa" ? "" : "p-hide"}" data-show="mesa"><span>Mesa (si ya estás aquí)</span><input name="mesa" inputmode="numeric" value="${esc(F.mesa)}" placeholder="4"></label>
-        <fieldset class="p-fld"><legend>¿Cómo vas a pagar? *</legend><div class="p-opts">${opt("pago", "Efectivo", "💵 Efectivo")}${opt("pago", "Transferencia", "📲 Transferencia")}${opt("pago", "Tarjeta", "💳 Tarjeta")}</div></fieldset>
+        <fieldset class="p-fld"><legend>¿Cómo vas a pagar? *</legend><div class="p-opts">${opt("pago", "Efectivo", "Efectivo")}${opt("pago", "Transferencia", "Transferencia")}${opt("pago", "Tarjeta", "Tarjeta")}</div></fieldset>
         <label class="p-fld"><span>Notas para la cocina</span><textarea name="notas" rows="2" placeholder="Sin cebolla, salsa aparte, término de la carne…">${esc(F.notas)}</textarea></label>
         <p class="p-err" id="pErr" role="alert"></p></form>`;
       foot.innerHTML = `${tot}<div class="p-two"><button class="p-btn p-btn-g" data-go="1">← Pedido</button><button class="p-btn p-btn-a" data-go="3">Ver mi ticket →</button></div>`;
@@ -111,7 +110,7 @@
       body.innerHTML = stepper() + `<div class="p-ticket" aria-label="Vista previa del ticket"><pre>${esc(ticket(false))}</pre></div><p class="p-note" style="text-align:center">Así le llega tu pedido al WhatsApp de Absurda.</p>`;
       foot.innerHTML = `<a class="p-btn p-btn-wa" id="pWa" href="https://wa.me/${D.whatsapp}?text=${encodeURIComponent(ticket(true))}" target="_blank" rel="noopener">${WA_ICON} Enviar ticket por WhatsApp</a><button class="p-btn p-btn-g" data-go="2">← Corregir datos</button><p class="p-note">Demo: en la versión final el ticket llega directo al WhatsApp de Absurda.</p>`;
     } else {
-      body.innerHTML = `<div class="p-done"><p class="big">🍔</p><h4>¡Listo, ${esc(F.nombre.split(" ")[0])}!</h4><p>Tu pedido <b>${orderNo}</b> se abrió en WhatsApp con todo el ticket. Solo dale enviar y Absurda te confirma.</p></div>`;
+      body.innerHTML = `<div class="p-done"><p class="big">{ ${orderNo} }</p><h4>¡Listo, ${esc(F.nombre.split(" ")[0])}!</h4><p>Tu pedido <b>${orderNo}</b> se abrió en WhatsApp con todo el ticket. Solo dale enviar y Absurda te confirma.</p></div>`;
       foot.innerHTML = `<button class="p-btn p-btn-a" data-go="new">Hacer otro pedido</button>`;
     }
   }
