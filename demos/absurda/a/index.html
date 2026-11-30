@@ -93,7 +93,11 @@ nav a:hover{color:var(--ink);background:rgba(255,255,255,.06)}
 /* ---------- 3D: ¿qué tiene cada una? ---------- */
 .arma{position:relative;height:340vh;background:radial-gradient(70% 50% at 50% 55%,#2a1a0d,var(--bg) 70%)}
 .arma-in{position:sticky;top:66px;height:calc(100svh - 66px);overflow:hidden}
-#gl{position:absolute;inset:0;width:100%;height:100%;display:block}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;opacity:0;transition:opacity .6s}
+.arma-in.gl-on #gl{opacity:1}
+.poster3d{position:absolute;left:40%;top:56%;width:min(44vw,560px);transform:translate(-50%,-50%);pointer-events:none;transition:opacity .6s}
+.arma-in.gl-on .poster3d{opacity:0}
+@media (max-width:860px){.poster3d{left:50%;top:58%;width:min(86vw,420px)}}
 .arma-head{position:absolute;left:0;right:0;top:0;z-index:3;padding:18px 0 0;pointer-events:none}
 .arma-head .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:10px 24px;align-items:end}
 .arma-head h2{font:400 clamp(2rem,4.6vw,3.4rem)/1 var(--disp);margin-top:6px}
@@ -229,6 +233,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:10px 18px;justify-content:space-bet
     <div class="arma-in">
       <div class="arma-head"><div class="wrap"><div><span class="kick">Por dentro · en 3D</span><h2 id="arma-t">¿Qué tiene cada una?</h2></div><p>Elige una hamburguesa y baja: se abre capa por capa.</p></div></div>
       <div class="picker" id="picker" role="tablist" aria-label="Elige una hamburguesa"></div>
+      <img class="poster3d" src="../comun/img/3d-la-absurda.webp" alt="" aria-hidden="true" decoding="async">
       <canvas id="gl" aria-hidden="true"></canvas>
       <div id="labels" aria-hidden="true"></div>
       <p class="fallback3d" id="fb3d">Tu navegador no puede mostrar el 3D. Mira los ingredientes en la carta.</p>
@@ -326,20 +331,24 @@ setTimeout(hideLoader, 4000);
 document.fonts.ready.then(() => tick("Calentando la plancha…"));
 const hi = new Image(); hi.onload = hi.onerror = () => tick("Derritiendo el queso…"); hi.src = "../comun/img/la-absurda.jpg";
 let started = false, pending = null;
-const start = () => { if (started) return; started = true; init3D(); if (pending) { window.ver3D(pending); pending = null; } };
-window.ver3D = id => { pending = id; start(); };
+const start = () => { if (started) return; started = true; init3D().then(() => { if (pending) { const id = pending; pending = null; window.ver3D(id); } }); };
+window.ver3D = id => { pending = id; start(); const s = $("#arma"); scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: reduce ? "auto" : "smooth" }); };
 new IntersectionObserver(es => { if (es[0].isIntersecting) start(); }, { rootMargin: "900px" }).observe($("#arma"));
 setTimeout(() => ("requestIdleCallback" in window ? requestIdleCallback(start, { timeout: 3000 }) : start()), 2600);
-function init3D() {
+async function init3D() {
+const pausa = () => new Promise(res => setTimeout(res, 0));
+// celulares y pantallas chicas: menos píxeles, sombras simples, materiales livianos
+const LOW = matchMedia("(pointer:coarse)").matches || innerWidth < 820;
 
 const canvas = $("#gl");
 let renderer;
 try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: "high-performance" }); }
 catch (e) { canvas.remove(); $("#fb3d").style.display = "grid"; return; }
-renderer.setPixelRatio(Math.min(devicePixelRatio, innerWidth < 820 ? 1.5 : 2));
+renderer.setPixelRatio(Math.min(devicePixelRatio, LOW ? 1.25 : 2));
 renderer.outputColorSpace = THREE.SRGBColorSpace;
 renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
-renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.shadowMap.enabled = true; renderer.shadowMap.type = LOW ? THREE.PCFShadowMap : THREE.PCFSoftShadowMap;
+renderer.shadowMap.autoUpdate = false; renderer.shadowMap.needsUpdate = true; // la luz y la tabla no se mueven: solo se recalcula cuando se mueven las capas
 const scene = new THREE.Scene();
 const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
 
@@ -353,16 +362,18 @@ const camera = new THREE.PerspectiveCamera(30, 1, .1, 100);
   box(5, 8, new THREE.Color(3.4, 1.6, .6), [-8, 3, -4], [0, 0, 0]);
   box(10, 3, new THREE.Color(1.6, 1.4, 1.2), [0, 2, 9], [0, 0, 0]);
   const pm = new THREE.PMREMGenerator(renderer);
-  scene.environment = pm.fromScene(env, .02).texture; pm.dispose();
+  scene.environment = pm.fromScene(env, .02, .1, 100, { size: LOW ? 64 : 256 }).texture; pm.dispose();
 }
+await pausa();
 scene.environmentIntensity = .9;
-const key = new THREE.DirectionalLight(0xfff1dd, 2.2); key.position.set(4, 8, 5); key.castShadow = true; key.shadow.mapSize.set(1024, 1024); key.shadow.camera.left = key.shadow.camera.bottom = -5; key.shadow.camera.right = key.shadow.camera.top = 5; key.shadow.bias = -.0004; key.shadow.radius = 4; scene.add(key);
+const key = new THREE.DirectionalLight(0xfff1dd, 2.2); key.position.set(4, 8, 5); key.castShadow = true; key.shadow.mapSize.set(LOW ? 512 : 1024, LOW ? 512 : 1024); key.shadow.camera.left = key.shadow.camera.bottom = -5; key.shadow.camera.right = key.shadow.camera.top = 5; key.shadow.bias = -.0004; key.shadow.radius = 4; scene.add(key);
 const rim = new THREE.DirectionalLight(0xff9a40, 2.0); rim.position.set(-5, 4, -5); scene.add(rim);
 
 /* ---------- texturas pintadas en canvas (detalle sin descargas) ---------- */
 let seed = 11; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-function cvs(w, h, draw, opts = {}) { const c = document.createElement("canvas"); c.width = w; c.height = h; const g = c.getContext("2d"); draw(g, w, h); const t = new THREE.CanvasTexture(c); if (!opts.data) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
-const blobs = (g, w, h, n, colors, rmin, rmax, alpha) => { for (let i = 0; i < n; i++) { g.globalAlpha = alpha * (.4 + rnd() * .6); g.fillStyle = colors[Math.floor(rnd() * colors.length)]; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, rmin + rnd() * (rmax - rmin), rmin + rnd() * (rmax - rmin), rnd() * 3, 0, 7); g.fill(); } g.globalAlpha = 1; };
+const TQ = LOW ? .5 : 1;
+function cvs(w, h, draw, opts = {}) { const c = document.createElement("canvas"); c.width = w * TQ; c.height = h * TQ; const g = c.getContext("2d"); g.scale(TQ, TQ); draw(g, w, h); const t = new THREE.CanvasTexture(c); if (!opts.data) t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 4; return t; }
+const blobs = (g, w, h, n, colors, rmin, rmax, alpha) => { n = Math.round(n * TQ); for (let i = 0; i < n; i++) { g.globalAlpha = alpha * (.4 + rnd() * .6); g.fillStyle = colors[Math.floor(rnd() * colors.length)]; g.beginPath(); g.ellipse(rnd() * w, rnd() * h, rmin + rnd() * (rmax - rmin), rmin + rnd() * (rmax - rmin), rnd() * 3, 0, 7); g.fill(); } g.globalAlpha = 1; };
 // pan: abajo pálido, arriba tostado (v = altura en el perfil)
 const bunMap = cvs(512, 512, (g, w, h) => { const gr = g.createLinearGradient(0, h, 0, 0); gr.addColorStop(0, "#f3cf8e"); gr.addColorStop(.25, "#e7a958"); gr.addColorStop(.6, "#c9772f"); gr.addColorStop(1, "#a95a1f"); g.fillStyle = gr; g.fillRect(0, 0, w, h); blobs(g, w, h, 900, ["#8f4a18", "#d99050", "#f1c27f"], 2, 14, .18); });
 const bunBump = cvs(256, 256, (g, w, h) => { g.fillStyle = "#808080"; g.fillRect(0, 0, w, h); blobs(g, w, h, 600, ["#9a9a9a", "#666"], 1, 6, .5); }, { data: true });
@@ -376,26 +387,29 @@ const baconMap = cvs(512, 64, (g, w, h) => { const bands = ["#8e2a1c", "#e9b39a"
 const woodMap = cvs(512, 512, (g, w, h) => { g.fillStyle = "#7a4c2a"; g.fillRect(0, 0, w, h); for (let r = 4; r < w * .7; r += 4 + rnd() * 7) { g.strokeStyle = rnd() > .5 ? "rgba(60,32,14,.45)" : "rgba(160,110,70,.3)"; g.lineWidth = 1 + rnd() * 2; g.beginPath(); g.ellipse(w / 2, h / 2, r, r * (.96 + rnd() * .06), 0, 0, 7); g.stroke(); } });
 const nachoMap = cvs(128, 128, (g, w, h) => { g.fillStyle = "#f1c04a"; g.fillRect(0, 0, w, h); blobs(g, w, h, 160, ["#d99a28", "#fbe08a", "#b87418"], 1, 4, .6); });
 
+await pausa();
 /* ---------- materiales ---------- */
+// en celular, el material físico (brillo, barniz) se cambia por uno estándar: compila mucho más rápido
+const PHYS = o => { if (!LOW) return new THREE.MeshPhysicalMaterial(o); const { sheen, sheenColor, sheenRoughness, clearcoat, clearcoatRoughness, transmission, ...rest } = o; if (clearcoat) rest.roughness = Math.max(.12, rest.roughness * .7); return new THREE.MeshStandardMaterial(rest); };
 const M = {
-  bun: new THREE.MeshPhysicalMaterial({ map: bunMap, bumpMap: bunBump, bumpScale: .6, roughness: .55, sheen: .6, sheenColor: new THREE.Color(0xffd9a0), sheenRoughness: .5, clearcoat: .25, clearcoatRoughness: .5 }),
+  bun: PHYS({ map: bunMap, bumpMap: bunBump, bumpScale: .6, roughness: .55, sheen: .6, sheenColor: new THREE.Color(0xffd9a0), sheenRoughness: .5, clearcoat: .25, clearcoatRoughness: .5 }),
   bunCut: new THREE.MeshStandardMaterial({ color: 0xf4d7a2, roughness: .9 }),
   patty: new THREE.MeshStandardMaterial({ map: pattyMap, bumpMap: pattyBump, bumpScale: 2.2, roughness: .78 }),
   chicken: new THREE.MeshStandardMaterial({ map: chickenMap, bumpMap: chickenBump, bumpScale: 3, roughness: .6 }),
-  cheese: new THREE.MeshPhysicalMaterial({ color: 0xffb320, roughness: .32, clearcoat: .5, clearcoatRoughness: .3, sheen: .4, sheenColor: new THREE.Color(0xffe080), side: THREE.DoubleSide }),
-  lettuce: new THREE.MeshPhysicalMaterial({ map: lettuceMap, roughness: .45, sheen: .5, sheenColor: new THREE.Color(0xd8ffb0), side: THREE.DoubleSide }),
-  tomato: new THREE.MeshPhysicalMaterial({ map: tomatoMap, roughness: .25, clearcoat: .8, clearcoatRoughness: .15 }),
-  tomatoSide: new THREE.MeshPhysicalMaterial({ color: 0xc6281b, roughness: .3, clearcoat: .7 }),
-  onion: new THREE.MeshPhysicalMaterial({ color: 0xb05596, roughness: .3, clearcoat: .5, transmission: .1 }),
-  sauce: new THREE.MeshPhysicalMaterial({ color: 0xf08a3a, roughness: .2, clearcoat: 1, clearcoatRoughness: .1 }),
+  cheese: PHYS({ color: 0xffb320, roughness: .32, clearcoat: .5, clearcoatRoughness: .3, sheen: .4, sheenColor: new THREE.Color(0xffe080), side: THREE.DoubleSide }),
+  lettuce: PHYS({ map: lettuceMap, roughness: .45, sheen: .5, sheenColor: new THREE.Color(0xd8ffb0), side: THREE.DoubleSide }),
+  tomato: PHYS({ map: tomatoMap, roughness: .25, clearcoat: .8, clearcoatRoughness: .15 }),
+  tomatoSide: PHYS({ color: 0xc6281b, roughness: .3, clearcoat: .7 }),
+  onion: PHYS({ color: 0xb05596, roughness: .3, clearcoat: .5 }),
+  sauce: PHYS({ color: 0xf08a3a, roughness: .2, clearcoat: 1, clearcoatRoughness: .1 }),
   bacon: new THREE.MeshStandardMaterial({ map: baconMap, roughness: .45, side: THREE.DoubleSide }),
-  pickle: new THREE.MeshPhysicalMaterial({ color: 0x8aa83a, roughness: .3, clearcoat: .6 }),
+  pickle: PHYS({ color: 0x8aa83a, roughness: .3, clearcoat: .6 }),
   crispy: new THREE.MeshStandardMaterial({ color: 0x9c5a1f, roughness: .55 }),
   pork: new THREE.MeshStandardMaterial({ color: 0x8c4a24, roughness: .6 }),
-  guac: new THREE.MeshPhysicalMaterial({ color: 0x7fae3a, roughness: .5, clearcoat: .3 }),
+  guac: PHYS({ color: 0x7fae3a, roughness: .5, clearcoat: .3 }),
   pico: [0xd9412d, 0xf3efe6, 0x4f9a3a].map(c => new THREE.MeshStandardMaterial({ color: c, roughness: .4 })),
   nacho: new THREE.MeshStandardMaterial({ map: nachoMap, roughness: .5, side: THREE.DoubleSide }),
-  jalapeno: new THREE.MeshPhysicalMaterial({ color: 0x3f8f2c, roughness: .3, clearcoat: .6 }),
+  jalapeno: PHYS({ color: 0x3f8f2c, roughness: .3, clearcoat: .6 }),
   wood: new THREE.MeshStandardMaterial({ map: woodMap, roughness: .75 })
 };
 
@@ -404,6 +418,8 @@ const V = new THREE.Vector3();
 const lathe = (pts, seg = 72) => { const g = new THREE.LatheGeometry(pts.map(([x, y]) => new THREE.Vector2(x, y)), seg); g.computeVertexNormals(); return g; };
 function rough(g, amt, f = 7) { const p = g.attributes.position; for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i); const a = Math.atan2(V.z, V.x), r = Math.hypot(V.x, V.z); if (r > .2) { const k = 1 + amt * (Math.sin(a * f) * .6 + Math.sin(a * (f * 2.3) + 1.7) * .4); V.x *= k; V.z *= k; } p.setXYZ(i, V.x, V.y, V.z); } g.computeVertexNormals(); return g; }
 const mesh = (g, m) => { const x = new THREE.Mesh(g, m); x.castShadow = x.receiveShadow = true; return x; };
+const DUMMY = new THREE.Object3D();
+function inst(geo, mat, n, place) { const im = new THREE.InstancedMesh(geo, mat, n); for (let i = 0; i < n; i++) { DUMMY.position.set(0, 0, 0); DUMMY.rotation.set(0, 0, 0); DUMMY.scale.set(1, 1, 1); place(DUMMY); DUMMY.updateMatrix(); im.setMatrixAt(i, DUMMY.matrix); } im.castShadow = im.receiveShadow = true; im.frustumCulled = false; return im; }
 const P = {
   panAbajo: () => { const g = new THREE.Group(); g.add(mesh(lathe([[0, 0], [1.2, 0], [1.42, .06], [1.52, .2], [1.48, .36], [1.36, .44], [0, .44]]), [M.bun])); const cut = mesh(new THREE.CircleGeometry(1.36, 64), M.bunCut); cut.rotation.x = -Math.PI / 2; cut.position.y = .441; g.add(cut); return { obj: g, h: .45 }; },
   panArriba: () => { const g = new THREE.Group(); const d = mesh(lathe([[0, 0], [1.44, 0], [1.54, .16], [1.5, .38], [1.3, .7], [.95, .98], [.5, 1.14], [0, 1.18]]), M.bun); g.add(d); const cut = mesh(new THREE.CircleGeometry(1.44, 64), M.bunCut); cut.rotation.x = Math.PI / 2; cut.position.y = -.001; g.add(cut); const sg = new THREE.SphereGeometry(.045, 8, 6); sg.scale(1, .42, 1.9); const seeds = new THREE.InstancedMesh(sg, new THREE.MeshStandardMaterial({ color: 0xfff2d2, roughness: .45 }), 90); const m4 = new THREE.Matrix4(), q = new THREE.Quaternion(); seed = 3; for (let i = 0; i < 90; i++) { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1.28, x = Math.cos(a) * r, z = Math.sin(a) * r, y = 1.18 * Math.pow(1 - Math.pow(r / 1.54, 2), .45) + .03; q.setFromUnitVectors(new THREE.Vector3(0, 1, 0), new THREE.Vector3(x * .9, 1.4, z * .9).normalize()).multiply(new THREE.Quaternion().setFromAxisAngle(new THREE.Vector3(0, 1, 0), rnd() * 3)); m4.compose(new THREE.Vector3(x, y, z), q, new THREE.Vector3(1, 1, 1)); seeds.setMatrixAt(i, m4); } seeds.castShadow = true; seeds.frustumCulled = false; g.add(seeds); return { obj: g, h: 1.2 }; },
@@ -417,10 +433,10 @@ const P = {
   pollo: () => { const geo = rough(new THREE.CylinderGeometry(1.5, 1.45, .36, 96, 4), .09, 5); geo.scale(1.1, 1, .85); return { obj: mesh(geo, M.chicken), h: .36 }; },
   queso: () => { const geo = new THREE.PlaneGeometry(2.75, 2.75, 48, 48); geo.rotateX(-Math.PI / 2); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i); const r = Math.hypot(V.x, V.z); if (r > 1.25) V.y -= Math.pow(r - 1.25, 1.4) * .7; p.setXYZ(i, V.x, V.y, V.z); } geo.computeVertexNormals(); const m = mesh(geo, M.cheese); m.rotation.y = rnd() * 1.5; return { obj: m, h: .04 }; },
   tocineta: () => { const g = new THREE.Group(); for (let k = 0; k < 3; k++) { const geo = new THREE.PlaneGeometry(2.8, .36, 80, 2); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { const x = p.getX(i); p.setZ(i, Math.sin(x * 4.5 + k * 2) * .09 + Math.sin(x * 11) * .02); } geo.rotateX(-Math.PI / 2); geo.computeVertexNormals(); const m = mesh(geo, M.bacon); m.rotation.y = [-.5, .4, 1.3][k]; m.position.y = k * .03; g.add(m); } return { obj: g, h: .1 }; },
-  crispy: () => { const g = new THREE.Group(); seed = 21; for (let k = 0; k < 34; k++) { const t = new THREE.TorusGeometry(.12 + rnd() * .12, .022, 6, 20, 2 + rnd() * 3); const m = mesh(t, M.crispy); const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1.2; m.position.set(Math.cos(a) * r, rnd() * .12, Math.sin(a) * r); m.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); g.add(m); } return { obj: g, h: .2 }; },
-  cerdo: () => { const g = new THREE.Group(); const base = mesh(rough(new THREE.CylinderGeometry(1.32, 1.36, .12, 48), .08, 8), M.pork); g.add(base); seed = 31; for (let k = 0; k < 70; k++) { const c = mesh(new THREE.CylinderGeometry(.03, .025, .3 + rnd() * .3, 5), M.pork); const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1.25; c.position.set(Math.cos(a) * r, .07 + rnd() * .08, Math.sin(a) * r); c.rotation.set(Math.PI / 2 + (rnd() - .5) * .6, 0, rnd() * 3); g.add(c); } return { obj: g, h: .22 }; },
+  crispy: () => { seed = 21; return { obj: inst(new THREE.TorusGeometry(.18, .022, 6, 20, 3.6), M.crispy, 34, d => { const k = (.12 + rnd() * .12) / .18, a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1.2; d.scale.setScalar(k); d.position.set(Math.cos(a) * r, rnd() * .12, Math.sin(a) * r); d.rotation.set(rnd() * 3, rnd() * 3, rnd() * 3); }), h: .2 }; },
+  cerdo: () => { const g = new THREE.Group(); const base = mesh(rough(new THREE.CylinderGeometry(1.32, 1.36, .12, 48), .08, 8), M.pork); g.add(base); seed = 31; g.add(inst(new THREE.CylinderGeometry(.03, .025, .45, 5), M.pork, 70, d => { const l = (.3 + rnd() * .3) / .45, a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1.25; d.scale.set(1, l, 1); d.position.set(Math.cos(a) * r, .07 + rnd() * .08, Math.sin(a) * r); d.rotation.set(Math.PI / 2 + (rnd() - .5) * .6, 0, rnd() * 3); })); return { obj: g, h: .22 }; },
   guacamole: () => ({ obj: mesh(rough(new THREE.SphereGeometry(1.2, 48, 16, 0, 6.283, 0, 1.1).scale(1, .16, 1), .12, 6), M.guac), h: .15 }),
-  pico: () => { const g = new THREE.Group(); seed = 41; for (let k = 0; k < 60; k++) { const c = mesh(new THREE.BoxGeometry(.1, .08, .1), M.pico[k % 3]); const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1.15; c.position.set(Math.cos(a) * r, rnd() * .05, Math.sin(a) * r); c.rotation.set(rnd(), rnd() * 3, rnd()); g.add(c); } return { obj: g, h: .1 }; },
+  pico: () => { const g = new THREE.Group(); seed = 41; M.pico.forEach(mat => g.add(inst(new THREE.BoxGeometry(.1, .08, .1), mat, 20, d => { const a = rnd() * 6.283, r = Math.sqrt(rnd()) * 1.15; d.position.set(Math.cos(a) * r, rnd() * .05, Math.sin(a) * r); d.rotation.set(rnd(), rnd() * 3, rnd()); }))); return { obj: g, h: .1 }; },
   nachos: () => { const g = new THREE.Group(); seed = 51; for (let k = 0; k < 7; k++) { const s = new THREE.Shape(); s.moveTo(0, .45); s.lineTo(-.38, -.25); s.lineTo(.38, -.25); s.closePath(); const m = mesh(new THREE.ShapeGeometry(s), M.nacho); const a = k / 7 * 6.283; m.position.set(Math.cos(a) * .8, .05, Math.sin(a) * .8); m.rotation.set(-Math.PI / 2 + (rnd() - .5) * .8, (rnd() - .5) * .5, a); g.add(m); } return { obj: g, h: .16 }; },
   jalapenos: () => { const g = new THREE.Group(); [[-.5, .4], [.4, .5], [.6, -.3], [-.2, -.6], [0, 0]].forEach(([x, z]) => { const o = mesh(new THREE.TorusGeometry(.17, .06, 10, 24), M.jalapeno); o.rotation.x = Math.PI / 2; o.position.set(x, 0, z); g.add(o); }); return { obj: g, h: .07 }; },
   hojaAbajo: () => { const geo = new THREE.SphereGeometry(1.75, 64, 16, 0, 6.283, Math.PI * .62, Math.PI * .38); const p = geo.attributes.position; for (let i = 0; i < p.count; i++) { V.fromBufferAttribute(p, i); const a = Math.atan2(V.z, V.x), k = 1 + .08 * Math.sin(a * 9); p.setXYZ(i, V.x * k, V.y * .5 + .78, V.z * k); } geo.computeVertexNormals(); return { obj: mesh(geo, M.lettuce), h: .3 }; },
@@ -449,7 +465,7 @@ const shadowPlane = new THREE.Mesh(new THREE.PlaneGeometry(12, 12), new THREE.Sh
 const burger = new THREE.Group(); stage.add(burger);
 let layers = [], current = "la-absurda", buildT = 0;
 function build(id) {
-  current = id; while (burger.children.length) burger.remove(burger.children[0]);
+  current = id; burger.traverse(o => { if (o.geometry) o.geometry.dispose(); }); while (burger.children.length) burger.remove(burger.children[0]);
   layers = []; seed = 7; let y = 0;
   R[id].forEach(([k, label], i) => { const { obj, h } = P[k](); const g = new THREE.Group(); g.add(obj); burger.add(g); const base = y + (k === "panAbajo" || k === "hojaAbajo" || k === "panArriba" || k === "hojaArriba" ? 0 : h / 2); g.userData = { base, label, i, h }; layers.push(g); y += h; });
   const n = layers.length; layers.forEach(g => { g.userData.ex = g.userData.base + g.userData.i * (3.9 / (n - 1)); });
@@ -467,7 +483,7 @@ $("#picker").innerHTML = BURGERS.map(b => `<button class="pk" role="tab" data-id
 $("#picker").addEventListener("click", e => { const b = e.target.closest(".pk"); if (b && b.dataset.id !== current) build(b.dataset.id); });
 $("#afPedir").addEventListener("click", () => Pedido.abrir(current));
 window.ver3D = id => { build(id); const s = $("#arma"); scrollTo({ top: s.getBoundingClientRect().top + scrollY, behavior: reduce ? "auto" : "smooth" }); };
-build("la-absurda");
+build(pending || "la-absurda"); pending = null;
 /* solo para generar ilustraciones de la carta (lo usa un script de PairX, no el cliente) */
 window.__foto3d = id => {
   build(id); const s = 640; renderer.setSize(s, s, false); camera.aspect = 1; camera.fov = 30; camera.clearViewOffset(); camera.updateProjectionMatrix();
@@ -481,9 +497,19 @@ const sec = $("#arma"), inner = sec.querySelector(".arma-in");
 let W = 1, H = 1, mobile = false;
 function size() { W = inner.clientWidth; H = inner.clientHeight; mobile = W < 820; renderer.setSize(W, H, false); camera.aspect = W / H; camera.fov = mobile ? 38 : 28; camera.updateProjectionMatrix(); }
 addEventListener("resize", size); size();
+{
+  const warm = new THREE.Group(), wg = new THREE.BoxGeometry(.01, .01, .01);
+  Object.values(M).flat().forEach(m => { const x = mesh(wg, m); warm.add(x); });
+  const wi = inst(wg, M.crispy, 1, () => {}); warm.add(wi); warm.position.y = -.2; stage.add(warm);
+  camera.position.set(0, 3, 16); camera.lookAt(0, 1.5, 0);
+  try { await renderer.compileAsync(scene, camera); } catch (e) {}
+  renderer.render(scene, camera); stage.remove(warm); wg.dispose();
+}
+inner.classList.add("gl-on");
 let onScreen = false; new IntersectionObserver(es => { onScreen = es[0].isIntersecting; if (onScreen) { last = performance.now(); requestAnimationFrame(loop); } }, { rootMargin: "100px" }).observe(sec);
 const ss = t => t * t * (3 - 2 * t), clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
-let smooth = 0, last = performance.now();
+let smooth = 0, last = performance.now(), shadowSig = NaN;
+const ui = {}, afBar = $("#afBar"), afHint = $("#afHintTxt"), pickerEl = $("#picker");
 const P3 = new THREE.Vector3();
 function loop(now) {
   if (!onScreen || document.hidden) return;
@@ -492,11 +518,13 @@ function loop(now) {
   const r = sec.getBoundingClientRect(), prog = clamp(-r.top / (sec.offsetHeight - inner.clientHeight));
   const target = prog < .82 ? ss(clamp((prog - .06) / .3)) : 1 - ss(clamp((prog - .82) / .16));
   smooth = reduce ? target : smooth + (target - smooth) * (1 - Math.exp(-6 * dt));
-  $("#afBar").style.width = Math.round(prog * 100) + "%";
-  $("#afHintTxt").textContent = target > .9 ? "Así va por dentro" : prog > .82 ? "Se cierra…" : "Baja para abrirla";
+  const bw = Math.round(prog * 100) + "%", ht = target > .9 ? "Así va por dentro" : prog > .82 ? "Se cierra…" : "Baja para abrirla";
+  if (bw !== ui.bw) { ui.bw = bw; afBar.style.width = bw; } if (ht !== ui.ht) { ui.ht = ht; afHint.textContent = ht; }
   // caída al cambiar de hamburguesa
   const since = (now - buildT) / 1000;
   layers.forEach(g => { const u = g.userData, drop = reduce ? 0 : Math.max(0, 1 - clamp((since - u.i * .06) / .45)); g.position.y = u.base + (u.ex - u.base) * smooth + ss(drop) * 3.5; });
+  let sig = layers.length; layers.forEach(g => sig += g.position.y);
+  if (Math.abs(sig - shadowSig) > 1e-4 || isNaN(shadowSig)) { shadowSig = sig; renderer.shadowMap.needsUpdate = true; }
   const hTot = burger.userData.height, center = (hTot / 2) + smooth * 1.95;
   const dist = (mobile ? 16.5 : 13) + smooth * (mobile ? 5 : 6.5) + Math.max(0, hTot - 3.2) * 1.6;
   const yaw = (reduce ? .5 : now / 7000) + (mobile ? 0 : 0), pitch = .3 - smooth * .12;
@@ -506,12 +534,14 @@ function loop(now) {
   renderer.render(scene, camera);
   // etiquetas a la derecha de cada capa
   const show = smooth > .55, ys = [];
+  if (!show && ui.lbHidden === current) { requestAnimationFrame(loop); return; }
+  ui.lbHidden = show ? null : current;
   labelsEl.querySelectorAll(".lb").forEach(el => {
     const g = layers[+el.dataset.i]; P3.set(0, g.position.y + .05, 0); burger.localToWorld(P3); P3.project(camera);
     const sx = (P3.x * .5 + .5) * W, sy = (-P3.y * .5 + .5) * H; ys.push([el, sx, sy]);
   });
   ys.sort((a, b) => a[2] - b[2]);
-  const pk = $("#picker").getBoundingClientRect(), ir = inner.getBoundingClientRect(), minY = pk.bottom - ir.top + 22, maxY = H - (mobile ? 130 : 104);
+  const pk = pickerEl.getBoundingClientRect(), ir = inner.getBoundingClientRect(), minY = pk.bottom - ir.top + 22, maxY = H - (mobile ? 130 : 104);
   const gap = Math.min(mobile ? 24 : 30, (maxY - minY) / Math.max(1, ys.length - 1));
   let lastY = minY - gap;
   const rx = mobile ? W * .44 : W * .5 + W * .14;
