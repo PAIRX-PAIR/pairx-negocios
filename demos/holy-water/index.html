@@ -389,50 +389,75 @@ body{isolation:isolate}
 
 /* pantalla de carga: un vaso que se llena */
 html.cargando{overflow:hidden}
-#ld{position:fixed;inset:0;z-index:1000;background:var(--bg);display:grid;place-items:center;transition:opacity .6s var(--ease),visibility 0s .6s;animation:ldSeguro .5s 12s forwards}
+#ld{position:fixed;inset:0;z-index:1000;background:var(--bg);display:none;place-items:center;transition:transform .9s cubic-bezier(.76,0,.24,1),visibility 0s .9s;animation:ldSeguro .5s 10.5s forwards}
+.ld-on #ld{display:grid}
 #ld::before{content:"";position:absolute;inset:0;background:url("data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' width='260' height='260' fill='none' stroke='%23f3e7cf' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M40 46h34v44a6 6 0 0 1-6 6H46a6 6 0 0 1-6-6z M74 56h8a8 8 0 0 1 8 8v10a8 8 0 0 1-8 8h-8 M37 46c-2-8 7-12 12-7 3-7 14-7 17 0 5-5 14-2 11 7 M50 58v28 M62 58v28'/><path d='M190 34c11 7 13 20 0 31-13-11-11-24 0-31z M181 52c-9 7-7 21 9 25 16-4 18-18 9-25 M184 70c-6 7-3 18 6 20 9-2 12-13 6-20 M190 26v8'/><path d='M46 200c-15-10-11-36 11-36 15 0 19 17 6 30l-15 15 M84 200c15-10 11-36-11-36-15 0-19 17-6 30l15 15 M50 185c9 9 26 9 35 0'/><path d='M196 236v-74 M196 176c-9-4-11-13-9-18 7 2 10 9 9 18z M196 176c9-4 11-13 9-18-7 2-10 9-9 18z M196 196c-9-4-11-13-9-18 7 2 10 9 9 18z M196 196c9-4 11-13 9-18-7 2-10 9-9 18z M196 216c-9-4-11-13-9-18 7 2 10 9 9 18z M196 216c9-4 11-13 9-18-7 2-10 9-9 18z'/><circle cx='128' cy='128' r='10'/><path d='M128 108v-6 M128 154v-6 M108 128h-6 M154 128h-6 M114 114l-4-4 M146 146l-4-4 M142 114l4-4 M110 146l4-4'/><path d='M120 40l2 5 5 2-5 2-2 5-2-5-5-2 5-2z M238 110l2 4 4 2-4 2-2 4-2-4-4-2 4-2z M20 120l2 4 4 2-4 2-2 4-2-4-4-2 4-2z M130 222l2 4 4 2-4 2-2 4-2-4-4-2 4-2z'/></svg>") 0 0/260px 260px repeat;opacity:.06;animation:ldFondo 30s linear infinite}
 @keyframes ldFondo{to{background-position:260px 260px}}
 @keyframes ldSeguro{to{opacity:0;visibility:hidden}}
-#ld.fuera{opacity:0;visibility:hidden}
-#ld.fuera .ld-in{transform:translateY(-24px) scale(.97)}
-.ld-in{position:relative;display:grid;justify-items:center;gap:6px;transition:transform .6s var(--ease)}
-.ld-logo{width:70px;height:70px;border-radius:50%;box-shadow:0 0 0 3px var(--amber);margin-bottom:14px}
-.vaso{width:120px;height:160px;overflow:visible}
-.vaso .liq{transform:translateY(var(--y,130px));transition:transform .5s var(--ease)}
+/* al salir, la pantalla sube y deja un borde de espuma */
+#ld::after{content:"";position:absolute;left:0;right:0;top:100%;height:30px;background:linear-gradient(var(--cream),var(--cream)) 0 0/100% 12px no-repeat,radial-gradient(circle at 15px 12px,var(--cream) 13px,transparent 14px) 0 0/30px 30px repeat-x}
+#ld.fuera{transform:translateY(calc(-100% - 32px));visibility:hidden}
+.ld-in{position:relative;display:grid;justify-items:center;gap:4px}
+.ld-logo{width:62px;height:62px;border-radius:50%;box-shadow:0 0 0 3px var(--amber);margin-bottom:14px}
+.vaso{width:140px;height:248px;overflow:visible}
+.grifo-m{transform-box:fill-box;transform-origin:50% 100%;transition:transform .5s var(--ease)}
+#ld.sirve .grifo-m{transform:rotate(20deg)}
+.chorro{transition:opacity .2s}
+.chorro .fl{animation:fluye .45s linear infinite}
+@keyframes fluye{to{stroke-dashoffset:-14}}
 .vaso .esp circle{animation:burbu 1.6s ease-in-out infinite alternate}
 .vaso .esp circle:nth-child(2n){animation-delay:-.8s}
 @keyframes burbu{to{transform:translateY(-2.5px)}}
 .vaso .sube{animation:subeV 2.2s linear infinite;opacity:.7}
 .vaso .sube:nth-of-type(2){animation-delay:-.7s}.vaso .sube:nth-of-type(3){animation-delay:-1.5s}
-@keyframes subeV{from{transform:translateY(0)}to{transform:translateY(-110px);opacity:0}}
-.ld-t{font-family:var(--display);font-size:1.6rem;margin-top:16px;color:var(--cream);min-height:1.2em}
-.ld-s{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700}
+@keyframes subeV{from{transform:translateY(0)}to{transform:translateY(-64px);opacity:0}}
+.corona{transform-box:fill-box;transform-origin:50% 100%;transform:scaleY(0);transition:transform .5s cubic-bezier(.34,1.56,.64,1)}
+#ld.listo .corona{transform:scaleY(1)}
+.copa{transform-box:fill-box;transform-origin:50% 100%}
+#ld.listo .copa{animation:prost .7s var(--ease)}
+@keyframes prost{45%{transform:rotate(-6deg) translateY(-5px)}}
+.ld-t{font-family:var(--display);font-size:1.5rem;margin-top:10px;color:var(--cream);min-height:1.2em;text-align:center}
+.ld-s{font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;color:var(--amber);font-weight:700;font-variant-numeric:tabular-nums}
 #ld.listo .ld-t{color:var(--amber-2)}
-@media (prefers-reduced-motion:reduce){#ld::before{animation:none}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (max-height:620px){.ld-logo{display:none}.vaso{width:110px;height:195px}}
+@media (prefers-reduced-motion:reduce){#ld::before,.vaso *{animation:none!important}.grifo-m,.corona{transition:none}#ld{transition:opacity .3s,visibility 0s .3s}#ld.fuera{transform:none;opacity:0}#ld::after{display:none}}
 </style>
 </head>
 <body>
-<div id="ld" role="status" aria-live="polite"><div class="ld-in">
-  <img class="ld-logo" src="img/logo.jpg" alt="Holy Water Ale Café">
-  <svg class="vaso" viewBox="0 0 120 160" aria-hidden="true">
-    <defs><clipPath id="vasoC"><path d="M16 12h88l-11 136a6 6 0 0 1-6 5H33a6 6 0 0 1-6-5z"/></clipPath></defs>
-    <g clip-path="url(#vasoC)">
+<div id="ld" aria-busy="true"><div class="ld-in">
+  <p class="sr" role="status">Cargando la página de Holy Water…</p>
+  <img class="ld-logo" src="img/logo.jpg" alt="" width="62" height="62">
+  <svg class="vaso" viewBox="-10 -88 140 248" aria-hidden="true">
+    <defs>
+      <clipPath id="vasoC"><path d="M16 12h88l-11 136a6 6 0 0 1-6 5H33a6 6 0 0 1-6-5z"/></clipPath>
+      <linearGradient id="vasoG" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient>
+      <linearGradient id="bronce" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#e9c98e"/><stop offset="1" stop-color="#a77d43"/></linearGradient>
+    </defs>
+    <g class="grifo">
+      <rect x="-10" y="-52" width="66" height="11" rx="5.5" fill="url(#bronce)"/>
+      <g class="grifo-m"><rect x="56" y="-82" width="8" height="28" rx="4" fill="url(#bronce)"/><rect x="53" y="-88" width="14" height="17" rx="7" fill="#e3a536" stroke="#7a4a1c" stroke-width="1.5"/></g>
+      <rect x="49" y="-58" width="22" height="22" rx="6" fill="url(#bronce)"/>
+      <path d="M54 -37h12v7a6 6 0 0 1-12 0z" fill="#a77d43"/>
+    </g>
+    <g class="chorro" id="chorro"><line x1="60" y1="-26" x2="60" y2="150" stroke="#d9962a" stroke-width="5" stroke-linecap="round"/><line class="fl" x1="60" y1="-26" x2="60" y2="150" stroke="#fde7a8" stroke-width="1.6" stroke-linecap="round" stroke-dasharray="6 8"/></g>
+    <g class="copa"><g clip-path="url(#vasoC)">
       <rect x="0" y="0" width="120" height="160" fill="rgba(243,231,207,.06)"/>
-      <g class="liq" id="liq">
-        <rect x="0" y="12" width="120" height="160" fill="#e3a536"/>
-        <rect x="0" y="12" width="120" height="160" fill="url(#vasoG)"/>
-        <g class="esp" fill="#f7eedb"><rect x="0" y="0" width="120" height="14"/><circle cx="10" cy="2" r="8"/><circle cx="26" cy="0" r="9"/><circle cx="44" cy="3" r="8"/><circle cx="62" cy="-1" r="10"/><circle cx="80" cy="2" r="8"/><circle cx="97" cy="0" r="9"/><circle cx="113" cy="2" r="8"/></g>
-        <circle class="sube" cx="40" cy="140" r="2.2" fill="#fde7a8"/><circle class="sube" cx="70" cy="146" r="1.8" fill="#fde7a8"/><circle class="sube" cx="56" cy="150" r="2.6" fill="#fde7a8"/>
+      <g id="liq" transform="translate(0 150)">
+        <rect x="0" y="0" width="120" height="160" fill="#e3a536"/>
+        <rect x="0" y="0" width="120" height="160" fill="url(#vasoG)"/>
+        <circle class="sube" cx="40" cy="72" r="2.2" fill="#fde7a8"/><circle class="sube" cx="70" cy="80" r="1.8" fill="#fde7a8"/><circle class="sube" cx="56" cy="88" r="2.6" fill="#fde7a8"/>
+        <g id="esp" transform="scale(1 .3)"><g class="esp" fill="#f7eedb"><rect x="0" y="-12" width="120" height="13"/><circle cx="10" cy="-12" r="8"/><circle cx="26" cy="-14" r="9"/><circle cx="44" cy="-11" r="8"/><circle cx="62" cy="-15" r="10"/><circle cx="80" cy="-12" r="8"/><circle cx="97" cy="-14" r="9"/><circle cx="113" cy="-12" r="8"/></g></g>
       </g>
     </g>
-    <defs><linearGradient id="vasoG" x1="0" x2="1"><stop offset="0" stop-color="#000" stop-opacity=".18"/><stop offset=".35" stop-color="#fff" stop-opacity=".12"/><stop offset="1" stop-color="#000" stop-opacity=".25"/></linearGradient></defs>
+    <g class="corona" fill="#f7eedb"><rect x="17" y="10" width="86" height="8"/><circle cx="22" cy="11" r="8"/><circle cx="37" cy="7" r="10"/><circle cx="55" cy="5" r="11"/><circle cx="73" cy="6" r="10"/><circle cx="89" cy="8" r="9"/><circle cx="101" cy="12" r="6"/><path d="M94 14c5 6 6 14 4 20-1 4-5 4-6 0-1-6 0-13 2-20z"/></g>
     <path d="M16 12h88l-11 136a6 6 0 0 1-6 5H33a6 6 0 0 1-6-5z" fill="none" stroke="#f3e7cf" stroke-width="3" stroke-linejoin="round"/>
-    <path d="M26 26l8 110" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/>
+    <path d="M26 26l8 110" stroke="#fff" stroke-opacity=".35" stroke-width="4" stroke-linecap="round"/></g>
   </svg>
-  <p class="ld-t" id="ldT">Sirviendo…</p>
-  <p class="ld-s" id="ldP">0%</p>
+  <p class="ld-t" id="ldT" aria-hidden="true">Abriendo el grifo…</p>
+  <p class="ld-s" id="ldP" aria-hidden="true">0%</p>
 </div></div>
-<script>document.documentElement.classList.add("cargando")</script>
+<script>(function(h){h.classList.add("cargando","ld-on");function s(){if(!h.classList.contains("cargando"))return;h.classList.remove("cargando");var l=document.getElementById("ld");if(l)l.classList.add("fuera");var x=document.querySelectorAll("body>[inert]");for(var i=0;i<x.length;i++)x[i].inert=false}window.__ldSeg=setTimeout(s,9500);addEventListener("error",function(){setTimeout(s,300)})})(document.documentElement)</script>
 
 <div class="demo-bar">Demo hecha por <a href="https://pairx-web.vercel.app" target="_blank" rel="noopener">PairX</a> para Holy Water Ale Café · propuesta, no es la página oficial</div>
 
@@ -1000,25 +1025,56 @@ $("#openChip").innerHTML = open ? "<b>Abierto ahora</b> · hasta las 12 a. m." :
 if (/[?&]preview(?:=|&|$)/.test(location.search)) { document.documentElement.classList.add("is-preview"); document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")); }
 
 
-/* ---------- pantalla de carga: el vaso se llena con lo que de verdad carga ---------- */
+/* ---------- pantalla de carga: el grifo sirve y el vaso se llena con lo que de verdad carga ---------- */
 (() => {
-  const ld = $("#ld"), liq = $("#liq"), T = $("#ldT"), P = $("#ldP");
-  if (document.documentElement.classList.contains("is-preview")) { ld.remove(); document.documentElement.classList.remove("cargando"); return; }
+  const html = document.documentElement, ld = $("#ld");
+  if (!ld) return;
+  if (html.classList.contains("is-preview")) { clearTimeout(window.__ldSeg); ld.remove(); html.classList.remove("cargando", "ld-on"); return; }
+  const liq = $("#liq"), esp = $("#esp"), chorro = $("#chorro"), lineas = [...chorro.querySelectorAll("line")], T = $("#ldT"), P = $("#ldP");
+  const fondo = [...document.body.children].filter(e => e !== ld && e.tagName !== "SCRIPT");
+  fondo.forEach(e => { e.inert = true; });
   const frases = ["Sirviendo la Black Honey…", "Prendiendo el horno…", "Estirando la masa…", "Bajando la espuma…"];
   const urls = [...new Set(["img/logo.jpg", "img/local.jpg", ...CARTA[0].items.map(imgSrc), ...CARTA.find(c => c.id === cat).items.map(imgSrc)].filter(Boolean))];
   const tareas = urls.map(u => new Promise(ok => { const im = new Image(); im.onload = im.onerror = ok; im.src = u; }));
-  tareas.push(document.fonts ? document.fonts.ready : Promise.resolve());
+  if (document.fonts) tareas.push(document.fonts.ready.catch(() => {}));
   tareas.push(new Promise(ok => document.readyState === "complete" ? ok() : addEventListener("load", ok, { once: true })));
-  let hechas = 0, f = 0, fin = false;
-  const pinta = () => { const q = hechas / tareas.length; liq.style.setProperty("--y", (12 + 128 * (1 - q)).toFixed(1) + "px"); P.textContent = Math.round(q * 100) + "%"; };
-  pinta();
-  const rota = setInterval(() => { if (!fin) T.textContent = frases[++f % frases.length]; }, 1400);
-  tareas.forEach(t => t.then(() => { hechas++; pinta(); }));
-  const t0 = performance.now();
-  const cerrar = () => { if (fin) return; fin = true; clearInterval(rota); hechas = tareas.length; pinta(); ld.classList.add("listo"); T.textContent = "Prost!"; P.textContent = "Listo";
-    setTimeout(() => { ld.classList.add("fuera"); document.documentElement.classList.remove("cargando"); setTimeout(() => ld.remove(), 700); }, 650); };
-  Promise.all(tareas).then(() => setTimeout(cerrar, Math.max(0, 1100 - (performance.now() - t0))));
-  setTimeout(cerrar, 9000);
+  const N = tareas.length, t0 = performance.now();
+  let hechas = 0, ultima = t0, v = 0, fin = false, prosit = 0, quitado = false, f = 0, antes = t0;
+  tareas.forEach(t => t.then(() => { if (!fin) { hechas = Math.min(N, hechas + 1); ultima = performance.now(); } }));
+  ld.classList.add("sirve");
+  const rota = setInterval(() => { T.textContent = frases[f++ % frases.length]; }, 1500);
+  const salir = () => {
+    ld.classList.add("fuera"); ld.removeAttribute("aria-busy");
+    html.classList.remove("cargando"); clearTimeout(window.__ldSeg);
+    fondo.forEach(e => { e.inert = false; });
+    setTimeout(() => { quitado = true; ld.remove(); }, reduce ? 350 : 950);
+  };
+  const brindar = now => {
+    prosit = now; clearInterval(rota);
+    ld.classList.remove("sirve"); ld.classList.add("listo");
+    T.textContent = "Prost!"; P.textContent = "Listo";
+    setTimeout(salir, reduce ? 250 : 750);
+  };
+  const cuadro = now => {
+    if (quitado) return;
+    const dt = Math.min(.05, (now - antes) / 1000); antes = now;
+    // mientras espera la siguiente imagen, se acerca despacio (sin llegar) para que nunca se vea quieto
+    const meta = fin ? 1 : Math.min(.97, hechas / N + (1 / N) * .85 * (1 - Math.exp(-(now - ultima) / 1500)));
+    v = reduce ? meta : v + (meta - v) * Math.min(1, dt * (fin ? 9 : 4));
+    const sup = 150 - v * 120;
+    liq.setAttribute("transform", `translate(0 ${sup.toFixed(1)})`);
+    esp.setAttribute("transform", `scale(1 ${(.3 + .7 * v).toFixed(3)})`);
+    const arriba = prosit ? Math.min(sup, -26 + (now - prosit) * .45) : -26;
+    lineas.forEach(l => { l.setAttribute("y1", arriba.toFixed(1)); l.setAttribute("y2", sup.toFixed(1)); });
+    chorro.style.opacity = arriba >= sup - 1 ? 0 : 1;
+    if (!prosit) P.textContent = Math.min(100, Math.round(v * 100)) + "%";
+    if (fin && !prosit && v > .985) brindar(now);
+    requestAnimationFrame(cuadro);
+  };
+  requestAnimationFrame(cuadro);
+  const terminar = () => { fin = true; };
+  Promise.all(tareas).then(() => setTimeout(terminar, Math.max(0, 900 - (performance.now() - t0))));
+  setTimeout(terminar, 7000);
 })();
 
 /* ---------- aparecer al hacer scroll ---------- */
