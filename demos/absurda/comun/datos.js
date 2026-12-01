@@ -35,13 +35,13 @@ window.ABSURDA = {
       { id: "keto", nombre: "Absurda Keto", desc: "Sin pan, envuelta en lechuga: 200 g de carne angus, tocineta, queso americano, cebolla, tomate y salsa de la casa.", precios: [["Sin papas", 27000]], tag: "Sin pan", ilus: "3d-keto" }
     ]},
     { id: "perros", nombre: "Perros", nota: "Pan perro y salchicha americana.", items: [
-      { id: "perro-sencillo", nombre: "Perro Sencillo", desc: "Queso mozzarella, cebolla picada, ripio de papa, cebolla crispy y salsa de la casa.", precios: [["Sin papas", 21500], ["Con papas", 23500]] },
-      { id: "perro-callejero", nombre: "Perro Callejero", desc: "Carne angus, queso mozzarella, tocineta, ripio de papa, cebolla picada y salsa de la casa.", precios: [["Sin papas", 27000], ["Con papas", 29000]] },
-      { id: "perro-absurdo", nombre: "Perro Absurdo", desc: "Pulled pork, queso mozzarella, ripio de papa, pico de gallo y salsa de la casa.", precios: [["Sin papas", 29500], ["Con papas", 31500]], tag: "El favorito" },
+      { id: "perro-sencillo", nombre: "Perro Sencillo", desc: "Queso mozzarella, cebolla picada, ripio de papa, cebolla crispy y salsa de la casa.", precios: [["Sin papas", 21500], ["Con papas", 23500]], ref: "ref-perro-sencillo" },
+      { id: "perro-callejero", nombre: "Perro Callejero", desc: "Carne angus, queso mozzarella, tocineta, ripio de papa, cebolla picada y salsa de la casa.", precios: [["Sin papas", 27000], ["Con papas", 29000]], ref: "ref-perro-callejero" },
+      { id: "perro-absurdo", nombre: "Perro Absurdo", desc: "Pulled pork, queso mozzarella, ripio de papa, pico de gallo y salsa de la casa.", precios: [["Sin papas", 29500], ["Con papas", 31500]], tag: "El favorito", ref: "ref-perro-absurdo" },
       { id: "perro-mexicanisimo", nombre: "Perro Mexicanísimo", desc: "Tocineta, guacamole, pico de gallo, totopos y salsa de la casa.", precios: [["Sin papas", 25000], ["Con papas", 27000]], img: "perro" }
     ]},
     { id: "salchipapas", nombre: "Salchipapas", nota: "Para compartir (o no).", items: [
-      { id: "salchiabsurda", nombre: "Salchiabsurda", desc: "Papa francesa, salchicha ranchera, pulled pork, mozzarella fundido, pico de gallo y salsa de la casa.", precios: [["Porción", 40000]], tag: "Para compartir" },
+      { id: "salchiabsurda", nombre: "Salchiabsurda", desc: "Papa francesa, salchicha ranchera, pulled pork, mozzarella fundido, pico de gallo y salsa de la casa.", precios: [["Porción", 40000]], tag: "Para compartir", ref: "ref-salchiabsurda" },
       { id: "choripapa", nombre: "Choripapa", desc: "Papa francesa, chorizo de pollo, carne angus, guacamole, cebolla crispy, salsa de cheddar y salsa de la casa.", precios: [["Porción", 31000]] },
       { id: "costipapa", nombre: "Costipapa", desc: "Costilla San Luis ahumada en salsa BBQ con papas a la francesa y salsa de la casa.", precios: [["Porción", 33000]], img: "costipapa" },
       { id: "salchiligera", nombre: "Salchiligera", desc: "Papa francesa artesanal, salchicha ranchera, tocineta ahumada, queso cheddar y salsa de la casa.", precios: [["Porción", 18000]] }

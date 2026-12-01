@@ -23,7 +23,7 @@
       </aside>
       <div class="p-toast" id="pToast" role="status"></div>`);
   }
-  const imgSrc = i => i.img ? IMG + i.img + ".jpg" : i.ilus ? IMG + i.ilus + ".webp" : null;
+  const imgSrc = i => i.img ? IMG + i.img + ".jpg" : i.ref ? IMG + i.ref + ".webp" : i.ilus ? IMG + i.ilus + ".webp" : null;
   const thumb = (i, cls = "") => imgSrc(i) ? `<img class="${cls}" src="${imgSrc(i)}" alt="">` : `<div class="p-noimg ${cls}" aria-hidden="true"><img src="${IMG}logo.png" alt="" style="width:70%;height:70%;object-fit:contain;opacity:.85"></div>`;
 
   /* ---------- bloqueo de scroll del fondo ---------- */
@@ -40,7 +40,7 @@
     cur = ALL.get(id); if (!cur) return; curSize = cur.precios.length > 1 ? -1 : 0; curQty = 1; lastFocus = document.activeElement;
     const i = cur, sh = $("#pSheet");
     sh.innerHTML = `<button class="p-x" data-x aria-label="Cerrar">×</button><div class="p-pd">
-      <div class="p-ph">${imgSrc(i) ? `<img src="${imgSrc(i)}" alt="${esc(i.nombre)}"><small>${i.img ? "Foto de Absurda" : "Ilustración 3D · falta la foto real"}</small>` : `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:7rem"><img src="${IMG}logo.png" alt="" style="width:45%;opacity:.9"></div><small>Aquí va la foto de este plato</small>`}</div>
+      <div class="p-ph">${imgSrc(i) ? `<img src="${imgSrc(i)}" alt="${esc(i.nombre)}"><small>${i.img ? "Foto de Absurda" : i.ref ? "Foto de referencia · falta la foto real" : "Ilustración 3D · falta la foto real"}</small>` : `<div style="width:100%;height:100%;display:grid;place-items:center;font-size:7rem"><img src="${IMG}logo.png" alt="" style="width:45%;opacity:.9"></div><small>Aquí va la foto de este plato</small>`}</div>
       <div class="p-tx"><span class="p-kick">${esc(i.catNombre)}${i.tag ? " · " + esc(i.tag) : ""}</span><h3 id="pName">${esc(i.nombre)}</h3><p>${esc(i.desc)}</p>
         ${i.precios.length > 1 ? `<p class="p-pick" id="pPick">¿Con o sin papas?</p>` : ""}<div class="p-sizes" role="radiogroup" aria-label="¿Con o sin papas?">${i.precios.map((p, k) => `<button class="p-size" role="radio" aria-checked="${k === curSize}" data-k="${k}"><span>${p[0]}</span><b>${cop(p[1])}</b></button>`).join("")}</div>
         <div class="p-foot"><div class="p-qty"><button data-q="-1" aria-label="Quitar uno">−</button><output id="pQ">1</output><button data-q="1" aria-label="Sumar uno">+</button></div><button class="p-btn p-btn-a" id="pAdd"></button></div>
