@@ -10,7 +10,7 @@
 <link rel="icon" href="img/logo.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rye&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@600;700&family=Rye&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&display=swap" rel="stylesheet">
 <style>
 :root{
   --bg:#15100c;--bg-2:#1d1610;--wood:#3b2618;--wood-2:#5c3b25;--line:#3a2a1e;
@@ -84,13 +84,6 @@ section{padding:88px 0}
 
 /* cervezas */
 .beers{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:14px}
-.beer{position:relative;border-radius:var(--r);overflow:hidden;aspect-ratio:3/4;background:var(--bg-2);text-align:left}
-.beer img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
-.beer:hover img{transform:scale(1.06)}
-.beer::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 40%,rgba(10,7,5,.92))}
-.beer span{position:absolute;left:14px;right:14px;bottom:14px;z-index:1}
-.beer b{display:block;font-family:var(--display);font-weight:400;font-size:1.15rem;line-height:1.1}
-.beer small{color:var(--amber-2);font-size:.8rem}
 
 /* carta */
 .menu{background:linear-gradient(180deg,var(--bg) 0,var(--bg-2) 120px)}
@@ -253,7 +246,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .done-msg p{color:var(--muted)}
 .wa-prev{white-space:pre-wrap;background:var(--bg);border:1px dashed var(--wood-2);border-radius:12px;padding:12px;font-size:.84rem;color:#e3d4b8;max-height:180px;overflow:auto}
 
-.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));background:var(--cream);color:#1b120a;font-weight:700;padding:12px 20px;border-radius:999px;z-index:70;transition:transform .4s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.toast{pointer-events:none;position:fixed;left:50%;bottom:24px;transform:translate(-50%,calc(100% + 40px));background:var(--cream);color:#1b120a;font-weight:700;padding:12px 20px;border-radius:999px;z-index:70;transition:transform .4s var(--ease);box-shadow:0 10px 30px rgba(0,0,0,.4)}
 .toast.on{transform:translate(-50%,0)}
 
 /* banderines alemanes */
@@ -264,7 +257,7 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;
 .seal svg{width:100%;height:100%;display:block}
 .hero .wrap{position:relative}
 .seal-hero{position:absolute;right:0;top:70px;width:clamp(96px,14vw,150px);transform:rotate(12deg);filter:drop-shadow(0 8px 20px rgba(0,0,0,.5))}
-@media (max-width:640px){.seal-hero{top:24px;right:0;width:80px}}
+@media (max-width:640px){.seal-hero{top:10px;right:0;width:74px}}
 .seal-beer{transform:rotate(-10deg);width:104px}
 @media (max-width:640px){.seal-beer{display:none}}
 .seal-place{position:absolute;right:-14px;top:-14px;width:116px;transform:rotate(14deg);filter:drop-shadow(0 8px 16px rgba(0,0,0,.5))}
@@ -285,6 +278,108 @@ footer{position:relative;overflow:hidden}
 html.is-preview{scrollbar-width:none}html.is-preview::-webkit-scrollbar{display:none}
 .reveal{opacity:0;transform:translateY(22px);transition:opacity .8s var(--ease),transform .8s var(--ease)}
 .reveal.in{opacity:1;transform:none}
+
+/* ===== móvil primero + personalidad cervecera ===== */
+.item{position:relative}
+.item .ph{min-width:0;width:100%}
+@media (max-width:520px){section{padding:64px 0}.sec-h{margin-bottom:24px}.item{grid-template-columns:96px 1fr;gap:12px;padding:10px}.item h3{font-size:1.1rem}.item p{font-size:.86rem;-webkit-line-clamp:2}.demo-bar{font-size:.74rem;padding:5px 12px}}
+/* hero en el celular: corto y directo a pedir */
+@media (max-width:640px){
+  .hero{min-height:auto}
+  .hero .wrap{padding:96px 0 34px}
+  .hero h1{font-size:clamp(2.5rem,11vw,3.2rem)}
+  .hero p.lead{font-size:.98rem;margin-top:12px}
+  .cta{margin-top:20px;gap:10px}
+  .cta .btn-a{flex:1 1 100%;justify-content:center;padding:16px 22px;font-size:1.02rem}
+  .cta .btn-g{flex:1 1 100%;justify-content:center;border:0;padding:8px;text-decoration:underline;text-underline-offset:4px;font-weight:500}
+  .chips{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin:22px -16px 0;padding:0 16px}
+  .chips::-webkit-scrollbar{display:none}
+  .chip{flex:none;font-size:.82rem}
+}
+.chip.live b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#6fd36a;margin-right:7px;vertical-align:1px;box-shadow:0 0 0 0 rgba(111,211,106,.6);animation:latido 1.8s infinite}
+.chip.live.off b::before{background:#e06a52;animation:none}
+@keyframes latido{70%{box-shadow:0 0 0 7px rgba(111,211,106,0)}}
+
+/* cervezas = posavasos sobre la mesa de madera */
+#cervezas{background:
+  repeating-linear-gradient(180deg,transparent 0 92px,rgba(0,0,0,.35) 92px 94px),
+  repeating-linear-gradient(90deg,rgba(255,255,255,.012) 0 3px,transparent 3px 9px),
+  linear-gradient(180deg,#22150c,#2b1b10 40%,#1e130b)}
+.beers{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:26px 18px;list-style:none;padding:0}
+.pv{aspect-ratio:auto;overflow:visible;background:none;border-radius:0;text-align:center;display:grid;justify-items:center;gap:10px}
+.pv::after{display:none}
+.pv-open{display:grid;justify-items:center;gap:10px;width:100%}
+.coaster{position:relative;display:block;width:100%;max-width:190px;aspect-ratio:1;perspective:700px;transform:rotate(var(--rot,0deg));transition:transform .5s var(--ease)}
+.pv:nth-child(3n+1) .coaster{--rot:-5deg}.pv:nth-child(3n+2) .coaster{--rot:4deg}.pv:nth-child(3n) .coaster{--rot:-2deg}
+.cz{position:absolute;inset:0;border-radius:50%;backface-visibility:hidden;-webkit-backface-visibility:hidden;transition:transform .7s var(--ease)}
+.cz-f{background:radial-gradient(circle at 35% 30%,#f7ecd4,#e8d6b2 70%);box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 0 0 5px #f3e7cf,inset 0 0 0 7px var(--red),inset 0 0 0 9px #f3e7cf}
+.cz-f svg{position:absolute;inset:0;width:100%;height:100%}
+.cz-f img{position:absolute;inset:21%;width:58%;height:58%;object-fit:cover;border-radius:50%;box-shadow:0 0 0 3px #1b120a,0 0 0 5px var(--amber)}
+.cz-b{transform:rotateY(180deg);background:#1b120a;display:grid;place-items:center;align-content:center;box-shadow:0 10px 22px rgba(0,0,0,.55),inset 0 0 0 6px var(--amber);color:var(--amber-2);font-family:var(--display);font-size:1.7rem;line-height:1}
+.cz-b small{display:block;font:700 .7rem var(--sans);letter-spacing:.14em;color:var(--cream);margin-top:8px;text-transform:uppercase}
+.coaster.flip .cz-f{transform:rotateY(-180deg)}.coaster.flip .cz-b{transform:rotateY(0)}
+.pv-open:hover .coaster{transform:rotate(0deg) translateY(-4px)}
+.pv b{display:block;font-family:var(--display);font-weight:400;font-size:1.2rem;line-height:1.1}
+.pv small{color:var(--muted);font-size:.78rem}
+.pv-add{display:inline-flex;align-items:center;gap:6px;background:var(--amber);color:#1b120a;font-weight:700;font-size:.86rem;padding:9px 16px;border-radius:999px;transition:transform .15s}
+.pv-add:active{transform:scale(.95)}
+.pv-add.ok{background:#6fd36a}
+@media (max-width:760px){
+  .beers{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;margin-inline:-16px;padding:8px 16px 14px;gap:16px}
+  .beers::-webkit-scrollbar{display:none}
+  .pv{flex:0 0 46%;scroll-snap-align:center}
+  .beers-hint{display:block}
+}
+.beers-hint{display:none;color:var(--muted);font-size:.8rem;text-align:right;margin-top:4px}
+
+/* espuma al agregar */
+.bub{position:fixed;z-index:90;width:var(--s);height:var(--s);margin:calc(var(--s)/-2) 0 0 calc(var(--s)/-2);border-radius:50%;background:radial-gradient(circle at 35% 30%,#fff,#f6ecd6 55%,rgba(243,231,207,.6));pointer-events:none;animation:sube .9s var(--ease) forwards}
+@keyframes sube{to{transform:translate(var(--dx),var(--dy)) scale(.4);opacity:0}}
+
+/* barra de pedido en el celular: un vaso con espuma */
+.tapbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;display:none;align-items:center;justify-content:space-between;gap:10px;background:linear-gradient(180deg,#f2bd57,#e3a536);color:#1b120a;border-radius:16px;padding:16px 18px 14px;font-weight:700;box-shadow:0 14px 34px rgba(0,0,0,.55);transform:translateY(160%);transition:transform .45s var(--ease)}
+.tapbar::before{content:"";position:absolute;left:6px;right:6px;top:-9px;height:16px;background:radial-gradient(circle at 9px 9px,#f7eedb 8.5px,transparent 9px) 0 0/17px 16px repeat-x;filter:drop-shadow(0 -2px 2px rgba(0,0,0,.25))}
+.tapbar .tb-l{display:flex;align-items:center;gap:8px;font-size:.95rem}
+.tapbar .tb-l i{font-style:normal;background:#1b120a;color:var(--amber-2);min-width:26px;height:26px;border-radius:999px;display:grid;place-items:center;font-size:.85rem;padding:0 7px}
+.tapbar .tb-r{font-size:.95rem}
+.tapbar.pour{animation:pour .5s var(--ease)}
+@keyframes pour{35%{transform:translateY(-6px) scale(1.02)}}
+@media (max-width:760px){
+  .tapbar{display:flex}
+  body.con-pedido .tapbar{transform:none}
+  body.con-pedido footer{padding-bottom:100px}
+  body.con-pedido .toast{bottom:96px}
+  body.con-pedido .toast:not(.on){transform:translate(-50%,calc(100% + 140px))}
+  body.con-pedido .wm-badge{opacity:0;pointer-events:none}
+  .wm-badge{transition:opacity .3s}
+}
+
+/* ruleta en el celular: primero el texto, rueda más chica */
+@media (max-width:860px){.spin-tx{order:-1}.wheel-box{width:min(320px,86%)}.spin-grid{gap:34px}}
+
+/* pestañas: se nota que siguen hacia la derecha */
+@media (max-width:760px){.tabs{-webkit-mask:linear-gradient(90deg,#000 85%,transparent);mask:linear-gradient(90deg,#000 85%,transparent);margin-inline:-16px;padding-inline:16px}}
+
+/* pizarra del cervecero */
+.pizarra-s{padding-top:0}
+.pizarra{position:relative;background:
+  radial-gradient(ellipse at 30% 20%,rgba(255,255,255,.06),transparent 60%),
+  repeating-linear-gradient(115deg,rgba(255,255,255,.018) 0 2px,transparent 2px 7px),
+  #22261f;border:12px solid #5c3b25;border-radius:6px;box-shadow:inset 0 0 0 2px rgba(0,0,0,.4),inset 0 0 40px rgba(0,0,0,.55),0 18px 40px rgba(0,0,0,.5);padding:26px 22px 22px;color:#eee8da;font-family:'Caveat',cursive}
+.pizarra::after{content:"";position:absolute;left:18%;right:18%;bottom:-12px;height:7px;background:#3b2618;border-radius:2px 2px 0 0}
+.pz-h{font-size:2.3rem;line-height:1;margin:0 0 4px;font-weight:700;color:#fff8e8;text-shadow:0 0 1px rgba(255,255,255,.6)}
+.pz-sub{font-size:1.2rem;color:#cfd8c2;margin-bottom:16px}
+.pz-list{list-style:none;padding:0;margin:0;display:grid;gap:14px}
+@media (min-width:761px){.pz-list{grid-template-columns:1fr 1fr}}
+.pz-c{border-top:2px dashed rgba(238,232,218,.35);padding-top:12px}
+.pz-c h3{font:700 1.65rem/1.05 'Caveat',cursive;color:var(--amber-2)}
+.pz-c p{font-size:1.3rem;line-height:1.2;margin:4px 0 10px}
+.pz-c .pz-p{font-size:1.5rem;color:#fff}
+.pz-c .pz-p small{font-size:1.05rem;color:#cfd8c2}
+.pz-c button{font:700 .9rem var(--sans);background:#eee8da;color:#1b120a;padding:10px 16px;border-radius:999px;margin-top:4px;transition:transform .15s}
+.pz-c button:active{transform:scale(.96)}
+.pz-c button.ok{background:#6fd36a}
+@media (max-width:640px){.strip{display:none}}
 </style>
 </head>
 <body>
@@ -307,15 +402,15 @@ html.is-preview{scrollbar-width:none}html.is-preview::-webkit-scrollbar{display:
       <span class="seal seal-hero" data-seal="HAUSGEBRAUT · CERVEZA PROPIA · |HW|Buga"></span>
       <p class="eyebrow">Cervecería de tradición alemana · Buga</p>
       <h1 class="h-d" id="h1">Cerveza de la casa, <em>pizza</em> y pasta.</h1>
-      <p class="lead">Cerveza artesanal, pizza y pasta italiana, café expreso, sándwiches y postres, en la Cra. 13 #4-83 de Buga. Mira la carta con fotos, arma tu pedido y envíalo por WhatsApp.</p>
+      <p class="lead">Cerveza artesanal propia, pizza y pasta italiana en la Cra. 13 #4-83 de Buga. Arma tu pedido aquí y envíalo por WhatsApp.</p>
       <div class="cta">
-        <a class="btn btn-a" href="#carta">Ver la carta →</a>
+        <a class="btn btn-a" href="#carta">Pedir ahora →</a>
         <a class="btn btn-g" href="#ruleta">¿No sabes qué pedir? 🎡</a>
       </div>
       <div class="chips">
+        <span class="chip live" id="openChip"><b>Todos los días</b> · 12 m. a 12 a. m.</span>
         <span class="chip"><b>★ 4,6</b> · 1.227 reseñas en Google</span>
         <span class="chip"><b>4,8</b> en Tripadvisor</span>
-        <span class="chip" id="openChip"><b>Todos los días</b> · 12 m. a 12 a. m.</span>
       </div>
     </div>
   </section>
@@ -327,9 +422,22 @@ html.is-preview{scrollbar-width:none}html.is-preview::-webkit-scrollbar{display:
       <div class="sec-h reveal">
         <div><p class="eyebrow">Hecha en casa</p><h2 class="h-d" id="beer-t">Nuestras cervezas</h2></div>
         <span class="seal seal-beer" data-seal="DEUTSCHE TRADITION · BIER · |Prost!|Holy Water"></span>
-        <p>Cerveza propia, con receta de la casa. Toca una para agregarla a tu pedido.</p>
+        <p>Cerveza propia, con receta de la casa. Sírvete una: toca “Agregar” y va a tu pedido.</p>
       </div>
-      <div class="beers" id="beers"></div>
+      <ul class="beers" id="beers"></ul><p class="beers-hint" aria-hidden="true">Desliza para ver las 6 →</p>
+    </div>
+  </section>
+
+  <section class="pizarra-s" aria-labelledby="pz-t">
+    <div class="wrap">
+      <div class="pizarra reveal">
+        <h2 class="pz-h" id="pz-t">La pizarra del cervecero</h2>
+        <p class="pz-sub">Combinaciones con lo más pedido de la casa</p>
+        <ul class="pz-list">
+          <li class="pz-c"><h3>Para uno</h3><p>Holy Pasta + una Black Honey</p><p class="pz-p">$35.000 <small>+ cerveza en barra</small></p><button data-combo="holy-pasta:0:1,black-honey:0:1">Pedir este combo</button></li>
+          <li class="pz-c"><h3>Para compartir (2)</h3><p>Especial de Carnes grande + 2 Black Honey</p><p class="pz-p">$46.000 <small>+ cervezas en barra</small></p><button data-combo="carnes:1:1,black-honey:0:2">Pedir este combo</button></li>
+        </ul>
+      </div>
     </div>
   </section>
 
@@ -426,6 +534,7 @@ html.is-preview{scrollbar-width:none}html.is-preview::-webkit-scrollbar{display:
   <div class="dr-f" id="drFoot"></div>
 </aside>
 
+<button class="tapbar" id="tapbar" aria-label="Ver tu pedido"><span class="tb-l"><i id="tbN">0</i><span id="tbL">en tu pedido</span></span><span class="tb-r">Ver pedido · <b id="tbT">$0</b></span></button>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -603,7 +712,8 @@ const strip = ["Cerveza artesanal", "Pizza", "Pasta italiana", "Café expreso", 
 $("#strip").innerHTML = [...strip, ...strip].map(s => `<span>${s}</span>`).join("");
 
 /* cervezas */
-$("#beers").innerHTML = CARTA[0].items.map(b => `<button class="beer reveal" data-id="${b.id}"><img src="img/${b.img}.jpg" alt="" loading="lazy"><span><b>${b.name}</b><small>De la casa · ver y pedir</small></span></button>`).join("");
+const ring = (id, t) => `<svg viewBox="0 0 200 200" aria-hidden="true"><defs><path id="cr-${id}" d="M100,100 m-79,0 a79,79 0 1,1 158,0 a79,79 0 1,1 -158,0"/></defs><text fill="#7a2a1c" font-family="DM Sans,sans-serif" font-weight="700" font-size="12.5" letter-spacing="2.4"><textPath href="#cr-${id}">${t}</textPath></text></svg>`;
+$("#beers").innerHTML = CARTA[0].items.map(b => `<li class="pv reveal"><button class="pv-open" data-id="${b.id}" aria-label="Ver ${b.name}"><span class="coaster" id="cz-${b.id}"><span class="cz cz-f">${ring(b.id, `HAUSGEBRAUT · ${b.name.toUpperCase()} · HOLY WATER · BUGA ·`)}<img src="img/${b.img}.jpg" alt="" loading="lazy"></span><span class="cz cz-b">Prost!<small>Va a tu pedido</small></span></span><span><b>${b.name}</b><small>De la casa</small></span></button><button class="pv-add" data-add="${b.id}">+ Agregar</button></li>`).join("");
 
 /* tabs + items */
 let cat = "pizza";
@@ -661,7 +771,26 @@ sheet.addEventListener("click", e => {
 });
 ov.addEventListener("click", closeSheet);
 document.addEventListener("keydown", e => { if (e.key === "Escape") closeSheet(); });
-document.addEventListener("click", e => { const b = e.target.closest(".item,.beer"); if (b) openItem(b.dataset.id); });
+let toque = null;
+document.addEventListener("pointerdown", e => { toque = [e.clientX, e.clientY]; }, true);
+document.addEventListener("click", e => {
+  const cb = e.target.closest("[data-combo]");
+  if (cb) { cb.dataset.combo.split(",").forEach(x => { const [id, sz, q] = x.split(":"); if (ALL.has(id)) addToCart(id, +sz, +q); }); toast("Combo agregado ✓"); cb.classList.add("ok"); cb.textContent = "✓ Va a tu pedido"; setTimeout(() => { cb.classList.remove("ok"); cb.textContent = "Pedir este combo"; }, 1600); return; }
+  const a = e.target.closest("[data-add]");
+  if (a) { const id = a.dataset.add; addToCart(id, 0, 1); a.classList.add("ok"); a.textContent = "✓ Agregada"; setTimeout(() => { a.classList.remove("ok"); a.textContent = "+ Agregar"; }, 1400); const c = $("#cz-" + id); if (c && !reduce) { c.classList.add("flip"); setTimeout(() => c.classList.remove("flip"), 1300); } return; }
+  const q = e.target.closest(".item .add");
+  if (q) { const i = ALL.get(q.closest(".item").dataset.id); if (!i.sizes || i.sizes.length === 1) { addToCart(i.id, 0, 1); return; } }
+  const b = e.target.closest(".item,.pv-open"); if (b) openItem(b.dataset.id);
+});
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function espuma() {
+  if (reduce || !toque) return;
+  for (let k = 0; k < 9; k++) {
+    const b = document.createElement("i"); b.className = "bub";
+    b.style.cssText = `left:${toque[0]}px;top:${toque[1]}px;--s:${6 + Math.random() * 12}px;--dx:${(Math.random() - .5) * 70}px;--dy:${-50 - Math.random() * 80}px;animation-delay:${k * 25}ms`;
+    document.body.appendChild(b); setTimeout(() => b.remove(), 1100);
+  }
+}
 
 /* ---------- carrito ---------- */
 const drawer = $("#drawer");
@@ -677,6 +806,7 @@ function addToCart(id, size, qty) {
   l ? l.qty += qty : cart.push({ id, size, qty });
   save(); step = 1; renderCart();
   const b = $("#cartBtn"); b.classList.remove("bump"); void b.offsetWidth; b.classList.add("bump");
+  espuma(); const tb = $("#tapbar"); tb.classList.remove("pour"); void tb.offsetWidth; tb.classList.add("pour");
   toast(`${ALL.get(id).name} agregado ✓`);
 }
 const lineInfo = l => { const i = ALL.get(l.id); const s = i.sizes ? i.sizes[l.size] : null; return { i, label: s ? s[0].split(" · ")[0] : "", unit: s ? s[1] : null }; };
@@ -698,9 +828,12 @@ const WA_ICON = `<svg viewBox="0 0 24 24" width="18" height="18" fill="currentCo
 function renderCart() {
   const n = cart.reduce((a, l) => a + l.qty, 0);
   $("#cartN").textContent = n;
+  document.body.classList.toggle("con-pedido", n > 0);
+  $("#tbN").textContent = n; $("#tbL").textContent = n === 1 ? "producto" : "productos";
+  $("#tbT").textContent = total() ? cop(total()) + (tbd() ? " +" : "") : "precio en barra";
   $("#drT").textContent = ["", "Tu pedido", "Tus datos", "Tu ticket", "¡Pedido listo!"][step];
   if (!cart.length && step < 4) { step = 1; $("#drT").textContent = "Tu pedido"; $("#drBody").innerHTML = `<p class="empty">Tu pedido está vacío.<br>Toca un plato de la carta o gira la ruleta.</p>`; $("#drFoot").innerHTML = ""; return; }
-  const totHTML = `<div class="tot"><span>Total</span><span>${cop(total())}${tbd() ? " +" : ""}</span></div>${tbd() ? `<p class="note">+ cervezas o bebidas con precio por confirmar.</p>` : ""}`;
+  const totHTML = `<div class="tot"><span>Total</span><span>${total() ? cop(total()) + (tbd() ? " +" : "") : "Por confirmar"}</span></div>${tbd() ? `<p class="note">+ cervezas o bebidas con precio por confirmar.</p>` : ""}`;
   if (step === 1) {
     $("#drBody").innerHTML = stepper() + cart.map((l, k) => { const { i, label, unit } = lineInfo(l); return `<div class="ci">${imgSrc(i) ? `<img src="${imgSrc(i)}" alt="">` : `<div class="ph-draw" style="width:56px;height:56px;border-radius:10px;overflow:hidden">${drawOf(i)}</div>`}<div><b>${i.name}</b><small>${label ? label + " · " : ""}${unit ? cop(unit * l.qty) : "precio en barra"}</small></div><div class="qty"><button data-k="${k}" data-d="-1" aria-label="Quitar uno">−</button><output>${l.qty}</output><button data-k="${k}" data-d="1" aria-label="Sumar uno">+</button></div></div>`; }).join("");
     $("#drFoot").innerHTML = `${totHTML}<button class="btn btn-a" data-go="2">Continuar con mis datos →</button>`;
@@ -765,6 +898,7 @@ $("#drFoot").addEventListener("click", e => {
   }
   if (e.target.closest("#waSend")) { step = 4; setTimeout(renderCart, 300); }
 });
+$("#tapbar").addEventListener("click", () => $("#cartBtn").click());
 $("#cartBtn").addEventListener("click", () => { lastFocus = $("#cartBtn"); if (step === 4) { step = 1; renderCart(); } ov.classList.add("on"); drawer.classList.add("on"); lockScroll(true); setTimeout(() => $("#drClose").focus(), 60); });
 $("#drClose").addEventListener("click", closeSheet);
 /* al pasar con Tab o tocar un campo, que no quede tapado por los botones de abajo */
@@ -809,6 +943,8 @@ const h = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogot
 const open = h >= 12;
 $("#openNow").classList.toggle("off", !open);
 $("#openNow span").textContent = open ? "Abierto ahora · cierra a las 12 a. m." : "Cerrado ahora · abre a las 12 m.";
+$("#openChip").classList.toggle("off", !open);
+$("#openChip").innerHTML = open ? "<b>Abierto ahora</b> · hasta las 12 a. m." : "<b>Cerrado</b> · abre a las 12 m.";
 
 /* ---------- vista previa dentro del portafolio ---------- */
 if (/[?&]preview(?:=|&|$)/.test(location.search)) { document.documentElement.classList.add("is-preview"); document.querySelectorAll(".reveal").forEach(el => el.classList.add("in")); }
