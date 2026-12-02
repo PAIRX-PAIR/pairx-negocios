@@ -60,6 +60,16 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
 .hero h1{font-size:clamp(2.6rem,7.4vw,5.6rem);max-width:12ch;text-shadow:0 4px 30px rgba(0,0,0,.5)}
 .hero h1 em{font-style:normal;color:var(--amber-2)}
 .hero p.lead{max-width:46ch;font-size:clamp(1.02rem,1.6vw,1.2rem);color:#eadcc1;margin-top:18px}
+/* escritorio: la foto vertical va a su tamaño real como foto impresa; el fondo es la misma foto desenfocada */
+@media (min-width:1024px){
+  .hero-bg{filter:blur(26px) saturate(1.15) brightness(.7);transform:scale(1.12)}
+  .hero-bg::after{background:linear-gradient(90deg,rgba(21,16,12,.88) 0%,rgba(21,16,12,.6) 50%,rgba(21,16,12,.3) 100%),linear-gradient(180deg,transparent 60%,var(--bg) 100%)}
+  .hero .wrap,.hero .bunting{z-index:2}
+  .hero::before{content:"";position:absolute;z-index:1;top:max(112px,calc(50% - min(34vw,470px)*2/3 + 30px));width:min(34vw,470px);right:calc((100% - min(1160px,100% - 32px))/2 + 14px);aspect-ratio:3/4;background:url(img/local.jpg) center/cover;border-radius:14px;border:6px solid #f3e6cc;box-shadow:0 30px 70px rgba(0,0,0,.6),0 6px 18px rgba(0,0,0,.4);transform:rotate(2deg)}
+  .hero h1{font-size:clamp(3rem,5.2vw,4.9rem)}
+  .hero .wrap>*:not(.seal-hero){max-width:min(620px,52%)}
+  .seal-hero{top:64px;right:-10px}
+}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
 .btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:700;padding:14px 22px;border-radius:999px;transition:transform .2s var(--ease),background .2s}
 .btn:active{transform:scale(.97)}
