@@ -19,6 +19,8 @@
   if (preview) root.classList.add("is-preview");
   if (S.dark) root.classList.add("is-dark");
   root.setAttribute("data-layout", S.layout);
+  // Piel propia de cada giro (skins al final de demo.css): navegación, botones y detalles distintos por negocio.
+  root.setAttribute("data-skin", S.skin || location.pathname.split("/").filter(Boolean).pop() || "");
 
   /* ---------------- Ilustraciones (viewBox 0 0 100 100) ---------------- */
   var I = {

@@ -70,20 +70,18 @@ window.PAIRX_WORKS = [
  },
  {
   "slug": "restaurante",
-  "href": "/demos/holy-water/",
-  "real": true,
   "cat": "Comida",
   "niche": "Restaurante",
-  "name": "Holy Water",
-  "barrio": "Centro",
-  "city": "Buga",
+  "name": "El Fogón",
+  "barrio": "Galerías",
+  "city": "Bogotá",
   "layout": "board",
-  "tagline": "Cerveza propia, pizza y pasta de tradición alemana.",
-  "sub": "Propuesta para Holy Water Ale Café en Buga: carta con fotos y tamaños, ruleta de lo más pedido y pedido por WhatsApp con ticket.",
+  "tagline": "Hamburguesas al carbón, hasta medianoche.",
+  "sub": "Carne molida en casa, pan brioche y papas cortadas a mano. Arma tu pedido en la carta y llega a WhatsApp listo para enviar.",
   "colors": [
-   "#15100c",
-   "#e3a536",
-   "#f3e7cf"
+   "#1a110c",
+   "#f0592a",
+   "#fbeee0"
   ],
   "art": "burger"
  },

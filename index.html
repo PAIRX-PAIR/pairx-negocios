@@ -41,7 +41,9 @@
 <link rel="manifest" href="site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap" media="print" onload="this.media='all'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=IBM+Plex+Mono:wght@400;500;600&family=Instrument+Serif:ital@0;1&display=swap"></noscript>
 <style>
 /* ==========================================================================
    PairX · Negocios locales
@@ -105,7 +107,7 @@ button,.btn,.chip,.seg button,.stick-bar a{user-select:none;-webkit-user-select:
 
 section,footer{position:relative;background:var(--bg);color:var(--fg)}
 /* Fondo Silk animado detrás de las secciones oscuras */
-#silk-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none}
+#silk-bg{position:fixed;top:0;left:0;width:100%;height:100vh;height:100lvh;z-index:-1;display:block;pointer-events:none;background:#0C0A0A url(media/silk.webp) center/cover no-repeat}
 .has-silk body{background:var(--night)}
 .has-silk section.s-dark,.has-silk footer.s-dark{background:transparent}
 .wrap{width:min(1320px,100%);margin-inline:auto;padding-inline:var(--gutter)}
@@ -777,6 +779,13 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
 .reel-snd[aria-pressed="true"] .on{display:block}
 .reel-snd:focus-visible{outline:2px solid var(--crimson-fresh);outline-offset:2px}
 @media (max-width:900px){.reels-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(62%,260px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:6px}.reel-card{scroll-snap-align:center}}
+
+/* Carga: brillo sobre la vista previa del teléfono y barra fina al abrir otra página */
+.dev .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%) 0 0/250% 100%;animation:shim 1.4s linear infinite;pointer-events:none}
+@keyframes shim{to{background-position:-250% 0}}
+#navload{position:fixed;left:0;top:0;height:3px;width:0;z-index:9999;background:linear-gradient(90deg,var(--crimson,#B0122C),#E0263F);box-shadow:0 0 12px #E0263F;pointer-events:none;opacity:0;transition:width 8s cubic-bezier(.1,.7,.2,1),opacity .2s}
+#navload.go{opacity:1;width:92%}
+@media (prefers-reduced-motion:reduce){.dev .ph::after{animation:none}}
 </style>
 </head>
 <body>
@@ -848,7 +857,7 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
         </div>
       </div>
       <div class="toasts" id="toasts" aria-hidden="true"></div>
-      <p class="stage-note">Ejemplos ilustrativos · todos ficticios menos Holy Water, que es una propuesta real</p>
+      <p class="stage-note">Ejemplos ilustrativos · todos los negocios son ficticios</p>
     </div>
   </div>
 </section>
@@ -952,7 +961,7 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
       <h2 class="h2" id="folio-title" data-split>¿No sabes qué pedir? <em>Mira nuestro</em> <span class="nw"><em>portafolio</em>.</span></h2>
     </div>
     <div data-reveal style="--i:2">
-      <p class="lead">Trece páginas completas, una por tipo de negocio. Encuentra la tuya y dinos “quiero una así”. Casi todos los negocios son ficticios; el restaurante es una propuesta real que hicimos para Holy Water, en Buga.</p>
+      <p class="lead">Trece páginas completas, una por tipo de negocio. Encuentra la tuya y dinos “quiero una así”. Todos los negocios son ficticios: tu página se hace con tu marca, tus fotos y tus precios.</p>
       <div class="rail-ctl"><button type="button" id="reelPrev" aria-label="Trabajo anterior">←</button><span class="mono" id="reelCount" aria-live="polite">01 / 13</span><button type="button" id="reelNext" aria-label="Trabajo siguiente">→</button></div>
     </div>
   </div>
@@ -1319,7 +1328,7 @@ const ART = {
   barber: id => `<svg viewBox="0 0 200 140"><defs><clipPath id="${id}"><rect x="38" y="16" width="28" height="104" rx="14"/></clipPath></defs><ellipse cx="100" cy="126" rx="70" ry="6" fill="#000" opacity=".35"/><rect x="38" y="16" width="28" height="104" rx="14" fill="#f1ece4"/><g clip-path="url(#${id})" stroke="#c0392b" stroke-width="8"><path d="M30 30l44-22M30 54l44-22M30 78l44-22M30 102l44-22M30 126l44-22"/></g><rect x="34" y="10" width="36" height="9" rx="4" fill="#d6a54a"/><rect x="34" y="117" width="36" height="9" rx="4" fill="#d6a54a"/><g transform="translate(132 72) rotate(-28)"><circle cx="-34" cy="-14" r="13" fill="none" stroke="#d6a54a" stroke-width="7"/><circle cx="-34" cy="14" r="13" fill="none" stroke="#d6a54a" stroke-width="7"/><path d="M-22 -8L44 16M-22 8L44 -16" stroke="#e8e8ea" stroke-width="7" stroke-linecap="round"/><circle cx="8" cy="0" r="4" fill="#14161a"/></g></svg>`,
   taller: () => `<svg viewBox="0 0 200 140"><ellipse cx="100" cy="126" rx="72" ry="6" fill="#000" opacity=".3"/><circle cx="78" cy="68" r="36" fill="none" stroke="#e09a1a" stroke-width="12" stroke-dasharray="9.2 6.9"/><circle cx="78" cy="68" r="30" fill="#e09a1a"/><circle cx="78" cy="68" r="11" fill="#12263a"/><g transform="translate(146 70) rotate(38)"><rect x="-7" y="-6" width="14" height="66" rx="7" fill="#d9e0e7"/><path d="M-20 -24a20 20 0 1 0 40 0h-9v11h-22v-11z" fill="#d9e0e7"/></g></svg>`,
   flor: () => `<svg viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="60" ry="6" fill="#000" opacity=".18"/><path d="M100 78C98 98 102 112 100 126" stroke="#3f6b4a" stroke-width="6" fill="none" stroke-linecap="round"/><ellipse cx="80" cy="104" rx="18" ry="8" fill="#4f8a5c" transform="rotate(-30 80 104)"/><ellipse cx="121" cy="98" rx="18" ry="8" fill="#4f8a5c" transform="rotate(28 121 98)"/><g transform="translate(100 56)">${[0, 60, 120, 180, 240, 300].map(r => `<ellipse rx="14" ry="26" cy="-24" fill="#e46a8a" transform="rotate(${r})"/>`).join("")}<circle r="14" fill="#f7c948"/><circle r="14" fill="none" stroke="#e0a82e" stroke-width="2"/></g><g transform="translate(160 40) scale(.5)">${[0, 72, 144, 216, 288].map(r => `<ellipse rx="14" ry="24" cy="-22" fill="#f4a9bb" transform="rotate(${r})"/>`).join("")}<circle r="12" fill="#f7c948"/></g></svg>`,
-  holy: () => `<svg viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="74" ry="7" fill="#000" opacity=".3"/><circle cx="62" cy="88" r="36" fill="#dca45a" stroke="#8a5a2b" stroke-width="3"/><circle cx="62" cy="88" r="30" fill="#c8452f"/><circle cx="62" cy="88" r="27" fill="#f2cf72" opacity=".7"/><g fill="#e0533d"><circle cx="52" cy="78" r="5"/><circle cx="72" cy="84" r="5"/><circle cx="58" cy="100" r="5"/></g><g fill="#3f8f3a"><ellipse cx="66" cy="72" rx="5" ry="2.4"/><ellipse cx="76" cy="98" rx="5" ry="2.4"/></g><rect x="112" y="34" width="46" height="84" rx="6" fill="#e3a536" stroke="#f3e7cf" stroke-width="4"/><path d="M158 52h10a8 8 0 0 1 8 8v26a8 8 0 0 1-8 8h-10" fill="none" stroke="#f3e7cf" stroke-width="5"/><path d="M110 40q6-14 18-8q8-10 18-2q12-4 14 10" fill="#fff6e6"/><g fill="#fff3d6" opacity=".7"><circle cx="126" cy="70" r="2.5"/><circle cx="140" cy="88" r="2"/><circle cx="132" cy="104" r="2.5"/></g></svg>`,
+  fogon: () => `<svg viewBox="0 0 200 140"><ellipse cx="100" cy="128" rx="74" ry="7" fill="#000" opacity=".3"/><path d="M48 70q52-56 104 0z" fill="#e8a13c" stroke="#8a4b1c" stroke-width="3"/><g fill="#fff3d6"><ellipse cx="80" cy="54" rx="3" ry="1.6"/><ellipse cx="100" cy="46" rx="3" ry="1.6"/><ellipse cx="120" cy="54" rx="3" ry="1.6"/></g><path d="M44 74h112l-6 10H50z" fill="#4f8f2f"/><rect x="46" y="84" width="108" height="16" rx="8" fill="#5a2a14"/><path d="M48 100h104l-4 8H52z" fill="#f2c443"/><path d="M50 108h100q0 14-14 14H64q-14 0-14-14z" fill="#e8a13c" stroke="#8a4b1c" stroke-width="3"/><g fill="none" stroke="#f0592a" stroke-width="3" stroke-linecap="round" opacity=".85"><path d="M150 40q8-10 0-20"/><path d="M164 46q8-10 0-20"/></g></svg>`,
   fogon: () => `<svg viewBox="0 0 200 140"><ellipse cx="100" cy="126" rx="70" ry="7" fill="#000" opacity=".3"/><path d="M42 64c0-30 26-44 58-44s58 14 58 44z" fill="#e8a33a"/><g fill="#fbe3b0"><ellipse cx="78" cy="40" rx="3.5" ry="2"/><ellipse cx="100" cy="32" rx="3.5" ry="2"/><ellipse cx="120" cy="42" rx="3.5" ry="2"/><ellipse cx="92" cy="50" rx="3.5" ry="2"/><ellipse cx="130" cy="54" rx="3.5" ry="2"/></g><path d="M36 70q8-8 16 0t16 0 16 0 16 0 16 0 16 0 16 0 16 0" stroke="#5fae3c" stroke-width="9" fill="none" stroke-linecap="round"/><path d="M40 78h120l-12 12H52z" fill="#f7c948"/><rect x="38" y="84" width="124" height="16" rx="8" fill="#5a2a14"/><path d="M42 104h116c0 14-12 20-58 20s-58-6-58-20z" fill="#e8a33a"/></svg>`
 };
 const BIZ = [
@@ -1327,7 +1336,7 @@ const BIZ = [
   { id: "barber", slug: "barberia", label: "Barbería", name: "Navaja Norte", domain: "navajanorte.co", tag: "Fade, clásico y barba. Agenda en dos toques.", hours: "Abierto · cierra 9:00 p. m.", rating: "4,8", reviews: "168", bg: "#14161a", ink: "#f1ece4", acc: "#d6a54a", soft: "#262a31", hero: "linear-gradient(160deg,#2f343d,#0d0f12)", items: [["Corte", "$25.000"], ["Barba", "$15.000"], ["Corte + barba", "$40.000"]], toasts: [["p", "Cita nueva", "Jueves 6:30 p. m. · Corte + barba"], ["w", "WhatsApp", "¿Atienden sin cita hoy?"], ["r", "Reseña", "★★★★★ “El mejor fade del barrio”"]] },
   { id: "taller", slug: "taller", label: "Taller", name: "Mecánica Ruiz", domain: "mecanicaruiz.co", tag: "Frenos, aceite y diagnóstico. Precio antes de tocar tu carro.", hours: "Abierto · cierra 6:00 p. m.", rating: "4,9", reviews: "97", bg: "#eef1f4", ink: "#12263a", acc: "#c47f0c", soft: "#dae1e8", hero: "linear-gradient(160deg,#2c5375,#12263a)", items: [["Cambio de aceite", "$120.000"], ["Frenos", "$180.000"], ["Diagnóstico", "$60.000"]], toasts: [["p", "Cotización", "Pastillas de freno · Spark GT"], ["c", "Llamada", "Desde tu página · 2 min"], ["m", "Google Maps", "Alguien pidió cómo llegar"]] },
   { id: "flor", slug: "floristeria", label: "Floristería", name: "Flor de Mayo", domain: "flordemayo.co", tag: "Arreglos del día, con domicilio en tu barrio.", hours: "Abierto · cierra 7:00 p. m.", rating: "5,0", reviews: "134", bg: "#fbf1f2", ink: "#4a1426", acc: "#b23a5b", soft: "#f2dce2", hero: "linear-gradient(160deg,#f8d3dc,#de8299)", items: [["Ramo del día", "$65.000"], ["Arreglo en caja", "$120.000"], ["Domicilio", "$8.000"]], toasts: [["p", "Pedido", "Ramo de rosas · entrega 4:00 p. m."], ["w", "WhatsApp", "¿Hacen arreglos para eventos?"], ["$", "Pago recibido", "$120.000 · Arreglo en caja"]] },
-  { id: "holy", slug: "restaurante", href: "demos/holy-water/", label: "Restaurante", name: "Holy Water", domain: "holywater · propuesta PairX", tag: "Cerveza propia, pizza y pasta de tradición alemana en Buga.", hours: "Abierto · cierra 12:00 a. m.", rating: "4,6", reviews: "1.227", bg: "#15100c", ink: "#f3e7cf", acc: "#e3a536", soft: "#2a1d14", hero: "linear-gradient(160deg,#5c3b25,#15100c)", items: [["Pizza Margherita", "$20.500"], ["Holy Pasta", "$35.000"], ["Lasaña Mixta", "$35.000"]], toasts: [["p", "Pedido", "Ticket HW-4821 · 2 pizzas"], ["w", "WhatsApp", "¿Tienen la Black Honey hoy?"], ["r", "Ruleta", "🎡 Te tocó: Holy Pasta"]] },
+  { id: "fogon", slug: "restaurante", label: "Restaurante", name: "El Fogón", domain: "elfogon.co", tag: "Hamburguesas al carbón hasta medianoche, con domicilio.", hours: "Abierto · cierra 12:00 a. m.", rating: "4,7", reviews: "389", bg: "#1a110c", ink: "#fbeee0", acc: "#f0592a", soft: "#2a1d14", hero: "linear-gradient(160deg,#7a2a12,#1a110c)", items: [["Fogón clásica", "$18.000"], ["Doble carbón", "$26.000"], ["La pollo", "$19.000"]], toasts: [["p", "Pedido", "2 Doble carbón · domicilio"], ["w", "WhatsApp", "¿Hasta qué hora hay domicilio?"], ["r", "Reseña", "★★★★★ La mejor del barrio"]] },
   { id: "ropa", slug: "ropa", label: "Tienda de ropa", name: "Trama", domain: "trama.co", tag: "Ropa que se siente tuya. Separa tu talla por WhatsApp.", hours: "Abierto · cierra 8:00 p. m.", rating: "4,9", reviews: "214", bg: "#f3eee7", ink: "#171412", acc: "#b8442b", soft: "#e9d8c4", hero: "linear-gradient(160deg,#efe2d1,#d9b79a)", items: [["Camisa de lino", "$99.000"], ["Vestido midi", "$129.000"], ["Tenis blancos", "$159.000"]], toasts: [["p", "Pedido", "Vestido midi · talla S · envío"], ["w", "WhatsApp", "¿Tienen la camisa en talla L?"], ["$", "Pago recibido", "$99.000 · Camisa de lino"]] }
 ];
 let uid = 0;
@@ -1816,6 +1825,12 @@ onScroll();
     if (b.tagName === "BUTTON") document.getElementById("ql-add").scrollIntoView({ behavior: "smooth", block: "start" });
   }));
 })();
+</script>
+<script>
+/* Barra de carga al abrir páginas internas (portafolio, legales): se nota que algo pasa desde el primer toque. */
+(function(){var b=document.createElement("div");b.id="navload";document.body.appendChild(b);
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;requestAnimationFrame(function(){b.classList.add("go")});});
+addEventListener("pageshow",function(){b.classList.remove("go")});})();
 </script>
 </body>
 </html>

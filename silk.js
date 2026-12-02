@@ -5,8 +5,19 @@
   "use strict";
   var canvas = document.getElementById("silk-bg");
   if (!canvas) return;
+  // La seda siempre se ve: primero como imagen fija (media/silk.webp, 8 KB, fondo CSS del canvas).
+  // En celulares, equipos modestos, ahorro de datos o "reducir movimiento" se queda así: cero WebGL.
+  document.documentElement.classList.add("has-silk");
+  var cn = navigator.connection || {};
+  if (matchMedia("(pointer: coarse)").matches || matchMedia("(prefers-reduced-motion: reduce)").matches ||
+      (navigator.hardwareConcurrency || 8) <= 4 || (navigator.deviceMemory || 8) <= 4 || cn.saveData) return;
+  // En computadores la animación arranca cuando la página ya cargó y el navegador está libre,
+  // para que el shader no compita con el primer pintado.
+  function later(fn) { var go = function () { (window.requestIdleCallback || setTimeout)(fn, { timeout: 2500 }); }; if (document.readyState === "complete") go(); else addEventListener("load", go, { once: true }); }
+  later(init);
+  function init() {
   var gl = canvas.getContext("webgl", { antialias: false, alpha: false, depth: false, stencil: false, powerPreference: "low-power", preserveDrawingBuffer: false });
-  if (!gl) { canvas.remove(); return; }
+  if (!gl) return;
 
   var VERT = "attribute vec2 a_pos;void main(){gl_Position=vec4(a_pos,0.0,1.0);}";
   var FRAG = [
@@ -341,5 +352,5 @@
 
   draw(performance.now());
   start();
-  document.documentElement.classList.add("has-silk");
+  }
 })();

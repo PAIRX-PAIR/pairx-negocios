@@ -427,3 +427,127 @@ html.is-preview::-webkit-scrollbar{display:none}
   .d-banner .wrap{font-size:.82rem}
 }
 @media (prefers-reduced-motion:reduce){.b-ticker .tk{animation:none}.bar-r .tr i{transition:none;transform:none}}
+
+/* ==========================================================================
+   Pantalla de carga: solo se ve mientras llega demo.js (html sin .js).
+   Usa los colores del negocio (variables de la página), sin texto falso.
+   ========================================================================== */
+html:not(.js) body{overflow:hidden}
+html:not(.js)::before{content:"";position:fixed;inset:0;z-index:999;background:var(--bg,#111)}
+html:not(.js)::after{content:"";position:fixed;z-index:1000;left:50%;top:50%;width:42px;height:42px;margin:-21px 0 0 -21px;border-radius:50%;border:3px solid color-mix(in srgb,var(--acc,#e0263f) 25%,transparent);border-top-color:var(--acc,#e0263f);animation:ldspin .8s linear infinite;opacity:0;animation-delay:0s;animation-fill-mode:both}
+html:not(.js)::after{animation:ldspin .8s linear infinite,ldin .2s ease .35s forwards}
+@keyframes ldspin{to{transform:rotate(1turn)}}
+@keyframes ldin{to{opacity:1}}
+@media (prefers-reduced-motion:reduce){html:not(.js)::after{animation:ldin .2s ease .35s forwards}}
+
+/* ==========================================================================
+   Pieles por giro (data-skin). Cada negocio cambia navegación, botones,
+   etiquetas y tarjetas para que ningún ejemplo se sienta copia de otro.
+   ========================================================================== */
+
+/* Panadería · recibo de panadería: bordes punteados, sello, precios en mono */
+[data-skin="panaderia"] .d-nav{border-bottom:2px dashed color-mix(in srgb,var(--ink) 22%,transparent)}
+[data-skin="panaderia"] .d-btn{--r-btn:8px;box-shadow:inset 0 0 0 2px color-mix(in srgb,currentColor 18%,transparent)}
+[data-skin="panaderia"] .d-hero .kick{padding:7px 12px;border:1.5px solid var(--acc);color:var(--acc);border-radius:4px;transform:rotate(-2deg)}
+[data-skin="panaderia"] .d-hero .kick::before{display:none}
+[data-skin="panaderia"] .item{background:transparent;box-shadow:none;border:1.5px dashed var(--line-2);border-radius:6px}
+[data-skin="panaderia"] .item .pr{font-family:ui-monospace,"IBM Plex Mono",monospace;letter-spacing:-.02em}
+
+/* Barbería · poste de barbero arriba, todo recto y en mayúsculas */
+[data-skin="barberia"] .d-nav::before{content:"";position:absolute;left:0;right:0;top:0;height:5px;background:repeating-linear-gradient(-45deg,#c8102e 0 10px,#f4f1ea 10px 20px,#1d3f8f 20px 30px,#f4f1ea 30px 40px);background-size:56px 100%;animation:pole 2.4s linear infinite}
+@keyframes pole{to{background-position:56px 0}}
+[data-skin="barberia"] .d-btn,[data-skin="barberia"] .tabs button{--r-btn:0;text-transform:uppercase;letter-spacing:.08em;font-size:.86rem}
+[data-skin="barberia"] .d-links a{border-radius:0;text-transform:uppercase;letter-spacing:.1em;font-size:.78rem}
+[data-skin="barberia"] .item,[data-skin="barberia"] .rev{border-radius:0;box-shadow:inset 3px 0 0 var(--acc),inset 0 0 0 1px var(--line)}
+[data-skin="barberia"] .d-logo i{border-radius:50%}
+
+/* Taller · orden de servicio: rejilla de plano, celdas y sombra dura */
+[data-skin="taller"] body{background-image:linear-gradient(color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px),linear-gradient(90deg,color-mix(in srgb,var(--ink) 5%,transparent) 1px,transparent 1px);background-size:28px 28px}
+[data-skin="taller"] .d-nav{border-bottom:2px solid var(--ink)}
+[data-skin="taller"] .d-links a{border-radius:0;border-left:1px solid var(--line-2);font-family:ui-monospace,"IBM Plex Mono",monospace;font-size:.8rem;text-transform:uppercase}
+[data-skin="taller"] .d-btn{--r-btn:4px;border:2px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+[data-skin="taller"] .d-btn:active{transform:translate(4px,4px);box-shadow:0 0 0 var(--ink)}
+[data-skin="taller"] .item{border-radius:4px;box-shadow:inset 0 0 0 2px var(--line-2)}
+[data-skin="taller"] .d-hero .kick{font-family:ui-monospace,"IBM Plex Mono",monospace}
+
+/* Floristería · arcos, bordes suaves y subrayado ondulado */
+[data-skin="floristeria"] .art-card{border-radius:999px 999px 28px 28px}
+[data-skin="floristeria"] .d-links a{border-radius:0;text-decoration:underline wavy transparent;text-underline-offset:6px;transition:text-decoration-color .25s ease,color .2s ease}
+[data-skin="floristeria"] .d-links a:hover{text-decoration-color:var(--acc);background:none}
+[data-skin="floristeria"] .item{border-radius:120px 120px 22px 22px;padding-top:26px}
+[data-skin="floristeria"] .d-hero .kick{font-style:italic;text-transform:none;letter-spacing:0;font-size:1rem;font-family:var(--font-d)}
+[data-skin="floristeria"] .d-btn.pri{box-shadow:0 10px 24px -10px var(--acc)}
+
+/* Restaurante · carta en lista (sin tarjetas) y botones de tiquete */
+[data-skin="restaurante"] .item{background:transparent;box-shadow:none;border-radius:0;border-bottom:1px solid var(--line);padding-inline:4px}
+[data-skin="restaurante"] .d-btn{--r-btn:6px;-webkit-mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;mask:radial-gradient(circle 7px at 0 50%,transparent 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 7px at 100% 50%,transparent 98%,#000) right/51% 100% no-repeat;padding-inline:30px}
+[data-skin="restaurante"] .d-nav .wrap{justify-content:space-between}
+
+/* Ferretería · etiqueta de góndola: amarillo, borde negro grueso, cinta de peligro */
+[data-skin="ferreteria"] .d-nav{border-bottom:0;box-shadow:0 6px 0 -1px transparent}
+[data-skin="ferreteria"] .d-nav::after{content:"";position:absolute;left:0;right:0;bottom:-8px;height:8px;background:repeating-linear-gradient(-45deg,#111 0 12px,#f5c400 12px 24px)}
+[data-skin="ferreteria"] .d-btn{--r-btn:0;border:2px solid #111;box-shadow:5px 5px 0 #111;font-weight:800;text-transform:uppercase}
+[data-skin="ferreteria"] .item{border-radius:0;box-shadow:inset 0 0 0 2px var(--ink)}
+[data-skin="ferreteria"] .item .pr{background:#f5c400;color:#111;padding:6px 9px;font-weight:900}
+[data-skin="ferreteria"] .d-logo i{border-radius:0}
+
+/* Peluquería · revista: aire, líneas finas, cero tarjetas */
+[data-skin="peluqueria"] .d-links a{text-transform:uppercase;letter-spacing:.18em;font-size:.72rem;border-radius:0}
+[data-skin="peluqueria"] .d-btn{--r-btn:0;min-height:46px;letter-spacing:.06em}
+[data-skin="peluqueria"] .d-btn.out,[data-skin="peluqueria"] .d-btn.wa{background:transparent;box-shadow:none;border-bottom:1px solid currentColor;padding-inline:4px}
+[data-skin="peluqueria"] .item,[data-skin="peluqueria"] .rev{background:transparent;box-shadow:none;border-radius:0;border-top:1px solid var(--line-2)}
+[data-skin="peluqueria"] .d-logo{font-style:italic}
+
+/* Veterinaria · formas orgánicas y botones con volumen */
+[data-skin="veterinaria"] .item,[data-skin="veterinaria"] .rev{border-radius:30px 42px 26px 38px}
+[data-skin="veterinaria"] .d-btn{--r-btn:18px;box-shadow:0 5px 0 color-mix(in srgb,currentColor 25%,#000 30%)}
+[data-skin="veterinaria"] .d-btn:active{transform:translateY(4px);box-shadow:0 1px 0 color-mix(in srgb,currentColor 25%,#000 30%)}
+[data-skin="veterinaria"] .d-hero .kick::before{width:14px;height:14px;border-radius:50%;background:radial-gradient(circle at 50% 70%,var(--acc) 38%,transparent 40%),radial-gradient(circle at 20% 25%,var(--acc) 18%,transparent 20%),radial-gradient(circle at 80% 25%,var(--acc) 18%,transparent 20%)}
+[data-skin="veterinaria"] .d-logo i{border-radius:40% 60% 55% 45%}
+
+/* Papelería · hoja de cuaderno y botones tipo sticker */
+[data-skin="papeleria"] .d-hero{background-image:linear-gradient(90deg,transparent 46px,color-mix(in srgb,#e2453c 45%,transparent) 46px 48px,transparent 48px),repeating-linear-gradient(transparent 0 31px,color-mix(in srgb,#3b6fd8 16%,transparent) 31px 32px)}
+[data-skin="papeleria"] .d-btn{--r-btn:10px;border:2px solid var(--ink);box-shadow:3px 3px 0 var(--ink);transform:rotate(-1deg)}
+[data-skin="papeleria"] .d-btn+.d-btn{transform:rotate(1deg)}
+[data-skin="papeleria"] .item{border-radius:4px;box-shadow:inset 0 0 0 1px var(--line),3px 3px 0 color-mix(in srgb,var(--ink) 15%,transparent)}
+[data-skin="papeleria"] .d-hero .kick{font-family:"Caveat",cursive;text-transform:none;letter-spacing:0;font-size:1.25rem;font-weight:700}
+
+/* Tienda de barrio · lista de mercado con casillas y estantes */
+[data-skin="tienda"] .item{border-radius:10px;box-shadow:inset 0 -3px 0 var(--line-2),inset 0 0 0 1px var(--line)}
+[data-skin="tienda"] .item h3::before{content:"";display:inline-block;width:14px;height:14px;margin-right:9px;vertical-align:-1px;border:2px solid var(--acc);border-radius:3px}
+[data-skin="tienda"] .d-btn{--r-btn:12px;border:2px solid color-mix(in srgb,var(--ink) 80%,transparent)}
+[data-skin="tienda"] .d-links a{border-radius:6px;background:color-mix(in srgb,var(--ink) 5%,transparent);margin-inline:2px}
+
+/* Consultorio · clínico: líneas de 1px, sin sombras, botones fantasma */
+[data-skin="consultorio"] .d-btn{--r-btn:8px;box-shadow:none}
+[data-skin="consultorio"] .d-btn.out,[data-skin="consultorio"] .d-btn.wa{background:transparent;box-shadow:inset 0 0 0 1px currentColor}
+[data-skin="consultorio"] .item,[data-skin="consultorio"] .rev,[data-skin="consultorio"] .chip-f{box-shadow:inset 0 0 0 1px var(--line);border-radius:10px}
+[data-skin="consultorio"] .d-nav{border-bottom:1px solid var(--line)}
+[data-skin="consultorio"] .d-hero .kick::before{width:10px;height:10px;border-radius:2px;background:linear-gradient(var(--acc),var(--acc)) center/100% 3px no-repeat,linear-gradient(var(--acc),var(--acc)) center/3px 100% no-repeat}
+
+/* Gimnasio · cuadrado, condensado y neón */
+[data-skin="gimnasio"] .d-btn,[data-skin="gimnasio"] .tabs button{--r-btn:0;text-transform:uppercase;letter-spacing:.04em;font-weight:900}
+[data-skin="gimnasio"] .d-btn.pri{box-shadow:0 0 0 1px var(--acc),0 0 28px -6px var(--acc)}
+[data-skin="gimnasio"] .d-links a{border-radius:0;text-transform:uppercase;font-weight:800;letter-spacing:.06em;font-size:.8rem;box-shadow:inset 0 -2px 0 transparent}
+[data-skin="gimnasio"] .d-links a:hover{box-shadow:inset 0 -2px 0 var(--acc);background:none}
+[data-skin="gimnasio"] .item{border-radius:0;box-shadow:inset 0 0 0 1px var(--line),inset 0 3px 0 var(--acc)}
+[data-skin="gimnasio"] .d-logo i{border-radius:0;transform:skewX(-10deg)}
+
+/* Ropa · etiqueta colgante, logo al centro y cero radios */
+@media (min-width:861px){
+  [data-skin="ropa"] .d-nav .wrap{display:grid;grid-template-columns:1fr auto 1fr;align-items:center}
+  [data-skin="ropa"] .d-links{order:-1;justify-self:start}
+  [data-skin="ropa"] .d-nav .d-btn{justify-self:end}
+}
+[data-skin="ropa"] .d-links a{border-radius:0;text-transform:uppercase;letter-spacing:.16em;font-size:.72rem}
+[data-skin="ropa"] .d-btn{--r-btn:0 999px 999px 0;padding-left:34px;position:relative}
+[data-skin="ropa"] .d-btn::before{content:"";position:absolute;left:13px;top:50%;width:8px;height:8px;margin-top:-4px;border-radius:50%;box-shadow:inset 0 0 0 2px currentColor}
+[data-skin="ropa"] .item,[data-skin="ropa"] .rev{border-radius:0}
+
+/* Composición propia del arte del inicio en los giros que compartían layout */
+[data-skin="panaderia"] .art-card{--r-art:6px;transform:rotate(-2.5deg);box-shadow:0 2px 0 rgba(0,0,0,.08),0 30px 60px -30px rgba(0,0,0,.5);outline:10px solid #fffaf2;outline-offset:-1px}
+[data-skin="veterinaria"] .hero-art .art-card{animation:none;border-radius:50% 50% 50% 50% / 60% 60% 40% 40%}
+@media (min-width:861px){[data-skin="veterinaria"] .hero-art{order:-1}[data-skin="veterinaria"] .hero-g{grid-template-columns:.9fr 1.1fr}}
+[data-skin="papeleria"] .hero-art .art-card{animation:none;border-radius:6px;transform:rotate(2deg);outline:10px solid #fff;box-shadow:0 30px 60px -28px rgba(0,0,0,.45)}
+[data-skin="papeleria"] .hero-art::before{content:"";position:absolute;z-index:3;left:50%;top:-14px;width:120px;height:30px;margin-left:-60px;background:color-mix(in srgb,#f7d54a 70%,transparent);transform:rotate(-4deg);box-shadow:0 2px 6px rgba(0,0,0,.08)}
+[data-skin="papeleria"] .hero-art{position:relative}
