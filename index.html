@@ -786,6 +786,34 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
 #navload{position:fixed;left:0;top:0;height:3px;width:0;z-index:9999;background:linear-gradient(90deg,var(--crimson,#B0122C),#E0263F);box-shadow:0 0 12px #E0263F;pointer-events:none;opacity:0;transition:width 8s cubic-bezier(.1,.7,.2,1),opacity .2s}
 #navload.go{opacity:1;width:92%}
 @media (prefers-reduced-motion:reduce){.dev .ph::after{animation:none}}
+
+/* ---------- Apps listas (Trazo, Faena, Libra) ---------- */
+.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.suite{padding-block:var(--sec-pad,clamp(80px,11vw,150px))}
+.suite-head{max-width:760px;margin-bottom:clamp(36px,5vw,60px)}
+.suite-head .h2{margin:18px 0 20px}
+.suite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);list-style:none;margin:0;padding:0}
+.suite-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,30px);border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--app) 14%,transparent),rgba(255,255,255,.03) 55%);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
+.suite-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--app),var(--app-2))}
+.suite-top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
+.suite-logo{width:56px;height:56px;flex:none;border-radius:14px;box-shadow:0 14px 28px -14px var(--app)}
+.suite-card h3{font:700 1.7rem/1 var(--display);letter-spacing:-.035em;margin:0 0 6px}
+.suite-lema{margin:0;font:600 .95rem/1.2 var(--sans);color:var(--app-2)}
+.suite-frase{margin:0;font:italic 400 1.35rem/1.2 var(--serif);color:var(--fg);text-wrap:balance}
+.suite-desc{margin:0;color:var(--muted);line-height:1.55;text-wrap:pretty}
+.suite-fit{margin:0;font:500 .74rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.suite-price{margin:auto 0 0;padding-top:12px;font-size:.92rem;color:var(--muted)}
+.suite-price b{color:var(--fg);font:700 1.15rem/1 var(--display);letter-spacing:-.02em}
+.suite-ctas{display:flex;flex-wrap:wrap;gap:10px;margin-top:6px}
+.suite-ctas .btn{min-height:44px;padding:0 18px;font-size:.92rem}
+.suite-note{margin:26px 0 0;color:var(--muted);font-size:.92rem}
+@media (max-width:980px){.suite-grid{grid-template-columns:1fr}.suite-card{max-width:640px}}
+.medida{margin:4px 0 22px;padding:0;list-style:none;display:grid;gap:10px}
+.medida li{padding:12px 16px;border-radius:14px;background:rgba(255,255,255,.08);box-shadow:inset 0 0 0 1px var(--ln)}
+.medida b{display:block;font:700 1.05rem/1.2 var(--display);letter-spacing:-.02em}
+.medida span{display:block;font-size:.88rem;color:var(--muted);line-height:1.45;margin-top:3px}
+.medida a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.medida-tit{margin:0 0 8px;font:500 .74rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 </style>
 </head>
 <body>
@@ -801,6 +829,7 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#cotiza">Planes</a>
       <a href="#portafolio">Portafolio</a>
+      <a href="#apps">Apps</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div style="display:flex;gap:6px;align-items:center">
@@ -813,6 +842,7 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
     <a href="#proceso">Cómo trabajamos <span>→</span></a>
     <a href="#cotiza">Planes <span>→</span></a>
     <a href="#portafolio">Portafolio <span>→</span></a>
+    <a href="#apps">Apps <span>→</span></a>
     <a href="#preguntas">Preguntas <span>→</span></a>
     <a href="#contacto">Pedir mi página <span>→</span></a>
   </div>
@@ -979,6 +1009,11 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
         <ul class="apps-tags"><li>Pedidos y caja</li><li>Inventario</li><li>Citas y turnos</li><li>Órdenes de trabajo</li><li>Clientes y cobros</li></ul>
         <div class="apps-price"><p><b>Desde $1.200.000</b><span>pago único</span></p><p><b>Desde $59.000</b><span>al mes · servidor, copias y soporte</span></p></div>
         <p class="apps-inc">Incluye diseño con tu marca, instalación en tus celulares y computadores, capacitación para tu equipo y un mes de ajustes.</p>
+        <p class="medida-tit">Dos que ya funcionan todos los días</p>
+        <ul class="medida">
+          <li><b>SMI Taller · mecanizado industrial</b><span>Órdenes del ingreso al despacho, cotizador con utilidad, planos y fotos por orden, operarios que entran con QR y nómina con prestaciones.</span></li>
+          <li><b>Studio Bamboo · estudio de arquitectura</b><span>Obras con presupuesto y control de compras, cotizaciones con firma, QR en cada obra y grupos con chat. Su versión para cualquier estudio es <a href="#apps">Trazo</a>.</span></li>
+        </ul>
         <a class="apps-combo" href="#cotiza" data-combo><b>Combo:</b> con tu app, la página Vitrina o Local va al <b>50%</b>. Ármalo en el cotizador →</a>
         <div class="apps-ctas">
           <button type="button" class="apps-play" id="appsPlay" aria-haspopup="dialog"><span class="pl" aria-hidden="true"><img src="media/apps/faena.jpg" alt="" width="54" height="96" loading="lazy"><i></i></span><span><b>¿Quieres ver una app real?</b>Mira Faena en video · 20 s</span></button>
@@ -994,6 +1029,62 @@ main>section.s-paper,main>section.s-crimson{border-radius:clamp(22px,3vw,44px) c
         <span class="apps-note">Ejemplos ilustrativos · cada app se hace a la medida</span>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ======================= APPS LISTAS ======================= -->
+<section class="suite s-dark" id="apps" aria-labelledby="suite-title">
+  <div class="wrap">
+    <div class="suite-head">
+      <p class="eyebrow" data-reveal>Apps listas para usar</p>
+      <h2 class="h2" id="suite-title" data-split>Tres apps. <em>Tres palabras</em> cada una.</h2>
+      <p class="lead" data-reveal style="--i:2">Pruébalas sin crear cuenta: la demo solo te pregunta tu tipo de negocio, se arma para él y en 15 minutos ves todo lo que hace. Datos de ejemplo, no guarda nada.</p>
+    </div>
+    <ul class="suite-grid" role="list">
+      <li class="suite-card" style="--app:#0a84ff;--app-2:#5ac8fa" data-reveal>
+        <div class="suite-top">
+          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-trazo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-trazo)"/><path d="M7 23.5V14.6L16 7.6l9 7v8.9H18.6v-5.2h-5.2v3.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="23.5" r="1.7" fill="#fff"/></svg>
+          <div><h3>Trazo</h3><p class="suite-lema">Diseña. Cotiza. Construye.</p></div>
+        </div>
+        <p class="suite-frase">Del plano a la obra, sin perder un peso en el camino.</p>
+        <p class="suite-desc">Presupuestos, compras, caja, cronograma y el portal del dueño de la obra.</p>
+        <p class="suite-fit">Para arquitectos y constructoras</p>
+        <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
+        <div class="suite-ctas">
+          <a class="btn btn-primary" href="https://trazo-eta.vercel.app/probar" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Trazo, se abre en otra pestaña</span></span></a>
+          <a class="btn btn-ghost" href="https://trazo-eta.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Trazo</span></span></a>
+        </div>
+      </li>
+      <li class="suite-card" style="--app:#ff7a1a;--app-2:#ffb340;--i:1" data-reveal>
+        <div class="suite-top">
+          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-faena" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb340"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-faena)"/><path d="M16 6.6 24.2 11.3v9.4L16 25.4 7.8 20.7v-9.4Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.2 16.3 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Faena</h3><p class="suite-lema">Recibe. Produce. Entrega.</p></div>
+        </div>
+        <p class="suite-frase">Cada pedido sabe en qué va, quién lo tiene y cuándo sale.</p>
+        <p class="suite-desc">Órdenes, cotizaciones, equipo y nómina en un tablero. Se adapta al giro: taller, restaurante, hotel, servicio técnico y más.</p>
+        <p class="suite-fit">Para negocios que trabajan por pedido</p>
+        <p class="suite-price"><b>Desde $90.000</b> al mes · 3 planes · 14 días gratis</p>
+        <div class="suite-ctas">
+          <a class="btn btn-primary" href="https://faena-henna.vercel.app/probar" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Faena, se abre en otra pestaña</span></span></a>
+          <a class="btn btn-ghost" href="https://faena-henna.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Faena</span></span></a>
+        </div>
+      </li>
+      <li class="suite-card" style="--app:#14b8a6;--app-2:#5eead4" data-reveal>
+        <div class="suite-top">
+          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-libra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-libra)"/><path d="M16 7.5v15.6M11.5 23.6h9M8 11.5h16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.5 5.4 17.6h5.2Zm16 0-2.6 6.1h5.2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Libra</h3><p class="suite-lema">Registra. Cuadra. Decide.</p></div>
+        </div>
+        <p class="suite-frase">Las cuentas claras para el gerente, no solo para el contador.</p>
+        <p class="suite-desc">Contabilidad y control gerencial: saldos, bancos, reportes y calendario de obligaciones, sin hojas de cálculo.</p>
+        <p class="suite-fit">Para pequeñas y medianas empresas</p>
+        <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
+        <div class="suite-ctas">
+          <a class="btn btn-primary" href="https://libra-psi-five.vercel.app/demo" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Libra, se abre en otra pestaña</span></span></a>
+          <a class="btn btn-ghost" href="https://libra-psi-five.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Libra</span></span></a>
+        </div>
+      </li>
+    </ul>
+    <p class="suite-note" data-reveal>El pago es mensual o anual (el anual paga 10 meses). Para activar tu plan nos escribes por WhatsApp.</p>
   </div>
 </section>
 
