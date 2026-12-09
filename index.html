@@ -721,6 +721,7 @@ em{font-style:normal}
 }
 /* ===== Borrador 2026-11: planes más claros + experiencia inmersiva ===== */
 .pcard-ideal{margin-top:8px;font:500 .78rem/1.45 var(--mono);color:var(--acc)}
+.pcard-solves{margin-top:6px;font-size:.88rem;line-height:1.45;color:var(--muted)}.pcard-solves b{color:var(--fg);font-weight:600}
 .qmedida{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px 24px;margin-top:16px;padding:18px 24px;border-radius:var(--radius-md);background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .qmedida p{color:var(--muted);text-wrap:pretty}
 .qmedida b{color:var(--fg)}
@@ -1096,18 +1097,19 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         <button type="button" data-period="anual" aria-pressed="false">Primer año completo</button>
       </div>
     </div>
-    <p class="qlabel" id="ql-plan">1 · Tu plan</p>
+    <p class="qlabel" id="ql-plan">1 · Elige tu plan</p>
     <div class="pcards" role="radiogroup" aria-labelledby="ql-plan" id="qplans"></div>
     <div class="qmedida" data-reveal><p><b>¿Varias sedes, reservas, una app o algo especial?</b> Lo armamos a tu medida y te lo cotizamos aparte.</p><a class="btn btn-ghost" href="#contacto" data-pick="medida"><span class="btn-in">Hablemos <span class="arw">→</span></span></a></div>
   </div>
   <div class="wrap quote-grid">
     <div>
-      <p class="qlabel" id="ql-add">2 · Lo que le quieras sumar</p>
+      <p class="qlabel" id="ql-add">2 · Suma lo que necesites</p>
       <div class="addons" role="group" aria-labelledby="ql-add" id="addons"></div>
       <a class="folio-link" href="#portafolio" data-reveal style="--i:2"><span><b>¿No sabes qué pedir?</b>Mira 13 páginas de ejemplo, una por giro</span><i aria-hidden="true">→</i></a>
     </div>
 
     <div class="qreceipt" data-reveal style="--i:2">
+      <p class="qlabel" id="ql-res">3 · Tu cotización</p>
       <div class="qslip">
         <h3>PAIRX · COTIZACIÓN</h3>
         <p class="meta"><span id="qfolio">N.º 0000</span><span id="qdate">—</span></p>
@@ -1279,15 +1281,15 @@ const CONFIG = {
   months: 12,
   plans: {
     vitrina: { name: "Vitrina", price: 149000, mant: 12000,
-      desc: "Para que te encuentren: quién eres, dónde estás y cómo escribirte.", ideal: "Emprendedores, servicios y profesionales",
+      desc: "Para que te encuentren: quién eres, dónde estás y cómo escribirte.", ideal: "Emprendedores, servicios y profesionales", solves: "Que te busquen en Google y no te encuentren.",
       feat: [["page", "Página única con tus secciones clave"], ["chat", "Botón de WhatsApp y llamada"], ["pin", "Mapa, dirección y horario"]],
       incT: "También incluye:", inc: ["Lista para celular", "Candado de seguridad (https)", "Identidad y fotos básicas gratis"] },
     local:   { name: "Local", price: 299000, mant: 19000, badge: "Recomendado",
-      desc: "Para mostrar tu menú o catálogo y recibir pedidos por WhatsApp.", ideal: "Restaurantes, panaderías, talleres, barberías",
+      desc: "Para mostrar tu menú o catálogo y recibir pedidos por WhatsApp.", ideal: "Restaurantes, panaderías, talleres, barberías", solves: "Contestar el menú y los precios por WhatsApp una y otra vez.",
       feat: [["layers", "Hasta 5 secciones o páginas"], ["list", "Menú o catálogo con precios"], ["pin", "Ficha de Google Maps configurada"]],
       incT: "Todo lo de Vitrina, más:", inc: ["Formulario de pedidos o citas", "Galería de fotos", "Identidad y fotos básicas gratis"] },
     tienda:  { name: "Tienda", price: 590000, mant: 29000,
-      desc: "Para vender y cobrar en línea, también mientras duermes.", ideal: "Ropa, accesorios y productos con envío",
+      desc: "Para vender y cobrar en línea, también mientras duermes.", ideal: "Ropa, accesorios y productos con envío", solves: "Vender solo cuando estás atendiendo: la tienda cobra a toda hora.",
       feat: [["cart", "Tienda en línea con carrito"], ["card", "Pagos en línea"], ["box", "Panel de pedidos e inventario"]],
       incT: "Todo lo de Local, más:", inc: ["Envío a domicilio o recoger en tienda", "Capacitación para tu equipo", "Identidad y fotos básicas gratis"] }
   },
@@ -1588,6 +1590,7 @@ Object.entries(CONFIG.plans).forEach(([id, p]) => {
     <div class="pcard-top"><h3>${p.name}</h3>${p.badge ? `<span class="pcard-badge">${p.badge}</span>` : ""}</div>
     <p class="pcard-for">${p.desc}</p>
     <p class="pcard-ideal">Ideal para: ${p.ideal}</p>
+    <p class="pcard-solves"><b>Resuelve:</b> ${p.solves}</p>
     <p class="pcard-price"><span class="pcard-sign">$</span><span class="pcard-n">${p.price.toLocaleString("es-CO")}</span><small class="pcard-per">desde · pago inicial</small></p>
     <p class="pcard-sub"></p>
     <label class="pcard-pick"><input type="radio" name="qplan" value="${id}" ${id === qState.plan ? "checked" : ""}><span class="idle">Elegir ${p.name}</span><span class="on">Plan elegido ✓</span></label>
