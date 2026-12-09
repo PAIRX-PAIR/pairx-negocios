@@ -25,12 +25,12 @@
 <link rel="manifest" href="../site.webmanifest">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&family=IBM+Plex+Serif:ital,wght@1,400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500..800&family=Geist:wght@400..700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
 <style>
 :root{
   --night:#14060F;--night-2:#1d0a16;--night-3:#1e1b19;--line:#43203a;--line-2:#5a2748;
   --cream:#fdecf5;--muted:#cfa0bc;--crimson:#004AFD;--fresh:#6A9BFF;--on-crimson:#fff1f8;
-  --sans:"IBM Plex Sans",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--serif:"IBM Plex Serif",Georgia,serif;
+  --display:"Bricolage Grotesque","Geist",system-ui,sans-serif;--sans:"Geist",system-ui,sans-serif;--mono:"IBM Plex Mono",ui-monospace,monospace;--serif:var(--display);
   --gutter:clamp(16px,4vw,48px);--ease-out:cubic-bezier(.23,1,.32,1);--ease-drawer:cubic-bezier(.32,.72,0,1);
 }
 *,*::before,*::after{box-sizing:border-box}
@@ -65,8 +65,9 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Hero */
 .hero{position:relative;padding:clamp(64px,10vw,130px) 0 clamp(40px,6vw,64px);overflow:hidden}
-.hero h1{font:600 clamp(3.2rem,1.4rem + 7.4vw,9.2rem)/.9 var(--sans);letter-spacing:-.05em;margin:22px 0 26px;max-width:12ch}
-.hero h1 em{font:italic 400 1.02em/1 var(--serif);letter-spacing:-.02em;color:var(--fresh)}
+.hero h1{font:600 clamp(3.2rem,1.4rem + 7.4vw,9.2rem)/.9 var(--display);letter-spacing:-.05em;margin:22px 0 26px;max-width:12ch}
+em{font-style:normal}
+.hero h1 em{font:300 1.02em/1 var(--display);letter-spacing:-.02em;color:var(--fresh)}
 .hero .lead{font-size:clamp(1.06rem,1rem + .35vw,1.3rem);color:var(--muted);max-width:54ch}
 .stats{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:34px;padding-top:22px;border-top:1px solid var(--line);font:500 .85rem/1.4 var(--mono);color:var(--muted)}
 .stats b{color:var(--cream);font-weight:500}
@@ -120,7 +121,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 /* Llamado */
 .cta{position:relative;padding:clamp(80px,11vw,150px) 0;background:radial-gradient(110% 80% at 85% 0%,#d070a8,#a5467c 50%,#4d1238);overflow:hidden}
 .cta h2{font:600 clamp(2.4rem,1.3rem + 4.4vw,5.6rem)/.96 var(--sans);letter-spacing:-.04em;max-width:14ch}
-.cta h2 em{font:italic 400 1.02em/1 var(--serif);color:#fff}
+.cta h2 em{font:300 1.02em/1 var(--display);color:#fff}
 .cta p{margin-top:20px;max-width:46ch;color:rgba(255,241,248,.82);font-size:1.1rem}
 .cta .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:30px}
 .cta .btn-primary{background:#fff;color:#0030b8}
