@@ -628,7 +628,8 @@ em{font-style:normal}
 .aph .bar i{display:block;height:100%;background:var(--ultra)}
 .aph .btn-m{margin-top:auto;background:var(--ultra);color:#fff;text-align:center;border-radius:8px;padding:7px;font-weight:700}
 .apps-note{display:block;text-align:center;font-size:.78rem;color:var(--muted);margin-top:16px}
-@media (max-width:860px){.apps{grid-template-columns:1fr}.aph:nth-child(2){transform:none}}
+@media (max-width:860px){.apps{grid-template-columns:minmax(0,1fr)}.apps>*{min-width:0}.aph:nth-child(2){transform:none}}
+@media (max-width:400px){.apps-ctas .btn,.apps-ctas .btn-in{white-space:normal;max-width:100%;text-align:center;line-height:1.25}}
 @media (max-width:420px){.aph:nth-child(3){display:none}}
 .folio-head{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(24px,5vw,72px);align-items:end}
 .folio .h2{margin-top:20px;max-width:13ch}
