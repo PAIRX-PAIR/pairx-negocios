@@ -743,6 +743,18 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 @keyframes hero-out{to{opacity:.1;transform:translateY(-10vh) scale(.94)}}
 @keyframes sec-in{from{opacity:.35;transform:translateY(72px) scale(.97)}}
 @keyframes row-in{from{opacity:.25;transform:translateX(-4%)}}
+/* ===== Ritmo de película: marco que se abre + timecode ===== */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    main>section:not(.hero){animation:frame-open linear both;animation-timeline:view();animation-range:entry 0% entry 38%}
+  }
+}
+@keyframes frame-open{from{clip-path:inset(9% 0 9% 0)}to{clip-path:inset(0 0 0 0)}}
+.tc{position:fixed;left:18px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:90;display:flex;align-items:center;gap:10px;padding:8px 12px;border-radius:999px;background:rgba(20,6,15,.72);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:inset 0 0 0 1px rgba(255,255,255,.1);font:500 .72rem/1 var(--mono);letter-spacing:.08em;color:var(--cream);pointer-events:none;transition:opacity .4s ease}
+.tc .rec{width:7px;height:7px;border-radius:50%;background:#ff3b4d;box-shadow:0 0 10px #ff3b4d}
+.tc #tc-scene{color:var(--cream-muted);text-transform:uppercase}
+@media (max-width:760px){.tc{display:none}}
+@media (prefers-reduced-motion:reduce){.tc .rec{box-shadow:none}}
 /* ===== Redes y videos de TikTok ===== */
 .social{display:inline-flex;align-items:center;gap:10px;min-height:44px;margin-top:14px;color:var(--fg);font:500 .9rem/1 var(--mono);text-decoration:none}
 .social svg,.tt-ico svg{width:18px;height:18px;fill:currentColor}
@@ -774,6 +786,16 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .suite-head .h2{margin:18px 0 20px}
 .suite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);list-style:none;margin:0;padding:0}
 .suite-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,30px);border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--app) 14%,transparent),rgba(255,255,255,.03) 55%);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
+.suite-num{position:absolute;right:clamp(18px,2.4vw,28px);top:clamp(16px,2vw,22px);font:600 .8rem/1 var(--mono);letter-spacing:.1em;color:var(--muted)}
+.suite-tag{display:inline-flex;align-items:center;gap:8px;align-self:flex-start;min-height:28px;padding:0 11px;border-radius:999px;background:rgba(0,0,0,.28);box-shadow:inset 0 0 0 1px var(--app);font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--fg)}
+.suite-tag::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--app);box-shadow:0 0 10px var(--app)}
+.suite-clip{position:relative;display:block;width:calc(100% + 2 * clamp(22px,2.6vw,30px));margin:10px calc(-1 * clamp(22px,2.6vw,30px)) calc(-1 * clamp(22px,2.6vw,30px));aspect-ratio:16/9;border:0;padding:0;background:#000;cursor:pointer;overflow:hidden}
+.suite-clip img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .9s var(--ease-out)}
+.suite-clip::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 40%,rgba(0,0,0,.7))}
+.suite-clip .pl{position:absolute;left:50%;top:50%;z-index:2;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:rgba(255,255,255,.92);display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.4);transition:transform .3s var(--ease-out)}
+.suite-clip .pl::before{content:"";margin-left:5px;border-left:14px solid #111;border-top:9px solid transparent;border-bottom:9px solid transparent}
+.suite-clip .cap{position:absolute;left:16px;bottom:14px;z-index:2;font:600 .8rem/1 var(--mono);letter-spacing:.06em;color:#fff;text-transform:uppercase}
+@media (hover:hover) and (pointer:fine){.suite-clip:hover img{transform:scale(1.05)}.suite-clip:hover .pl{transform:scale(1.08)}}
 .suite-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--app),var(--app-2))}
 .suite-top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .suite-logo{width:56px;height:56px;flex:none;border-radius:14px;box-shadow:0 14px 28px -14px var(--app)}
@@ -1013,10 +1035,12 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       <li class="suite-card" style="--app:#0a84ff;--app-2:#5ac8fa" data-reveal>
         <div class="suite-top">
           <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-trazo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-trazo)"/><path d="M7 23.5V14.6L16 7.6l9 7v8.9H18.6v-5.2h-5.2v3.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="23.5" r="1.7" fill="#fff"/></svg>
+          <span class="suite-num" aria-hidden="true">01 / 03</span>
           <div><h3>Trazo</h3><p class="suite-lema">Diseña. Cotiza. Construye.</p></div>
         </div>
         <p class="suite-frase">Del plano a la obra, sin perder un peso en el camino.</p>
         <p class="suite-desc">Presupuestos, compras, caja, cronograma y el portal del dueño de la obra.</p>
+        <span class="suite-tag">Demo en línea</span>
         <p class="suite-fit">Para arquitectos y constructoras</p>
         <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
         <div class="suite-ctas">
@@ -1027,20 +1051,24 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       <li class="suite-card" style="--app:#ff7a1a;--app-2:#ffb340;--i:1" data-reveal>
         <div class="suite-top">
           <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-faena" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb340"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-faena)"/><path d="M16 6.6 24.2 11.3v9.4L16 25.4 7.8 20.7v-9.4Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.2 16.3 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="suite-num" aria-hidden="true">02 / 03</span>
           <div><h3>Faena</h3><p class="suite-lema">Recibe. Produce. Entrega.</p></div>
         </div>
         <p class="suite-frase">Cada pedido sabe en qué va, quién lo tiene y cuándo sale.</p>
         <p class="suite-desc">Órdenes, cotizaciones, equipo y nómina en un tablero. Se adapta al giro: taller, restaurante, hotel, servicio técnico y más.</p>
+        <span class="suite-tag">Demo en línea</span>
         <p class="suite-fit">Para negocios que trabajan por pedido</p>
         <p class="suite-price"><b>Desde $90.000</b> al mes · 3 planes · 14 días gratis</p>
         <div class="suite-ctas">
           <a class="btn btn-primary" href="https://faena-henna.vercel.app/probar" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Faena, se abre en otra pestaña</span></span></a>
           <a class="btn btn-ghost" href="https://faena-henna.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Faena</span></span></a>
         </div>
+        <button type="button" class="suite-clip" data-open-appvid aria-haspopup="dialog" aria-label="Ver el video de Faena en acción"><img src="media/apps/faena.jpg" alt="" width="1280" height="720" loading="lazy"><span class="pl" aria-hidden="true"></span><span class="cap">Ver Faena en acción</span></button>
       </li>
       <li class="suite-card" style="--app:#14b8a6;--app-2:#5eead4" data-reveal>
         <div class="suite-top">
           <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-libra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-libra)"/><path d="M16 7.5v15.6M11.5 23.6h9M8 11.5h16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.5 5.4 17.6h5.2Zm16 0-2.6 6.1h5.2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="suite-num" aria-hidden="true">03 / 03</span>
           <div><h3>Libra</h3><p class="suite-lema">Registra. Cuadra. Decide.</p></div>
         </div>
         <p class="suite-frase">Las cuentas claras para el gerente, no solo para el contador.</p>
@@ -1219,6 +1247,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
   </div>
 </section>
 </main>
+<div class="tc" aria-hidden="true"><i class="rec"></i><span id="tc-time">00:00:00</span><span id="tc-scene">Escena 01 · Inicio</span></div>
 
 <footer class="foot s-dark">
   <div class="wrap">
@@ -1485,6 +1514,25 @@ if (!reduce && matchMedia("(hover:hover) and (pointer:fine)").matches) {
 
 const stage = $("#stage");
 
+/* ===================== Timecode de película ===================== */
+(() => {
+  const tcT = document.getElementById("tc-time"), tcS = document.getElementById("tc-scene");
+  const secs = [...document.querySelectorAll("main > section")];
+  const NAMES = { top: "Inicio", problema: "El problema", incluye: "Qué incluye", proceso: "Cómo trabajamos", portafolio: "Portafolio", apps: "Apps", cotiza: "Planes y cotización", videos: "Videos", preguntas: "Preguntas", contacto: "Contacto" };
+  const names = secs.map(x => NAMES[x.id] || x.id);
+  let cur = -1;
+  const fmt = n => String(Math.floor(n / 3600)).padStart(2, "0") + ":" + String(Math.floor(n / 60) % 60).padStart(2, "0") + ":" + String(Math.floor(n) % 60).padStart(2, "0");
+  const tick = () => {
+    const max = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    tcT.textContent = fmt(scrollY / max * 180);
+    let i = 0; const mid = scrollY + innerHeight * .4;
+    secs.forEach((x, k) => { if (x.offsetTop <= mid) i = k; });
+    if (i !== cur) { cur = i; tcS.textContent = "Escena " + String(i + 1).padStart(2, "0") + " · " + (names[i] || ""); }
+  };
+  addEventListener("scroll", () => requestAnimationFrame(tick), { passive: true });
+  addEventListener("resize", tick);
+  tick();
+})();
 /* ===================== Marquesina reactiva al scroll ===================== */
 const NICHOS = ["Panaderías", "Barberías", "Talleres", "Floristerías", "Restaurantes", "Ferreterías", "Peluquerías", "Veterinarias", "Papelerías", "Tiendas de barrio", "Consultorios", "Gimnasios", "Tiendas de ropa", "Emprendimientos"];
 const band = $("#band");
@@ -1851,9 +1899,10 @@ onScroll();
 </script>
 <script>
 (() => {
-  const d = document.getElementById("appVid"), v = document.getElementById("appVidV"), b = document.getElementById("appsPlay");
-  if (!d || !b) return;
-  b.addEventListener("click", () => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); v.currentTime = 0; v.play().catch(() => {}); });
+  const d = document.getElementById("appVid"), v = document.getElementById("appVidV");
+  const triggers = [...document.querySelectorAll("#appsPlay, [data-open-appvid]")];
+  if (!d || !triggers.length) return;
+  triggers.forEach(b => b.addEventListener("click", () => { if (d.showModal) d.showModal(); else d.setAttribute("open", ""); v.currentTime = 0; v.play().catch(() => {}); }));
   const close = () => { v.pause(); d.close ? d.close() : d.removeAttribute("open"); };
   document.getElementById("appVidX").addEventListener("click", close);
   d.addEventListener("click", e => { if (e.target === d) close(); });
