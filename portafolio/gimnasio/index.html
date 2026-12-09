@@ -1,22 +1,422 @@
 <!doctype html>
-<html lang="es" data-niche="Gimnasio">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Hierro 24 — Gimnasio en Chapinero Alto · Concepto PairX</title>
-<meta name="description" content="Máquinas, pesas libres, clases y entrenador en piso. Abierto las 24 horas. Primera semana gratis. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#0b0c0d">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hierro 24 — Gimnasio abierto 24 horas en Chapinero Alto · Ejemplo PairX</title>
+<meta name="description" content="Máquinas, pesas libres, clases y entrenador en piso. Abierto 24 horas en Chapinero Alto, Bogotá. Primera semana gratis. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23d4ff3a'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'13'%20text-anchor%3D'middle'%20fill%3D'%230b0c0d'%3E24%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#283A5A">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@700;800;900&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#0b0c0d;--bg-2:#121416;--surface:#17191c;--ink:#f4f4f0;--muted:#9ea3a8;--line:#26292d;--line-2:#44484e;--acc:#d4ff3a;--acc-h:#e2ff6b;--on-acc:#0b0c0d;--art-bg:linear-gradient(160deg,#2a2d31,#0b0c0d);--font-d:'Big Shoulders Display',Impact,sans-serif;--font-b:'Barlow',system-ui,sans-serif;--d-w:900;--d-case:uppercase;--d-track:-.005em;--d-lh:.82;--strip-bg:#d4ff3a;--strip-ink:#0b0c0d;--r-btn:0px;--r-card:0px;--r-art:0px;--r-ic:0px;--r-chip:0px;--r-logo:0px;--map-bg:#1d2127;--map-road:#2c3138;--map-park:#22302a;--map-water:#1a2a36;--map-block:#262b32}</style>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,600;0,700;0,800;1,700;1,800&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FCFCFC;color:#283A5A;font-family:Barlow,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bg:#FCFCFC;--ink:#283A5A;--acc:#DCFE43;--muted:rgba(40,58,90,.66);--line:rgba(40,58,90,.16);--pad:clamp(20px,5vw,64px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.notice{background:#283A5A;color:#FCFCFC;font-size:11.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:7px var(--pad)}
+.notice p{margin:0;font-weight:500}
+.notice-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nlink{text-decoration:none;border-bottom:1px solid rgba(252,252,252,.4);padding-bottom:1px;font-weight:600;white-space:nowrap;color:#FCFCFC}
+.nlink:hover{border-color:#DCFE43;color:#DCFE43}
+.ncta{display:inline-block;background:#DCFE43;color:#283A5A;text-decoration:none;font-weight:700;padding:5px 10px;border-radius:2px;white-space:nowrap}
+.ncta:hover{background:#ecff9b}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 6px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:46px;height:46px;background:#283A5A;color:#DCFE43;display:grid;place-items:center;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:22px;flex:none;transform:skewX(-6deg)}
+.brand b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:24px;line-height:1;text-transform:uppercase;letter-spacing:.01em}
+.brand small{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,26px)}
+nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--muted)}
+nav a:hover{color:#283A5A}
+nav .btn{padding:11px 18px;font-size:12.5px}
+.btn{white-space:nowrap;display:inline-flex;align-items:center;gap:.55em;padding:15px 24px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:transform .18s ease,background .18s ease,color .18s ease,box-shadow .18s ease}
+.btn-primary{background:#DCFE43;color:#283A5A;box-shadow:4px 4px 0 #283A5A}
+.btn-primary:hover{transform:translate(-2px,-2px);box-shadow:6px 6px 0 #283A5A}
+.btn-ghost{border-color:rgba(40,58,90,.4);color:#283A5A}
+.btn-ghost:hover{background:#283A5A;color:#FCFCFC;transform:translateY(-2px)}
+.hero{position:relative;display:grid;grid-template-columns:1.02fr .98fr;gap:0;align-items:center;padding-block:clamp(24px,4vw,48px) clamp(34px,5vw,60px)}
+.hero-copy{padding-right:clamp(0px,3vw,36px)}
+.kicker{display:inline-flex;align-items:center;gap:8px;font-size:10.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:#283A5A;margin:0 0 18px}
+.kicker::before{content:"";width:26px;height:8px;background:#DCFE43;flex:none;transform:skewX(-20deg)}
+.hero h1{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(3.4rem,8.4vw,7.2rem);line-height:.8;letter-spacing:-.02em;margin:0 0 24px;max-width:11ch}
+.hero h1 span{display:block}
+.hero h1 .hi{position:relative;display:inline-block;z-index:0}
+.hero h1 .hi::after{content:"";position:absolute;left:-2%;right:-4%;bottom:8%;height:26%;background:#DCFE43;z-index:-1;transform:skewX(-14deg)}
+.hero p.lead{color:var(--muted);font-size:15.5px;line-height:1.6;max-width:42ch;margin:0 0 26px}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:24px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-size:11.5px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.chip b{color:#283A5A}
+.chip.hot{border-color:#283A5A;background:#283A5A;color:#FCFCFC}
+.chip.hot b{color:#DCFE43}
+.hero-art{position:relative;background:#283A5A;padding:clamp(22px,3.4vw,44px) clamp(20px,3.4vw,48px);margin-right:calc(-1 * var(--pad));clip-path:polygon(13% 0,100% 0,100% 100%,0 100%);min-height:clamp(360px,47vw,540px);display:grid;place-items:center}
+.plate{width:min(440px,94%);transform:rotate(-8deg);animation:float 8s ease-in-out infinite}
+@keyframes float{0%,100%{transform:rotate(-8deg) translateY(0)}50%{transform:rotate(-5deg) translateY(-10px)}}
+.plate svg{display:block;width:100%;height:auto}
+.hero-art .badge{position:absolute;left:clamp(24px,5vw,64px);bottom:clamp(22px,3vw,34px);background:#FCFCFC;padding:8px 12px;font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;transform:rotate(-3deg)}
+.hero-art .badge b{color:#283A5A}
+.hero-art .dot{position:absolute;top:24px;right:22px;width:12px;height:12px;border-radius:50%;background:#DCFE43}
+.ticker{background:#283A5A;color:#FCFCFC;overflow:hidden}
+.ticker-track{display:flex;width:max-content;animation:slide 30s linear infinite}
+.ticker span{display:block;white-space:nowrap;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(16px,1.8vw,20px);letter-spacing:.05em;padding:12px 0}
+.ticker span i{font-style:normal;color:#DCFE43;padding:0 16px}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding-block:clamp(56px,8vw,104px)}
+h2{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(2.6rem,5.6vw,4.8rem);line-height:.86;letter-spacing:-.02em;margin:0}
+h2 em{font-style:italic;position:relative;display:inline-block;z-index:0}
+h2 em::after{content:"";position:absolute;left:-1%;right:-3%;bottom:6%;height:18%;background:#DCFE43;z-index:-1;transform:skewX(-12deg)}
+.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(26px,4vw,44px)}
+.sec-head p{color:var(--muted);font-size:14px;line-height:1.6;max-width:40ch;margin:0}
+.plans{border-top:2px solid #283A5A}
+.plan{display:grid;grid-template-columns:1fr 1.2fr auto auto;gap:10px 26px;align-items:center;padding:20px 6px;border-bottom:1px solid var(--line);text-decoration:none;transition:background .18s ease,padding .18s ease}
+.plan:hover{background:rgba(40,58,90,.045);padding-inline:16px}
+.plan .name{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.5rem,2.8vw,2.05rem);line-height:1}
+.plan .desc{font-size:13px;color:var(--muted);line-height:1.45}
+.plan .price{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:clamp(1.6rem,3vw,2.2rem);line-height:1;white-space:nowrap}
+.plan .go{width:38px;height:38px;border:1px solid #283A5A;display:grid;place-items:center;font-weight:700;transition:background .18s ease,color .18s ease}
+.plan:hover .go{background:#DCFE43}
+.classes{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(16px,2.6vw,32px)}
+.cls{border-left:4px solid #DCFE43;padding-left:16px}
+.cls .time{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:clamp(1.5rem,2.6vw,1.9rem);line-height:1}
+.cls b{display:block;font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin-top:7px}
+.cls p{margin:5px 0 0;color:var(--muted);font-size:12.5px;line-height:1.45}
+.floor{background:#283A5A;color:#FCFCFC}
+.floor .kicker{color:#DCFE43}
+.floor .kicker::before{background:#DCFE43}
+.floor-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,70px);align-items:start}
+.floor blockquote{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.9rem,3.8vw,3.1rem);line-height:.98;letter-spacing:-.01em;margin:0 0 18px;max-width:20ch}
+.floor blockquote em{font-style:normal;color:#DCFE43}
+.floor .sig{font-size:13px;color:rgba(252,252,252,.7)}
+.floor-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(30px,4vw,46px);border-top:1px solid rgba(252,252,252,.25);padding-top:20px}
+.floor-facts b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:clamp(1.9rem,3.2vw,2.6rem);line-height:1;color:#DCFE43}
+.floor-facts span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;color:rgba(252,252,252,.72)}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:22px 26px}
+.feat b{display:block;font-size:14px;margin-bottom:5px;color:#FCFCFC}
+.feat p{margin:0;font-size:12.5px;line-height:1.5;color:rgba(252,252,252,.66)}
+.feat span{display:inline-block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;color:#DCFE43;font-size:13px;margin-bottom:6px}
+.challenge{position:relative;overflow:hidden}
+.challenge-grid{display:grid;grid-template-columns:1fr 1.05fr;gap:clamp(32px,5vw,64px);align-items:center}
+.challenge .big{position:absolute;right:-2%;top:-14%;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:clamp(11rem,26vw,24rem);line-height:1;color:transparent;-webkit-text-stroke:2px rgba(40,58,90,.14);pointer-events:none;z-index:0}
+.challenge-copy{position:relative;z-index:1}
+.challenge-copy p{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:40ch;margin:16px 0 24px}
+.challenge .badge{display:inline-block;background:#283A5A;color:#DCFE43;font-size:10.5px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 10px}
+.progress{position:relative;z-index:1;background:#fff;border:1px solid var(--line);padding:clamp(20px,3vw,30px);box-shadow:10px 10px 0 rgba(40,58,90,.07)}
+.pr-row{margin-bottom:18px}
+.pr-row:last-of-type{margin-bottom:0}
+.pr-top{display:flex;justify-content:space-between;font-size:12.5px;font-weight:600;margin-bottom:7px}
+.pr-top span{color:var(--muted);font-weight:500}
+.bar{height:10px;background:rgba(40,58,90,.1);overflow:hidden}
+.bar i{display:block;height:100%;background:#283A5A;width:var(--w);transition:width 1.2s ease .2s}
+.js .bar i{width:0}
+.bar i.lime{background:#DCFE43}
+.js .in .bar i{width:var(--w)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,60px);align-items:start}
+.hours{border-top:2px solid #283A5A}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px}
+.hrow span{color:var(--muted)}
+.hrow b{font-weight:600;text-align:right}
+.open24{display:flex;align-items:baseline;gap:14px;margin:0 0 8px}
+.open24 b{font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;font-size:clamp(3rem,6vw,4.6rem);line-height:.8;letter-spacing:-.02em}
+.open24 span{font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted)}
+.addr{margin-top:22px}
+.addr b{display:block;font-family:'Barlow Condensed',sans-serif;font-style:italic;font-weight:800;text-transform:uppercase;font-size:clamp(1.35rem,2.4vw,1.7rem);line-height:1.1}
+.addr span{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
+.map{border:1px solid var(--line);padding:10px;background:#fff}
+.map svg{display:block;width:100%;height:auto}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,38px);border-top:1px solid var(--line);padding-top:clamp(24px,4vw,34px);margin-top:clamp(36px,5vw,56px)}
+.review p{font-size:14px;line-height:1.55;margin:0 0 10px}
+.review p::before{content:"“";color:#283A5A;font-family:'Barlow Condensed',sans-serif;font-weight:800;margin-right:2px}
+.review small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.final{background:#283A5A;color:#FCFCFC;padding-block:clamp(62px,9vw,112px)}
+.final .wrap{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:28px}
+.final h2{font-size:clamp(2.8rem,6.6vw,5.4rem);max-width:15ch}
+.final h2 em{color:#FCFCFC}
+.final p{color:rgba(252,252,252,.7);font-size:15px;line-height:1.6;max-width:34ch;margin:12px 0 0}
+.final .btn-primary{box-shadow:4px 4px 0 #DCFE43;color:#283A5A;background:#FCFCFC}
+.final .btn-primary:hover{box-shadow:6px 6px 0 #DCFE43}
+footer{padding:36px 0 28px;font-size:12.5px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
+footer b{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:#283A5A;margin-bottom:10px}
+footer p{margin:0;line-height:1.6;max-width:34ch}
+footer a{display:block;text-decoration:none;margin-bottom:7px;color:var(--muted)}
+footer a:hover{color:#283A5A;text-decoration:underline;text-decoration-color:#DCFE43;text-decoration-thickness:2px}
+.fbot{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:11.5px}
+.js .rev{opacity:0;transform:translateY(18px);transition:opacity .55s ease,transform .55s ease}
+.js .rev.in{opacity:1;transform:none}
+@media (max-width:980px){
+ .hero{grid-template-columns:1fr;padding-bottom:0}
+ .hero-copy{padding-right:0}
+ .hero-art{clip-path:none;margin-left:calc(-1 * var(--pad));margin-right:calc(-1 * var(--pad));min-height:380px;margin-top:34px;padding-block:38px}
+ .plan{grid-template-columns:1fr auto auto}
+ .plan .desc{grid-column:1/4;grid-row:2;margin-top:-4px}
+ .classes{grid-template-columns:1fr 1fr}
+ .floor-grid,.challenge-grid,.visit-grid{grid-template-columns:1fr}
+ .reviews{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .final .wrap{display:block}
+ .final p{margin-bottom:26px}
+}
+@media (max-width:640px){
+ nav a:not(.btn){display:none}
+ .classes{grid-template-columns:1fr;gap:22px}
+ .feats{grid-template-columns:1fr;gap:18px}
+ .floor-facts{grid-template-columns:1fr 1fr;gap:20px}
+ .fgrid{grid-template-columns:1fr}
+ .hero h1{font-size:clamp(3.1rem,14vw,4.2rem)}
+ .plan{grid-template-columns:1fr auto;row-gap:6px}
+ .plan .desc{grid-column:1;grid-row:2}
+ .plan .go{grid-row:1/3;grid-column:2;justify-self:end}
+ .plan .price{grid-row:1;grid-column:2;padding-right:54px}
+ .brand b{font-size:21px}
+ .brand small{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rev{opacity:1!important;transform:none!important}
+ .bar i{width:var(--w)!important}
+}
+</style>
 </head>
 <body>
-<noscript><p style="padding:24px">Hierro 24 · Gimnasio. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Gimnasio","name":"Hierro 24","mono":"24","layout":"poster","dark":true,"art":["barra","kettle","crono"],"navCta":"Semana gratis","orderLabel":"Ver mi plan","waText":"Hola Hierro 24, quiero la semana gratis. ¿Qué necesito llevar?","hero":{"kicker":"Gimnasio · Abierto 24 horas · Chapinero Alto","h1":"Entrena / a la hora / <em>que puedas</em>.","sub":"Máquinas, pesas libres, clases y entrenador en piso. Abierto las 24 horas. Primera semana gratis.","cta1":"Ver planes","cta2":"Pedir semana gratis","chips":[["24/7","abierto"],["1 semana","gratis"]]},"strip":["Abierto 24 h","Pesas libres","Funcional","Spinning","Entrenador en piso","Primera semana gratis"],"catalog":{"kicker":"Planes y clases","title":"Elige <em>tu plan</em>","sub":"Sin matrícula y sin permanencia. Congela tu plan cuando viajes.","navLabel":"Planes","tabs":[{"name":"Planes","items":[["Mensual","Acceso 24 horas","$119.000","barra"],["Trimestral","Ahorra un mes de cuota","$299.000","barra"],["Estudiante","Con carné vigente","$89.000","mancuerna"],["Día de paso","Entrena un día","$20.000","crono"]]},{"name":"Clases","items":[["Funcional","Lunes, miércoles y viernes, 6:00 a. m.","Incluida","kettle"],["Spinning","Todos los días, 7:00 p. m.","Incluida","crono"],["Movilidad","Sábados, 9:00 a. m.","Incluida","mancuerna"]]},{"name":"Extras","items":[["Plan de entrenamiento","Personalizado, con revisión mensual","$60.000","crono"],["Entrenador personal","Sesión de 60 min","$45.000","kettle"],["Valoración física","Medidas y composición corporal","$30.000","barra"]]}]},"feats":[["Abierto 24 horas","Entra con tu huella a cualquier hora."],["Sin matrícula","Pagas el mes y empiezas hoy."],["Entrenador en piso","Siempre hay alguien para ayudarte."],["Primera semana gratis","Prueba antes de pagar."]],"about":{"kicker":"El piso","quote":"“Aquí nadie te mira raro. <em>Todos empezamos</em> con la barra vacía.”","sig":"— Andrés Molina, entrenador jefe","facts":[["24/7","abierto"],["600 m²","de piso"],["+40","máquinas"]],"bg":"linear-gradient(160deg,#2a2d31,#0b0c0d)"},"galleryTitle":"Un piso <em>para entrenar</em>","gallery":[["barra","Peso libre","linear-gradient(160deg,#3a3d42,#0b0c0d)","w h"],["kettle","Funcional","linear-gradient(160deg,#d4ff3a,#7a9a10)"],["crono","Spinning","linear-gradient(160deg,#44484e,#17191c)"],["mancuerna","Zona de mancuernas","linear-gradient(160deg,#5a5f66,#17191c)","w"]],"reviewsTitle":"Gente <em>que no falla</em>","reviews":[["Entreno a las 5 de la mañana y siempre está limpio.","Juliana T.","Plan mensual"],["La primera semana gratis me convenció.","Camilo O.","Estudiante"],["Los entrenadores de piso de verdad ayudan.","Diego M.","Chapinero Alto"]],"visitTitle":"Abierto <em>siempre</em>","hours":[["Todos los días","24 horas",[0,1,2,3,4,5,6]],["Entrenador en piso","5:00 a. m. – 11:00 p. m.",[]],["Clases","Horario en recepción",[]]],"sched":["24h","24h","24h","24h","24h","24h","24h"],"address":"Calle 64 # 4-31","barrio":"Chapinero Alto","city":"Bogotá","faq":[["¿Cómo funciona la semana gratis?","Te registras con tu cédula y entrenas siete días sin pagar."],["¿Puedo congelar el plan?","Sí, hasta 30 días al año por viaje o incapacidad."],["¿Hay parqueadero?","Sí, para carros y bicicletas, gratis para afiliados."]],"final":{"h2":"Tu primera semana <em>va por nosotros</em>.","p":"Escríbenos y empieza hoy, a la hora que quieras.","cta":"Pedir semana gratis"},"banner":{"style":"ticker","text":"Reto de octubre: 20 clases en 30 días y tu próximo mes es gratis · Abierto 24/7 · Primera semana gratis"},"special":{"type":"progress","kicker":"Reto del mes","title":"20 clases <em>en 30 días</em>","text":"Así va el reto de un miembro a mitad de mes. Complétalo y tu próximo mes es gratis.","items":[["Semana 1","5 de 5",100],["Semana 2","5 de 5",100],["Semana 3","3 de 5",60],["Semana 4","0 de 5",0]],"badge":"Premio: mes gratis","cta":"Entrar al reto"},"owner":{"style":"sticky","name":"Andrés Molina","role":"Entrenador jefe","kicker":"Del coach","note":"No importa si nunca has levantado una pesa. El primer día armamos tu rutina juntos, a tu ritmo. Aquí nadie te mira raro: todos empezamos por algún lado.","sign":"Coach Andrés","art":"mancuerna"}};</script>
-<script src="../demo.js?v=7"></script>
+<div class="notice">
+  <p>Ejemplo ilustrativo hecho por PairX · negocio ficticio</p>
+  <div class="notice-links">
+    <a class="nlink" href="/portafolio/">← Ver portafolio</a>
+    <a class="ncta" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Hierro%2024" target="_blank" rel="noopener">Quiero una página así</a>
+  </div>
+</div>
+
+<header class="wrap">
+  <a class="brand" href="#inicio" aria-label="Hierro 24, inicio">
+    <span class="mark" aria-hidden="true">24</span>
+    <span><b>Hierro 24</b><small>Gimnasio · Chapinero Alto</small></span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <a href="#planes">Planes</a>
+    <a href="#piso">El piso</a>
+    <a href="#horario">Horario</a>
+    <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis.%20%C2%BFQu%C3%A9%20necesito%20llevar%3F" target="_blank" rel="noopener">Semana gratis</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <div class="hero-copy">
+      <p class="kicker">Gimnasio · Abierto 24 horas · Chapinero Alto</p>
+      <h1><span>Entrena</span><span>a la hora</span><span class="hi">que puedas.</span></h1>
+      <p class="lead">Máquinas, pesas libres, clases y entrenador en piso. Abierto las 24 horas. Primera semana gratis.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis.%20%C2%BFQu%C3%A9%20necesito%20llevar%3F" target="_blank" rel="noopener">Pedir semana gratis →</a>
+        <a class="btn btn-ghost" href="#planes">Ver planes</a>
+      </div>
+      <div class="chips">
+        <span class="chip hot"><b>24/7</b> abierto</span>
+        <span class="chip"><b>1 semana</b> gratis</span>
+        <span class="chip"><b>600 m²</b> de piso</span>
+        <span class="chip"><b>+40</b> máquinas</span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <span class="dot" aria-hidden="true"></span>
+      <div class="plate">
+        <svg viewBox="0 0 480 480" role="img" aria-label="Disco de pesas gigante con el número 24/7">
+          <title>Disco de pesas con 24/7</title>
+          <circle cx="240" cy="240" r="212" fill="none" stroke="#FCFCFC" stroke-width="2" stroke-dasharray="6 10" opacity=".5"/>
+          <circle cx="240" cy="240" r="186" fill="#DCFE43"/>
+          <g fill="#283A5A">
+            <circle cx="240" cy="104" r="20"/><circle cx="335" cy="138" r="20"/><circle cx="376" cy="240" r="20"/>
+            <circle cx="335" cy="342" r="20"/><circle cx="240" cy="376" r="20"/><circle cx="145" cy="342" r="20"/>
+            <circle cx="104" cy="240" r="20"/><circle cx="145" cy="138" r="20"/>
+          </g>
+          <circle cx="240" cy="240" r="104" fill="none" stroke="#283A5A" stroke-width="5"/>
+          <circle cx="240" cy="240" r="96" fill="#283A5A"/>
+          <text x="240" y="264" text-anchor="middle" fill="#DCFE43" font-family="'Barlow Condensed',sans-serif" font-style="italic" font-weight="800" font-size="76" letter-spacing="-2">24/7</text>
+          <text x="240" y="300" text-anchor="middle" fill="rgba(252,252,252,.72)" font-family="Barlow,sans-serif" font-weight="600" font-size="12" letter-spacing="4">ABIERTO</text>
+        </svg>
+      </div>
+      <div class="badge"><b>Primera semana</b> gratis</div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Abierto 24 horas <i>/</i> Sin matrícula <i>/</i> Entrenador en piso <i>/</i> Primera semana gratis <i>/</i> Reto de octubre: 20 clases en 30 días <i>/</i></span>
+      <span>Abierto 24 horas <i>/</i> Sin matrícula <i>/</i> Entrenador en piso <i>/</i> Primera semana gratis <i>/</i> Reto de octubre: 20 clases en 30 días <i>/</i></span>
+    </div>
+  </div>
+
+  <section id="planes" class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <p class="kicker">Planes y clases</p>
+        <h2>Elige <em>tu plan</em></h2>
+      </div>
+      <p>Sin matrícula y sin permanencia. Congela tu plan cuando viajes.</p>
+    </div>
+    <div class="plans">
+      <a class="plan rev" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis.%20%C2%BFQu%C3%A9%20necesito%20llevar%3F" target="_blank" rel="noopener">
+        <span class="name">Mensual</span><span class="desc">Acceso 24 horas</span><span class="price">$119.000</span><span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="plan rev" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis.%20%C2%BFQu%C3%A9%20necesito%20llevar%3F" target="_blank" rel="noopener">
+        <span class="name">Trimestral</span><span class="desc">Ahorra un mes de cuota</span><span class="price">$299.000</span><span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="plan rev" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis.%20%C2%BFQu%C3%A9%20necesito%20llevar%3F" target="_blank" rel="noopener">
+        <span class="name">Estudiante</span><span class="desc">Con carné vigente</span><span class="price">$89.000</span><span class="go" aria-hidden="true">›</span>
+      </a>
+      <a class="plan rev" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis.%20%C2%BFQu%C3%A9%20necesito%20llevar%3F" target="_blank" rel="noopener">
+        <span class="name">Día de paso</span><span class="desc">Entrena un día</span><span class="price">$20.000</span><span class="go" aria-hidden="true">›</span>
+      </a>
+    </div>
+    <div class="classes">
+      <div class="cls rev"><span class="time">6:00 a. m.</span><b>Funcional</b><p>Lunes, miércoles y viernes. Incluida en tu plan.</p></div>
+      <div class="cls rev"><span class="time">7:00 p. m.</span><b>Spinning</b><p>Todos los días. Incluida en tu plan.</p></div>
+      <div class="cls rev"><span class="time">9:00 a. m.</span><b>Movilidad</b><p>Sábados. Incluida en tu plan.</p></div>
+    </div>
+  </section>
+
+  <section id="piso" class="floor">
+    <div class="wrap">
+      <div class="floor-grid">
+        <div class="rev">
+          <p class="kicker">El piso</p>
+          <blockquote>“Aquí nadie te mira raro. <em>Todos empezamos</em> con la barra vacía.”</blockquote>
+          <p class="sig">— Andrés Molina, entrenador jefe</p>
+          <div class="floor-facts">
+            <div><b>24/7</b><span>abierto</span></div>
+            <div><b>600 m²</b><span>de piso</span></div>
+            <div><b>+40</b><span>máquinas</span></div>
+          </div>
+        </div>
+        <div class="feats rev">
+          <div class="feat"><span>01</span><b>Abierto 24 horas</b><p>Entra con tu huella a cualquier hora.</p></div>
+          <div class="feat"><span>02</span><b>Sin matrícula</b><p>Pagas el mes y empiezas hoy.</p></div>
+          <div class="feat"><span>03</span><b>Entrenador en piso</b><p>Siempre hay alguien para ayudarte.</p></div>
+          <div class="feat"><span>04</span><b>Primera semana gratis</b><p>Prueba antes de pagar.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="challenge wrap">
+    <span class="big" aria-hidden="true">20</span>
+    <div class="challenge-grid">
+      <div class="challenge-copy rev">
+        <p class="kicker">Reto del mes</p>
+        <h2>20 clases <em>en 30 días</em></h2>
+        <p>Así va el reto de un miembro a mitad de mes. Complétalo y tu próximo mes es gratis.</p>
+        <span class="badge">Premio: mes gratis</span>
+        <div class="cta-row" style="margin-top:22px">
+          <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20entrar%20al%20reto%20de%2020%20clases%20en%2030%20d%C3%ADas." target="_blank" rel="noopener">Entrar al reto →</a>
+        </div>
+      </div>
+      <div class="progress rev">
+        <div class="pr-row"><div class="pr-top">Semana 1 <span>5 de 5</span></div><div class="bar"><i class="lime" style="--w:100%"></i></div></div>
+        <div class="pr-row"><div class="pr-top">Semana 2 <span>5 de 5</span></div><div class="bar"><i class="lime" style="--w:100%"></i></div></div>
+        <div class="pr-row"><div class="pr-top">Semana 3 <span>3 de 5</span></div><div class="bar"><i style="--w:60%"></i></div></div>
+        <div class="pr-row"><div class="pr-top">Semana 4 <span>0 de 5</span></div><div class="bar"><i style="--w:0%"></i></div></div>
+        <p style="margin:18px 0 0;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)">Ejemplo de progreso · 13 de 20 clases</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="horario" class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <p class="kicker">Horario y ubicación</p>
+        <h2>Abierto <em>siempre</em></h2>
+      </div>
+      <p>Entra a la hora que puedas. La recepción te registra y sales entrenando el mismo día.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="rev">
+        <div class="open24"><b>24 h</b><span>todos los días</span></div>
+        <div class="hours">
+          <div class="hrow"><span>Todos los días</span><b>24 horas</b></div>
+          <div class="hrow"><span>Entrenador en piso</span><b>5:00 a. m. – 11:00 p. m.</b></div>
+          <div class="hrow"><span>Clases</span><b>Horario en recepción</b></div>
+        </div>
+        <div class="addr">
+          <b>Calle 64 # 4-31</b>
+          <span>Chapinero Alto, Bogotá<br>Parqueadero para carros y bicicletas, gratis para afiliados.</span>
+        </div>
+      </div>
+      <div class="map rev">
+        <svg viewBox="0 0 540 310" role="img" aria-label="Mapa ilustrado del gimnasio en Chapinero Alto, Bogotá">
+          <title>Mapa de referencia: Calle 64 # 4-31, Chapinero Alto</title>
+          <rect width="540" height="310" fill="#FCFCFC"/>
+          <g stroke="rgba(40,58,90,.12)" stroke-width="1">
+            <path d="M0 60H540M0 128H540M0 202H540M0 264H540M78 0V310M166 0V310M258 0V310M348 0V310M438 0V310"/>
+          </g>
+          <path d="M0 170 540 138" stroke="rgba(40,58,90,.32)" stroke-width="9"/>
+          <path d="M258 0 214 310" stroke="rgba(40,58,90,.18)" stroke-width="5"/>
+          <circle cx="348" cy="152" r="36" fill="rgba(220,254,67,.55)"/>
+          <path d="M348 122c-11 0-19 8-19 18 0 13 19 29 19 29s19-16 19-29c0-10-8-18-19-18z" fill="#283A5A"/>
+          <circle cx="348" cy="140" r="6" fill="#DCFE43"/>
+          <text x="376" y="146" fill="#283A5A" font-family="Barlow,sans-serif" font-size="13" font-weight="700">Hierro 24</text>
+          <text x="376" y="164" fill="rgba(40,58,90,.6)" font-family="Barlow,sans-serif" font-size="11">Calle 64 # 4-31</text>
+          <text x="24" y="24" fill="rgba(40,58,90,.55)" font-family="Barlow,sans-serif" font-size="9" font-weight="600" letter-spacing="2">CHAPINERO ALTO · BOGOTÁ</text>
+        </svg>
+      </div>
+    </div>
+    <div class="reviews">
+      <div class="review rev"><p>Entreno a las 5 de la mañana y siempre está limpio.</p><small>Juliana T. · Plan mensual</small></div>
+      <div class="review rev"><p>La primera semana gratis me convenció.</p><small>Camilo O. · Estudiante</small></div>
+      <div class="review rev"><p>Los entrenadores de piso de verdad ayudan.</p><small>Diego M. · Chapinero Alto</small></div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <div class="rev">
+        <h2>Tu primera semana <em>va por nosotros</em>.</h2>
+        <p>Escríbenos y empieza hoy, a la hora que quieras.</p>
+      </div>
+      <div class="cta-row"><a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis.%20%C2%BFQu%C3%A9%20necesito%20llevar%3F" target="_blank" rel="noopener">Pedir semana gratis →</a></div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <b>Hierro 24</b>
+        <p>Gimnasio en Chapinero Alto, Bogotá. Máquinas, pesas libres, clases y entrenador en piso, las 24 horas.</p>
+      </div>
+      <div>
+        <b>Visítanos</b>
+        <p>Calle 64 # 4-31<br>Chapinero Alto, Bogotá<br>Abierto 24 horas, todos los días.</p>
+      </div>
+      <div>
+        <b>Enlaces</b>
+        <a href="#planes">Planes y clases</a>
+        <a href="#piso">El piso</a>
+        <a href="/portafolio/">← Ver portafolio</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio.</span>
+      <a href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Hierro%2024" target="_blank" rel="noopener" style="color:#283A5A;text-decoration:none;font-weight:700">Quiero una página así →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.rev');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){el.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  items.forEach(function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>

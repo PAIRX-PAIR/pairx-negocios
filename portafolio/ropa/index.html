@@ -1,22 +1,446 @@
 <!doctype html>
-<html lang="es" data-niche="Tienda de ropa">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Trama — Tienda de ropa en El Prado · Concepto PairX</title>
-<meta name="description" content="Colecciones cortas para mujer y hombre, tallas de la XS a la XXL. Separa tu talla por WhatsApp y te la enviamos. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#f3eee7">
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23b8442b'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23f3eee7'%3ET%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Trama — Tienda de ropa en El Prado · Ejemplo PairX</title>
+<meta name="description" content="Colecciones cortas para mujer y hombre, tallas XS a XXL. Separa tu talla por WhatsApp y recíbela en casa. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
+<meta name="theme-color" content="#03203D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2303203D'/%3E%3Cpath d='M8 23L16 8l8 15z' fill='none' stroke='%23EB2F33' stroke-width='3'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#f3eee7;--bg-2:#ebe3d8;--surface:#fbf8f3;--ink:#171412;--muted:#6a6058;--line:#e2d8cb;--line-2:#b6a898;--acc:#b8442b;--acc-h:#9a3621;--on-acc:#fbf8f3;--acc-2:#e9d8c4;--art-bg:linear-gradient(160deg,#efe2d1,#d9b79a);--font-d:'Syne',system-ui,sans-serif;--font-b:'Manrope',system-ui,sans-serif;--d-w:800;--d-track:-.045em;--d-lh:.88;--strip-bg:#171412;--strip-ink:#f3eee7;--r-card:4px;--r-btn:999px;--paper:#ffffff}</style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Caveat:wght@500;600&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#03203D; --deep:#02182F; --stone:#639CC5; --red:#EB2F33;
+  --ice:#EAF1F7; --muted:#9FB8CE; --line:rgba(99,156,197,.26);
+  --display:'Anton',Impact,sans-serif; --hand:'Caveat',cursive; --sans:'Manrope',system-ui,sans-serif;
+  --max:1240px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ice);font-family:var(--sans);font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img,svg{display:block;max-width:100%}
+a{color:inherit}
+h1,h2,h3,p{margin:0}
+h2{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,1.3rem + 3.6vw,4.8rem);line-height:.95;letter-spacing:.005em;text-transform:uppercase}
+h2 em{font-style:normal;color:var(--red)}
+.wrap{width:min(var(--max),calc(100% - 40px));margin-inline:auto}
+.demo-strip{background:var(--deep);border-bottom:1px solid var(--line);font-size:.7rem;color:var(--stone)}
+.demo-strip .in{display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;padding:8px 0;text-align:center}
+.demo-strip a{color:var(--stone);text-decoration:none;border-bottom:1px solid rgba(99,156,197,.4)}
+.demo-strip a:hover{color:var(--ice);border-color:var(--ice)}
+.demo-strip .pill{background:var(--red);border:0;color:#fff;border-radius:2px;padding:5px 12px;font-weight:800;letter-spacing:.03em;text-transform:uppercase;white-space:nowrap}
+.head{position:sticky;top:0;z-index:40;background:rgba(3,32,61,.92);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.head .in{display:flex;align-items:center;gap:26px;padding:14px 0}
+.logo{font-family:var(--display);font-size:2rem;letter-spacing:.01em;text-decoration:none;line-height:1;position:relative;padding-right:14px}
+.logo::after{content:"";position:absolute;right:0;top:2px;width:8px;height:8px;border-radius:50%;background:var(--red)}
+.head nav{display:flex;gap:24px;margin-left:auto}
+.head nav a{font-size:.74rem;font-weight:800;letter-spacing:.14em;text-transform:uppercase;text-decoration:none;color:var(--stone);padding:6px 0;border-bottom:1px solid transparent}
+.head nav a:hover{color:var(--ice);border-color:var(--red)}
+.btn{display:inline-flex;align-items:center;gap:9px;background:var(--red);color:#fff;text-decoration:none;font-weight:800;text-transform:uppercase;letter-spacing:.08em;font-size:.75rem;padding:15px 22px;border:1px solid var(--red);transition:transform .2s,background .2s}
+.btn:hover{background:#FF4246;transform:translateY(-2px)}
+.btn.ghost{background:transparent;border-color:var(--stone);color:var(--ice)}
+.btn.ghost:hover{background:rgba(99,156,197,.12)}
+.btn.sm{padding:10px 16px;font-size:.68rem}
+.hero{display:grid;grid-template-columns:205px minmax(0,1fr) 340px;gap:30px;align-items:center;padding:40px 0 46px;min-height:calc(100svh - 130px)}
+.vt{font-family:var(--display);font-weight:400;color:var(--red);display:flex;gap:10px;height:100%;align-items:center;justify-content:flex-start;text-transform:uppercase;font-size:clamp(2.2rem,1.4rem + 2.2vw,3.5rem);line-height:.86;letter-spacing:.01em}
+.vt span{writing-mode:vertical-rl;transform:rotate(180deg);display:block;white-space:nowrap}
+.vt span:nth-child(2){margin-top:58px}
+.vt span:nth-child(3){margin-top:116px}
+.hero-art{position:relative;display:flex;align-items:center;justify-content:center;min-height:560px}
+.hero-art svg{width:100%;max-width:520px;height:auto}
+.hero-art .hand{position:absolute;font-family:var(--hand);color:var(--red);font-size:clamp(1.5rem,1.1rem + 1vw,2.1rem);line-height:.95;transform:rotate(-5deg);letter-spacing:.01em}
+.hero-art .hand.a{top:7%;right:2%}
+.hero-art .hand.b{bottom:9%;left:2%;transform:rotate(4deg)}
+.art-badge{position:absolute;bottom:2%;right:2%;border:1px solid var(--stone);border-radius:50%;padding:18px;font-family:var(--display);font-size:.8rem;letter-spacing:.1em;text-transform:uppercase;color:var(--ice);line-height:1.1;text-align:center;background:rgba(3,32,61,.7)}
+.art-badge b{color:var(--red);display:block;font-size:1.5rem;line-height:1}
+.hero-copy{padding-bottom:14px}
+.kicker{font-size:.7rem;font-weight:800;letter-spacing:.2em;text-transform:uppercase;color:var(--stone);margin-bottom:16px}
+.hero-copy h1{font-family:var(--display);font-size:clamp(2rem,1.2rem + 2.6vw,3.4rem);line-height:.94;text-transform:uppercase;font-weight:400;letter-spacing:.01em;margin-bottom:20px}
+.hero-copy h1 em{font-style:normal;color:var(--red)}
+.lead{color:var(--muted);font-size:.94rem;max-width:34ch;margin-bottom:24px}
+.actions{display:flex;flex-direction:column;gap:10px;align-items:stretch;margin-bottom:22px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;list-style:none;padding:0;margin:0}
+.chips li{border:1px solid var(--line);border-radius:999px;padding:5px 11px;font-size:.68rem;color:var(--muted)}
+.chips strong{color:var(--ice)}
+.ticker{border-block:1px solid var(--red);background:var(--red);color:#fff;overflow:hidden;padding:10px 0}
+.ticker-track{display:flex;width:max-content;animation:slide 28s linear infinite;will-change:transform}
+.ticker span{font-family:var(--display);font-size:.9rem;letter-spacing:.09em;text-transform:uppercase;white-space:nowrap;padding-right:38px}
+.ticker span::after{content:"✦";padding-left:38px;font-size:.7rem}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding:84px 0}
+.sec-head{display:flex;justify-content:space-between;align-items:flex-end;gap:30px;flex-wrap:wrap;border-bottom:2px solid var(--stone);padding-bottom:24px;margin-bottom:8px}
+.sec-head p{color:var(--muted);font-size:.88rem;max-width:40ch;margin-bottom:6px}
+.catalog .cat{border-bottom:1px solid var(--line);padding:34px 0 10px;display:grid;grid-template-columns:210px 1fr;gap:30px}
+.cat h3{font-family:var(--display);font-size:1.5rem;font-weight:400;text-transform:uppercase;color:var(--stone);letter-spacing:.06em;padding-top:4px}
+.cat h3 small{display:block;font-family:var(--sans);font-size:.64rem;letter-spacing:.16em;color:var(--muted);font-weight:700;margin-top:4px}
+.cat ul{list-style:none;margin:0;padding:0}
+.cat li{display:grid;grid-template-columns:1fr auto 42px;gap:20px;align-items:center;padding:14px 0;border-top:1px solid rgba(99,156,197,.14)}
+.cat li:first-child{border-top:0}
+.cat li .nm{font-family:var(--display);font-size:clamp(1.3rem,1rem + 1vw,1.8rem);font-weight:400;text-transform:uppercase;line-height:1.1}
+.cat li .nm small{display:block;font-family:var(--sans);font-size:.72rem;color:var(--muted);text-transform:none;letter-spacing:0;margin-top:3px}
+.cat li .pr{font-family:var(--display);font-size:1.1rem;color:var(--ice);white-space:nowrap}
+.cat li .ic{width:38px;height:38px;border:1px solid var(--line);border-radius:50%;display:grid;place-items:center;color:var(--stone)}
+.cat li .ic svg{width:20px;height:20px}
+.look{background:var(--deep);border-block:1px solid var(--line)}
+.look .grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:50px;align-items:center}
+.look-art{position:relative;background:linear-gradient(160deg,rgba(99,156,197,.18),rgba(3,32,61,0));border:1px solid var(--line);padding:26px;display:flex;justify-content:center}
+.look-art svg{max-width:340px;width:100%}
+.look-tag{position:absolute;top:-14px;left:26px;background:var(--red);color:#fff;font-family:var(--display);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;padding:7px 12px}
+.look h2{margin-bottom:14px}
+.look .lead{max-width:46ch;margin-bottom:24px}
+.look-list{list-style:none;padding:0;margin:0 0 26px;border-top:1px solid var(--line);max-width:420px}
+.look-list li{display:flex;justify-content:space-between;gap:16px;padding:11px 0;border-bottom:1px solid var(--line);font-size:.85rem}
+.look-list li span:last-child{font-family:var(--display);color:var(--stone)}
+.story{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.story .quote{font-family:var(--display);font-size:clamp(1.7rem,1.2rem + 2vw,2.8rem);line-height:1.05;text-transform:uppercase;letter-spacing:.01em}
+.quote em{font-style:normal;color:var(--red)}
+.cite{color:var(--stone);font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;margin-top:18px}
+.story p.note{color:var(--muted);font-size:.9rem;margin-top:18px;max-width:48ch}
+.facts{display:flex;gap:36px;flex-wrap:wrap;margin-top:30px;border-top:1px solid var(--line);padding-top:22px}
+.facts b{font-family:var(--display);font-size:2rem;font-weight:400;display:block;line-height:1}
+.facts span{font-size:.64rem;letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+.story-art{border:1px solid var(--line);padding:18px;background:linear-gradient(150deg,rgba(99,156,197,.14),transparent 60%);display:grid;place-items:center}
+.story-art svg{width:100%;max-width:420px}
+.hours-grid{display:grid;grid-template-columns:1fr 1fr;gap:46px}
+.hours{list-style:none;margin:24px 0 0;padding:0;border-top:1px solid var(--line)}
+.hours li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.hours li span:last-child{color:var(--ice);white-space:nowrap}
+.hours li.today{color:var(--ice);font-weight:800}
+.hours li.today span:last-child{color:var(--red)}
+.hours li.today::before{content:"Hoy";font-size:.58rem;letter-spacing:.12em;text-transform:uppercase;background:var(--red);color:#fff;padding:2px 6px;margin-right:8px}
+.addr{border:1px solid var(--line);padding:26px;margin-top:24px}
+.addr strong{display:block;font-family:var(--display);font-size:1.2rem;text-transform:uppercase;letter-spacing:.05em;margin-bottom:5px}
+.addr p{color:var(--muted);font-size:.86rem;margin-bottom:18px}
+.map{aspect-ratio:16/10;border:1px solid var(--line);background:#072B4E;overflow:hidden}
+.map svg{width:100%;height:100%}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;padding:16px 0;font-weight:800;font-size:.85rem;display:flex;justify-content:space-between;gap:14px}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-family:var(--display);color:var(--red);font-size:1.2rem;line-height:1}
+details[open] summary::after{content:"–"}
+details p{color:var(--muted);font-size:.84rem;padding:0 0 18px;max-width:55ch}
+.final{background:var(--red);color:#fff;text-align:center;padding:86px 0}
+.final h2{font-size:clamp(2.4rem,1.5rem + 4vw,5.2rem);max-width:20ch;margin:0 auto 16px}
+.final h2 em{color:var(--deep)}
+.final p{color:#FFD9DA;max-width:44ch;margin:0 auto 28px;font-size:.92rem}
+.final .btn{background:var(--deep);border-color:var(--deep)}
+.final .btn:hover{background:var(--bg)}
+footer{background:var(--deep);border-top:1px solid var(--line);padding:40px 0 24px;font-size:.75rem;color:var(--muted)}
+footer .in{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
+footer strong{font-family:var(--display);font-size:1.4rem;color:var(--ice);font-weight:400;display:block;margin-bottom:4px;letter-spacing:.03em}
+footer a{color:var(--stone);text-decoration:none;border-bottom:1px solid rgba(99,156,197,.4)}
+footer a:hover{color:var(--ice)}
+.foot-note{width:100%;border-top:1px solid var(--line);margin-top:24px;padding-top:14px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;font-size:.66rem;color:#7F9CB6}
+.rv{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+.rv.on{opacity:1;transform:none}
+.scribble{stroke-dasharray:900;stroke-dashoffset:900;animation:draw 2.2s ease forwards .4s}
+@keyframes draw{to{stroke-dashoffset:0}}
+@media (max-width:1080px){
+  .hero{grid-template-columns:150px minmax(0,1fr) 300px;min-height:0;padding:34px 0 44px}
+  .hero-art{min-height:470px}
+  .catalog .cat{grid-template-columns:170px 1fr}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;gap:18px;padding-top:24px}
+  .vt{display:none}
+  .hero-art{order:2;min-height:0}
+  .hero-art svg{max-width:400px}
+  .hero-copy{order:3}
+  .hero-copy .lead{max-width:52ch}
+  .actions{flex-direction:row;flex-wrap:wrap}
+  .head nav{display:none}
+  .look .grid,.story,.hours-grid{grid-template-columns:1fr;gap:34px}
+  .catalog .cat{grid-template-columns:1fr;gap:10px;padding-top:26px}
+  .story-art{order:-1}
+  .sec-head{align-items:flex-start}
+  section{padding:64px 0}
+}
+@media (max-width:560px){
+  .hero-copy h1{font-size:2.1rem}
+  .cat li{grid-template-columns:1fr auto;gap:10px}
+  .cat li .ic{display:none}
+  .hero-art .hand{font-size:1.4rem}
+  .art-badge{padding:12px;font-size:.6rem}
+  .art-badge b{font-size:1.2rem}
+  .ticker span{font-size:.78rem}
+  .demo-strip .in{font-size:.62rem;gap:8px}
+  .facts{gap:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *{animation:none!important;transition:none!important}
+  .rv{opacity:1;transform:none}
+  .scribble{stroke-dashoffset:0}
+  .ticker-track{transform:none;width:auto}
+  .ticker{-webkit-mask-image:none;mask-image:none}
+  .ticker-track{flex-wrap:wrap;padding:0 14px}
+}
+</style>
+<noscript><style>.rv{opacity:1;transform:none}</style></noscript>
 </head>
 <body>
-<noscript><p style="padding:24px">Trama · Tienda de ropa. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Tienda de ropa","name":"Trama","mono":"T","layout":"poster","art":["camisa","vestido","gancho"],"navCta":"Comprar","orderLabel":"Enviar pedido","waText":"Hola Trama, quiero la camisa de lino en talla M y el vestido midi en talla S. ¿Tienen envío a El Prado?","hero":{"kicker":"Ropa y accesorios · El Prado","h1":"Ropa que / se siente / <em>tuya</em>.","sub":"Colecciones cortas para mujer y hombre, tallas de la XS a la XXL. Mira lo nuevo, separa tu talla por WhatsApp y te lo enviamos o lo recoges.","cta1":"Ver colección","cta2":"Pedir por WhatsApp","chips":[["★ 4,9","· 214 reseñas"],["Envío","a toda la ciudad"]]},"strip":["Camisas","Vestidos","Jeans","Tenis","Bolsos","Accesorios","Tallas XS–XXL"],"catalog":{"kicker":"Colección","title":"Lo nuevo <em>de la semana</em>","sub":"Pocas unidades por talla. Pregunta por WhatsApp y te la separamos 24 horas.","navLabel":"Colección","tabs":[{"name":"Mujer","items":[["Vestido midi","Lino, tres colores","$129.000","vestido"],["Blusa de algodón","Manga corta, tallas XS–XL","$69.000","camisa"],["Jean recto","Tiro alto, lavado claro","$119.000","gancho"],["Falda plisada","Largo midi","$89.000","vestido"]]},{"name":"Hombre","items":[["Camisa de lino","Manga larga, tallas S–XXL","$99.000","camisa"],["Camiseta básica","Algodón peinado, x 2","$59.000","camisa"],["Pantalón chino","Corte slim","$109.000","gancho"]]},{"name":"Accesorios","items":[["Tenis blancos","Cuero, tallas 35–44","$159.000","tenis"],["Bolso tejido","Hecho a mano","$79.000","gancho"],["Gorra","Ajustable","$45.000","camisa"]]}]},"feats":[["Separa tu talla","Escríbenos y te la guardamos 24 horas."],["Cambios fáciles","Si no te queda, la cambias en 15 días."],["Envío a domicilio","A toda la ciudad, o recoges en la tienda."],["Paga como quieras","Nequi, Daviplata, tarjeta o contraentrega."]],"about":{"kicker":"La tienda","quote":"“Escogemos cada prenda <em>como si fuera para nosotras</em>: que dure, que se lave bien y que se vea bonita.”","sig":"— Valentina y Sara, fundadoras","facts":[["2019","abrimos"],["XS–XXL","todas las tallas"],["15 días","para cambios"]],"bg":"linear-gradient(160deg,#e9d8c4,#b8442b)"},"galleryTitle":"Así se ve <em>la tienda</em>","gallery":[["gancho","El perchero","linear-gradient(160deg,#efe2d1,#c9a27e)","w h"],["vestido","Vestidos","linear-gradient(160deg,#f2c9b8,#b8442b)"],["tenis","Tenis","linear-gradient(160deg,#e7e3dc,#8d8579)"],["camisa","Camisas","linear-gradient(160deg,#d9e2d4,#5f7a5c)","w"]],"reviewsTitle":"Lo que dicen <em>nuestros clientes</em>","reviews":[["Pedí por WhatsApp, me separaron la talla y llegó al otro día.","Laura M.","Clienta frecuente"],["La camisa de lino es lo mejor que he comprado este año.","Andrés P.","El Prado"],["Me la cambiaron sin problema cuando no me quedó.","Daniela R.","Barranquilla"]],"visitTitle":"Ven a <em>medírtela</em>","hours":[["Lunes a sábado","10:00 a. m. – 8:00 p. m.",[1,2,3,4,5,6]],["Domingos y festivos","11:00 a. m. – 5:00 p. m.",[0]]],"sched":["11:00-17:00","10:00-20:00","10:00-20:00","10:00-20:00","10:00-20:00","10:00-20:00","10:00-20:00"],"address":"Carrera 54 # 70-112","barrio":"El Prado","city":"Barranquilla","faq":[["¿Cómo sé mi talla?","En cada prenda hay una guía de medidas. Si dudas, mándanos tus medidas por WhatsApp y te asesoramos."],["¿Hacen envíos?","Sí, a toda la ciudad en 24 horas, y a otras ciudades por transportadora."],["¿Puedo cambiar una prenda?","Sí, dentro de 15 días, con etiqueta y sin uso."]],"final":{"h2":"Tu próxima prenda favorita, <em>por WhatsApp</em>.","p":"Mándanos la foto de lo que te gustó y tu talla; te la separamos.","cta":"Pedir por WhatsApp"},"banner":{"style":"ticker","text":"Nuevo drop este viernes a las 7:00 p. m. · Envío gratis desde $150.000 · Cambios en 15 días"},"special":{"type":"spotlight","kicker":"Look de la semana","title":"Lino <em>para el calor</em>","text":"Camisa de lino + falda plisada + tenis blancos. Pídelo completo y te regalamos el bolso tejido.","art":"vestido","badge":"Bolso de regalo","items":[["Camisa de lino","$99.000"],["Falda plisada","$89.000"],["Tenis blancos","$159.000"]],"cta":"Quiero el look"},"owner":{"style":"polaroid","name":"Valentina y Sara","role":"Fundadoras","kicker":"Quiénes somos","note":"Somos amigas desde el colegio y siempre nos prestábamos la ropa. Trama nació de eso: prendas que te quieres poner todos los días. Mándanos una foto y te ayudamos a armar el outfit.","sign":"Vale & Sara","art":"gancho"}};</script>
-<script src="../demo.js?v=7"></script>
+<div class="demo-strip">
+  <div class="wrap in">
+    <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
+    <a href="/portafolio/">← Ver portafolio</a>
+    <a class="pill" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Trama" target="_blank" rel="noopener">Quiero una página así</a>
+  </div>
+</div>
+<header class="head">
+  <div class="wrap in">
+    <a class="logo" href="#top">TRAMA</a>
+    <nav aria-label="Menú principal">
+      <a href="#coleccion">Colección</a>
+      <a href="#look">Look de la semana</a>
+      <a href="#historia">La tienda</a>
+      <a href="#visita">Visítanos</a>
+    </nav>
+    <a class="btn sm" href="https://wa.me/573218596840?text=Hola%20Trama%2C%20quiero%20la%20camisa%20de%20lino%20en%20talla%20M%20y%20el%20vestido%20midi%20en%20talla%20S.%20%C2%BFTienen%20env%C3%ADo%20a%20El%20Prado%3F" target="_blank" rel="noopener">Pedir</a>
+  </div>
+</header>
+<main id="top">
+  <section class="hero wrap">
+    <div class="vt" aria-hidden="true"><span>Ropa que</span><span>se siente</span><span>tuya.</span></div>
+    <div class="hero-art">
+      <svg viewBox="0 0 520 660" role="img" aria-label="Vestido colgado de un gancho, con garabatos rojos dibujados a mano">
+        <g stroke="#639CC5" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M260 96v-26a20 20 0 0 1 40 0v6" />
+          <path d="M260 96l-118 66 118 38 118-38z" fill="rgba(99,156,197,.08)" />
+          <path d="M260 200v-38" />
+          <path d="M236 214c-10 52-22 84-40 126-18 42-34 96-26 148 8 52 30 82 90 82s82-30 90-82c8-52-8-106-26-148-18-42-30-74-40-126" fill="rgba(99,156,197,.1)" />
+          <path d="M236 214c8 10 16 14 24 14s16-4 24-14" />
+          <path d="M238 250c14 10 30 10 44 0" opacity=".7" />
+          <path d="M204 380c38 18 74 18 112 0M196 440c42 20 84 20 128 0M200 500c40 18 80 18 120 0" opacity=".55" />
+          <path d="M170 360c-6 44 2 86 10 118M350 360c6 44-2 86-10 118" opacity=".45" />
+        </g>
+        <g stroke="#EB2F33" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round" class="scribble">
+          <path d="M178 392c-34 8-42 44-22 60 22 18 58-2 46-30-8-18-38-16-44 6" />
+          <path d="M150 440c30 8 60 12 92 8" />
+          <path d="M356 300c22-16 48-6 48 18 0 20-24 28-36 12" />
+          <path d="M374 330l-2 58M374 388l-14-12M374 388l12-12" />
+          <path d="M394 500l16 18-22 4M296 556c24 10 48 12 72 4" />
+          <path d="M420 190l6 16 16 6-16 6-6 16-6-16-16-6 16-6z" />
+        </g>
+        <g fill="#639CC5" font-family="Manrope, sans-serif" font-size="11" letter-spacing="3">
+          <text x="44" y="620">XS — XXL</text>
+          <text x="376" y="620">EL PRADO</text>
+        </g>
+      </svg>
+      <span class="hand a">tu talla<br>está aquí</span>
+      <span class="hand b">pruébatelo<br>sin afán</span>
+      <div class="art-badge"><b>24 h</b>tu talla<br>separada</div>
+    </div>
+    <div class="hero-copy">
+      <p class="kicker">Ropa y accesorios · El Prado, Barranquilla</p>
+      <h1>Ropa que se siente <em>tuya</em>.</h1>
+      <p class="lead">Colecciones cortas para mujer y hombre, tallas de la XS a la XXL. Mira lo nuevo, separa tu talla por WhatsApp y te lo enviamos o lo recoges.</p>
+      <div class="actions">
+        <a class="btn" href="https://wa.me/573218596840?text=Hola%20Trama%2C%20quiero%20la%20camisa%20de%20lino%20en%20talla%20M%20y%20el%20vestido%20midi%20en%20talla%20S.%20%C2%BFTienen%20env%C3%ADo%20a%20El%20Prado%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+        <a class="btn ghost" href="#coleccion">Ver colección</a>
+      </div>
+      <ul class="chips">
+        <li><strong>★ 4,9</strong> · 214 reseñas</li>
+        <li><strong>Envío</strong> a toda la ciudad</li>
+      </ul>
+    </div>
+  </section>
+
+  <div class="ticker" aria-label="Novedades de la tienda">
+    <div class="ticker-track">
+      <span>Nuevo drop este viernes a las 7:00 p. m.</span><span>Envío gratis desde $150.000</span><span>Cambios en 15 días</span>
+      <span aria-hidden="true">Nuevo drop este viernes a las 7:00 p. m.</span><span aria-hidden="true">Envío gratis desde $150.000</span><span aria-hidden="true">Cambios en 15 días</span>
+    </div>
+  </div>
+
+  <section id="coleccion" class="catalog">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Lo nuevo <em>de la semana</em></h2>
+        <p>Pocas unidades por talla. Pregunta por WhatsApp y te la separamos 24 horas.</p>
+      </div>
+      <div class="cat rv">
+        <h3>Mujer <small>04 piezas</small></h3>
+        <ul>
+          <li><div class="nm">Vestido midi<small>Lino, tres colores</small></div><span class="pr">$129.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M9 3h6l2 6-3 12H10L7 9zM9 3l3 4 3-4"/></svg></span></li>
+          <li><div class="nm">Blusa de algodón<small>Manga corta, tallas XS–XL</small></div><span class="pr">$69.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3-4 2z"/></svg></span></li>
+          <li><div class="nm">Jean recto<small>Tiro alto, lavado claro</small></div><span class="pr">$119.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10l1 8-2 10h-3l-1-9-1 9H8L6 11zM7 7h10"/></svg></span></li>
+          <li><div class="nm">Falda plisada<small>Largo midi</small></div><span class="pr">$89.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 3h8l4 17H4zM9 8v9M12 8v9M15 8v9"/></svg></span></li>
+        </ul>
+      </div>
+      <div class="cat rv">
+        <h3>Hombre <small>03 piezas</small></h3>
+        <ul>
+          <li><div class="nm">Camisa de lino<small>Manga larga, tallas S–XXL</small></div><span class="pr">$99.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3-4 2zM10 4l2 3 2-3"/></svg></span></li>
+          <li><div class="nm">Camiseta básica<small>Algodón peinado, x 2</small></div><span class="pr">$59.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M8 4l-4 3 2 4 2-1v10h8V10l2 1 2-4-4-3-4 2z"/></svg></span></li>
+          <li><div class="nm">Pantalón chino<small>Corte slim</small></div><span class="pr">$109.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M7 3h10l1 8-2 10h-3l-1-9-1 9H8L6 11zM7 7h10"/></svg></span></li>
+        </ul>
+      </div>
+      <div class="cat rv">
+        <h3>Accesorios <small>03 piezas</small></h3>
+        <ul>
+          <li><div class="nm">Tenis blancos<small>Cuero, tallas 35–44</small></div><span class="pr">$159.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 16h18v3H3zM4 16l3-6 4 2 3-1 4 5M7 12l2 2"/></svg></span></li>
+          <li><div class="nm">Bolso tejido<small>Hecho a mano</small></div><span class="pr">$79.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M5 8h14l-1 13H6zM9 8V5a3 3 0 0 1 6 0v3M9 12h6"/></svg></span></li>
+          <li><div class="nm">Gorra<small>Ajustable</small></div><span class="pr">$45.000</span><span class="ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M4 15a8 8 0 0 1 16 0H4zM4 15c0 3 3 4 7 4h9"/></svg></span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="look" class="look">
+    <div class="wrap grid">
+      <div class="look-art rv">
+        <span class="look-tag">Bolso de regalo</span>
+        <svg viewBox="0 0 400 460" role="img" aria-label="Ilustración del look: vestido, falda y tenis">
+          <g stroke="#639CC5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M200 40V20a16 16 0 0 1 32 0v5"/>
+            <path d="M200 40l-96 54 96 30 96-30z" fill="rgba(99,156,197,.08)"/>
+            <path d="M200 124V94"/>
+            <path d="M178 140c-8 40-18 66-30 98-14 36-24 80-18 122 6 40 24 62 70 62s64-22 70-62c6-42-4-86-18-122-12-32-22-58-30-98" fill="rgba(99,156,197,.1)"/>
+            <path d="M178 140c6 8 14 12 22 12s16-4 22-12M184 186c10 8 22 8 32 0" opacity=".7"/>
+          </g>
+          <g stroke="#EB2F33" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M148 264c-26 10-30 36-12 48 20 14 48-4 34-26-8-14-30-8-28 8"/>
+            <path d="M270 222c22-12 44 0 40 20-4 18-28 22-36 6"/>
+            <path d="M300 262l-2 46M298 308l-12-10M298 308l11-10"/>
+            <path d="M340 404l6 14 14 6-14 6-6 14-6-14-14-6 14-6z"/>
+          </g>
+          <g fill="#639CC5" font-family="Manrope, sans-serif" font-size="10" letter-spacing="3">
+            <text x="30" y="442">LINO</text><text x="310" y="442">VERANO</text>
+          </g>
+        </svg>
+      </div>
+      <div class="rv">
+        <p class="kicker">Look de la semana</p>
+        <h2>Lino <em>para el calor</em></h2>
+        <p class="lead">Camisa de lino + falda plisada + tenis blancos. Pídelo completo y te regalamos el bolso tejido.</p>
+        <ul class="look-list">
+          <li><span>Camisa de lino</span><span>$99.000</span></li>
+          <li><span>Falda plisada</span><span>$89.000</span></li>
+          <li><span>Tenis blancos</span><span>$159.000</span></li>
+        </ul>
+        <a class="btn" href="https://wa.me/573218596840?text=Hola%20Trama%2C%20quiero%20la%20camisa%20de%20lino%20en%20talla%20M%20y%20el%20vestido%20midi%20en%20talla%20S.%20%C2%BFTienen%20env%C3%ADo%20a%20El%20Prado%3F" target="_blank" rel="noopener">Quiero el look</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="historia">
+    <div class="wrap story">
+      <div class="rv">
+        <p class="kicker">La tienda</p>
+        <p class="quote">“Escogemos cada prenda <em>como si fuera para nosotras</em>: que dure, que se lave bien y que se vea bonita.”</p>
+        <p class="cite">— Valentina y Sara, fundadoras</p>
+        <p class="note">Somos amigas desde el colegio y siempre nos prestábamos la ropa. Trama nació de eso: prendas que te quieres poner todos los días. Mándanos una foto y te ayudamos a armar el outfit.</p>
+        <div class="facts">
+          <div><b>2019</b><span>abrimos</span></div>
+          <div><b>XS–XXL</b><span>todas las tallas</span></div>
+          <div><b>15 días</b><span>para cambios</span></div>
+        </div>
+      </div>
+      <div class="story-art rv" aria-hidden="true">
+        <svg viewBox="0 0 420 420" role="img" aria-label="Perchero con tres prendas">
+          <path d="M60 60h300" stroke="#639CC5" stroke-width="3" stroke-linecap="round"/>
+          <path d="M90 60l-16 26M210 60v-18M330 60l16 26" stroke="#639CC5" stroke-width="2" opacity=".5"/>
+          <g stroke="#639CC5" stroke-width="2.2" fill="none" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M120 82v-8a10 10 0 0 1 20 0v6l-10 6-22 16 74 28 74-28-22-16z" fill="rgba(99,156,197,.08)"/>
+            <path d="M120 82l-14 22 14 10M208 110v202M186 140c-6 48-16 104-14 162M230 140c6 48 16 104 14 162" opacity=".7"/>
+            <path d="M300 82v-8a10 10 0 0 1 20 0v6l-10 6-22 16 58 22 58-22-22-16z" fill="rgba(99,156,197,.08)"/>
+          </g>
+          <g stroke="#EB2F33" stroke-width="2.4" fill="none" stroke-linecap="round">
+            <path d="M292 240c40-4 62 24 48 46-14 22-52 14-46-10"/>
+            <path d="M338 286l-4 54M334 340l-12-10M334 340l12-10"/>
+          </g>
+          <text x="210" y="380" text-anchor="middle" font-family="Anton, sans-serif" font-size="20" letter-spacing="6" fill="#639CC5">NUEVO CADA VIERNES</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section id="visita">
+    <div class="wrap">
+      <div class="sec-head rv">
+        <h2>Ven a <em>medírtela</em></h2>
+        <p>Estamos en El Prado, con probador y café. Si no puedes venir, te la llevamos.</p>
+      </div>
+      <div class="hours-grid" style="margin-top:34px">
+        <div class="rv">
+          <ul class="hours">
+            <li data-days="1,2,3,4,5,6"><span>Lunes a sábado</span><span>10:00 a. m. – 8:00 p. m.</span></li>
+            <li data-days="0"><span>Domingos y festivos</span><span>11:00 a. m. – 5:00 p. m.</span></li>
+          </ul>
+          <div class="addr">
+            <strong>Carrera 54 # 70-112</strong>
+            <p>El Prado, Barranquilla</p>
+            <a class="btn" href="https://wa.me/573218596840?text=Hola%20Trama%2C%20quiero%20la%20camisa%20de%20lino%20en%20talla%20M%20y%20el%20vestido%20midi%20en%20talla%20S.%20%C2%BFTienen%20env%C3%ADo%20a%20El%20Prado%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+          </div>
+          <div style="margin-top:26px">
+            <details><summary>¿Cómo sé mi talla?</summary><p>En cada prenda hay una guía de medidas. Si dudas, mándanos tus medidas por WhatsApp y te asesoramos.</p></details>
+            <details><summary>¿Hacen envíos?</summary><p>Sí, a toda la ciudad en 24 horas, y a otras ciudades por transportadora.</p></details>
+            <details><summary>¿Puedo cambiar una prenda?</summary><p>Sí, dentro de 15 días, con etiqueta y sin uso.</p></details>
+          </div>
+        </div>
+        <div class="rv">
+          <div class="map" aria-hidden="true">
+            <svg viewBox="0 0 640 400" role="img" aria-label="Mapa ilustrado de El Prado">
+              <rect width="640" height="400" fill="#072B4E"/>
+              <g stroke="#03203D" stroke-width="22">
+                <path d="M-20 130h680M-20 290h680M150 -20v440M470 -20v440"/>
+              </g>
+              <g stroke="#639CC5" stroke-opacity=".3" stroke-width="1">
+                <path d="M-20 130h680M-20 290h680M150 -20v440M470 -20v440"/>
+              </g>
+              <path d="M0 345h640" stroke="#EB2F33" stroke-width="20" opacity=".55"/>
+              <g fill="#0B365D" stroke="#639CC5" stroke-opacity=".25">
+                <rect x="180" y="150" width="90" height="56"/><rect x="300" y="150" width="60" height="56"/><rect x="500" y="150" width="100" height="56"/>
+                <rect x="180" y="315" width="110" height="50"/><rect x="500" y="315" width="90" height="50"/>
+              </g>
+              <circle cx="390" cy="214" r="34" fill="#EB2F33" fill-opacity=".15"/>
+              <circle cx="390" cy="214" r="13" fill="#EB2F33"/>
+              <text x="390" y="258" text-anchor="middle" font-family="Manrope, sans-serif" font-size="12" font-weight="800" fill="#EAF1F7">TRAMA · CRA 54</text>
+            </svg>
+          </div>
+          <p style="color:#9FB8CE;font-size:.78rem;margin-top:10px">Mapa ilustrativo. La dirección real está en la ficha.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2>Tu próxima prenda favorita, <em>por WhatsApp</em></h2>
+      <p>Mándanos la foto de lo que te gustó y tu talla; te la separamos.</p>
+      <a class="btn" href="https://wa.me/573218596840?text=Hola%20Trama%2C%20quiero%20la%20camisa%20de%20lino%20en%20talla%20M%20y%20el%20vestido%20midi%20en%20talla%20S.%20%C2%BFTienen%20env%C3%ADo%20a%20El%20Prado%3F" target="_blank" rel="noopener">Pedir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap in">
+    <div><strong>TRAMA</strong>Ropa y accesorios · El Prado, Barranquilla<br>Carrera 54 # 70-112</div>
+    <div>Lunes a sábado 10:00 a. m. – 8:00 p. m.<br>Domingos y festivos 11:00 a. m. – 5:00 p. m.</div>
+    <div><a href="https://wa.me/573218596840?text=Hola%20Trama%2C%20quiero%20la%20camisa%20de%20lino%20en%20talla%20M%20y%20el%20vestido%20midi%20en%20talla%20S.%20%C2%BFTienen%20env%C3%ADo%20a%20El%20Prado%3F" target="_blank" rel="noopener">WhatsApp</a> · <a href="#top">Volver arriba</a> · <a href="/portafolio/">Portafolio PairX</a></div>
+    <div class="foot-note"><span>Ejemplo ilustrativo · negocio ficticio · página de demostración hecha por PairX.</span><span>© <span id="year">2026</span> PairX</span></div>
+  </div>
+</footer>
+<script>
+(function(){
+  var reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var items = document.querySelectorAll('.rv');
+  if (reduced || !('IntersectionObserver' in window)) {
+    items.forEach(function(el){ el.classList.add('on'); });
+  } else {
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('on'); io.unobserve(e.target); } });
+    }, {threshold:.1, rootMargin:'0px 0px -30px 0px'});
+    items.forEach(function(el){ io.observe(el); });
+  }
+  var t = new Date().getDay();
+  document.querySelectorAll('.hours li').forEach(function(li){
+    if ((li.getAttribute('data-days')||'').split(',').indexOf(String(t)) > -1) li.classList.add('today');
+  });
+  var y = document.getElementById('year'); if (y) y.textContent = new Date().getFullYear();
+})();
+</script>
 </body>
 </html>

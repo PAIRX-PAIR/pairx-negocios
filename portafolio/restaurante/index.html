@@ -1,22 +1,489 @@
 <!doctype html>
-<html lang="es" data-niche="Restaurante">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>El Fogón — Restaurante en Galerías · Concepto PairX</title>
-<meta name="description" content="Carne molida en casa, pan brioche y papas cortadas a mano. Domicilios en Teusaquillo y Galerías. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#1a110c">
+<title>El Fogón — Asadero en Galerías · Ejemplo de PairX</title>
+<meta name="description" content="Hamburguesas al carbón, perros y salchipapas en Galerías, Bogotá. Carta, menú del día y domicilios hasta medianoche. Ejemplo ilustrativo hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f0592a'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%231a110c'%3EF%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#1B3A2F">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231B3A2F'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23F5F1E8'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#1a110c;--bg-2:#22170f;--surface:#2a1d14;--ink:#fbeee0;--muted:#c4ab93;--line:#3d2c20;--line-2:#5e4533;--acc:#f0592a;--acc-h:#ff6a3a;--on-acc:#1a110c;--acc-2:#f7b733;--art-bg:linear-gradient(160deg,#f7b733,#e2412a);--font-d:'Alfa Slab One',Georgia,serif;--font-b:'Archivo',system-ui,sans-serif;--d-w:400;--d-track:-.01em;--d-lh:.95;--strip-bg:#f7b733;--strip-ink:#1a110c;--r-btn:10px;--r-card:12px;--paper:#fbf3e4;--map-bg:#2a1d14;--map-road:#3d2c20;--map-park:#2a3320;--map-water:#1e2a33;--map-block:#34251a}</style>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,400;1,6..72,500&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --verde:#1B3A2F; --verde-2:#254A3C; --crema:#F5F1E8;
+  --tenue:rgba(27,58,47,.62); --linea:rgba(27,58,47,.24);
+  --titulo:'Newsreader',Georgia,serif; --texto:'Karla',system-ui,sans-serif;
+  --pad:clamp(20px,6vw,96px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--verde);font-family:var(--texto);line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,blockquote{font-family:var(--titulo);font-weight:500;line-height:.97;letter-spacing:-.035em;margin:0}
+h2{font-size:clamp(2.2rem,5vw,4.1rem)}
+em{font-style:italic}
+p{margin:0}
+a{color:inherit}
+svg{max-width:100%}
+/* aviso */
+.aviso{background:var(--verde);color:var(--crema);font-size:12px;letter-spacing:.02em}
+.aviso .in{max-width:1320px;margin:0 auto;padding:8px var(--pad);display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-between;align-items:center}
+.aviso a{text-decoration:none;border-bottom:1px solid rgba(245,241,232,.5)}
+.aviso a:hover{border-color:var(--crema)}
+.aviso .links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.aviso .pildora{background:var(--crema);color:var(--verde);border-radius:2px;padding:3px 10px;font-weight:700;border:0}
+.aviso .pildora:hover{background:#fff}
+/* cabecera */
+.head{position:sticky;top:0;z-index:20;background:var(--crema);border-bottom:1px solid var(--linea)}
+.head .in{max-width:1320px;margin:0 auto;padding:15px var(--pad);display:flex;align-items:center;gap:22px;justify-content:space-between}
+.logo{text-decoration:none;line-height:1}
+.logo b{font-family:var(--titulo);font-size:1.6rem;font-weight:500;letter-spacing:-.03em;display:block}
+.logo small{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tenue);display:block;margin-top:4px}
+.head nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:.82rem;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.head nav a{text-decoration:none;color:var(--tenue);padding-bottom:4px;border-bottom:1px solid transparent}
+.head nav a:hover{color:var(--verde);border-color:var(--verde)}
+.boton{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:700;font-size:.86rem;letter-spacing:.09em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--verde);border-radius:2px;transition:background .2s,color .2s,transform .2s}
+.boton:hover{transform:translateY(-2px)}
+.boton.lleno{background:var(--verde);color:var(--crema)}
+.boton.lleno:hover{background:var(--verde-2)}
+.boton.linea{background:transparent;color:var(--verde)}
+.boton.linea:hover{background:var(--verde);color:var(--crema)}
+.boton.claro{background:var(--crema);color:var(--verde);border-color:var(--crema)}
+.boton.claro:hover{background:#fff}
+.head .boton{padding:10px 16px;font-size:.74rem}
+/* portada */
+.portada{max-width:1320px;margin:0 auto;padding:clamp(26px,4vw,52px) var(--pad) clamp(24px,3.5vw,44px)}
+.ojo{font-size:.68rem;font-weight:700;letter-spacing:.3em;text-transform:uppercase;color:var(--tenue)}
+.portada .ojo{display:flex;align-items:center;gap:14px}
+.portada .ojo::after{content:"";flex:1;height:1px;background:var(--linea);max-width:180px}
+h1{font-size:clamp(2.5rem,6.4vw,5.4rem);margin:14px 0 0;letter-spacing:-.045em;line-height:.92}
+h1 em{font-weight:400}
+h1 .sangria{padding-left:.06em}
+.fila-portada{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(20px,3vw,50px);align-items:start;margin-top:clamp(10px,2vw,26px)}
+.fila-portada .texto{max-width:40ch;padding-top:clamp(6px,2vw,24px)}
+.fila-portada .texto .sub{font-size:clamp(1rem,1.25vw,1.14rem);line-height:1.6;color:var(--tenue)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.mini{display:flex;flex-wrap:wrap;gap:6px 22px;margin-top:24px;font-size:.78rem;color:var(--tenue)}
+.mini b{color:var(--verde);font-weight:700}
+.arte{position:relative;justify-self:center;width:min(100%,500px)}
+.arte .plato{position:absolute;inset:6% -2% 2%;border-radius:50%;background:var(--verde)}
+.arte svg{position:relative;width:100%;height:auto;overflow:visible}
+.arte .etiqueta{position:absolute;right:0;top:2%;background:var(--crema);border:1px solid var(--verde);color:var(--verde);font-size:.6rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;padding:7px 11px;transform:rotate(4deg);max-width:150px;line-height:1.45;z-index:2}
+.chispa{animation:sube 5s ease-in-out infinite}
+.chispa:nth-child(2){animation-delay:1.4s}
+@keyframes sube{0%,100%{opacity:.25;transform:translateY(4px)}50%{opacity:.9;transform:translateY(-6px)}}
+/* banda */
+.banda{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.banda .in{max-width:1320px;margin:0 auto;padding:13px var(--pad);display:flex;flex-wrap:wrap;justify-content:center;gap:8px 26px;font-size:.74rem;letter-spacing:.19em;text-transform:uppercase;font-weight:600;color:var(--tenue)}
+.banda span{display:inline-flex;align-items:center;gap:26px}
+.banda span::after{content:"/";opacity:.35}
+.banda span:last-child::after{content:""}
+/* carta */
+.carta{padding:clamp(54px,8vw,110px) 0}
+.carta .in{max-width:1320px;margin:0 auto;padding:0 var(--pad)}
+.titular{display:grid;grid-template-columns:1fr 1fr;gap:18px 40px;align-items:end;padding-bottom:clamp(24px,4vw,44px);border-bottom:2px solid var(--verde)}
+.titular > p{font-size:.92rem;color:var(--tenue);max-width:38ch;justify-self:end;line-height:1.6}
+.menu{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(26px,4.5vw,68px);margin-top:clamp(28px,4vw,42px)}
+.grupo-carta h3{font-family:var(--texto);font-size:.7rem;font-weight:700;letter-spacing:.26em;text-transform:uppercase;display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.grupo-carta h3 i{font-family:var(--titulo);font-style:italic;font-size:1.15rem;letter-spacing:0;opacity:.5;font-weight:400}
+.grupo-carta ul{list-style:none;margin:10px 0 0;padding:0}
+.grupo-carta li{padding:14px 0;border-top:1px solid var(--linea)}
+.grupo-carta .fila{display:flex;align-items:baseline;gap:10px}
+.grupo-carta .nom{font-family:var(--titulo);font-size:1.2rem;letter-spacing:-.01em;line-height:1.25}
+.grupo-carta .puntos{flex:1;border-bottom:1px dotted rgba(27,58,47,.45);transform:translateY(-4px);min-width:12px}
+.grupo-carta .pre{font-size:.92rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grupo-carta .des{font-size:.83rem;line-height:1.5;color:var(--tenue);margin-top:3px;max-width:32ch}
+.pie-carta{display:flex;flex-wrap:wrap;gap:12px 30px;justify-content:space-between;align-items:center;margin-top:clamp(26px,4vw,42px);border-top:1px solid var(--linea);padding-top:18px;font-size:.8rem;color:var(--tenue)}
+.pie-carta a{font-weight:700;color:var(--verde);text-decoration:none;border-bottom:1px solid var(--verde)}
+/* pizarra */
+.pizarra{background:var(--verde);color:var(--crema)}
+.pizarra .in{max-width:1320px;margin:0 auto;padding:clamp(44px,7vw,88px) var(--pad);display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,72px);align-items:center}
+.pizarra .in>div{min-width:0}
+.pizarra .ojo{color:rgba(245,241,232,.6);display:block;margin-bottom:16px}
+.pizarra h2{font-size:clamp(2.1rem,4.6vw,3.7rem)}
+.pizarra h2 em{color:var(--crema)}
+.pizarra .borde{border:1px solid rgba(245,241,232,.32);padding:clamp(20px,3vw,34px);position:relative}
+.pizarra .borde::before{content:"Menú del día";position:absolute;top:-10px;left:20px;background:var(--verde);padding:0 10px;font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;color:rgba(245,241,232,.7)}
+.pizarra .sello{display:inline-block;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;border:1px solid rgba(245,241,232,.4);padding:4px 9px;margin-bottom:12px;color:rgba(245,241,232,.8)}
+.pizarra p{color:rgba(245,241,232,.72);max-width:36ch;font-size:.95rem;margin-bottom:20px}
+.pizarra ul{list-style:none;margin:0;padding:0}
+.pizarra li{display:flex;align-items:baseline;gap:14px;padding:13px 0;border-bottom:1px dotted rgba(245,241,232,.35);font-family:var(--titulo);font-size:1.16rem;letter-spacing:-.01em}
+.pizarra li span:first-child{flex:1;min-width:0}
+.pizarra li b{font-family:var(--texto);font-size:.88rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pizarra .nota{margin-top:20px;font-family:var(--titulo);font-style:italic;font-size:1rem;color:rgba(245,241,232,.65);background:none;border:0;padding:0}
+/* historia */
+.historia .in{max-width:1320px;margin:0 auto;padding:clamp(54px,8vw,110px) var(--pad)}
+.historia .duo{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,80px);align-items:start}
+blockquote{font-size:clamp(1.7rem,3.5vw,2.9rem);line-height:1.08}
+blockquote em{font-style:italic}
+.firma{margin-top:18px;font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--tenue)}
+.historia .datos{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid var(--linea);margin-top:clamp(30px,5vw,48px);padding-top:20px}
+.historia .datos b{display:block;font-family:var(--titulo);font-size:clamp(1.7rem,3.2vw,2.6rem);font-weight:500;line-height:1;letter-spacing:-.02em}
+.historia .datos span{font-size:.74rem;letter-spacing:.1em;text-transform:uppercase;color:var(--tenue);display:block;margin-top:7px}
+.nota{background:#EFEADF;border:1px solid var(--linea);padding:clamp(22px,3vw,34px);position:relative}
+.nota p{font-size:.94rem;line-height:1.7;color:var(--verde)}
+.nota .firma{margin-top:16px}
+.nota .firma b{color:var(--verde)}
+/* visita */
+.visita{background:var(--verde);color:var(--crema)}
+.visita .in{max-width:1320px;margin:0 auto;padding:clamp(50px,7vw,96px) var(--pad)}
+.visita .ojo{color:rgba(245,241,232,.6)}
+.visita .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,80px);margin-top:clamp(26px,4vw,42px)}
+.visita h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.visita h2 em{color:var(--crema)}
+.horarios{list-style:none;margin:24px 0 0;padding:0;max-width:420px}
+.horarios li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px solid rgba(245,241,232,.28);font-size:.92rem;color:rgba(245,241,232,.82)}
+.horarios b{color:var(--crema);font-weight:600}
+.estado{display:inline-flex;align-items:center;gap:9px;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;border:1px solid rgba(245,241,232,.35);padding:7px 12px;margin-top:18px}
+.estado i{width:7px;height:7px;border-radius:50%;background:#A9C6B6}
+.donde{margin-top:clamp(26px,4vw,40px)}
+.donde .dire{font-family:var(--titulo);font-size:clamp(1.4rem,2.6vw,2rem);line-height:1.3;letter-spacing:-.01em}
+.donde .dire small{display:block;font-family:var(--texto);font-size:.65rem;letter-spacing:.24em;text-transform:uppercase;color:rgba(245,241,232,.6);margin-bottom:9px}
+.visita .boton{margin-top:20px}
+.detalles{list-style:none;padding:0;margin:clamp(28px,4vw,40px) 0 0;display:grid;gap:10px;font-size:.85rem;color:rgba(245,241,232,.75);max-width:400px}
+.detalles li{display:flex;gap:10px}
+.detalles li::before{content:"—";color:rgba(245,241,232,.45)}
+/* faq */
+.faq{padding:clamp(48px,7vw,90px) 0}
+.faq .in{max-width:1320px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:.75fr 1.25fr;gap:clamp(24px,5vw,80px)}
+.faq h2{font-size:clamp(1.9rem,3.6vw,2.9rem)}
+.faq details{border-top:1px solid var(--linea);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--linea)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;align-items:baseline;font-family:var(--titulo);font-size:1.22rem;letter-spacing:-.01em}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--texto);font-size:1.2rem;font-weight:400;color:var(--tenue);transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg)}
+.faq details p{margin:8px 0 2px;font-size:.92rem;color:var(--tenue);max-width:56ch;line-height:1.65}
+/* final */
+.final{background:var(--crema);border-top:2px solid var(--verde);text-align:center}
+.final .in{max-width:1000px;margin:0 auto;padding:clamp(54px,8vw,100px) var(--pad)}
+.final h2{font-size:clamp(2.2rem,5.6vw,4.4rem);max-width:14ch;margin:0 auto}
+.final p{margin:18px auto 26px;max-width:42ch;color:var(--tenue)}
+.pie{border-top:1px solid var(--linea);font-size:.76rem;color:var(--tenue)}
+.pie .in{max-width:1320px;margin:0 auto;padding:22px var(--pad);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.pie a{text-decoration:underline;text-underline-offset:3px;color:var(--verde)}
+/* movimiento */
+html.js [data-rev]{opacity:0;transform:translateY(14px);transition:opacity .65s ease,transform .65s ease}
+html.js [data-rev].vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html.js [data-rev]{opacity:1;transform:none}
+}
+@media (max-width:940px){
+  .head nav{display:none}
+  .fila-portada{grid-template-columns:1fr}
+  .arte{width:min(88%,440px);order:-1}
+  .arte .plato{inset:9% 0 0}
+  .titular{grid-template-columns:1fr}
+  .titular p{justify-self:start}
+  .menu{grid-template-columns:1fr;gap:0}
+  .grupo-carta{border-bottom:1px solid var(--linea);padding-bottom:10px;margin-bottom:26px}
+  .pizarra .in{grid-template-columns:1fr}
+  .historia .duo{grid-template-columns:1fr}
+  .visita .rejilla{grid-template-columns:1fr}
+  .faq .in{grid-template-columns:1fr}
+  .banda .in{justify-content:flex-start;gap:6px 16px}
+  .banda span{gap:16px}
+  h1{font-size:clamp(2.6rem,11.4vw,4.2rem)}
+}
+@media (max-width:520px){
+  .logo small{display:none}
+  .logo b{font-size:1.4rem}
+  .aviso .in{padding:8px 16px;font-size:11px}
+  .aviso .links{gap:12px}
+  .head .in{padding:12px 16px}
+  .head .boton{padding:9px 12px;font-size:.68rem}
+  .portada,.final .in,.pie .in{padding-left:16px;padding-right:16px}
+  .portada{overflow:hidden}
+  h1{letter-spacing:-.04em}
+  .fila-portada .texto .sub{font-size:.98rem}
+  .acciones .boton{flex:1 1 100%}
+  .arte .etiqueta{font-size:.55rem;padding:5px 8px;max-width:120px}
+  .historia .datos{gap:10px}
+}
+</style>
 </head>
 <body>
-<noscript><p style="padding:24px">El Fogón · Restaurante. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Restaurante","name":"El Fogón","mono":"F","layout":"board","dark":true,"art":["burger","papas","bebida"],"navCta":"Pedir","orderLabel":"Enviar pedido","waText":"Hola El Fogón, quiero 2 hamburguesas doble carbón a domicilio en la Calle 53 # 24-18.","hero":{"kicker":"Asadero y comidas rápidas · Galerías","h1":"Hamburguesas / al <em>carbón</em>, / hasta medianoche.","sub":"Carne molida en casa, pan brioche y papas cortadas a mano. Domicilios en Teusaquillo y Galerías.","cta1":"Ver la carta","cta2":"Pedir domicilio","chips":[["★ 4,7","· 389 reseñas"],["35 min","domicilio promedio"]],"ticket":"Lo más pedido"},"strip":["Al carbón","Hamburguesas","Perros","Salchipapas","Malteadas","Domicilios hasta medianoche"],"catalog":{"kicker":"La carta","title":"Para comer <em>con las manos</em>","sub":"Todas las hamburguesas incluyen papas a la francesa.","navLabel":"Carta","tabs":[{"name":"Hamburguesas","items":[["Fogón clásica","150 g de res, queso y tocineta","$18.000","burger"],["Doble carbón","Doble carne, cheddar y cebolla caramelizada","$26.000","burger"],["La pollo","Pechuga apanada y salsa de la casa","$19.000","burger"],["Vegetariana","Garbanzo y champiñón","$17.000","burger"]]},{"name":"Perros y más","items":[["Perro caliente","Salchicha americana y papita ripio","$14.000","perro"],["Salchipapa","Para compartir","$16.000","papas"],["Papas cheddar","Con tocineta","$12.000","papas"]]},{"name":"Bebidas","items":[["Malteada","Vainilla, chocolate o fresa","$11.000","bebida"],["Limonada de coco","La de la casa","$8.000","bebida"],["Gaseosa","350 ml","$4.500","bebida"]]}]},"feats":[["Al carbón de verdad","Parrilla de carbón vegetal, nada de plancha."],["Carne molida en casa","Todos los días, sin conservantes."],["Domicilios hasta medianoche","En Teusaquillo, Galerías y Palermo."],["Pedido por WhatsApp","Arma tu pedido aquí y envíalo con un toque."]],"about":{"kicker":"La parrilla","quote":"“Empezamos con un carrito en la esquina. <em>La salsa</em> es la misma.”","sig":"— Toño Gil, parrillero","facts":[["2014","primer carrito"],["9","salsas de la casa"],["12 a. m.","último pedido"]],"bg":"linear-gradient(160deg,#f7b733,#e2412a)"},"galleryTitle":"De la parrilla <em>a tu mesa</em>","gallery":[["burger","Doble carbón","linear-gradient(160deg,#f7b733,#e2412a)","w h"],["papas","Papas a mano","linear-gradient(160deg,#e2412a,#7a1d0e)"],["perro","Perro caliente","linear-gradient(160deg,#5a2a14,#2a1208)"],["bebida","Malteadas","linear-gradient(160deg,#f4c9d3,#c2577a)","w"]],"reviewsTitle":"Lo que piden <em>de nuevo</em>","reviews":[["La salsa de la casa debería venderse por litro.","Nicolás B.","Pide cada viernes"],["Llegó caliente y en 30 minutos, un sábado a las 11.","Laura S.","Teusaquillo"],["La doble carbón es la mejor de Galerías.","Esteban R.","Cliente frecuente"]],"visitTitle":"Come aquí <em>o pide a casa</em>","hours":[["Lunes a jueves","4:00 p. m. – 11:00 p. m.",[1,2,3,4]],["Viernes y sábado","4:00 p. m. – 12:00 a. m.",[5,6]],["Domingos","12:00 m. – 10:00 p. m.",[0]]],"sched":["12:00-22:00","16:00-23:00","16:00-23:00","16:00-23:00","16:00-23:00","16:00-23:59","16:00-23:59"],"address":"Calle 53 # 24-18","barrio":"Galerías","city":"Bogotá","faq":[["¿Hasta qué hora hay domicilios?","Hasta las 11:00 p. m. entre semana y hasta medianoche viernes y sábado."],["¿Tienen opciones vegetarianas?","Sí, la hamburguesa de garbanzo y champiñón."],["¿Cómo pago el domicilio?","Efectivo, Nequi o datáfono al recibir."]],"final":{"h2":"¿Hambre? <em>Arma tu pedido</em>.","p":"Elige en la carta, envíalo por WhatsApp y en 35 minutos está en tu puerta.","cta":"Pedir domicilio"},"banner":{"style":"ticker","text":"Miércoles de hamburguesa 2x1 · Domicilio gratis después de las 10 p. m. · Salsa de la semana: piña picante"},"special":{"type":"chalk","kicker":"Pizarra de hoy","board":"Menú del día","title":"Lo que sale <em>de la parrilla</em>","text":"Cambia todos los días. Lo que se acaba, se borra.","badge":"Hasta agotar","items":[["Hamburguesa de la casa + papas","$22.000"],["Perro especial con queso fundido","$16.000"],["Costillas BBQ (fines de semana)","$34.000"],["Limonada de coco","$7.000"]],"cta":"Pedir del menú de hoy"},"owner":{"style":"sticky","name":"Toño Gil","role":"Parrillero","kicker":"El de la parrilla","note":"Empecé en 2014 con un carrito y una parrilla prestada. Las nueve salsas las inventé probando con los clientes de la esquina. Si tiene una idea de salsa, mándemela: la mejor del mes entra al menú con su nombre.","sign":"Toño","art":"burger"}};</script>
-<script src="../demo.js?v=7"></script>
+
+<div class="aviso">
+  <div class="in">
+    <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
+    <span class="links">
+      <a href="/portafolio/">← Ver portafolio</a>
+      <a class="pildora" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20El%20Fog%C3%B3n">Quiero una página así</a>
+    </span>
+  </div>
+</div>
+
+<header class="head">
+  <div class="in">
+    <a class="logo" href="#inicio"><b>El Fogón</b><small>Asadero y comidas rápidas · Galerías</small></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#carta">La carta</a></li>
+        <li><a href="#parrilla">La parrilla</a></li>
+        <li><a href="#horario">Horario</a></li>
+      </ul>
+    </nav>
+    <a class="boton lleno" href="https://wa.me/573218596840?text=Hola%20El%20Fog%C3%B3n%2C%20quiero%202%20hamburguesas%20doble%20carb%C3%B3n%20a%20domicilio%20en%20la%20Calle%2053%20%23%2024-18.">Pedir</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada" aria-labelledby="titulo">
+    <p class="ojo" data-rev>Asadero y comidas rápidas · Galerías</p>
+    <h1 id="titulo" data-rev>Hamburguesas<br><span class="sangria">al <em>carbón</em>,</span><br>hasta medianoche.</h1>
+
+    <div class="fila-portada">
+      <div class="texto" data-rev>
+        <p class="sub">Carne molida en casa, pan brioche y papas cortadas a mano. Domicilios en Teusaquillo y Galerías.</p>
+        <div class="acciones">
+          <a class="boton lleno" href="#carta">Ver la carta</a>
+          <a class="boton linea" href="https://wa.me/573218596840?text=Hola%20El%20Fog%C3%B3n%2C%20quiero%202%20hamburguesas%20doble%20carb%C3%B3n%20a%20domicilio%20en%20la%20Calle%2053%20%23%2024-18.">Pedir domicilio</a>
+        </div>
+        <p class="mini"><span><b>★ 4,7</b> · 389 reseñas</span><span><b>35 min</b> · domicilio promedio</span><span id="estado-hero"></span></p>
+      </div>
+
+      <div class="arte" data-rev>
+        <div class="plato" aria-hidden="true"></div>
+        <span class="etiqueta">Parrilla de carbón · nada de plancha</span>
+        <svg viewBox="0 0 620 540" role="img" aria-label="Hamburguesa doble al carbón con queso, lechuga y ajonjolí">
+          <g class="chispa" fill="none" stroke="#F5F1E8" stroke-width="4" stroke-linecap="round">
+            <path d="M176 96c-10-14 8-22 0-38"/><path d="M310 74c-10-14 8-22 0-38"/><path d="M444 96c-10-14 8-22 0-38"/>
+          </g>
+          <ellipse cx="310" cy="468" rx="206" ry="20" fill="#F5F1E8" opacity=".16"/>
+          <!-- pan inferior -->
+          <path d="M120 400c0 40 42 62 190 62s190-22 190-62c0-8-4-15-11-21H131c-7 6-11 13-11 21Z" fill="#F5F1E8"/>
+          <path d="M158 424c46 10 258 10 304 0" fill="none" stroke="#1B3A2F" stroke-width="2.5" opacity=".4"/>
+          <!-- carne -->
+          <rect x="118" y="326" width="384" height="58" rx="24" fill="#F5F1E8" stroke="#1B3A2F" stroke-width="3"/>
+          <g stroke="#1B3A2F" stroke-width="2.6" stroke-linecap="round" opacity=".55">
+            <path d="M158 350l22 14"/><path d="M212 344l24 18"/><path d="M268 348l22 14"/>
+            <path d="M324 344l24 18"/><path d="M382 350l22 14"/><path d="M438 346l22 16"/>
+          </g>
+          <!-- queso -->
+          <path d="M132 300h356v16c-16 2-16 22-34 22-16 0-14-18-30-18-18 0-14 24-32 24-17 0-15-22-32-22-16 0-14 18-30 18-17 0-15-24-32-24-16 0-14 20-31 20-16 0-14-22-30-22-17 0-16 16-33 12-8-2-10-10-22-12Z" fill="#F5F1E8" stroke="#1B3A2F" stroke-width="3"/>
+          <!-- lechuga -->
+          <path d="M126 282c0-12 14-20 26-14 6-14 26-16 34-4 10-12 28-8 32 4 10-12 30-12 38 0 8-12 28-14 38-2 10-10 28-6 32 6 12-8 28 0 28 12 0 6-4 10-10 10H136c-6 0-10-4-10-10Z" fill="#F5F1E8" stroke="#1B3A2F" stroke-width="3"/>
+          <path d="M154 272c14-6 26 2 40-4M250 268c14-4 24 4 38 0M346 266c12-4 24 4 38 0M428 270c10-4 20 2 26 0" fill="none" stroke="#1B3A2F" stroke-width="2.2" opacity=".4"/>
+          <!-- pan superior -->
+          <path d="M116 268c0-78 78-134 194-134s194 56 194 134Z" fill="#F5F1E8" stroke="#1B3A2F" stroke-width="3"/>
+          <path d="M150 258c8-52 66-94 154-98" fill="none" stroke="#1B3A2F" stroke-width="2.2" opacity=".22"/>
+          <g fill="#1B3A2F">
+            <ellipse cx="208" cy="214" rx="7" ry="4" transform="rotate(-24 208 214)"/>
+            <ellipse cx="252" cy="182" rx="7" ry="4" transform="rotate(-14 252 182)"/>
+            <ellipse cx="308" cy="166" rx="7" ry="4"/>
+            <ellipse cx="364" cy="184" rx="7" ry="4" transform="rotate(14 364 184)"/>
+            <ellipse cx="412" cy="214" rx="7" ry="4" transform="rotate(24 412 214)"/>
+            <ellipse cx="270" cy="230" rx="7" ry="4" transform="rotate(-8 270 230)"/>
+            <ellipse cx="352" cy="232" rx="7" ry="4" transform="rotate(8 352 232)"/>
+          </g>
+          <g fill="none" stroke="#F5F1E8" stroke-width="3" stroke-linecap="round" opacity=".7">
+            <path d="M86 340c-8 10-8 22 0 30"/><path d="M534 340c8 10 8 22 0 30"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <div class="banda" aria-hidden="true">
+    <div class="in">
+      <span>Al carbón</span><span>Hamburguesas</span><span>Perros</span><span>Salchipapas</span><span>Malteadas</span><span>Domicilios hasta medianoche</span>
+    </div>
+  </div>
+
+  <section class="carta" id="carta" aria-labelledby="t-carta">
+    <div class="in">
+      <div class="titular" data-rev>
+        <div>
+          <p class="ojo" style="margin-bottom:12px">La carta</p>
+          <h2 id="t-carta">Para comer <em>con las manos</em></h2>
+        </div>
+        <p>Todas las hamburguesas incluyen papas a la francesa. Precios en pesos colombianos.</p>
+      </div>
+
+      <div class="menu">
+        <div class="grupo-carta" data-rev>
+          <h3>Hamburguesas <i>01</i></h3>
+          <ul>
+            <li><div class="fila"><span class="nom">Fogón clásica</span><span class="puntos" aria-hidden="true"></span><span class="pre">$18.000</span></div><p class="des">150 g de res, queso y tocineta</p></li>
+            <li><div class="fila"><span class="nom">Doble carbón</span><span class="puntos" aria-hidden="true"></span><span class="pre">$26.000</span></div><p class="des">Doble carne, cheddar y cebolla caramelizada</p></li>
+            <li><div class="fila"><span class="nom">La pollo</span><span class="puntos" aria-hidden="true"></span><span class="pre">$19.000</span></div><p class="des">Pechuga apanada y salsa de la casa</p></li>
+            <li><div class="fila"><span class="nom">Vegetariana</span><span class="puntos" aria-hidden="true"></span><span class="pre">$17.000</span></div><p class="des">Garbanzo y champiñón</p></li>
+          </ul>
+        </div>
+
+        <div class="grupo-carta" data-rev>
+          <h3>Perros y más <i>02</i></h3>
+          <ul>
+            <li><div class="fila"><span class="nom">Perro caliente</span><span class="puntos" aria-hidden="true"></span><span class="pre">$14.000</span></div><p class="des">Salchicha americana y papita ripio</p></li>
+            <li><div class="fila"><span class="nom">Salchipapa</span><span class="puntos" aria-hidden="true"></span><span class="pre">$16.000</span></div><p class="des">Para compartir</p></li>
+            <li><div class="fila"><span class="nom">Papas cheddar</span><span class="puntos" aria-hidden="true"></span><span class="pre">$12.000</span></div><p class="des">Con tocineta</p></li>
+          </ul>
+        </div>
+
+        <div class="grupo-carta" data-rev>
+          <h3>Bebidas <i>03</i></h3>
+          <ul>
+            <li><div class="fila"><span class="nom">Malteada</span><span class="puntos" aria-hidden="true"></span><span class="pre">$11.000</span></div><p class="des">Vainilla, chocolate o fresa</p></li>
+            <li><div class="fila"><span class="nom">Limonada de coco</span><span class="puntos" aria-hidden="true"></span><span class="pre">$8.000</span></div><p class="des">La de la casa</p></li>
+            <li><div class="fila"><span class="nom">Gaseosa</span><span class="puntos" aria-hidden="true"></span><span class="pre">$4.500</span></div><p class="des">350 ml</p></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pie-carta" data-rev>
+        <span>Armamos tu pedido por WhatsApp y lo enviamos a domicilio.</span>
+        <a href="https://wa.me/573218596840?text=Hola%20El%20Fog%C3%B3n%2C%20quiero%202%20hamburguesas%20doble%20carb%C3%B3n%20a%20domicilio%20en%20la%20Calle%2053%20%23%2024-18.">Pedir ahora →</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="pizarra" id="parrilla" aria-labelledby="t-pizarra">
+    <div class="in">
+      <div data-rev>
+        <span class="ojo">La parrilla</span>
+        <h2 id="t-pizarra">Empezamos con un carrito. <em>La salsa es la misma.</em></h2>
+        <p>Desde 2014, con nueve salsas de la casa y carbón vegetal de verdad. Todo se muele en casa y la carne se muele todos los días, sin conservantes.</p>
+        <a class="boton claro" href="https://wa.me/573218596840?text=Hola%20El%20Fog%C3%B3n%2C%20quiero%20pedir%20del%20men%C3%BA%20de%20hoy.">Pedir del menú de hoy</a>
+      </div>
+      <div class="borde" data-rev>
+        <span class="sello">Pizarra de hoy · hasta agotar</span>
+        <ul>
+          <li><span>Hamburguesa de la casa + papas</span><b>$22.000</b></li>
+          <li><span>Perro especial con queso fundido</span><b>$16.000</b></li>
+          <li><span>Costillas BBQ (fines de semana)</span><b>$34.000</b></li>
+          <li><span>Limonada de coco</span><b>$7.000</b></li>
+        </ul>
+        <p class="nota">Cambia todos los días. Lo que se acaba, se borra: pregunta por la salsa de la semana.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="historia" aria-labelledby="t-historia">
+    <div class="in">
+      <div class="duo">
+        <div data-rev>
+          <p class="ojo" style="margin-bottom:14px">Nuestra historia</p>
+          <blockquote id="t-historia">“Empezamos con un carrito en la esquina. <em>La salsa</em> es la misma.”</blockquote>
+          <p class="firma">— Toño Gil, parrillero</p>
+        </div>
+        <div class="nota" data-rev>
+          <p>Las nueve salsas las inventé probando con los clientes de la esquina. Todo se muele en casa y la carne se muele todos los días, sin conservantes. Si viene un sábado a las once, probablemente me encuentre en la parrilla.</p>
+          <p class="firma"><b>Toño Gil</b><br>El de la parrilla</p>
+        </div>
+      </div>
+      <div class="datos" data-rev>
+        <div><b>2014</b><span>primer carrito</span></div>
+        <div><b>9</b><span>salsas de la casa</span></div>
+        <div><b>12 a. m.</b><span>último pedido</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita" id="horario" aria-labelledby="t-visita">
+    <div class="in">
+      <p class="ojo" data-rev>Horario y ubicación</p>
+      <h2 id="t-visita" data-rev style="margin-top:12px">Come aquí <em>o pide a casa</em></h2>
+      <div class="rejilla">
+        <div data-rev>
+          <ul class="horarios">
+            <li><b>Lunes a jueves</b><span>4:00 p. m. – 11:00 p. m.</span></li>
+            <li><b>Viernes y sábado</b><span>4:00 p. m. – 12:00 a. m.</span></li>
+            <li><b>Domingos</b><span>12:00 m. – 10:00 p. m.</span></li>
+          </ul>
+          <p class="estado" id="estado-visita"><i aria-hidden="true"></i><span>Consultando horario…</span></p>
+        </div>
+        <div data-rev>
+          <div class="donde">
+            <p class="dire"><small>El Fogón · Galerías</small>Calle 53 # 24-18<br>Bogotá</p>
+            <a class="boton claro" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%2053%20%2324-18%20Galerias%20Bogota" target="_blank" rel="noopener">Cómo llegar</a>
+          </div>
+          <ul class="detalles">
+            <li>Domicilios en Teusaquillo, Galerías y Palermo.</li>
+            <li>Pago en efectivo, Nequi o datáfono al recibir.</li>
+            <li>Hasta las 11:00 p. m. entre semana.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="faq" aria-labelledby="t-faq">
+    <div class="in">
+      <div data-rev>
+        <p class="ojo" style="margin-bottom:12px">Antes de pedir</p>
+        <h2 id="t-faq">Dudas <em>de la mesa</em></h2>
+      </div>
+      <div data-rev>
+        <details>
+          <summary>¿Hasta qué hora hay domicilios?</summary>
+          <p>Hasta las 11:00 p. m. entre semana y hasta medianoche viernes y sábado.</p>
+        </details>
+        <details>
+          <summary>¿Tienen opciones vegetarianas?</summary>
+          <p>Sí, la hamburguesa de garbanzo y champiñón.</p>
+        </details>
+        <details>
+          <summary>¿Cómo pago el domicilio?</summary>
+          <p>Efectivo, Nequi o datáfono al recibir.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="in">
+      <h2 id="t-final" data-rev>¿Hambre? <em>Arma tu pedido</em>.</h2>
+      <p data-rev>Elige en la carta, envíalo por WhatsApp y en 35 minutos está en tu puerta.</p>
+      <a class="boton lleno" data-rev href="https://wa.me/573218596840?text=Hola%20El%20Fog%C3%B3n%2C%20quiero%202%20hamburguesas%20doble%20carb%C3%B3n%20a%20domicilio%20en%20la%20Calle%2053%20%23%2024-18.">Pedir domicilio</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="in">
+    <span>El Fogón · Calle 53 # 24-18 · Galerías, Bogotá</span>
+    <span>Negocio ficticio. Ejemplo ilustrativo hecho por <a href="/portafolio/">PairX</a>.</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var sched=["12:00-22:00","16:00-23:00","16:00-23:00","16:00-23:00","16:00-23:00","16:00-23:59","16:00-23:59"];
+  function estado(){
+    var d=new Date(Date.now()-5*3600*1000), min=d.getUTCHours()*60+d.getUTCMinutes();
+    var r=sched[d.getUTCDay()].split('-'), a=r[0].split(':'), b=r[1].split(':');
+    var abre=+a[0]*60+ +a[1], cierra=+b[0]*60+ +b[1];
+    return min>=abre&&min<cierra;
+  }
+  function pinta(){
+    var abierto=estado();
+    var h=document.getElementById('estado-hero'), v=document.getElementById('estado-visita');
+    if(h) h.innerHTML='<b>'+(abierto?'● Abierto ahora':'● Cerrado ahora')+'</b>';
+    if(v){ v.lastElementChild.textContent=abierto?'Abierto ahora':'Cerrado · abrimos a las 4:00 p. m.'; }
+  }
+  pinta(); setInterval(pinta,60000);
+
+  var nodos=[].slice.call(document.querySelectorAll('[data-rev]'));
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    nodos.forEach(function(n){n.classList.add('vis')}); return;
+  }
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  nodos.forEach(function(n){obs.observe(n)});
+
+  // marcar el día de hoy en la lista de horarios
+  var hoy=new Date(Date.now()-5*3600*1000).getUTCDay();
+  var items=document.querySelectorAll('.horarios li b');
+  var mapa=[2,0,0,0,0,1,1];
+  if(items[mapa[hoy]]) items[mapa[hoy]].style.textDecoration='underline';
+})();
+</script>
 </body>
 </html>

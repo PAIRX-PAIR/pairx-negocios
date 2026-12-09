@@ -1,22 +1,435 @@
-<!doctype html>
-<html lang="es" data-niche="Veterinaria">
+<!DOCTYPE html>
+<html lang="es">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Huellitas — Veterinaria en Ciudad Jardín · Concepto PairX</title>
-<meta name="description" content="Consulta, vacunas, peluquería y urgencias para perros y gatos. Agenda por WhatsApp y te recordamos cada vacuna. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#f2faf6">
-<meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23e2604e'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3EH%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Huellitas · Veterinaria en Ciudad Jardín, Cali</title>
+<meta name="description" content="Consulta, vacunas, peluquería y urgencias 24 horas para perros y gatos en Ciudad Jardín, Cali. Ejemplo ilustrativo hecho por PairX; negocio ficticio.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#f2faf6;--bg-2:#e3f4ec;--surface:#ffffff;--ink:#1c3a33;--muted:#4f6b63;--line:#cfe8dc;--line-2:#8fbfab;--acc:#e2604e;--acc-h:#cc4b3a;--on-acc:#ffffff;--acc-2:#ffd166;--on-acc-2:#1c3a33;--art-bg:linear-gradient(160deg,#bfeadb,#5cc2a0);--font-d:'Baloo 2',system-ui,sans-serif;--font-b:'Nunito',system-ui,sans-serif;--d-w:800;--d-track:-.025em;--d-lh:.92;--strip-bg:#1c3a33;--strip-ink:#ffd166;--r-card:24px;--r-ic:18px;--map-park:#cdebd9}</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--cielo:#B9E5EC;--cacao:#3D231E;--amarillo:#FFD33D;--crema:#FFF9EC;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--sans);color:var(--cacao);background:var(--crema);-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0}
+ul{padding:0;list-style:none}
+svg{display:block}
+a{color:inherit}
+.aviso{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;background:var(--cacao);color:rgba(255,249,236,.78);padding:7px clamp(12px,3vw,24px);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
+.aviso a{color:var(--amarillo);text-decoration:none;border-bottom:1px solid rgba(255,211,61,.45)}
+.aviso .px{background:var(--amarillo);color:var(--cacao);padding:.4em .9em;border-radius:999px;font-weight:800;letter-spacing:.04em;border:0;white-space:nowrap}
+.barra{max-width:1240px;margin:auto;padding:11px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px}
+header{position:sticky;top:0;z-index:30;background:rgba(255,249,236,.94);border-bottom:1px solid rgba(61,35,30,.16);backdrop-filter:blur(10px)}
+.marca{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--serif);font-size:1.75rem;font-weight:600;letter-spacing:-.03em;line-height:1}
+.marca svg{width:29px;height:29px;fill:var(--cacao)}
+.marca small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-top:4px;color:rgba(61,35,30,.6)}
+nav{display:flex;gap:24px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
+nav a{text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent}
+nav a:hover{border-color:var(--cacao)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--sans);font-weight:800;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:1em 1.5em;border-radius:999px;border:2.5px solid var(--cacao);color:var(--cacao);background:transparent;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
+.btn.amarillo{background:var(--amarillo);box-shadow:0 4px 0 var(--cacao)}
+.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(61,35,30,.35)}
+.btn.mini{padding:.7em 1.1em;font-size:.66rem;box-shadow:0 3px 0 var(--cacao)}
+.portada{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;background:var(--cielo);padding:clamp(14px,2vw,28px) clamp(16px,4.5vw,64px) clamp(26px,4vw,48px);border-bottom:2px solid var(--cacao);position:relative;overflow:hidden}
+.escena{position:relative;display:grid;place-items:center;min-height:clamp(300px,42vw,510px)}
+.escena .disco{position:absolute;width:min(86%,420px);aspect-ratio:1;border-radius:50%;background:var(--crema);border:2px solid rgba(61,35,30,.2)}
+.escena .perro{position:relative;width:min(94%,400px);height:auto;filter:drop-shadow(0 16px 0 rgba(61,35,30,.1))}
+.chip{position:absolute;font-family:var(--serif);font-size:clamp(.9rem,1.2vw,1.1rem);background:var(--crema);border:2px solid var(--cacao);border-radius:999px;padding:.28em .72em;box-shadow:0 3px 0 rgba(61,35,30,.28);z-index:3}
+.chip.gau{left:1%;top:13%;transform:rotate(-8deg)}
+.chip.miau{right:-1%;bottom:9%;transform:rotate(5deg);background:var(--amarillo)}
+.sello{position:absolute;top:-4px;right:1%;width:clamp(86px,9vw,116px);z-index:4;animation:gira 26s linear infinite}
+.sello text{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.12em;fill:var(--cacao)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.texto{padding:clamp(18px,3vw,34px) 0 clamp(18px,3vw,34px) clamp(0px,2vw,24px)}
+.ojo{display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
+.ojo::before{content:"";width:26px;height:2px;background:var(--cacao)}
+h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,6.4vw,5.7rem);line-height:.92;letter-spacing:-.035em;margin:.26em 0 .3em}
+h1 em{font-style:italic;padding:0 .06em;background:linear-gradient(transparent 64%,var(--amarillo) 64%,var(--amarillo) 90%,transparent 90%)}
+.texto .sub{max-width:36ch;font-size:clamp(.94rem,1.1vw,1.05rem);line-height:1.6;color:rgba(61,35,30,.82)}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.rating{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:.7rem;letter-spacing:.02em}
+.rating span{border:1.5px solid rgba(61,35,30,.35);background:rgba(255,249,236,.55);border-radius:999px;padding:.45em .85em}
+.cinta{background:var(--cacao);color:var(--amarillo);overflow:hidden;padding:11px 0;border-bottom:2px solid var(--cacao)}
+.pista{display:flex;width:max-content;animation:corre 34s linear infinite}
+.pista span{white-space:nowrap;font-family:var(--serif);font-size:clamp(1rem,1.4vw,1.22rem);padding-right:2.4em}
+.pista b{color:var(--crema);font-weight:400}
+.cinta:hover .pista{animation-play-state:paused}
+@keyframes corre{to{transform:translateX(-50%)}}
+.seccion{padding:clamp(52px,7.5vw,92px) clamp(16px,5vw,64px)}
+.env{max-width:1160px;margin:auto}
+.kicker{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:rgba(61,35,30,.65)}
+.titulo{font-family:var(--serif);font-size:clamp(2rem,4.3vw,3.5rem);line-height:1;letter-spacing:-.03em;font-weight:600;margin-top:12px}
+.titulo em{font-style:italic}
+.entrada{max-width:46ch;margin-top:14px;line-height:1.6;color:rgba(61,35,30,.72);font-size:.94rem}
+.servicios{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px)}
+.lado{position:sticky;top:92px;align-self:start}
+.nota{margin-top:26px;border:2px solid var(--cacao);border-radius:14px;padding:14px 16px;background:var(--cielo);font-size:.8rem;line-height:1.5;max-width:280px;box-shadow:5px 5px 0 rgba(61,35,30,.14)}
+.grupo{padding:20px 0;border-top:2px solid var(--cacao)}
+.grupo:first-child{border-top:0;padding-top:0}
+.grupo h3{display:flex;justify-content:space-between;align-items:baseline;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px}
+.grupo h3 span{font-family:var(--serif);font-size:1rem;letter-spacing:0;color:rgba(61,35,30,.4)}
+.grupo li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(61,35,30,.14)}
+.grupo li:last-child{border-bottom:0;padding-bottom:0}
+.grupo b{display:block;font-size:.98rem;font-weight:700}
+.grupo small{display:block;margin-top:2px;font-size:.75rem;color:rgba(61,35,30,.58)}
+.precio{font-family:var(--serif);font-size:1.15rem;font-weight:600;white-space:nowrap}
+.hechos{background:var(--cielo);border-top:2px solid var(--cacao);border-bottom:2px solid var(--cacao)}
+.cuatro{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid rgba(61,35,30,.3)}
+.hecho{padding:clamp(20px,3vw,30px);border-right:1px solid rgba(61,35,30,.3);border-bottom:1px solid rgba(61,35,30,.3)}
+.hecho:nth-child(n+3){border-bottom:0}
+.hecho h3{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
+.hecho h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amarillo);border:1.5px solid var(--cacao);margin-right:9px;vertical-align:2px}
+.hecho p{margin-top:6px;font-size:.82rem;line-height:1.5;color:rgba(61,35,30,.7)}
+.paciente{background:var(--cielo)}
+.ficha{position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(24px,4vw,50px);background:var(--crema);border:2px solid var(--cacao);border-radius:22px;padding:clamp(24px,4vw,46px);box-shadow:10px 10px 0 rgba(61,35,30,.18)}
+.badge{position:absolute;top:-15px;right:26px;background:var(--amarillo);border:2px solid var(--cacao);border-radius:999px;padding:.42em .9em;font-size:.74rem;font-weight:800;transform:rotate(4deg);z-index:2}
+.ficha .arte{position:relative;display:grid;place-items:center}
+.ficha .circulo{position:absolute;width:min(100%,290px);aspect-ratio:1;border-radius:50%;background:var(--amarillo);border:2px solid var(--cacao)}
+.ficha .arte svg{position:relative;width:min(92%,250px);height:auto}
+.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin:18px 0 24px;max-width:330px;font-size:.85rem}
+.ficha dt{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:rgba(61,35,30,.55);align-self:center}
+.ficha dd{font-weight:700}
+.voces{background:var(--cacao);color:var(--crema)}
+.voces .kicker{color:rgba(255,249,236,.6)}
+.dos{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(30px,5vw,72px);align-items:center;margin-top:clamp(26px,4vw,44px)}
+.polaroid{background:var(--crema);color:var(--cacao);padding:clamp(18px,2.5vw,26px);border-radius:4px;transform:rotate(-2deg);box-shadow:0 9px 0 rgba(0,0,0,.22);max-width:350px}
+.polaroid .kicker{font-size:.6rem}
+.polaroid .gran{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2.05rem);line-height:1.05;margin:8px 0 12px}
+.polaroid p{font-size:.83rem;line-height:1.62;color:rgba(61,35,30,.78)}
+.polaroid .firma{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:1.7rem;transform:rotate(-3deg);color:var(--cacao)}
+.voces blockquote{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.12;font-weight:500;letter-spacing:-.02em}
+.voces blockquote span{color:var(--amarillo);font-style:italic}
+.voces cite{display:block;margin-top:16px;font-style:normal;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,249,236,.62)}
+.cifras{display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,44px);margin-top:30px}
+.cifras b{display:block;font-family:var(--serif);font-size:1.85rem;line-height:1;color:var(--amarillo)}
+.cifras span{display:block;margin-top:4px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,249,236,.55)}
+.resenas{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(34px,5vw,58px);border-top:1px solid rgba(255,249,236,.25)}
+.resenas figure{padding:24px 26px 4px;border-left:1px solid rgba(255,249,236,.16)}
+.resenas figure:first-child{border-left:0;padding-left:0}
+.resenas blockquote{font-family:var(--sans);font-size:.86rem;line-height:1.6;color:rgba(255,249,236,.9)}
+.resenas blockquote::before{content:"“";display:block;font-family:var(--serif);font-size:2.4rem;line-height:.6;color:var(--amarillo);margin-bottom:8px}
+.resenas figcaption{margin-top:12px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,249,236,.5)}
+.visita{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);margin-top:clamp(24px,4vw,40px)}
+.estado{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;border:1.5px solid currentColor;border-radius:999px;padding:.5em .9em;color:#2c6b48}
+.estado i{width:8px;height:8px;border-radius:50%;background:currentColor}
+.estado.cerrado{color:#a83a27}
+.horario li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(61,35,30,.16);font-size:.87rem}
+.horario li.hoy{font-weight:800}
+.horario li.hoy b::after{content:" · hoy";font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#8a5b00}
+.direccion{font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.12;margin-top:22px}
+.aviso-jornada{display:flex;gap:10px;align-items:flex-start;margin-top:18px;background:var(--amarillo);border:2px solid var(--cacao);border-radius:12px;padding:12px 14px;font-size:.79rem;line-height:1.45;font-weight:600}
+.aviso-jornada b{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px}
+.visita .btn{margin-top:18px}
+.faq details{border-bottom:1px solid rgba(61,35,30,.18)}
+.faq details:first-child{border-top:1px solid rgba(61,35,30,.18)}
+.faq summary{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 0;font-weight:700;font-size:.92rem;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--serif);font-size:1.4rem;line-height:1;color:rgba(61,35,30,.5)}
+.faq details[open] summary::after{content:"–"}
+.faq p{padding:0 0 16px;font-size:.84rem;line-height:1.6;color:rgba(61,35,30,.7)}
+.final{background:var(--cielo);text-align:center;position:relative;overflow:hidden;border-top:2px solid var(--cacao)}
+.final::before{content:"";position:absolute;left:50%;top:50%;width:min(70vw,620px);aspect-ratio:1;border:2px solid rgba(61,35,30,.14);border-radius:50%;transform:translate(-50%,-50%)}
+.final>*{position:relative}
+.final h2{font-family:var(--serif);font-size:clamp(2.3rem,5.8vw,4.8rem);line-height:.98;letter-spacing:-.035em;font-weight:600;margin:0 auto;max-width:18ch}
+.final h2 em{font-style:italic}
+.final p{max-width:42ch;margin:18px auto 26px;font-size:.94rem;line-height:1.6;color:rgba(61,35,30,.75)}
+.pie{background:var(--cacao);color:rgba(255,249,236,.66);padding:32px clamp(16px,5vw,64px);display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between;font-size:.78rem;line-height:1.6}
+.pie b{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--crema);font-weight:600}
+.pie nav{display:flex;gap:20px;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
+.pie a{text-decoration:none}
+.pie nav a{border-bottom:1px solid rgba(255,249,236,.3);padding-bottom:2px}
+[data-rev]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
+[data-rev].vis{opacity:1;transform:none}
+@media(max-width:900px){
+  nav{display:none}
+  .portada{grid-template-columns:1fr;padding-top:10px}
+  .texto{order:-1;padding:16px 0 0}
+  .escena{min-height:0;margin-top:10px}
+  .escena .perro{width:min(88%,330px)}
+  .sello{top:2px;right:2%}
+  .servicios,.ficha,.dos,.visita{grid-template-columns:1fr}
+  .lado{position:static}
+  .ficha .arte{order:-1}
+  .ficha .circulo{width:min(72%,250px)}
+  .ficha .arte svg{width:min(66%,220px)}
+  .cuatro{grid-template-columns:1fr}
+  .hecho{border-bottom:1px solid rgba(61,35,30,.3)}
+  .hecho:last-child{border-bottom:0}
+  .resenas{grid-template-columns:1fr}
+  .resenas figure{padding:18px 0;border-left:0;border-bottom:1px solid rgba(255,249,236,.16)}
+  .resenas figure:last-child{border-bottom:0}
+  .polaroid{transform:rotate(-1.5deg);max-width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  [data-rev]{opacity:1;transform:none}
+}
+</style>
 </head>
 <body>
-<noscript><p style="padding:24px">Huellitas · Veterinaria. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Veterinaria","name":"Huellitas","mono":"H","layout":"playful","art":["can","gato","huella"],"navCta":"Agendar","orderLabel":"Ver mi cita","waText":"Hola Huellitas, quiero agendar la vacuna de Luna (gata, 2 años) para esta semana.","hero":{"kicker":"Veterinaria · Ciudad Jardín","h1":"Cuidamos a / quien <em>te cuida</em> / a ti.","sub":"Consulta, vacunas, peluquería y urgencias para perros y gatos. Agenda por WhatsApp y te recordamos cada vacuna.","cta1":"Ver servicios","cta2":"Agendar consulta","chips":[["★ 4,9","· 301 reseñas"],["Urgencias","24 horas"]],"stickers":["¡Guau!","Miau ♥"]},"strip":["Consulta","Vacunas","Peluquería","Desparasitación","Urgencias 24 h","Guardería"],"catalog":{"kicker":"Servicios","title":"Todo para <em>tu peludo</em>","sub":"Precios para perros y gatos hasta 10 kg. Te confirmamos si es más grande.","navLabel":"Servicios","tabs":[{"name":"Salud","items":[["Consulta general","Revisión completa y carné","$60.000","can"],["Vacuna triple felina","Incluye recordatorio","$70.000","gato"],["Vacuna múltiple canina","Incluye recordatorio","$75.000","can"],["Desparasitación","Interna y externa","$45.000","huella"]]},{"name":"Belleza","items":[["Baño y corte","Con secado y perfume","$55.000","can"],["Corte de uñas","Rápido y sin estrés","$15.000","huella"],["Baño medicado","Para piel sensible","$65.000","gato"]]},{"name":"Tienda","items":[["Concentrado premium","Bulto de 8 kg","$145.000","hueso"],["Arena para gato","Bolsa de 10 kg","$38.000","gato"],["Juguetes","Huesos y pelotas","$12.000","hueso"]]}]},"feats":[["Urgencias 24 horas","Siempre hay un veterinario de turno."],["Recordatorio de vacunas","Te escribimos cuando toca la siguiente."],["Sin estrés","Sala separada para gatos."],["Historial en línea","Tu carné de vacunas siempre a la mano."]],"about":{"kicker":"El equipo","quote":"“Los tratamos como si fueran <em>nuestros</em>, porque en el fondo lo son.”","sig":"— Dra. Natalia Cárdenas, veterinaria","facts":[["24 h","urgencias"],["5","veterinarios"],["+4.000","pacientes"]],"bg":"linear-gradient(160deg,#ffd166,#ef7b6a)"},"galleryTitle":"Pacientes <em>felices</em>","gallery":[["can","Consulta","linear-gradient(160deg,#bfeadb,#5cc2a0)","w h"],["gato","Sala de gatos","linear-gradient(160deg,#d7d9f2,#8a8fc9)"],["huella","Peluquería","linear-gradient(160deg,#ffd9b3,#ef7b6a)"],["hueso","Tienda","linear-gradient(160deg,#ffe9a8,#ffd166)","w"]],"reviewsTitle":"Dueños <em>tranquilos</em>","reviews":[["Atendieron a Max a las 2 de la mañana. Les debo todo.","Andrea G.","Dueña de Max"],["Me avisan por WhatsApp cuando toca la vacuna de Luna.","Jorge E.","Dueño de Luna"],["El baño medicado le quitó la alergia a mi perrita.","Claudia R.","Ciudad Jardín"]],"visitTitle":"Te esperamos <em>con tu peludo</em>","hours":[["Consulta: lunes a sábado","8:00 a. m. – 7:00 p. m.",[1,2,3,4,5,6]],["Consulta: domingos","9:00 a. m. – 1:00 p. m.",[0]],["Urgencias","Todos los días, 24 horas",[]]],"sched":["09:00-13:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00"],"address":"Calle 16 # 100-45","barrio":"Ciudad Jardín","city":"Cali","faq":[["¿Atienden urgencias de noche?","Sí, las 24 horas. Llama o escribe y te decimos qué hacer mientras llegas."],["¿Cada cuánto vacuno a mi cachorro?","Cada tres semanas hasta los cuatro meses. Te enviamos el calendario."],["¿Atienden animales exóticos?","Conejos y aves pequeñas, con cita previa."]],"final":{"h2":"¿Le toca la vacuna? <em>Agenda hoy</em>.","p":"Escríbenos el nombre de tu mascota y te damos la próxima hora disponible.","cta":"Agendar consulta"},"banner":{"style":"bar","tag":"Jornada","text":"Vacunación antirrábica gratis el último sábado de cada mes"},"special":{"type":"spotlight","kicker":"Paciente de la semana","title":"Conoce a <em>Lupe</em>","text":"Llegó con una patita lastimada y hoy corre por todo el parque. Le encantan las zanahorias y odia el secador.","art":"can","badge":"¡Ya está sana!","items":[["Edad","4 años"],["Raza","Criolla de corazón"],["Le encanta","Las zanahorias"]],"cta":"Agendar control"},"owner":{"style":"polaroid","name":"Dra. Natalia Cárdenas","role":"Veterinaria","kicker":"De la doctora","note":"Tengo tres perros rescatados y una gata que manda en la casa. Aquí tratamos a cada paciente como si fuera nuestro, y te explicamos todo con calma, sin palabras raras.","sign":"Dra. Nata","art":"gato"}};</script>
-<script src="../demo.js?v=7"></script>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="paw" viewBox="0 0 32 32"><circle cx="9.5" cy="9" r="3.4"/><circle cx="22.5" cy="9" r="3.4"/><circle cx="4.6" cy="16.4" r="3"/><circle cx="27.4" cy="16.4" r="3"/><path d="M16 13.6c5.2 0 8.4 4.4 8.4 8.4 0 3.5-3.1 5.2-8.4 5.2s-8.4-1.7-8.4-5.2c0-4 3.2-8.4 8.4-8.4Z"/></symbol>
+  <symbol id="perro" viewBox="0 0 420 480">
+    <ellipse cx="210" cy="462" rx="118" ry="13" fill="#3D231E" opacity=".12"/>
+    <path d="M286 396c48 12 78-20 70-56" fill="none" stroke="#3D231E" stroke-width="32" stroke-linecap="round"/>
+    <path d="M286 396c48 12 78-20 70-56" fill="none" stroke="#FFF9EC" stroke-width="18" stroke-linecap="round"/>
+    <path d="M132 152c-40-16-62 36-52 88 6 34 40 44 56 18 12-22 6-76-4-106Z" fill="#3D231E"/>
+    <path d="M288 152c40-16 62 36 52 88-6 34-40 44-56 18-12-22-6-76 4-106Z" fill="#3D231E"/>
+    <path d="M132 468c-14-80-6-168 78-168s92 88 78 168Z" fill="#FFF9EC" stroke="#3D231E" stroke-width="7" stroke-linejoin="round"/>
+    <path d="M174 468c-7-54 6-108 36-108s43 54 36 108Z" fill="#F5E7D2"/>
+    <path d="M158 414v42M262 414v42" stroke="#3D231E" stroke-width="6" stroke-linecap="round"/>
+    <path d="M140 266c44 30 98 30 140 0l-7 27c-40 22-86 22-126 0Z" fill="#FFD33D" stroke="#3D231E" stroke-width="6" stroke-linejoin="round"/>
+    <circle cx="210" cy="303" r="17" fill="#FFD33D" stroke="#3D231E" stroke-width="5"/>
+    <ellipse cx="210" cy="197" rx="104" ry="95" fill="#FFF9EC" stroke="#3D231E" stroke-width="7"/>
+    <ellipse cx="210" cy="237" rx="49" ry="36" fill="#F5E7D2"/>
+    <path d="M196 214h28c5 0 7 5 3 8l-14 12c-2 2-4 2-6 0l-14-12c-4-3-2-8 3-8Z" fill="#3D231E"/>
+    <path d="M210 234v9m0 0c-8 11-21 11-25 0m25 0c8 11 21 11 25 0" fill="none" stroke="#3D231E" stroke-width="5" stroke-linecap="round"/>
+    <circle cx="171" cy="181" r="9.5" fill="#3D231E"/><circle cx="249" cy="181" r="9.5" fill="#3D231E"/>
+    <circle cx="174" cy="178" r="3" fill="#FFF9EC"/><circle cx="252" cy="178" r="3" fill="#FFF9EC"/>
+    <path d="M156 158c9-7 20-8 29-3M265 158c-9-7-20-8-29-3" fill="none" stroke="#3D231E" stroke-width="4" stroke-linecap="round"/>
+    <g fill="#3D231E" opacity=".4"><circle cx="154" cy="247" r="3"/><circle cx="163" cy="258" r="2.5"/><circle cx="266" cy="247" r="3"/><circle cx="257" cy="258" r="2.5"/></g>
+    <ellipse cx="158" cy="462" rx="27" ry="13" fill="#FFF9EC" stroke="#3D231E" stroke-width="5"/>
+    <ellipse cx="262" cy="462" rx="27" ry="13" fill="#FFF9EC" stroke="#3D231E" stroke-width="5"/>
+    <path d="M150 460v-8M158 461v-9M166 460v-8M254 460v-8M262 461v-9M270 460v-8" stroke="#3D231E" stroke-width="2.5" stroke-linecap="round"/>
+  </symbol>
+</svg>
+
+<div class="aviso">
+  <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
+  <a href="/portafolio/">← Ver portafolio</a>
+  <a class="px" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Huellitas">Quiero una página así</a>
+</div>
+
+<header>
+  <div class="barra">
+    <a class="marca" href="#" aria-label="Huellitas, inicio">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#paw"/></svg>
+      <span>Huellitas<small>Veterinaria · Ciudad Jardín</small></span>
+    </a>
+    <nav aria-label="Secciones">
+      <a href="#servicios">Servicios</a>
+      <a href="#paciente">Pacientes</a>
+      <a href="#visita">Visita</a>
+    </nav>
+    <a class="btn amarillo mini" href="https://wa.me/573218596840?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20Luna%20(gata%2C%202%20a%C3%B1os)%20para%20esta%20semana.">Agendar</a>
+  </div>
+</header>
+
+<main>
+  <section class="portada">
+    <div class="escena">
+      <div class="disco" aria-hidden="true"></div>
+      <svg class="perro" viewBox="0 0 420 480" role="img" aria-label="Perro sentado con collar amarillo"><use href="#perro"/></svg>
+      <span class="chip gau">¡Guau!</span>
+      <span class="chip miau">Miau ♥</span>
+      <svg class="sello" viewBox="0 0 120 120" role="img" aria-label="Urgencias 24 horas, Huellitas">
+        <circle cx="60" cy="60" r="58" fill="#FFD33D" stroke="#3D231E" stroke-width="2"/>
+        <defs><path id="orbita" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+        <text><textPath href="#orbita">URGENCIAS 24 HORAS · HUELLITAS ·</textPath></text>
+        <use href="#paw" x="45" y="45" width="30" height="30" fill="#3D231E"/>
+      </svg>
+    </div>
+    <div class="texto">
+      <p class="ojo">Veterinaria · Ciudad Jardín</p>
+      <h1>Cuidamos a<br>quien <em>te cuida</em><br>a ti.</h1>
+      <p class="sub">Consulta, vacunas, peluquería y urgencias para perros y gatos. Agenda por WhatsApp y te recordamos cada vacuna.</p>
+      <div class="acciones">
+        <a class="btn amarillo" href="https://wa.me/573218596840?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20Luna%20(gata%2C%202%20a%C3%B1os)%20para%20esta%20semana.">Agendar consulta</a>
+        <a class="btn" href="#servicios">Ver servicios</a>
+      </div>
+      <p class="rating"><span><b>★ 4,9</b> · 301 reseñas</span><span><b>Urgencias</b> 24 horas</span></p>
+    </div>
+  </section>
+
+  <div class="cinta" aria-label="Servicios de Huellitas">
+    <div class="pista">
+      <span>Consulta <b>✼</b> Vacunas <b>✼</b> Peluquería <b>✼</b> Desparasitación <b>✼</b> Urgencias 24 h <b>✼</b> Guardería <b>✼</b></span>
+      <span aria-hidden="true">Consulta <b>✼</b> Vacunas <b>✼</b> Peluquería <b>✼</b> Desparasitación <b>✼</b> Urgencias 24 h <b>✼</b> Guardería <b>✼</b></span>
+    </div>
+  </div>
+
+  <section class="seccion" id="servicios">
+    <div class="env servicios">
+      <div class="lado" data-rev>
+        <p class="kicker">Servicios</p>
+        <h2 class="titulo">Todo para<br><em>tu peludo</em></h2>
+        <p class="entrada">Salud, belleza y tienda en un mismo lugar. Atendemos perros y gatos con calma, sin afanes y explicándote todo.</p>
+        <p class="nota"><b>Precios para perros y gatos hasta 10 kg.</b><br>Te confirmamos si es más grande.</p>
+      </div>
+      <div data-rev>
+        <div class="grupo">
+          <h3>Salud <span>01</span></h3>
+          <ul>
+            <li><div><b>Consulta general</b><small>Revisión completa y carné</small></div><span class="precio">$60.000</span></li>
+            <li><div><b>Vacuna triple felina</b><small>Incluye recordatorio</small></div><span class="precio">$70.000</span></li>
+            <li><div><b>Vacuna múltiple canina</b><small>Incluye recordatorio</small></div><span class="precio">$75.000</span></li>
+            <li><div><b>Desparasitación</b><small>Interna y externa</small></div><span class="precio">$45.000</span></li>
+          </ul>
+        </div>
+        <div class="grupo">
+          <h3>Belleza <span>02</span></h3>
+          <ul>
+            <li><div><b>Baño y corte</b><small>Con secado y perfume</small></div><span class="precio">$55.000</span></li>
+            <li><div><b>Corte de uñas</b><small>Rápido y sin estrés</small></div><span class="precio">$15.000</span></li>
+            <li><div><b>Baño medicado</b><small>Para piel sensible</small></div><span class="precio">$65.000</span></li>
+          </ul>
+        </div>
+        <div class="grupo">
+          <h3>Tienda <span>03</span></h3>
+          <ul>
+            <li><div><b>Concentrado premium</b><small>Bulto de 8 kg</small></div><span class="precio">$145.000</span></li>
+            <li><div><b>Arena para gato</b><small>Bolsa de 10 kg</small></div><span class="precio">$38.000</span></li>
+            <li><div><b>Juguetes</b><small>Huesos y pelotas</small></div><span class="precio">$12.000</span></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="hechos" aria-label="Por qué elegir Huellitas">
+    <div class="env">
+      <div class="cuatro">
+        <div class="hecho" data-rev><h3>Urgencias 24 horas</h3><p>Siempre hay un veterinario de turno.</p></div>
+        <div class="hecho" data-rev><h3>Recordatorio de vacunas</h3><p>Te escribimos cuando toca la siguiente.</p></div>
+        <div class="hecho" data-rev><h3>Sin estrés</h3><p>Sala separada para gatos.</p></div>
+        <div class="hecho" data-rev><h3>Historial en línea</h3><p>Tu carné de vacunas siempre a la mano.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion paciente" id="paciente">
+    <div class="env">
+      <div class="ficha" data-rev>
+        <span class="badge">¡Ya está sana!</span>
+        <div>
+          <p class="kicker">Paciente de la semana</p>
+          <h2 class="titulo">Conoce a <em>Lupe</em></h2>
+          <p class="entrada">Llegó con una patita lastimada y hoy corre por todo el parque. Le encantan las zanahorias y odia el secador.</p>
+          <dl>
+            <dt>Edad</dt><dd>4 años</dd>
+            <dt>Raza</dt><dd>Criolla de corazón</dd>
+            <dt>Le encanta</dt><dd>Las zanahorias</dd>
+          </dl>
+          <a class="btn amarillo" href="https://wa.me/573218596840?text=Hola%20Huellitas%2C%20quiero%20agendar%20el%20control%20de%20Lupe.">Agendar control</a>
+        </div>
+        <div class="arte">
+          <div class="circulo" aria-hidden="true"></div>
+          <svg viewBox="0 0 420 480" role="img" aria-label="Ilustración de Lupe, la perra de la semana"><use href="#perro"/></svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion voces">
+    <div class="env">
+      <p class="kicker" data-rev>El equipo y las familias</p>
+      <div class="dos">
+        <div class="polaroid" data-rev>
+          <p class="kicker">De la doctora</p>
+          <p class="gran">Dra. Natalia Cárdenas</p>
+          <p>Tengo tres perros rescatados y una gata que manda en la casa. Aquí tratamos a cada paciente como si fuera nuestro, y te explicamos todo con calma, sin palabras raras.</p>
+          <span class="firma">Dra. Nata</span>
+        </div>
+        <div data-rev>
+          <blockquote>“Los tratamos como si fueran <span>nuestros</span>, porque en el fondo lo son.”</blockquote>
+          <cite>— Dra. Natalia Cárdenas, veterinaria</cite>
+          <div class="cifras">
+            <div><b>24 h</b><span>urgencias</span></div>
+            <div><b>5</b><span>veterinarios</span></div>
+            <div><b>+4.000</b><span>pacientes</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="resenas" data-rev>
+        <figure><blockquote>Atendieron a Max a las 2 de la mañana. Les debo todo.</blockquote><figcaption>Andrea G. · Dueña de Max</figcaption></figure>
+        <figure><blockquote>Me avisan por WhatsApp cuando toca la vacuna de Luna.</blockquote><figcaption>Jorge E. · Dueño de Luna</figcaption></figure>
+        <figure><blockquote>El baño medicado le quitó la alergia a mi perrita.</blockquote><figcaption>Claudia R. · Ciudad Jardín</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion" id="visita">
+    <div class="env">
+      <div data-rev>
+        <p class="kicker">Horario y ubicación</p>
+        <h2 class="titulo">Te esperamos<br><em>con tu peludo</em></h2>
+      </div>
+      <div class="visita">
+        <div data-rev>
+          <ul class="horario">
+            <li data-days="1,2,3,4,5,6"><b>Consulta: lunes a sábado</b><span>8:00 a. m. – 7:00 p. m.</span></li>
+            <li data-days="0"><b>Consulta: domingos</b><span>9:00 a. m. – 1:00 p. m.</span></li>
+            <li data-days=""><b>Urgencias</b><span>Todos los días, 24 horas</span></li>
+          </ul>
+          <p class="estado" id="estado"><i aria-hidden="true"></i><span>Abierto ahora</span></p>
+          <p class="direccion">Calle 16 # 100-45<br>Ciudad Jardín, Cali</p>
+          <div class="aviso-jornada"><span>✚</span><p><b>Jornada</b>Vacunación antirrábica gratis el último sábado de cada mes.</p></div>
+          <a class="btn" href="https://wa.me/573218596840?text=Hola%20Huellitas%2C%20necesito%20indicaciones%20para%20llegar%20a%20la%20veterinaria.">Pedir indicaciones</a>
+        </div>
+        <div class="faq" data-rev>
+          <details open>
+            <summary>¿Atienden urgencias de noche?</summary>
+            <p>Sí, las 24 horas. Llama o escribe y te decimos qué hacer mientras llegas.</p>
+          </details>
+          <details>
+            <summary>¿Cada cuánto vacuno a mi cachorro?</summary>
+            <p>Cada tres semanas hasta los cuatro meses. Te enviamos el calendario.</p>
+          </details>
+          <details>
+            <summary>¿Atienden animales exóticos?</summary>
+            <p>Conejos y aves pequeñas, con cita previa.</p>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="seccion final">
+    <div class="env" data-rev>
+      <h2>¿Le toca la vacuna?<br><em>Agenda hoy</em>.</h2>
+      <p>Escríbenos el nombre de tu mascota y te damos la próxima hora disponible.</p>
+      <a class="btn amarillo" href="https://wa.me/573218596840?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20Luna%20(gata%2C%202%20a%C3%B1os)%20para%20esta%20semana.">Agendar consulta</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div><b>Huellitas</b>Calle 16 # 100-45 · Ciudad Jardín, Cali<br>Urgencias todos los días, 24 horas</div>
+  <nav aria-label="Enlaces del pie">
+    <a href="/portafolio/">Ver portafolio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#visita">Visita</a>
+    <a href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Huellitas">Hecho por PairX</a>
+  </nav>
+</footer>
+
+<script>
+(() => {
+  const bogota = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogota" }));
+  const dia = bogota.getDay();
+  const hora = bogota.getHours() + bogota.getMinutes() / 60;
+  const abierto = dia === 0 ? hora >= 9 && hora < 13 : dia >= 1 && hora <= 6 && hora >= 8 && hora < 19;
+  const estado = document.getElementById("estado");
+  if (estado) {
+    estado.classList.toggle("cerrado", !abierto);
+    estado.querySelector("span").textContent = abierto ? "Abierto ahora" : "Cerrado · urgencias 24 h";
+  }
+  document.querySelectorAll(".horario li").forEach(li => {
+    const dias = li.dataset.days;
+    if (dias && dias.split(",").includes(String(dia))) li.classList.add("hoy");
+  });
+  if ("IntersectionObserver" in window) {
+    const io = new IntersectionObserver(entradas => entradas.forEach(e => {
+      if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
+    }), { threshold: 0.12 });
+    document.querySelectorAll("[data-rev]").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll("[data-rev]").forEach(el => el.classList.add("vis"));
+  }
+})();
+</script>
 </body>
 </html>

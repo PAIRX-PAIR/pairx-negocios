@@ -1,22 +1,440 @@
 <!doctype html>
-<html lang="es" data-niche="Barbería">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Navaja Norte — Barbería en Usaquén · Concepto PairX</title>
-<meta name="description" content="Cortes clásicos y modernos con toalla caliente y navaja. Agenda en dos toques y llega sin esperar. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#111317">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navaja Norte — Barbería en Usaquén · Ejemplo PairX</title>
+<meta name="description" content="Cortes clásicos y modernos con toalla caliente y navaja, en Usaquén. Agenda por WhatsApp. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23d6a54a'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%2314161a'%3EN%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#222222">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#111317;--bg-2:#171a1f;--surface:#1d2127;--ink:#f1ece4;--muted:#a8a196;--line:#2c3138;--line-2:#4a515a;--acc:#d6a54a;--acc-h:#e2b45c;--on-acc:#14161a;--art-bg:linear-gradient(160deg,#2f343d,#0d0f12);--font-d:'Anton',Impact,sans-serif;--font-b:'Barlow',system-ui,sans-serif;--d-w:400;--d-case:uppercase;--d-track:.005em;--d-lh:.86;--strip-bg:#d6a54a;--strip-ink:#14161a;--r-btn:4px;--r-card:6px;--r-ic:4px;--map-bg:#1d2127;--map-road:#2c3138;--map-park:#22302a;--map-water:#1a2a36;--map-block:#262b32}</style>
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#222222;color:#FCFCFC;font-family:Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit}
+:root{--bg:#222222;--ink:#FCFCFC;--acc:#FD6933;--muted:rgba(252,252,252,.64);--line:rgba(252,252,252,.18);--panel:#2b2b2b;--pad:clamp(20px,5vw,64px)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 var(--pad)}
+.notice{background:#FCFCFC;color:#222;font-size:11.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:7px var(--pad);position:relative;z-index:5}
+.notice p{margin:0;font-weight:500;letter-spacing:.01em}
+.notice-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.nlink{text-decoration:none;border-bottom:1px solid rgba(34,34,34,.35);padding-bottom:1px;font-weight:600;white-space:nowrap}
+.nlink:hover{border-color:#FD6933;color:#c94616}
+.ncta{display:inline-block;background:#FD6933;color:#222;text-decoration:none;font-weight:700;padding:5px 10px;border-radius:2px;white-space:nowrap}
+.ncta:hover{background:#ff8253}
+header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:22px 0 8px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:42px;height:42px;border-radius:50%;background:#FD6933;color:#222;display:grid;place-items:center;font-family:Anton,Impact,sans-serif;font-size:23px;line-height:1;flex:none}
+.brand b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:20px;letter-spacing:.04em;line-height:1}
+.brand small{display:block;font-size:10.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-top:5px}
+nav{display:flex;align-items:center;gap:clamp(12px,2.4vw,30px)}
+nav a{text-decoration:none;font-size:13px;font-weight:600;color:var(--muted);letter-spacing:.01em}
+nav a:hover{color:#FCFCFC}
+nav .btn{padding:11px 18px;font-size:13px}
+.hero{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(16px,3vw,44px);align-items:center;padding-block:clamp(24px,4vw,56px) clamp(30px,5vw,60px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:26px}
+.chip{border:1px solid var(--line);border-radius:999px;padding:6px 13px;font-size:12px;color:var(--muted)}
+.chip b{color:#FCFCFC;font-weight:700}
+.chip .star{color:#FD6933}
+.hero h1{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(3.4rem,8.6vw,7.2rem);line-height:.88;letter-spacing:-.012em;margin:0 0 26px;max-width:11ch}
+.hero h1 span{display:block}
+.hero h1 em{font-style:normal;color:#FD6933}
+.hero p.lead{color:var(--muted);font-size:clamp(15px,1.6vw,17.5px);line-height:1.6;max-width:44ch;margin:0 0 30px}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:16px 24px;border:1px solid transparent;border-radius:2px;font-weight:700;font-size:15px;text-decoration:none;transition:transform .2s ease,background .2s ease,color .2s ease}
+.btn-primary{background:#FD6933;color:#222}
+.btn-primary:hover{background:#ff8253;transform:translateY(-2px)}
+.btn-ghost{border-color:rgba(252,252,252,.4);color:#FCFCFC;background:transparent}
+.btn-ghost:hover{background:#FCFCFC;color:#222;transform:translateY(-2px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.hero-note{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:12.5px;margin-top:22px}
+.hero-note b{color:#FCFCFC}
+.pole-wrap{position:relative;display:grid;place-items:center;min-height:clamp(340px,50vw,560px)}
+.halo{position:absolute;width:min(460px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(253,105,51,.28),rgba(253,105,51,0) 66%)}
+.ring{position:absolute;width:min(400px,84%);aspect-ratio:1;border:1px dashed rgba(252,252,252,.22);border-radius:50%;animation:spin 42s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.pole{position:relative;width:min(300px,76%);filter:drop-shadow(0 30px 40px rgba(0,0,0,.55))}
+.pole svg{display:block;width:100%;height:auto}
+.bob{animation:bob 7s ease-in-out infinite}
+@keyframes bob{0%,100%{transform:translateY(0) rotate(-1.5deg)}50%{transform:translateY(-12px) rotate(1.5deg)}}
+.stripes{animation:barber 1.5s linear infinite}
+@keyframes barber{to{transform:translateY(-48px)}}
+.ticker{background:#FD6933;color:#222;overflow:hidden;border-top:1px solid #222;border-bottom:1px solid #222}
+.ticker-track{display:flex;width:max-content;animation:slide 30s linear infinite}
+.ticker span{display:block;font-family:Anton,Impact,sans-serif;font-size:clamp(15px,1.7vw,19px);letter-spacing:.06em;text-transform:uppercase;padding:13px 0;white-space:nowrap}
+.ticker span i{padding:0 18px;font-style:normal}
+@keyframes slide{to{transform:translateX(-50%)}}
+section{padding-block:clamp(56px,8vw,108px)}
+.kicker{display:flex;align-items:center;gap:.7em;font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:#FD6933;margin:0 0 18px}
+.kicker::before{content:"";width:9px;height:9px;background:#FD6933;flex:none}
+section h2{font-family:Anton,Impact,sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.5rem,5.6vw,4.4rem);line-height:.9;letter-spacing:-.01em;margin:0 0 16px}
+section h2 em{font-style:normal;color:#FD6933}
+.sec-head{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px 40px;margin-bottom:clamp(28px,4vw,52px)}
+.sec-head p{color:var(--muted);font-size:14.5px;line-height:1.6;max-width:38ch;margin:0}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,56px)}
+.catalog h3{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:#FD6933;margin:0;padding-bottom:12px;border-bottom:2px solid #FD6933;display:flex;justify-content:space-between;font-weight:700}
+.catalog h3 span{color:var(--muted);letter-spacing:.06em}
+.row{display:grid;grid-template-columns:26px 1fr auto;gap:12px;padding:16px 0;border-bottom:1px solid var(--line);align-items:start;transition:padding .2s ease}
+.row:hover{padding-left:5px}
+.row .n{font-size:11px;color:var(--muted);padding-top:4px}
+.row .nm{display:block;font-weight:700;font-size:15px;line-height:1.3}
+.row .d{display:block;color:var(--muted);font-size:12.5px;margin-top:4px;line-height:1.45}
+.price{font-family:Anton,Impact,sans-serif;font-size:19px;letter-spacing:.02em;white-space:nowrap;padding-top:1px}
+.row:hover .price{color:#FD6933}
+.stool{background:#FCFCFC;color:#222}
+.stool .kicker{color:#222}
+.stool .kicker::before{background:#FD6933}
+.stool .kicker b{color:#c94616;font-weight:800}
+.stool-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(32px,6vw,80px);align-items:start}
+.quote{font-size:clamp(1.7rem,3.2vw,2.5rem);line-height:1.15;font-weight:800;letter-spacing:-.02em;margin:0 0 22px;max-width:18ch}
+.quote em{font-style:normal;color:#FD6933}
+.sig{font-size:13.5px;font-weight:600;color:#4a4a4a}
+.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(32px,5vw,58px);border-top:1px solid rgba(34,34,34,.2);padding-top:22px}
+.facts b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(1.8rem,3.4vw,2.6rem);line-height:1}
+.facts span{display:block;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#5a5a5a;margin-top:7px;line-height:1.4}
+.feats{display:grid;gap:0}
+.feat{padding:20px 0;border-top:1px solid rgba(34,34,34,.2);display:grid;grid-template-columns:38px 1fr;gap:14px}
+.feat:last-child{border-bottom:1px solid rgba(34,34,34,.2)}
+.feat b{font-size:14.5px;display:block;margin-bottom:4px}
+.feat p{margin:0;font-size:13px;line-height:1.55;color:#555}
+.feat .n{font-family:Anton,Impact,sans-serif;color:#FD6933;font-size:18px}
+.barbers{background:#222222}
+.brow{display:grid;grid-template-columns:50px 1.05fr 1fr auto;gap:18px;align-items:center;padding:22px 0;border-top:1px solid var(--line);text-decoration:none;transition:background .2s ease,padding .2s ease}
+.brow:last-child{border-bottom:1px solid var(--line)}
+.brow:hover{background:var(--panel);padding-left:14px;padding-right:14px}
+.brow .n{font-family:Anton,Impact,sans-serif;color:var(--muted);font-size:15px}
+.brow .nm{font-family:Anton,Impact,sans-serif;font-size:clamp(1.5rem,3vw,2.2rem);text-transform:uppercase;line-height:1}
+.brow .nm span{display:block;font-family:Inter,sans-serif;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#FD6933;margin-top:7px;font-weight:700}
+.brow .ph{color:var(--muted);font-size:13.5px;font-style:italic;line-height:1.4}
+.brow .go{font-size:12px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:#FD6933;white-space:nowrap}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(20px,3vw,40px);padding:clamp(28px,4vw,44px) 0 0;border-top:1px solid var(--line)}
+.quote-card{display:flex;flex-direction:column}
+.quote-card p{font-size:15px;line-height:1.55;margin:0 0 10px}
+.quote-card p::before{content:"“";color:#FD6933;font-family:Anton,Impact,sans-serif;font-size:24px;line-height:0;vertical-align:-4px;margin-right:3px}
+.quote-card small{display:block;font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-top:auto}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.hours{border-top:1px solid var(--line)}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:16px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hrow span{color:var(--muted)}
+.hrow b{font-weight:600}
+.hrow .off{color:#FD6933}
+.map-card{position:relative;border:1px solid var(--line);background:#262626;padding:12px}
+.map-card svg{display:block;width:100%;height:auto}
+.addr{margin-top:22px}
+.addr b{display:block;font-family:Anton,Impact,sans-serif;font-weight:400;font-size:clamp(1.4rem,2.6vw,1.9rem);text-transform:uppercase;line-height:1.1}
+.addr span{display:block;color:var(--muted);font-size:13.5px;margin-top:8px;line-height:1.5}
+.final{text-align:center;padding-block:clamp(64px,9vw,120px)}
+.final h2{font-size:clamp(2.6rem,7vw,5.6rem);margin-bottom:18px}
+.final p{color:var(--muted);font-size:16px;margin:0 auto 30px;max-width:40ch;line-height:1.6}
+footer{border-top:1px solid var(--line);padding:40px 0 34px;font-size:12.5px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer b{color:#FCFCFC;display:block;font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;font-weight:700}
+footer p{margin:0;line-height:1.6;max-width:34ch}
+footer a{display:block;text-decoration:none;margin-bottom:7px;color:var(--muted)}
+footer a:hover{color:#FD6933}
+.fbot{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;border-top:1px solid var(--line);margin-top:30px;padding-top:18px;font-size:11.5px}
+.js .rev{opacity:0;transform:translateY(16px);transition:opacity .6s ease,transform .6s ease}
+.js .rev.in{opacity:1;transform:none}
+@media (max-width:980px){
+ .hero{grid-template-columns:1fr}
+ .pole-wrap{min-height:380px;order:2}
+ .hero h1{max-width:14ch}
+ .catalog{grid-template-columns:1fr 1fr}
+ .stool-grid,.visit-grid{grid-template-columns:1fr}
+ .brow{grid-template-columns:40px 1fr auto}
+ .brow .ph{grid-column:2/4;margin-top:-4px}
+ .reviews{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr 1fr}
+}
+@media (max-width:640px){
+ nav a:not(.btn){display:none}
+ .catalog{grid-template-columns:1fr;gap:32px}
+ .facts{grid-template-columns:1fr 1fr}
+ .fgrid{grid-template-columns:1fr}
+ .notice{font-size:10.5px}
+ .brand b{font-size:17px}
+ .brow{grid-template-columns:32px 1fr}
+ .brow .go{grid-column:2;justify-self:start}
+ .hero h1{font-size:clamp(2.9rem,13.5vw,4rem)}
+}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rev{opacity:1!important;transform:none!important}
+}
+</style>
 </head>
 <body>
-<noscript><p style="padding:24px">Navaja Norte · Barbería. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Barbería","name":"Navaja Norte","mono":"N","layout":"poster","dark":true,"art":["poste","tijeras","navaja"],"navCta":"Agendar","orderLabel":"Ver mi cita","waText":"Hola Navaja Norte, quiero agendar un corte + barba para el jueves a las 6:30 p. m.","hero":{"kicker":"Barbería · Usaquén","h1":"Fade, barba / y <em>navaja</em> / caliente.","sub":"Cortes clásicos y modernos con toalla caliente y navaja. Agenda en dos toques y llega sin esperar.","cta1":"Ver servicios","cta2":"Agendar por WhatsApp","chips":[["★ 4,8","· 168 reseñas"],["Sin fila","con cita"]]},"strip":["Fade","Barba","Navaja caliente","Corte clásico","Cejas","Mascarilla negra"],"catalog":{"kicker":"Servicios","title":"Elige tu <em>corte</em>","sub":"Precios fijos. Toalla caliente incluida en todos los servicios.","navLabel":"Servicios","tabs":[{"name":"Cortes","items":[["Corte clásico","Tijera y máquina, lavado incluido","$25.000","tijeras"],["Fade","Degradado a navaja, terminado perfecto","$30.000","navaja"],["Corte + barba","El combo completo con toalla caliente","$40.000","peine"],["Corte infantil","Menores de 12 años","$20.000","tijeras"]]},{"name":"Barba","items":[["Perfilado de barba","Navaja y aceite","$15.000","navaja"],["Afeitada clásica","Toalla caliente y espuma","$22.000","navaja"],["Diseño de barba","Forma según tu rostro","$18.000","peine"]]},{"name":"Extras","items":[["Cejas","Perfilado con navaja","$8.000","navaja"],["Mascarilla negra","Limpieza facial","$15.000","peine"],["Tinte de barba","Cubre canas","$25.000","peine"]]}]},"feats":[["Agenda en dos toques","Elige hora y barbero desde el celular."],["Toalla caliente","En cada servicio, sin costo extra."],["Herramienta esterilizada","Navaja nueva para cada cliente."],["Café o cerveza","Mientras esperas tu turno."]],"about":{"kicker":"La silla","quote":"“Un buen corte <em>se nota</em> el lunes en la oficina.”","sig":"— Julián Ortega, barbero fundador","facts":[["12","años con navaja"],["4","sillas"],["30 min","promedio por corte"]],"bg":"linear-gradient(160deg,#3a3f48,#111317)"},"galleryTitle":"Hecho <em>en la silla</em>","gallery":[["poste","La entrada","linear-gradient(160deg,#2f343d,#0d0f12)","w h"],["tijeras","Tijera fina","linear-gradient(160deg,#d6a54a,#8a6420)"],["navaja","Navaja caliente","linear-gradient(160deg,#4a515a,#1d2127)"],["peine","Detalles","linear-gradient(160deg,#c0392b,#5e1a12)","w"]],"reviewsTitle":"Clientes <em>fijos</em>","reviews":[["El mejor fade del norte, y siempre a tiempo con la cita.","Sebastián G.","Cliente cada 15 días"],["La afeitada con toalla caliente es otra cosa.","Mauricio L.","Usaquén"],["Llevé a mi hijo y salió feliz.","Carolina V.","Mamá de cliente"]],"visitTitle":"Te esperamos <em>en la silla</em>","hours":[["Lunes a viernes","10:00 a. m. – 8:00 p. m.",[1,2,3,4,5]],["Sábados","9:00 a. m. – 7:00 p. m.",[6]],["Domingos","Cerrado",[0]]],"sched":[null,"10:00-20:00","10:00-20:00","10:00-20:00","10:00-20:00","10:00-20:00","09:00-19:00"],"address":"Carrera 7 # 119-14","barrio":"Usaquén","city":"Bogotá","faq":[["¿Atienden sin cita?","Sí, pero con cita no esperas. Agenda por WhatsApp y te confirmamos al instante."],["¿Cuánto dura un corte?","Entre 30 y 45 minutos, según el servicio."],["¿Puedo pagar con tarjeta?","Sí: tarjeta, Nequi, Daviplata o efectivo."]],"final":{"h2":"Tu próximo corte, <em>sin fila</em>.","p":"Agenda tu hora y llega directo a la silla.","cta":"Agendar por WhatsApp"},"banner":{"style":"ticker","text":"Martes de estudiantes: corte a $20.000 con carné · Toalla caliente en todos los servicios · Esta semana suena salsa brava"},"special":{"type":"team","kicker":"Las sillas","title":"Escoge <em>tu barbero</em>","text":"Cuatro sillas, cuatro estilos. Reserva con el que más te guste.","items":[["Julián","Fade y navaja","“El detalle está en la nuca.”","linear-gradient(160deg,#d6a54a,#7a5a1e)"],["Camilo","Clásicos y barba","“Una barba bien perfilada cambia la cara.”","linear-gradient(160deg,#a33b3b,#3d1414)"],["Esteban","Diseños","“Tráeme la foto y lo hacemos.”","linear-gradient(160deg,#3b6fa3,#142a3d)"],["Mateo","Niños","“Paciencia y una buena paleta.”","linear-gradient(160deg,#5f8f5a,#1e3a1c)"]],"cta":"Reservar con mi barbero"},"owner":{"style":"polaroid","name":"Julián Ortega","role":"Barbero fundador","kicker":"Detrás de la silla","note":"Aprendí a afeitar con navaja viendo a mi abuelo. Aquí no hay afán: cada corte lleva su tiempo, su toalla caliente y su conversación. Si quiere lo de siempre, ya sé cuál es.","sign":"Julián","art":"navaja"}};</script>
-<script src="../demo.js?v=7"></script>
+<div class="notice">
+  <p>Ejemplo ilustrativo hecho por PairX · negocio ficticio</p>
+  <div class="notice-links">
+    <a class="nlink" href="/portafolio/">← Ver portafolio</a>
+    <a class="ncta" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Navaja%20Norte" target="_blank" rel="noopener">Quiero una página así</a>
+  </div>
+</div>
+
+<header class="wrap">
+  <a class="brand" href="#inicio" aria-label="Navaja Norte, inicio">
+    <span class="mark" aria-hidden="true">N</span>
+    <span><b>NAVAJA NORTE</b><small>Barbería · Usaquén</small></span>
+  </a>
+  <nav aria-label="Navegación principal">
+    <a href="#servicios">Servicios</a>
+    <a href="#barberos">Barberos</a>
+    <a href="#horario">Horario</a>
+    <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Navaja%20Norte%2C%20quiero%20agendar%20un%20corte%20%2B%20barba%20para%20el%20jueves%20a%20las%206%3A30%20p.%20m." target="_blank" rel="noopener">Agendar</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="wrap hero">
+    <div>
+      <div class="chips">
+        <span class="chip"><span class="star">★</span> <b>4,8</b> · 168 reseñas</span>
+        <span class="chip"><b>Sin fila</b> con cita</span>
+        <span class="chip">Toalla caliente incluida</span>
+      </div>
+      <h1><span>Fade,</span><span>barba y</span><em>navaja</em><span>caliente.</span></h1>
+      <p class="lead">Cortes clásicos y modernos con toalla caliente y navaja. Agenda en dos toques y llega sin esperar.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Navaja%20Norte%2C%20quiero%20agendar%20un%20corte%20%2B%20barba%20para%20el%20jueves%20a%20las%206%3A30%20p.%20m." target="_blank" rel="noopener">Agendar por WhatsApp →</a>
+        <a class="btn btn-ghost" href="#servicios">Ver servicios</a>
+      </div>
+      <p class="hero-note"><b>4 sillas</b> · <b>30 min</b> promedio por corte · Carrera 7 # 119-14</p>
+    </div>
+    <div class="pole-wrap" aria-hidden="false">
+      <div class="halo"></div>
+      <div class="ring"></div>
+      <div class="pole">
+        <div class="bob">
+          <svg viewBox="0 0 300 700" role="img" aria-label="Poste de barbero con franjas blancas y naranjas girando">
+            <title>Poste de barbería</title>
+            <defs>
+              <clipPath id="poleClip"><rect x="88" y="120" width="124" height="490" rx="62"/></clipPath>
+              <pattern id="stripes" width="46" height="46" patternUnits="userSpaceOnUse" patternTransform="rotate(32)">
+                <rect width="46" height="46" fill="#FCFCFC"/>
+                <rect width="46" height="16" fill="#FD6933"/>
+                <rect y="30" width="46" height="9" fill="#222222"/>
+              </pattern>
+              <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0" stop-color="#000" stop-opacity=".32"/>
+                <stop offset=".3" stop-color="#fff" stop-opacity=".22"/>
+                <stop offset=".55" stop-color="#fff" stop-opacity="0"/>
+                <stop offset=".85" stop-color="#000" stop-opacity=".22"/>
+              </linearGradient>
+            </defs>
+            <rect x="144" y="26" width="12" height="72" fill="#FCFCFC"/>
+            <circle cx="150" cy="26" r="15" fill="#FD6933"/>
+            <ellipse cx="150" cy="105" rx="62" ry="14" fill="#FCFCFC"/>
+            <rect x="88" y="100" width="124" height="22" rx="9" fill="#FCFCFC"/>
+            <rect x="88" y="120" width="124" height="490" rx="62" fill="#FCFCFC"/>
+            <g clip-path="url(#poleClip)">
+              <g class="stripes">
+                <rect x="80" y="96" width="140" height="1000" fill="url(#stripes)"/>
+              </g>
+              <rect x="80" y="96" width="140" height="1000" fill="url(#shine)"/>
+            </g>
+            <rect x="88" y="120" width="124" height="490" rx="62" fill="none" stroke="rgba(0,0,0,.28)" stroke-width="2"/>
+            <rect x="88" y="592" width="124" height="22" rx="9" fill="#FCFCFC"/>
+            <ellipse cx="150" cy="620" rx="62" ry="14" fill="#FCFCFC"/>
+            <rect x="132" y="630" width="36" height="26" fill="#FCFCFC"/>
+            <ellipse cx="150" cy="664" rx="52" ry="12" fill="#FD6933"/>
+          </svg>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>Martes de estudiantes: corte a $20.000 con carné <i>✂</i> Toalla caliente en todos los servicios <i>✂</i> Esta semana suena salsa brava <i>✂</i> Agenda y llega sin fila <i>✂</i></span>
+      <span>Martes de estudiantes: corte a $20.000 con carné <i>✂</i> Toalla caliente en todos los servicios <i>✂</i> Esta semana suena salsa brava <i>✂</i> Agenda y llega sin fila <i>✂</i></span>
+    </div>
+  </div>
+
+  <section id="servicios" class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <p class="kicker">Servicios / 01</p>
+        <h2>Elige tu <em>corte</em></h2>
+      </div>
+      <p>Precios fijos. Toalla caliente incluida en todos los servicios. Si no sabes cuál pedir, escríbenos y te ayudamos a elegir.</p>
+    </div>
+    <div class="catalog">
+      <article class="rev">
+        <h3>Cortes <span>04</span></h3>
+        <div class="row"><span class="n">01</span><span><span class="nm">Corte clásico</span><span class="d">Tijera y máquina, lavado incluido</span></span><span class="price">$25.000</span></div>
+        <div class="row"><span class="n">02</span><span><span class="nm">Fade</span><span class="d">Degradado a navaja, terminado perfecto</span></span><span class="price">$30.000</span></div>
+        <div class="row"><span class="n">03</span><span><span class="nm">Corte + barba</span><span class="d">El combo completo con toalla caliente</span></span><span class="price">$40.000</span></div>
+        <div class="row"><span class="n">04</span><span><span class="nm">Corte infantil</span><span class="d">Menores de 12 años</span></span><span class="price">$20.000</span></div>
+      </article>
+      <article class="rev">
+        <h3>Barba <span>03</span></h3>
+        <div class="row"><span class="n">01</span><span><span class="nm">Perfilado de barba</span><span class="d">Navaja y aceite</span></span><span class="price">$15.000</span></div>
+        <div class="row"><span class="n">02</span><span><span class="nm">Afeitada clásica</span><span class="d">Toalla caliente y espuma</span></span><span class="price">$22.000</span></div>
+        <div class="row"><span class="n">03</span><span><span class="nm">Diseño de barba</span><span class="d">Forma según tu rostro</span></span><span class="price">$18.000</span></div>
+      </article>
+      <article class="rev">
+        <h3>Extras <span>03</span></h3>
+        <div class="row"><span class="n">01</span><span><span class="nm">Cejas</span><span class="d">Perfilado con navaja</span></span><span class="price">$8.000</span></div>
+        <div class="row"><span class="n">02</span><span><span class="nm">Mascarilla negra</span><span class="d">Limpieza facial</span></span><span class="price">$15.000</span></div>
+        <div class="row"><span class="n">03</span><span><span class="nm">Tinte de barba</span><span class="d">Cubre canas</span></span><span class="price">$25.000</span></div>
+      </article>
+    </div>
+  </section>
+
+  <section class="stool">
+    <div class="wrap">
+      <div class="stool-grid">
+        <div class="rev">
+          <p class="kicker">La silla / <b>02</b></p>
+          <blockquote class="quote">“Un buen corte <em>se nota</em> el lunes en la oficina.”</blockquote>
+          <p class="sig">— Julián Ortega, barbero fundador</p>
+          <div class="facts">
+            <div><b>12</b><span>años con navaja</span></div>
+            <div><b>4</b><span>sillas</span></div>
+            <div><b>30 min</b><span>promedio por corte</span></div>
+          </div>
+        </div>
+        <div class="rev">
+          <div class="feats">
+            <div class="feat"><span class="n">01</span><div><b>Agenda en dos toques</b><p>Elige hora y barbero desde el celular.</p></div></div>
+            <div class="feat"><span class="n">02</span><div><b>Toalla caliente</b><p>En cada servicio, sin costo extra.</p></div></div>
+            <div class="feat"><span class="n">03</span><div><b>Herramienta esterilizada</b><p>Navaja nueva para cada cliente.</p></div></div>
+            <div class="feat"><span class="n">04</span><div><b>Café o cerveza</b><p>Mientras esperas tu turno.</p></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="barberos" class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <p class="kicker">Las sillas / 03</p>
+        <h2>Escoge <em>tu barbero</em></h2>
+      </div>
+      <p>Cuatro sillas, cuatro estilos. Reserva con el que más te guste.</p>
+    </div>
+    <div>
+      <a class="brow rev" href="https://wa.me/573218596840?text=Hola%20Navaja%20Norte%2C%20quiero%20reservar%20con%20Juli%C3%A1n." target="_blank" rel="noopener">
+        <span class="n">01</span>
+        <span class="nm">Julián<span>Fade y navaja</span></span>
+        <span class="ph">“El detalle está en la nuca.”</span>
+        <span class="go">Reservar →</span>
+      </a>
+      <a class="brow rev" href="https://wa.me/573218596840?text=Hola%20Navaja%20Norte%2C%20quiero%20reservar%20con%20Camilo." target="_blank" rel="noopener">
+        <span class="n">02</span>
+        <span class="nm">Camilo<span>Clásicos y barba</span></span>
+        <span class="ph">“Una barba bien perfilada cambia la cara.”</span>
+        <span class="go">Reservar →</span>
+      </a>
+      <a class="brow rev" href="https://wa.me/573218596840?text=Hola%20Navaja%20Norte%2C%20quiero%20reservar%20con%20Esteban." target="_blank" rel="noopener">
+        <span class="n">03</span>
+        <span class="nm">Esteban<span>Diseños</span></span>
+        <span class="ph">“Tráeme la foto y lo hacemos.”</span>
+        <span class="go">Reservar →</span>
+      </a>
+      <a class="brow rev" href="https://wa.me/573218596840?text=Hola%20Navaja%20Norte%2C%20quiero%20reservar%20con%20Mateo." target="_blank" rel="noopener">
+        <span class="n">04</span>
+        <span class="nm">Mateo<span>Niños</span></span>
+        <span class="ph">“Paciencia y una buena paleta.”</span>
+        <span class="go">Reservar →</span>
+      </a>
+    </div>
+    <div class="reviews">
+      <div class="quote-card rev"><p>El mejor fade del norte, y siempre a tiempo con la cita.</p><small>Sebastián G. · Cliente cada 15 días</small></div>
+      <div class="quote-card rev"><p>La afeitada con toalla caliente es otra cosa.</p><small>Mauricio L. · Usaquén</small></div>
+      <div class="quote-card rev"><p>Llevé a mi hijo y salió feliz.</p><small>Carolina V. · Mamá de cliente</small></div>
+    </div>
+  </section>
+
+  <section id="horario" class="wrap">
+    <div class="sec-head rev">
+      <div>
+        <p class="kicker">Horario y ubicación / 04</p>
+        <h2>Te esperamos <em>en la silla</em></h2>
+      </div>
+      <p>Atendemos con y sin cita, pero con cita no esperas: agenda por WhatsApp y te confirmamos al instante.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="rev">
+        <div class="hours">
+          <div class="hrow"><span>Lunes a viernes</span><b>10:00 a. m. – 8:00 p. m.</b></div>
+          <div class="hrow"><span>Sábados</span><b>9:00 a. m. – 7:00 p. m.</b></div>
+          <div class="hrow"><span>Domingos</span><b class="off">Cerrado</b></div>
+        </div>
+        <div class="addr">
+          <b>Carrera 7 # 119-14</b>
+          <span>Usaquén, Bogotá<br>Tarjeta, Nequi, Daviplata o efectivo.</span>
+        </div>
+      </div>
+      <div class="map-card rev">
+        <svg viewBox="0 0 520 300" role="img" aria-label="Mapa ilustrado de la ubicación en Usaquén, Bogotá">
+          <title>Mapa de referencia: Carrera 7 # 119-14, Usaquén</title>
+          <rect width="520" height="300" fill="#262626"/>
+          <g stroke="rgba(252,252,252,.16)" stroke-width="1">
+            <path d="M0 60H520M0 130H520M0 205H520M0 262H520M70 0V300M150 0V300M245 0V300M330 0V300M415 0V300"/>
+          </g>
+          <path d="M0 178 520 140" stroke="rgba(253,105,51,.5)" stroke-width="8"/>
+          <path d="M60 0 110 300" stroke="rgba(252,252,252,.28)" stroke-width="5"/>
+          <circle cx="330" cy="150" r="34" fill="rgba(253,105,51,.18)"/>
+          <path d="M330 122c-11 0-19 8-19 18 0 13 19 28 19 28s19-15 19-28c0-10-8-18-19-18z" fill="#FD6933"/>
+          <circle cx="330" cy="140" r="6" fill="#222222"/>
+          <text x="358" y="146" fill="#FCFCFC" font-family="Inter,sans-serif" font-size="13" font-weight="700">Navaja Norte</text>
+          <text x="358" y="164" fill="rgba(252,252,252,.6)" font-family="Inter,sans-serif" font-size="11">Carrera 7 # 119-14</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="final wrap">
+    <h2 class="rev">Tu próximo corte, <em>sin fila</em>.</h2>
+    <p class="rev">Agenda tu hora y llega directo a la silla.</p>
+    <div class="cta-row rev" style="justify-content:center">
+      <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Navaja%20Norte%2C%20quiero%20agendar%20un%20corte%20%2B%20barba%20para%20el%20jueves%20a%20las%206%3A30%20p.%20m." target="_blank" rel="noopener">Agendar por WhatsApp →</a>
+      <a class="btn btn-ghost" href="#servicios">Volver a servicios</a>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <b>Navaja Norte</b>
+        <p>Barbería en Usaquén, Bogotá. Cortes clásicos y modernos con toalla caliente y navaja.</p>
+      </div>
+      <div>
+        <b>Visítanos</b>
+        <p>Carrera 7 # 119-14<br>Usaquén, Bogotá<br>Lun a vie 10 a. m. – 8 p. m. · Sáb 9 a. m. – 7 p. m.</p>
+      </div>
+      <div>
+        <b>Enlaces</b>
+        <a href="#servicios">Servicios y precios</a>
+        <a href="#barberos">Los barberos</a>
+        <a href="/portafolio/">← Ver portafolio</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio.</span>
+      <a href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Navaja%20Norte" target="_blank" rel="noopener" style="color:#FD6933;text-decoration:none;font-weight:700">Quiero una página así →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.rev');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){el.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  items.forEach(function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>

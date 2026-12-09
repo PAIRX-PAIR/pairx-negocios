@@ -1,22 +1,418 @@
 <!doctype html>
-<html lang="es" data-niche="Panadería">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La Espiga — Panadería en Chapinero · Concepto PairX</title>
-<meta name="description" content="Almojábanas, pan de bono y pan de la casa recién salidos del horno. Pide por WhatsApp y te lo apartamos. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#f7efe2">
+<title>La Espiga — Panadería en Chapinero · Ejemplo de PairX</title>
+<meta name="description" content="Pan de masa madre, almojábanas y pan de bono recién salidos del horno en Chapinero, Bogotá. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23a8551a'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23fffaf1'%3EE%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#57372A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2357372A'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23F3CBC3'%3EE%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500&family=Work+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#f7efe2;--bg-2:#efe3cf;--surface:#fffaf1;--ink:#2e1d12;--muted:#6e5a49;--line:#e2d3bb;--line-2:#b9a68c;--acc:#a8551a;--acc-h:#8f4512;--on-acc:#fffaf1;--acc-2:#e9b872;--art-bg:linear-gradient(160deg,#f3cf96,#c98a45);--font-d:'Fraunces',Georgia,serif;--font-b:'Work Sans',system-ui,sans-serif;--d-w:600;--d-track:-.035em;--strip-bg:#2e1d12;--strip-ink:#f7efe2;--r-card:20px}</style>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --marron:#57372A; --rosa:#F3CBC3; --cielo:#9CCFEA;
+  --marron-hondo:#452a1f; --rosa-suave:rgba(243,203,195,.14);
+  --display:'Fraunces',Georgia,serif; --texto:'Archivo',system-ui,sans-serif;
+  --pad:clamp(20px,5vw,80px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0;background:var(--marron);color:var(--rosa);
+  font-family:var(--texto);font-size:16px;line-height:1.6;
+  -webkit-font-smoothing:antialiased;overflow-x:hidden;
+}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:var(--display);font-weight:600;line-height:.95;letter-spacing:-.03em;margin:0}
+h2{font-size:clamp(2.1rem,5.4vw,4.2rem)}
+h2 em,h1 em{font-style:italic;font-weight:500}
+p{margin:0}
+/* franja legal */
+.strip{background:var(--cielo);color:var(--marron);font-size:12.5px;font-weight:600}
+.strip .in{max-width:1280px;margin:0 auto;padding:8px var(--pad);display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
+.strip a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
+.strip a:hover{opacity:.7}
+.strip .links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
+.strip .pairx-cta{background:var(--marron);color:var(--rosa);border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;text-decoration:none;display:inline-block}
+.strip .pairx-cta:hover{background:var(--marron-hondo);opacity:1}
+/* encabezado */
+header{position:relative;z-index:5}
+.nav{max-width:1280px;margin:0 auto;padding:18px var(--pad);display:flex;align-items:center;gap:24px;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:1.45rem;letter-spacing:-.02em}
+.marca span{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cielo);display:grid;place-items:center;font-size:1rem;color:var(--cielo)}
+.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:500}
+.nav ul a{text-decoration:none;opacity:.8}
+.nav ul a:hover{opacity:1;border-bottom:1px solid var(--cielo)}
+.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:999px;padding:13px 22px;border:1.5px solid transparent;transition:transform .2s ease,background .2s ease,color .2s ease}
+.btn:hover{transform:translateY(-2px)}
+.btn-cielo{background:var(--cielo);color:var(--marron)}
+.btn-cielo:hover{background:var(--rosa)}
+.btn-linea{border-color:rgba(243,203,195,.55);color:var(--rosa)}
+.btn-linea:hover{background:var(--rosa);color:var(--marron)}
+.nav .btn{padding:10px 18px;font-size:.85rem}
+/* portada */
+.hero{max-width:1280px;margin:0 auto;padding:12px var(--pad) clamp(40px,6vw,70px);display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(16px,3vw,48px);align-items:center;min-height:min(86vh,820px)}
+.kicker{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cielo)}
+.kicker::before{content:"";width:34px;height:1px;background:var(--cielo)}
+h1{font-size:clamp(2.7rem,7.4vw,6.4rem);margin:18px 0 0}
+h1 .salto{display:block}
+h1 em{color:var(--cielo)}
+.hero .sub{max-width:46ch;margin:22px 0 28px;font-size:clamp(1rem,1.15vw,1.1rem);color:var(--rosa);opacity:.88}
+.acciones{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font-size:.82rem;color:rgba(243,203,195,.72)}
+.meta b{color:var(--rosa);font-weight:600}
+/* objeto protagonista */
+.pan{position:relative;display:flex;justify-content:center}
+.pan svg{width:min(100%,560px);height:auto;overflow:visible}
+.pan .sello{position:absolute;right:2%;top:2%;width:clamp(88px,11vw,124px);animation:gira 26s linear infinite}
+@keyframes gira{to{transform:rotate(360deg)}}
+.vapor path{animation:vapor 4.5s ease-in-out infinite;transform-origin:center}
+.vapor path:nth-child(2){animation-delay:1.1s}
+.vapor path:nth-child(3){animation-delay:2.2s}
+@keyframes vapor{0%,100%{opacity:.15;transform:translateY(6px)}50%{opacity:.75;transform:translateY(-8px)}}
+/* cinta */
+.cinta{background:var(--rosa);color:var(--marron);overflow:hidden;padding:13px 0;border-top:1px solid var(--marron);border-bottom:1px solid var(--marron)}
+.cinta .via{display:flex;width:max-content;gap:0;animation:corre 34s linear infinite}
+.cinta span{display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--display);font-size:1.05rem;padding:0 22px}
+.cinta span::after{content:"✦";font-size:.7em;margin-left:22px;opacity:.6}
+@keyframes corre{to{transform:translateX(-50%)}}
+/* secciones */
+section{position:relative}
+.envoltura{max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--pad)}
+.ojo{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:14px}
+.entrada{max-width:58ch;margin-top:16px;font-size:1rem;opacity:.85}
+/* carta */
+.carta{background:var(--rosa);color:var(--marron)}
+.carta .ojo{color:var(--marron);opacity:.7}
+.carta h2 em{color:var(--marron)}
+.cartas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,54px);margin-top:clamp(32px,4vw,52px)}
+.grupo h3{font-family:var(--texto);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border-bottom:1.5px solid var(--marron);padding-bottom:9px;margin-bottom:4px;line-height:1.4}
+.grupo ul{list-style:none;margin:0;padding:0}
+.grupo li{padding:15px 0;border-bottom:1px solid rgba(87,55,42,.22)}
+.grupo .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.grupo .nom{font-family:var(--display);font-size:1.18rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}
+.grupo .pre{font-family:var(--display);font-size:1.02rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.grupo .des{font-size:.85rem;line-height:1.45;margin-top:4px;opacity:.72;max-width:30ch}
+.nota-precio{margin-top:26px;font-size:.8rem;opacity:.65}
+/* promo */
+.promo{background:var(--cielo);color:var(--marron)}
+.promo .caja{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,60px);align-items:center}
+.promo h2{font-size:clamp(2rem,4.6vw,3.6rem)}
+.promo .etiqueta{display:inline-block;background:var(--marron);color:var(--rosa);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
+.promo p{max-width:44ch;margin:14px 0 22px}
+.promo .btn{background:var(--marron);color:var(--rosa)}
+.promo .btn:hover{background:var(--marron-hondo)}
+.taza{justify-self:center;width:min(100%,300px)}
+/* historia */
+.historia .duo{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,70px);align-items:start}
+blockquote{margin:0;font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.7rem);line-height:1.12;letter-spacing:-.02em}
+blockquote em{color:var(--cielo);font-style:italic}
+.firma{margin-top:18px;font-size:.86rem;color:rgba(243,203,195,.7)}
+.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(34px,5vw,56px);border-top:1px solid rgba(243,203,195,.28);padding-top:26px}
+.datos b{display:block;font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.7rem);color:var(--cielo);font-weight:600;line-height:1}
+.datos span{font-size:.8rem;opacity:.75}
+.tarjeta-nota{border:1px solid rgba(243,203,195,.3);border-radius:22px;padding:26px;background:var(--rosa-suave)}
+.tarjeta-nota p{font-size:.94rem;line-height:1.65;opacity:.9}
+.tarjeta-nota .quien{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:.85rem}
+.tarjeta-nota .quien i{width:38px;height:38px;border-radius:50%;background:var(--rosa);color:var(--marron);display:grid;place-items:center;font-family:var(--display);font-style:normal;font-size:1rem}
+/* visita */
+.visita{background:var(--rosa);color:var(--marron)}
+.visita .ojo{opacity:.7}
+.visita .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);margin-top:clamp(30px,4vw,48px)}
+.horario{list-style:none;margin:0;padding:0}
+.horario li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid rgba(87,55,42,.25);font-size:.96rem}
+.horario .dia{font-weight:600}
+.horario .hora{text-align:right;font-variant-numeric:tabular-nums;opacity:.8}
+.donde{font-family:var(--display);font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.25;letter-spacing:-.01em}
+.donde small{display:block;font-family:var(--texto);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:8px}
+.visita .btn{background:var(--marron);color:var(--rosa);margin-top:20px}
+.visita .btn:hover{background:var(--marron-hondo)}
+.estado{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;margin-top:16px;background:rgba(87,55,42,.1);padding:7px 13px;border-radius:999px}
+.estado i{width:7px;height:7px;border-radius:50%;background:var(--marron)}
+/* final */
+.final{text-align:center}
+.final h2{font-size:clamp(2.3rem,6.4vw,5rem);max-width:16ch;margin:0 auto}
+.final h2 em{color:var(--cielo)}
+.final p{max-width:42ch;margin:20px auto 28px;opacity:.85}
+.pie{border-top:1px solid rgba(243,203,195,.22);font-size:.78rem;color:rgba(243,203,195,.6)}
+.pie .in{max-width:1280px;margin:0 auto;padding:26px var(--pad);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}
+.pie a{color:var(--rosa);text-decoration:underline;text-underline-offset:3px}
+.pie .marca{font-size:1rem}
+/* revelado */
+html.js [data-rev]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+html.js [data-rev].vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html.js [data-rev]{opacity:1;transform:none}
+  .cinta .via{animation:none}
+}
+@media (max-width:900px){
+  .hero{grid-template-columns:1fr;min-height:auto;padding-top:8px}
+  .pan{order:-1;margin-bottom:-6px}
+  .pan svg{width:min(78vw,360px)}
+  .pan .sello{right:6%;top:-4%}
+  .nav ul{display:none}
+  .cartas{grid-template-columns:1fr;gap:8px}
+  .grupo{margin-bottom:18px}
+  .promo .caja{grid-template-columns:1fr}
+  .taza{display:none}
+  .historia .duo,.visita .rejilla{grid-template-columns:1fr}
+  .datos{grid-template-columns:1fr 1fr 1fr;gap:10px}
+  h1{font-size:clamp(2.55rem,12vw,4rem)}
+  .strip .in{font-size:11.5px}
+}
+@media (max-width:430px){
+  .strip .in{padding:8px 16px;gap:6px;font-size:11px}
+  .strip .links{gap:12px}
+  .nav{padding:14px 16px}
+  .hero{padding-left:16px;padding-right:16px}
+  .envoltura{padding-left:16px;padding-right:16px}
+  .meta{gap:6px 18px}
+  .acciones .btn{flex:1 1 100%;justify-content:center}
+}
+</style>
 </head>
 <body>
-<noscript><p style="padding:24px">La Espiga · Panadería. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Panadería","name":"La Espiga","mono":"E","layout":"split","art":["pan","croissant","concha"],"navCta":"Apartar pan","orderLabel":"Ver mi pedido","waText":"Hola La Espiga, ¿me apartan 6 almojábanas para las 4:00 p. m.?","hero":{"kicker":"Panadería de barrio · desde 1987","h1":"Pan de <em>masa madre</em>, / horneado / cada mañana.","sub":"Almojábanas, pan de bono y pan de la casa recién salidos del horno. Pide por WhatsApp y te lo apartamos.","cta1":"Ver el pan de hoy","cta2":"Apartar por WhatsApp","chips":[["★ 4,9","· 212 reseñas"],["6:00 a. m.","primera horneada"]]},"strip":["Pan de bono","Almojábanas","Masa madre","Tortas por encargo","Pan aliñado","Roscones","Café de origen"],"catalog":{"kicker":"El pan de hoy","title":"Recién salido <em>del horno</em>","sub":"Precios por unidad. Los encargos se piden con un día de anticipación.","navLabel":"Pan del día","tabs":[{"name":"Panes","items":[["Pan de bono","Queso costeño, sale cada hora","$1.500","concha"],["Almojábana","Suave por dentro, dorada por fuera","$2.000","pan"],["Pan de masa madre","Fermentado 24 horas, corteza crujiente","$9.500","pan"],["Croissant de mantequilla","Hojaldre de 27 capas","$4.800","croissant"]]},{"name":"Dulces","items":[["Roscón de arequipe","Con azúcar de colores, como el de antes","$3.500","croissant"],["Torta de naranja","Porción o entera por encargo","$4.200","torta"],["Concha de vainilla","Receta de la abuela","$2.500","concha"]]},{"name":"Encargos","items":[["Torta de cumpleaños","20 porciones, decoración a tu gusto","$85.000","torta"],["Bandeja de pasabocas","50 unidades surtidas","$70.000","pan"],["Pan para eventos","Por docena, con domicilio","$24.000","pan"]]}]},"feats":[["Horneado cada mañana","La primera horneada sale a las 6:00 a. m.; la segunda, a las 3:00 p. m."],["Apartas por WhatsApp","Escríbenos y te guardamos el pan hasta que pases."],["Domicilios en el barrio","Llevamos tu pedido en menos de una hora."],["Encargos para eventos","Tortas, pasabocas y pan por docena con un día de aviso."]],"about":{"kicker":"Nuestra historia","quote":"“Mi papá abrió el horno en 1987. Seguimos usando <em>la misma masa madre</em>.”","sig":"— Rosa Pineda, segunda generación","facts":[["1987","abrimos el horno"],["24 h","de fermentación"],["2","horneadas diarias"]],"bg":"linear-gradient(160deg,#efd3a6,#b97a3f)"},"galleryTitle":"El mostrador, <em>por dentro</em>","gallery":[["pan","Pan de la casa","linear-gradient(160deg,#e9b872,#a8551a)","w h"],["croissant","Hojaldre","linear-gradient(160deg,#f3d9a8,#c98a45)"],["concha","Conchas","linear-gradient(160deg,#f6e3cf,#d9a873)"],["torta","Tortas por encargo","linear-gradient(160deg,#f4c9d3,#c2577a)","w"]],"reviewsTitle":"Lo que dicen <em>en el barrio</em>","reviews":[["Las almojábanas de las 6 de la mañana no tienen comparación.","Camilo R.","Vecino de Chapinero"],["Pedí la torta por WhatsApp y llegó perfecta para el cumpleaños.","Diana M.","Cliente de encargos"],["El pan de masa madre dura toda la semana.","Andrés P.","Cliente desde 2015"]],"visitTitle":"Pasa por <em>pan caliente</em>","hours":[["Lunes a sábado","6:00 a. m. – 8:00 p. m.",[1,2,3,4,5,6]],["Domingos y festivos","7:00 a. m. – 1:00 p. m.",[0]]],"sched":["07:00-13:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00"],"address":"Calle 54 # 13-20","barrio":"Chapinero","city":"Bogotá","faq":[["¿Hacen domicilios?","Sí, en Chapinero y barrios cercanos. Escríbenos por WhatsApp y te decimos el tiempo de entrega."],["¿Con cuánto tiempo pido una torta?","Con un día de anticipación para tortas normales y tres días para tortas decoradas."],["¿Tienen pan sin azúcar?","Sí, el pan de masa madre y el integral no llevan azúcar añadida."]],"final":{"h2":"El pan sale a las <em>6:00</em>. ¿Te guardamos?","p":"Escríbenos y te apartamos lo que quieras para que lo recojas caliente.","cta":"Apartar por WhatsApp"},"banner":{"style":"bar","tag":"Recién salido","text":"Segunda horneada a las 4:00 p. m. · almojábanas calientes hasta agotar"},"special":{"type":"promo","kicker":"Combo de la mañana","title":"Café + almojábana <em>$4.500</em>","text":"De lunes a viernes, de 6:00 a 9:00 a. m. Para llevar o para tomárselo aquí con calma.","badge":"Solo en la mañana","cta":"Apartar el mío","art":"pan"},"owner":{"style":"letter","name":"Rosa Pineda","role":"Segunda generación en el horno","kicker":"Una nota de Rosa","note":"Mi papá abrió este horno en 1987 y todavía uso su receta de masa madre. Me levanto a las 3:30 a. m. para que a las 6 ya huela a pan en toda la cuadra. Si un día algo no le gusta, dígamelo: aquí se hornea para los vecinos.","sign":"Rosa","art":"croissant"}};</script>
-<script src="../demo.js?v=7"></script>
+
+<div class="strip">
+  <div class="in">
+    <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
+    <span class="links">
+      <a href="/portafolio/">← Ver portafolio</a>
+      <a class="pairx-cta" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20La%20Espiga">Quiero una página así</a>
+    </span>
+  </div>
+</div>
+
+<header>
+  <nav class="nav" aria-label="Principal">
+    <a class="marca" href="#inicio"><span aria-hidden="true">E</span>La Espiga</a>
+    <ul>
+      <li><a href="#pan">El pan de hoy</a></li>
+      <li><a href="#casa">La casa</a></li>
+      <li><a href="#horario">Horario</a></li>
+    </ul>
+    <a class="btn btn-cielo" href="https://wa.me/573218596840?text=Hola%20La%20Espiga%2C%20%C2%BFme%20apartan%206%20almoj%C3%A1banas%20para%20las%204%3A00%20p.%20m.%3F">Apartar pan</a>
+  </nav>
+</header>
+
+<main id="inicio">
+  <section class="hero" aria-labelledby="titulo">
+    <div data-rev>
+      <p class="kicker">Panadería de barrio · desde 1987</p>
+      <h1 id="titulo">Pan de <em>masa</em><br>madre, horneado<br>cada mañana.</h1>
+      <p class="sub">Almojábanas, pan de bono y pan de la casa recién salidos del horno. Pide por WhatsApp y te lo apartamos.</p>
+      <div class="acciones">
+        <a class="btn btn-linea" href="#pan">Ver el pan de hoy</a>
+        <a class="btn btn-cielo" href="https://wa.me/573218596840?text=Hola%20La%20Espiga%2C%20%C2%BFme%20apartan%206%20almoj%C3%A1banas%20para%20las%204%3A00%20p.%20m.%3F">Apartar por WhatsApp</a>
+      </div>
+      <p class="meta"><span><b>★ 4,9</b> · 212 reseñas</span><span><b>6:00 a. m.</b> · primera horneada</span><span id="estado-hero"></span></p>
+    </div>
+
+    <div class="pan" aria-hidden="false">
+      <svg viewBox="0 0 560 520" role="img" aria-label="Hogaza de pan de masa madre con cortes en la corteza y espigas de trigo">
+        <ellipse cx="292" cy="432" rx="212" ry="30" fill="#43281d"/>
+        <ellipse cx="292" cy="414" rx="196" ry="26" fill="#4c2f23"/>
+        <path d="M118 392c-16-24-10-58 4-84 22-54 70-94 148-104 88-11 164 32 182 94 10 32 8 64-4 88-16 26-98 38-174 36-84-2-140-12-156-30Z" fill="#F3CBC3"/>
+        <path d="M118 392c-16-24-10-58 4-84 22-54 70-94 148-104 14-2 28-2 41 0-96 16-142 66-154 128-6 30 4 54 24 72-26-2-52-6-63-12Z" fill="#E3B3AA" opacity=".6"/>
+        <g fill="none" stroke="#57372A" stroke-width="8.5" stroke-linecap="round">
+          <path d="M204 278c42 4 74 18 96 38"/>
+          <path d="M268 254c40 8 70 24 88 44"/>
+          <path d="M332 250c32 12 54 28 68 46" opacity=".85"/>
+        </g>
+        <path d="M170 316c26-38 68-58 112-60" fill="none" stroke="#F7DBD4" stroke-width="5" stroke-linecap="round" opacity=".55"/>
+        <g fill="none" stroke="#57372A" stroke-width="4" stroke-linecap="round" opacity=".5">
+          <path d="M128 384c52 10 122 14 190 12 62-2 112-8 140-16"/>
+          <path d="M128 400c58 8 124 10 186 8 54-2 98-6 128-12" opacity=".8"/>
+        </g>
+        <g fill="#57372A" opacity=".22">
+          <circle cx="222" cy="346" r="2.4"/><circle cx="386" cy="316" r="1.9"/>
+          <circle cx="418" cy="358" r="2.2"/><circle cx="298" cy="382" r="1.7"/>
+          <circle cx="252" cy="304" r="1.6"/>
+        </g>
+        <g class="vapor" fill="none" stroke="#9CCFEA" stroke-width="6" stroke-linecap="round">
+          <path d="M244 168c-16-20 14-34 0-54"/>
+          <path d="M300 156c-16-20 14-34 0-54"/>
+          <path d="M356 168c-16-20 14-34 0-54"/>
+        </g>
+      </svg>
+      <svg class="sello" viewBox="0 0 120 120" aria-hidden="true">
+        <defs><path id="orbita" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
+        <circle cx="60" cy="60" r="58" fill="none" stroke="#9CCFEA" stroke-width="1.5"/>
+        <circle cx="60" cy="60" r="53" fill="#57372A" stroke="#9CCFEA" stroke-width="1"/>
+        <text font-family="Archivo,sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#9CCFEA">
+          <textPath href="#orbita" startOffset="2%">HORNEADO HOY ·</textPath>
+        </text>
+        <text x="60" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#F3CBC3">pan</text>
+      </svg>
+    </div>
+  </section>
+
+  <div class="cinta" aria-hidden="true">
+    <div class="via">
+      <span>Pan de bono</span><span>Almojábanas</span><span>Masa madre</span><span>Tortas por encargo</span><span>Pan aliñado</span><span>Roscones</span><span>Café de origen</span>
+      <span>Pan de bono</span><span>Almojábanas</span><span>Masa madre</span><span>Tortas por encargo</span><span>Pan aliñado</span><span>Roscones</span><span>Café de origen</span>
+    </div>
+  </div>
+
+  <section class="carta" id="pan" aria-labelledby="t-pan">
+    <div class="envoltura">
+      <div data-rev>
+        <span class="ojo">El pan de hoy</span>
+        <h2 id="t-pan">Recién salido <em>del horno</em></h2>
+        <p class="entrada">Precios por unidad. Los encargos se piden con un día de anticipación.</p>
+      </div>
+      <div class="cartas">
+        <div class="grupo" data-rev>
+          <h3>Panes</h3>
+          <ul>
+            <li><div class="fila"><span class="nom">Pan de bono</span><span class="pre">$1.500</span></div><p class="des">Queso costeño, sale cada hora</p></li>
+            <li><div class="fila"><span class="nom">Almojábana</span><span class="pre">$2.000</span></div><p class="des">Suave por dentro, dorada por fuera</p></li>
+            <li><div class="fila"><span class="nom">Pan de masa madre</span><span class="pre">$9.500</span></div><p class="des">Fermentado 24 horas, corteza crujiente</p></li>
+            <li><div class="fila"><span class="nom">Croissant de mantequilla</span><span class="pre">$4.800</span></div><p class="des">Hojaldre de 27 capas</p></li>
+          </ul>
+        </div>
+        <div class="grupo" data-rev>
+          <h3>Dulces</h3>
+          <ul>
+            <li><div class="fila"><span class="nom">Roscón de arequipe</span><span class="pre">$3.500</span></div><p class="des">Con azúcar de colores, como el de antes</p></li>
+            <li><div class="fila"><span class="nom">Torta de naranja</span><span class="pre">$4.200</span></div><p class="des">Porción o entera por encargo</p></li>
+            <li><div class="fila"><span class="nom">Concha de vainilla</span><span class="pre">$2.500</span></div><p class="des">Receta de la abuela</p></li>
+          </ul>
+        </div>
+        <div class="grupo" data-rev>
+          <h3>Encargos</h3>
+          <ul>
+            <li><div class="fila"><span class="nom">Torta de cumpleaños</span><span class="pre">$85.000</span></div><p class="des">20 porciones, decoración a tu gusto</p></li>
+            <li><div class="fila"><span class="nom">Bandeja de pasabocas</span><span class="pre">$70.000</span></div><p class="des">50 unidades surtidas</p></li>
+            <li><div class="fila"><span class="nom">Pan para eventos</span><span class="pre">$24.000</span></div><p class="des">Por docena, con domicilio</p></li>
+          </ul>
+        </div>
+      </div>
+      <p class="nota-precio">Aparta tu pedido por WhatsApp y te guardamos el pan hasta que pases.</p>
+    </div>
+  </section>
+
+  <section class="promo" aria-labelledby="t-promo">
+    <div class="envoltura caja">
+      <div data-rev>
+        <span class="etiqueta">Solo en la mañana</span>
+        <h2 id="t-promo">Café + almojábana <em>$4.500</em></h2>
+        <p>De lunes a viernes, de 6:00 a 9:00 a. m. Para llevar o para tomárselo aquí con calma.</p>
+        <a class="btn" href="https://wa.me/573218596840?text=Hola%20La%20Espiga%2C%20quiero%20apartar%20el%20combo%20de%20la%20ma%C3%B1ana.">Apartar el mío</a>
+      </div>
+      <svg class="taza" viewBox="0 0 240 210" role="img" aria-label="Taza de café humeante con una almojábana">
+        <ellipse cx="118" cy="190" rx="86" ry="12" fill="#452a1f" opacity=".25"/>
+        <path d="M48 78h120v56c0 34-26 54-60 54s-60-20-60-54Z" fill="#F3CBC3" stroke="#57372A" stroke-width="4"/>
+        <path d="M168 92h14c16 0 26 10 26 24s-10 24-26 24h-14" fill="none" stroke="#57372A" stroke-width="4"/>
+        <ellipse cx="108" cy="78" rx="60" ry="13" fill="#57372A"/>
+        <ellipse cx="108" cy="78" rx="50" ry="8" fill="#452a1f"/>
+        <g fill="none" stroke="#57372A" stroke-width="3.5" stroke-linecap="round" opacity=".55">
+          <path d="M94 54c-8-12 8-18 0-30"/><path d="M118 50c-8-12 8-18 0-30"/><path d="M142 54c-8-12 8-18 0-30"/>
+        </g>
+        <circle cx="190" cy="156" r="34" fill="#57372A"/>
+        <circle cx="190" cy="156" r="22" fill="#F3CBC3"/>
+        <circle cx="182" cy="150" r="4" fill="#57372A"/><circle cx="198" cy="158" r="3" fill="#57372A"/>
+      </svg>
+    </div>
+  </section>
+
+  <section class="historia" id="casa" aria-labelledby="t-casa">
+    <div class="envoltura">
+      <div class="duo">
+        <div data-rev>
+          <span class="ojo">Nuestra historia</span>
+          <blockquote id="t-casa">“Mi papá abrió el horno en 1987. Seguimos usando <em>la misma masa madre</em>.”</blockquote>
+          <p class="firma">— Rosa Pineda, segunda generación</p>
+          <div class="datos">
+            <div><b>1987</b><span>abrimos el horno</span></div>
+            <div><b>24 h</b><span>de fermentación</span></div>
+            <div><b>2</b><span>horneadas diarias</span></div>
+          </div>
+        </div>
+        <div class="tarjeta-nota" data-rev>
+          <p>“Me levanto a las 3:30 a. m. para que a las 6 ya huela a pan en toda la cuadra. Si un día algo no le gusta, dígamelo: aquí se hornea para los vecinos.”</p>
+          <p class="quien"><i aria-hidden="true">R</i><span><strong>Rosa Pineda</strong><br>Segunda generación en el horno</span></p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita" id="horario" aria-labelledby="t-visita">
+    <div class="envoltura">
+      <div data-rev>
+        <span class="ojo">Horario y ubicación</span>
+        <h2 id="t-visita">Pasa por <em>pan caliente</em></h2>
+      </div>
+      <div class="rejilla">
+        <div data-rev>
+          <ul class="horario">
+            <li><span class="dia">Lunes a sábado</span><span class="hora">6:00 a. m. – 8:00 p. m.</span></li>
+            <li><span class="dia">Domingos y festivos</span><span class="hora">7:00 a. m. – 1:00 p. m.</span></li>
+          </ul>
+          <p class="estado" id="estado-visita"><i aria-hidden="true"></i><span>Consultando horario…</span></p>
+        </div>
+        <div data-rev>
+          <p class="donde"><small>La Espiga · Chapinero</small>Calle 54 # 13-20<br>Bogotá</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%2054%20%2313-20%20Chapinero%20Bogota" target="_blank" rel="noopener">Cómo llegar</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="envoltura">
+      <h2 id="t-final" data-rev>El pan sale a las <em>6:00</em>. ¿Te guardamos?</h2>
+      <p data-rev>Escríbenos y te apartamos lo que quieras para que lo recojas caliente.</p>
+      <a class="btn btn-cielo" data-rev href="https://wa.me/573218596840?text=Hola%20La%20Espiga%2C%20%C2%BFme%20apartan%206%20almoj%C3%A1banas%20para%20las%204%3A00%20p.%20m.%3F">Apartar por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="in">
+    <span class="marca">La Espiga · Chapinero, Bogotá</span>
+    <span>Negocio ficticio. Ejemplo ilustrativo hecho por <a href="/portafolio/">PairX</a>.</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  // Horario real de la panadería (hora de Bogotá, UTC-5)
+  var sched=["07:00-13:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00"];
+  function ahora(){
+    var d=new Date(Date.now()-5*3600*1000);
+    var dia=d.getUTCDay(), min=d.getUTCHours()*60+d.getUTCMinutes(), r=sched[dia].split('-');
+    var a=r[0].split(':'), b=r[1].split(':');
+    return {dia:dia,min:min,abre:+a[0]*60+ +a[1],cierra:+b[0]*60+ +b[1]};
+  }
+  function texto(abierto){
+    return abierto ? 'Abierto ahora · horneando' : 'Cerrado ahora · abre a las 6:00 a. m.';
+  }
+  function pinta(){
+    var s=ahora(), abierto=s.min>=s.abre&&s.min<s.cierra;
+    var hero=document.getElementById('estado-hero'), vis=document.getElementById('estado-visita');
+    if(hero) hero.innerHTML='<b>●</b> '+texto(abierto);
+    if(vis){ vis.firstElementChild.style.background=abierto?'#57372A':'#a86b4f'; vis.lastElementChild.textContent=texto(abierto); }
+  }
+  pinta(); setInterval(pinta,60000);
+
+  // Revelado suave al hacer scroll
+  var nodos=[].slice.call(document.querySelectorAll('[data-rev]'));
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    nodos.forEach(function(n){n.classList.add('vis')}); return;
+  }
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
+  nodos.forEach(function(n){obs.observe(n)});
+})();
+</script>
 </body>
 </html>

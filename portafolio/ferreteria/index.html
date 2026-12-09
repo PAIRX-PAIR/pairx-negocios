@@ -1,22 +1,399 @@
 <!doctype html>
-<html lang="es" data-niche="Ferretería">
+<html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La Tuerca — Ferretería en Bello Centro · Concepto PairX</title>
-<meta name="description" content="Tornillería, herramienta, pintura y eléctricos. Si no sabes qué necesitas, manda una foto por WhatsApp y te decimos. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#f4f2ee">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferretería La Tuerca — Bello, Antioquia · Ejemplo PairX</title>
+<meta name="description" content="Tornillería, herramienta, pintura y eléctricos en Bello. Manda una foto por WhatsApp y te decimos qué pieza es. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23f26a1b'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23ffffff'%3ET%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#FFFFFF">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Public+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#f4f2ee;--bg-2:#ebe7df;--surface:#ffffff;--ink:#22252a;--muted:#5d6168;--line:#d8d4cc;--line-2:#9a9690;--acc:#f26a1b;--acc-h:#d9570c;--on-acc:#ffffff;--art-bg:linear-gradient(160deg,#3a3f46,#1b1e22);--font-d:'Oswald',Impact,sans-serif;--font-b:'Public Sans',system-ui,sans-serif;--font-l:'IBM Plex Mono',ui-monospace,monospace;--d-w:700;--d-case:uppercase;--d-track:-.005em;--d-lh:.9;--strip-bg:#22252a;--strip-ink:#f26a1b;--r-btn:4px;--r-card:4px;--r-art:4px;--r-ic:4px}</style>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js')</script>
+<style>
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:#FFFFFF;color:#191919;font-family:Archivo,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+:root{--bg:#FFFFFF;--ink:#191919;--acc:#E63946;--muted:rgba(25,25,25,.6);--line:rgba(25,25,25,.16);--pad:clamp(20px,5vw,64px)}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
+.serif{font-family:'Instrument Serif',Georgia,serif;font-weight:400}
+.notice{border-bottom:1px solid var(--line);font-size:11px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:8px var(--pad);letter-spacing:.02em}
+.notice p{margin:0;color:var(--muted);text-transform:uppercase;letter-spacing:.12em;font-size:9.5px}
+.notice-links{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.nlink{text-decoration:none;border-bottom:1px solid var(--line);padding-bottom:1px;font-weight:500;white-space:nowrap;font-size:11px}
+.nlink:hover{border-color:var(--acc);color:var(--acc)}
+.ncta{display:inline-block;background:var(--acc);color:#fff;text-decoration:none;font-weight:600;padding:4px 9px;white-space:nowrap;font-size:10.5px}
+.ncta:hover{background:#c52a36}
+header{border-bottom:1px solid var(--ink);padding:18px 0 0}
+.mast{display:flex;align-items:flex-start;justify-content:space-between;gap:18px}
+.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
+.mark{width:34px;height:34px;flex:none}
+.brand b{display:block;font-family:'Instrument Serif',serif;font-weight:400;font-size:clamp(1.7rem,3vw,2.3rem);line-height:.9;letter-spacing:-.01em}
+.brand small{display:block;font-size:9px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:6px}
+.mast-side{text-align:right;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);line-height:1.7;padding-top:4px}
+.mast-side b{color:var(--ink);font-weight:600}
+.navrow{display:flex;align-items:center;justify-content:space-between;gap:16px;border-top:1px solid var(--line);margin-top:14px;padding:9px 0 10px}
+nav{display:flex;gap:clamp(14px,2.6vw,30px)}
+nav a{text-decoration:none;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:500;color:var(--muted)}
+nav a:hover{color:var(--acc)}
+.nav-cta{font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;font-weight:600;text-decoration:none;color:var(--acc);border-bottom:1px solid var(--acc);padding-bottom:2px;white-space:nowrap}
+.nav-cta:hover{color:#b3252f}
+.hero{padding-block:clamp(30px,5vw,58px) clamp(34px,5vw,58px)}
+.hero-grid{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(24px,4vw,56px);align-items:center}
+.kicker{display:flex;align-items:center;gap:10px;font-size:10.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--acc);margin:0 0 20px;font-weight:600}
+.kicker::before{content:"01";font-family:Archivo,sans-serif;font-size:9px;border:1px solid var(--acc);border-radius:50%;width:22px;height:22px;display:grid;place-items:center;letter-spacing:0;flex:none}
+h1{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(3.3rem,7.8vw,6.9rem);line-height:.98;letter-spacing:-.028em;margin:0 0 24px;max-width:13ch}
+h1 em{font-style:italic;color:var(--acc)}
+.hero p.lead{font-size:15.5px;line-height:1.65;color:var(--muted);max-width:45ch;margin:0 0 28px}
+.btn{display:inline-flex;align-items:center;gap:.6em;padding:15px 24px;font-weight:600;font-size:14px;text-decoration:none;border:1px solid transparent;transition:background .18s ease,color .18s ease,transform .18s ease;white-space:nowrap}
+.btn-primary{background:var(--acc);color:#fff}
+.btn-primary:hover{background:#c52a36;transform:translateY(-2px)}
+.btn-ghost{border-color:var(--ink);color:var(--ink);background:transparent}
+.btn-ghost:hover{background:var(--ink);color:#fff;transform:translateY(-2px)}
+.cta-row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.meta{display:flex;flex-wrap:wrap;gap:8px 22px;margin-top:28px;padding-top:14px;border-top:1px solid var(--line);font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:600}
+.art{position:relative;padding:clamp(10px,2vw,20px) 0}
+.art::before{content:"";position:absolute;inset:12% 4% 8% 10%;border-radius:50%;background:var(--acc);z-index:0}
+.art svg{position:relative;z-index:1;display:block;width:100%;height:auto}
+.art figcaption{position:relative;z-index:2;margin-top:6px;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);display:flex;justify-content:space-between;gap:12px}
+.art figcaption b{color:var(--acc);font-weight:600}
+.anuncio{background:var(--acc);color:#fff}
+.anuncio .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px 20px;padding-block:11px;text-align:center}
+.anuncio p{margin:0;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;line-height:1.5}
+.anuncio a{color:#fff;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.7);padding-bottom:1px;white-space:nowrap}
+.anuncio a:hover{opacity:.8}
+section{padding-block:clamp(52px,7vw,92px)}
+.sec-top{display:grid;grid-template-columns:auto 1fr auto;gap:18px;align-items:baseline;border-top:1px solid var(--ink);padding-top:10px;margin-bottom:clamp(26px,3.5vw,42px)}
+.sec-no{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);white-space:nowrap}
+h2{font-family:'Instrument Serif',Georgia,serif;font-weight:400;font-size:clamp(2.4rem,4.6vw,3.8rem);line-height:1;letter-spacing:-.022em;margin:0}
+h2 em{font-style:italic;color:var(--acc)}
+.sec-top p{margin:0;font-size:12px;color:var(--muted);line-height:1.5;max-width:34ch;text-align:right}
+.catalog{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,52px)}
+.cat h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;margin:0 0 10px;padding-bottom:8px;border-bottom:2px solid var(--ink)}
+.cat h3 span{font-family:'Instrument Serif',serif;font-style:italic;font-size:15px;letter-spacing:0;color:var(--acc)}
+.prow{display:grid;grid-template-columns:1fr auto;gap:4px 14px;padding:13px 0;border-bottom:1px solid var(--line);transition:padding .18s ease}
+.prow:hover{padding-left:6px}
+.prow .nm{font-size:13.5px;font-weight:600;line-height:1.35}
+.prow .d{grid-column:1;font-size:11.5px;color:var(--muted);line-height:1.45}
+.prow .pr{grid-row:1/3;grid-column:2;align-self:center;font-size:13px;font-weight:600;white-space:nowrap;letter-spacing:.01em}
+.prow:hover .pr{color:var(--acc)}
+.fine{font-size:11px;color:var(--muted);line-height:1.55;margin:20px 0 0;max-width:62ch}
+.services{display:grid;grid-template-columns:repeat(4,1fr);gap:0;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink)}
+.svc{padding:22px clamp(14px,2vw,24px);border-right:1px solid var(--line)}
+.svc:last-child{border-right:0}
+.svc span{display:block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc);margin-bottom:10px;font-weight:600}
+.svc b{display:block;font-family:'Instrument Serif',serif;font-size:1.25rem;font-weight:400;line-height:1.05;margin-bottom:6px}
+.svc p{margin:0;font-size:11.5px;line-height:1.5;color:var(--muted)}
+.special{display:grid;grid-template-columns:1.35fr .65fr;gap:clamp(24px,4vw,50px);align-items:center;border-top:1px solid var(--ink);border-bottom:1px solid var(--ink);padding-block:clamp(28px,4vw,40px)}
+.special .badge{display:inline-block;font-size:9.5px;letter-spacing:.2em;text-transform:uppercase;font-weight:600;border:1px solid var(--acc);color:var(--acc);padding:5px 9px;margin-bottom:14px}
+.special h2{font-size:clamp(2rem,4.2vw,3.2rem);max-width:20ch}
+.special p{font-size:13.5px;line-height:1.6;color:var(--muted);margin:12px 0 20px;max-width:52ch}
+.stamp{justify-self:center;width:min(220px,90%);aspect-ratio:1;border:1px solid var(--ink);border-radius:50%;display:grid;place-items:center;text-align:center;position:relative;transform:rotate(-7deg)}
+.stamp::before{content:"";position:absolute;inset:8px;border:1px dashed var(--acc);border-radius:50%}
+.stamp b{display:block;font-family:'Instrument Serif',serif;font-style:italic;font-weight:400;font-size:2rem;line-height:1;color:var(--acc)}
+.stamp span{display:block;font-size:8.5px;letter-spacing:.22em;text-transform:uppercase;margin-top:8px;line-height:1.7}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(24px,4vw,48px)}
+.quote{border-top:1px solid var(--ink);padding-top:14px}
+.quote::before{content:"“";display:block;font-family:'Instrument Serif',serif;font-size:44px;line-height:.6;color:var(--acc);margin-bottom:14px}
+.quote p{font-family:'Instrument Serif',serif;font-size:1.2rem;line-height:1.3;margin:0 0 12px}
+.quote small{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted)}
+.visit-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.addr{font-family:'Instrument Serif',serif;font-size:clamp(1.8rem,3.4vw,2.7rem);line-height:1.05;letter-spacing:-.02em;margin:14px 0 8px}
+.addr small{display:block;font-family:Archivo,sans-serif;font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);margin-top:10px}
+.hours{margin-top:26px;border-top:1px solid var(--ink)}
+.hrow{display:grid;grid-template-columns:1fr auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);font-size:12.5px}
+.hrow span{color:var(--muted)}
+.hrow b{font-weight:600;text-align:right}
+.hrow .off{color:var(--acc)}
+.mapline{margin-top:22px;border:1px solid var(--line);padding:8px;background:#fff}
+.mapline svg{display:block;width:100%;height:auto}
+.final{text-align:center;padding-block:clamp(56px,8vw,96px);border-top:1px solid var(--ink)}
+.final h2{font-size:clamp(2.4rem,6.2vw,5rem);max-width:22ch;margin:0 auto 14px}
+.final p{font-size:14px;color:var(--muted);line-height:1.6;max-width:44ch;margin:0 auto 26px}
+.final .cta-row{justify-content:center}
+footer{border-top:1px solid var(--ink);padding:26px 0 24px;font-size:11.5px;color:var(--muted)}
+.fgrid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:24px}
+footer b{display:block;font-size:9.5px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink);margin-bottom:9px;font-weight:600}
+footer p{margin:0;line-height:1.65;max-width:36ch}
+footer a{display:inline-block;text-decoration:none;margin-bottom:6px;color:var(--muted)}
+footer a:hover{color:var(--acc)}
+.fcol a{display:block}
+.fbot{display:flex;flex-wrap:wrap;gap:8px 20px;justify-content:space-between;border-top:1px solid var(--line);margin-top:22px;padding-top:14px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase}
+.fbot a{color:var(--acc);font-weight:600}
+.js .rev{opacity:0;transform:translateY(14px);transition:opacity .55s ease,transform .55s ease}
+.js .rev.in{opacity:1;transform:none}
+@media (max-width:980px){
+ .hero-grid{grid-template-columns:1fr}
+ .art{max-width:520px;margin:0 auto}
+ .catalog{grid-template-columns:1fr 1fr}
+ .services{grid-template-columns:1fr 1fr}
+ .svc:nth-child(2){border-right:0}
+ .svc:nth-child(1),.svc:nth-child(2){border-bottom:1px solid var(--line)}
+ .special{grid-template-columns:1fr}
+ .stamp{justify-self:start;width:180px;margin-top:8px}
+ .quotes{grid-template-columns:1fr}
+ .visit-grid{grid-template-columns:1fr}
+ .fgrid{grid-template-columns:1fr 1fr}
+ .sec-top{grid-template-columns:auto 1fr}
+ .sec-top p{grid-column:2;text-align:left}
+}
+@media (max-width:640px){
+ .mast-side{display:none}
+ nav a{font-size:10px}
+ nav{gap:14px}
+ .catalog{grid-template-columns:1fr;gap:32px}
+ .services{grid-template-columns:1fr}
+ .svc{border-right:0;border-bottom:1px solid var(--line)}
+ .svc:last-child{border-bottom:0}
+ .fgrid{grid-template-columns:1fr}
+ h1{font-size:clamp(2.9rem,13.2vw,3.9rem)}
+ .notice p{font-size:9px}
+}
+@media (max-width:640px){.nav-cta{white-space:normal;max-width:96px;text-align:right;line-height:1.3;letter-spacing:.08em}}
+@media (prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .rev{opacity:1!important;transform:none!important}
+}
+</style>
 </head>
 <body>
-<noscript><p style="padding:24px">La Tuerca · Ferretería. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Ferretería","name":"La Tuerca","mono":"T","layout":"industrial","art":["martillo","tuerca","pintura"],"navCta":"Preguntar","orderLabel":"Ver mi lista","waText":"Hola Ferretería La Tuerca, ¿tienen este repuesto para la llave del lavamanos? Les mando foto.","hero":{"kicker":"Ferretería · Bello","h1":"Todo para / <em>arreglarlo</em> / tú mismo.","sub":"Tornillería, herramienta, pintura y eléctricos. Si no sabes qué necesitas, manda una foto por WhatsApp y te decimos.","cta1":"Ver productos","cta2":"Mandar foto","chips":[["+3.000","referencias"],["Domicilio","en 2 horas"]],"ticket":"Más vendidos"},"strip":["Tornillería","Herramienta","Pintura","Eléctricos","Plomería","Cerrajería","Corte de vidrio"],"catalog":{"kicker":"Productos","title":"Lo que más <em>se lleva</em>","sub":"Precios de referencia. Pregunta por existencias y otras medidas.","navLabel":"Productos","tabs":[{"name":"Herramienta","items":[["Martillo de uña 16 oz","Mango de fibra antivibración","$32.000","martillo"],["Juego de destornilladores","6 piezas, punta imantada","$28.000","destornillador"],["Taladro percutor","650 W, con maletín","$189.000","martillo"],["Llave expansiva 10\"","Acero cromo vanadio","$26.000","destornillador"]]},{"name":"Tornillería","items":[["Tornillo drywall","Caja x 100, 1\"","$9.500","tuerca"],["Chazos plásticos","Bolsa x 50","$4.000","tuerca"],["Tuercas y arandelas","Por libra","$12.000","tuerca"]]},{"name":"Pintura","items":[["Vinilo tipo 1","Galón, más de 40 colores","$68.000","pintura"],["Rodillo + bandeja","Kit de 9\"","$22.000","pintura"],["Esmalte anticorrosivo","Cuarto de galón","$31.000","pintura"]]}]},"feats":[["Manda una foto","Si no sabes el nombre de la pieza, la reconocemos por foto."],["Domicilio en 2 horas","En el barrio y alrededores."],["Asesoría de maestro","Te explicamos cómo hacer el arreglo."],["Mezclamos tu color","Pintura a la medida del color que traigas."]],"about":{"kicker":"El mostrador","quote":"“Aquí nadie se va <em>sin la pieza</em>: si no la tenemos, la conseguimos.”","sig":"— Don Hernando Castaño, fundador","facts":[["1991","abrimos"],["+3.000","referencias"],["2 h","domicilio"]],"bg":"linear-gradient(160deg,#f26a1b,#9e3a08)"},"galleryTitle":"Pasillo <em>por pasillo</em>","gallery":[["martillo","Herramienta","linear-gradient(160deg,#3a3f46,#1b1e22)","w h"],["tuerca","Tornillería","linear-gradient(160deg,#b7bcc3,#5d6168)"],["pintura","Pintura","linear-gradient(160deg,#f26a1b,#9e3a08)"],["destornillador","Mano de obra","linear-gradient(160deg,#22252a,#000000)","w"]],"reviewsTitle":"Arreglos <em>que salieron bien</em>","reviews":[["Mandé foto de la llave del baño y me dijeron cuál era.","Marta J.","Bello"],["Me explicaron cómo instalar el toma. Funcionó.","Ricardo H.","Cliente del barrio"],["El domicilio llegó antes de lo que dijeron.","Contratista Pérez","Obras menores"]],"visitTitle":"Pasa <em>por el mostrador</em>","hours":[["Lunes a viernes","7:00 a. m. – 6:30 p. m.",[1,2,3,4,5]],["Sábados","7:00 a. m. – 4:00 p. m.",[6]],["Domingos y festivos","8:00 a. m. – 12:00 m.",[0]]],"sched":["08:00-12:00","07:00-18:30","07:00-18:30","07:00-18:30","07:00-18:30","07:00-18:30","07:00-16:00"],"address":"Carrera 50 # 44-31","barrio":"Bello Centro","city":"Bello","faq":[["¿Cortan vidrio y madera?","Cortamos vidrio a la medida y tableros de madera hasta 2,44 m."],["¿Tienen domicilio?","Sí, en Bello y el norte de Medellín, en menos de 2 horas."],["¿Venden por mayor?","Sí, precios especiales para maestros de obra y contratistas."]],"final":{"h2":"¿No sabes qué pieza es? <em>Mándanos foto</em>.","p":"Te decimos qué es, si la tenemos y cuánto cuesta.","cta":"Mandar foto por WhatsApp"},"banner":{"style":"tape","text":"¿No sabe cómo se llama la pieza? Mándenos una foto por WhatsApp y se la buscamos"},"special":{"type":"promo","kicker":"Préstamo de herramienta","title":"¿Compraste material? <em>Te prestamos el taladro</em>.","text":"Por compras desde $150.000 te prestamos taladro, pulidora o escalera por 24 horas. Sin costo.","badge":"Gratis 24 h","cta":"Preguntar disponibilidad","art":"martillo"},"owner":{"style":"sticky","name":"Don Hernando Castaño","role":"Fundador","kicker":"Consejo de Don Hernando","note":"En 33 años he visto de todo: tubos rotos a las 10 de la noche, puertas que no cierran, pinturas del color equivocado. Venga, cuénteme qué está arreglando y le digo qué necesita, sin venderle de más.","sign":"Hernando","art":"tuerca"}};</script>
-<script src="../demo.js?v=7"></script>
+<div class="notice">
+  <p>Ejemplo ilustrativo hecho por PairX · negocio ficticio</p>
+  <div class="notice-links">
+    <a class="nlink" href="/portafolio/">← Ver portafolio</a>
+    <a class="ncta" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Ferreter%C3%ADa%20La%20Tuerca" target="_blank" rel="noopener">Quiero una página así</a>
+  </div>
+</div>
+
+<header>
+  <div class="wrap">
+    <div class="mast">
+      <a class="brand" href="#inicio" aria-label="Ferretería La Tuerca, inicio">
+        <svg class="mark" viewBox="0 0 34 34" role="img" aria-label="Tuerca">
+          <path d="M17 2l13 7.5v15L17 32 4 24.5v-15z" fill="#E63946"/>
+          <circle cx="17" cy="17" r="6" fill="#fff"/>
+        </svg>
+        <span><b>La Tuerca</b><small>Ferretería · Bello · desde 1991</small></span>
+      </a>
+      <div class="mast-side">
+        Bello, Antioquia · Colombia<br>
+        <b>+3.000 referencias</b> · Domicilio en 2 h
+      </div>
+    </div>
+    <div class="navrow">
+      <nav aria-label="Navegación principal">
+        <a href="#productos">Productos</a>
+        <a href="#servicio">Servicio</a>
+        <a href="#horario">Horario</a>
+      </nav>
+      <a class="nav-cta" href="https://wa.me/573218596840?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20%C2%BFtienen%20este%20repuesto%20para%20la%20llave%20del%20lavamanos%3F%20Les%20mando%20foto." target="_blank" rel="noopener">Preguntar por WhatsApp →</a>
+    </div>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="kicker">Ferretería · Bello, Antioquia</p>
+        <h1>Todo para <em>arreglarlo</em> tú mismo.</h1>
+        <p class="lead">Tornillería, herramienta, pintura y eléctricos. Si no sabes qué necesitas, manda una foto por WhatsApp y te decimos.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20%C2%BFtienen%20este%20repuesto%20para%20la%20llave%20del%20lavamanos%3F%20Les%20mando%20foto." target="_blank" rel="noopener">Mandar foto por WhatsApp</a>
+          <a class="btn btn-ghost" href="#productos">Ver productos</a>
+        </div>
+        <div class="meta">
+          <span><b>Desde 1991</b> en el mostrador</span>
+          <span><b>+3.000</b> referencias</span>
+          <span><b>Domicilio</b> en 2 horas</span>
+        </div>
+      </div>
+      <figure class="art">
+        <svg viewBox="0 0 460 500" role="img" aria-label="Ilustración editorial de un martillo de uña sobre un círculo rojo">
+          <title>Martillo de uña 16 oz</title>
+          <g stroke="#191919" stroke-width="1" opacity=".5">
+            <path d="M18 468h424M18 468V60"/>
+            <path d="M18 60h8M18 468h8M434 468h8"/>
+          </g>
+          <g transform="rotate(-20 230 250)">
+            <rect x="208" y="200" width="28" height="252" rx="14" fill="#191919"/>
+            <rect x="200" y="172" width="44" height="42" fill="#191919"/>
+            <path d="M362 110c40 0 64 12 70 34 6 24-6 42-28 54l-12-16c18-10 24-22 20-34-4-14-20-22-50-22z" fill="#191919"/>
+            <path d="M92 110h276c14 0 24 8 24 22v26c0 14-10 22-24 22H92c-20 0-34-12-34-26v-18c0-14 14-26 34-26z" fill="#191919"/>
+            <path d="M58 110h22v70H58c-16 0-28-12-28-35s12-35 28-35z" fill="#E63946"/>
+            <path d="M104 138h236" stroke="#fff" stroke-width="2" opacity=".22"/>
+            <path d="M222 250v162M238 250v162" stroke="#fff" stroke-width="1" opacity=".16"/>
+          </g>
+          <g fill="#191919" font-family="Archivo,sans-serif" font-size="9" letter-spacing="2">
+            <text x="28" y="34">HERRAMIENTA</text>
+          </g>
+        </svg>
+        <figcaption><span><b>Fig. 01</b> — Martillo de uña 16 oz</span><span>Mango de fibra</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <div class="anuncio">
+    <div class="wrap">
+      <p>¿No sabe cómo se llama la pieza? Mándenos una foto por WhatsApp y se la buscamos.</p>
+      <a href="https://wa.me/573218596840?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20les%20mando%20una%20foto%20de%20la%20pieza%20que%20necesito." target="_blank" rel="noopener">Mandar foto →</a>
+    </div>
+  </div>
+
+  <section id="productos" class="wrap">
+    <div class="sec-top rev">
+      <span class="sec-no">02 — Productos</span>
+      <h2>Lo que más <em>se lleva</em></h2>
+      <p>Precios de referencia. Pregunta por existencias y otras medidas.</p>
+    </div>
+    <div class="catalog">
+      <article class="cat rev">
+        <h3>Herramienta <span>04</span></h3>
+        <div class="prow"><span class="nm">Martillo de uña 16 oz</span><span class="d">Mango de fibra antivibración</span><span class="pr">$32.000</span></div>
+        <div class="prow"><span class="nm">Juego de destornilladores</span><span class="d">6 piezas, punta imantada</span><span class="pr">$28.000</span></div>
+        <div class="prow"><span class="nm">Taladro percutor</span><span class="d">650 W, con maletín</span><span class="pr">$189.000</span></div>
+        <div class="prow"><span class="nm">Llave expansiva 10"</span><span class="d">Acero cromo vanadio</span><span class="pr">$26.000</span></div>
+      </article>
+      <article class="cat rev">
+        <h3>Tornillería <span>03</span></h3>
+        <div class="prow"><span class="nm">Tornillo drywall</span><span class="d">Caja x 100, 1"</span><span class="pr">$9.500</span></div>
+        <div class="prow"><span class="nm">Chazos plásticos</span><span class="d">Bolsa x 50</span><span class="pr">$4.000</span></div>
+        <div class="prow"><span class="nm">Tuercas y arandelas</span><span class="d">Por libra</span><span class="pr">$12.000</span></div>
+      </article>
+      <article class="cat rev">
+        <h3>Pintura <span>03</span></h3>
+        <div class="prow"><span class="nm">Vinilo tipo 1</span><span class="d">Galón, más de 40 colores</span><span class="pr">$68.000</span></div>
+        <div class="prow"><span class="nm">Rodillo + bandeja</span><span class="d">Kit de 9"</span><span class="pr">$22.000</span></div>
+        <div class="prow"><span class="nm">Esmalte anticorrosivo</span><span class="d">Cuarto de galón</span><span class="pr">$31.000</span></div>
+      </article>
+    </div>
+    <p class="fine">También: eléctricos, plomería, cerrajería y corte de vidrio. Cortamos vidrio a la medida y tableros de madera hasta 2,44 m. Precios especiales para maestros de obra y contratistas.</p>
+  </section>
+
+  <section id="servicio" class="wrap" style="padding-top:0">
+    <div class="services rev">
+      <div class="svc"><span>01</span><b>Manda una foto</b><p>Si no sabes el nombre de la pieza, la reconocemos por foto.</p></div>
+      <div class="svc"><span>02</span><b>Domicilio en 2 horas</b><p>En el barrio y alrededores.</p></div>
+      <div class="svc"><span>03</span><b>Asesoría de maestro</b><p>Te explicamos cómo hacer el arreglo.</p></div>
+      <div class="svc"><span>04</span><b>Mezclamos tu color</b><p>Pintura a la medida del color que traigas.</p></div>
+    </div>
+  </section>
+
+  <section class="wrap" style="padding-top:0">
+    <div class="special rev">
+      <div>
+        <span class="badge">Gratis 24 h</span>
+        <h2>¿Compraste material? <em>Te prestamos el taladro</em>.</h2>
+        <p>Por compras desde $150.000 te prestamos taladro, pulidora o escalera por 24 horas. Sin costo.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20quiero%20preguntar%20por%20el%20pr%C3%A9stamo%20de%20herramienta." target="_blank" rel="noopener">Preguntar disponibilidad</a>
+        </div>
+      </div>
+      <div class="stamp" aria-hidden="true"><div><b>24 h</b><span>Herramienta<br>en préstamo</span></div></div>
+    </div>
+  </section>
+
+  <section class="wrap">
+    <div class="sec-top rev">
+      <span class="sec-no">03 — Reseñas</span>
+      <h2>Arreglos que <em>salieron bien</em></h2>
+      <p>Lo que cuentan quienes ya pasaron por el mostrador.</p>
+    </div>
+    <div class="quotes">
+      <div class="quote rev"><p>Mandé foto de la llave del baño y me dijeron cuál era.</p><small>Marta J. · Bello</small></div>
+      <div class="quote rev"><p>Me explicaron cómo instalar el toma. Funcionó.</p><small>Ricardo H. · Cliente del barrio</small></div>
+      <div class="quote rev"><p>El domicilio llegó antes de lo que dijeron.</p><small>Contratista Pérez · Obras menores</small></div>
+    </div>
+  </section>
+
+  <section id="horario" class="wrap">
+    <div class="sec-top rev">
+      <span class="sec-no">04 — Horario y ubicación</span>
+      <h2>Pasa por <em>el mostrador</em></h2>
+      <p>Estamos sobre la carrera 50, en el centro de Bello.</p>
+    </div>
+    <div class="visit-grid">
+      <div class="rev">
+        <p class="addr">Carrera 50 # 44-31<small>Bello Centro · Bello, Antioquia</small></p>
+        <div class="hours">
+          <div class="hrow"><span>Lunes a viernes</span><b>7:00 a. m. – 6:30 p. m.</b></div>
+          <div class="hrow"><span>Sábados</span><b>7:00 a. m. – 4:00 p. m.</b></div>
+          <div class="hrow"><span>Domingos y festivos</span><b>8:00 a. m. – 12:00 m.</b></div>
+        </div>
+        <p class="fine">Domicilio en Bello y el norte de Medellín, en menos de 2 horas. Venta por mayor para maestros de obra y contratistas.</p>
+      </div>
+      <div class="mapline rev">
+        <svg viewBox="0 0 540 300" role="img" aria-label="Mapa editorial de la ferretería en Bello Centro">
+          <title>Mapa de referencia: Carrera 50 # 44-31, Bello</title>
+          <rect width="540" height="300" fill="#fff"/>
+          <g stroke="rgba(25,25,25,.14)" stroke-width="1">
+            <path d="M0 54H540M0 120H540M0 196H540M0 256H540M72 0V300M162 0V300M250 0V300M342 0V300M430 0V300"/>
+          </g>
+          <path d="M0 168 540 140" stroke="#191919" stroke-width="2"/>
+          <path d="M0 176 540 148" stroke="#191919" stroke-width="1"/>
+          <path d="M250 0 214 300" stroke="rgba(25,25,25,.3)" stroke-width="3"/>
+          <circle cx="342" cy="152" r="34" fill="rgba(230,57,70,.14)"/>
+          <path d="M342 122c-11 0-19 8-19 18 0 13 19 29 19 29s19-16 19-29c0-10-8-18-19-18z" fill="#E63946"/>
+          <circle cx="342" cy="140" r="6" fill="#fff"/>
+          <text x="368" y="146" fill="#191919" font-family="Archivo,sans-serif" font-size="12" font-weight="600">La Tuerca</text>
+          <text x="368" y="163" fill="rgba(25,25,25,.55)" font-family="Archivo,sans-serif" font-size="10">Carrera 50 # 44-31</text>
+          <text x="22" y="24" fill="rgba(25,25,25,.5)" font-family="Archivo,sans-serif" font-size="8.5" letter-spacing="2">BELLO CENTRO</text>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="final">
+    <div class="wrap">
+      <h2 class="rev">¿No sabes qué pieza es? <em>Mándanos foto</em>.</h2>
+      <p class="rev">Te decimos qué es, si la tenemos y cuánto cuesta.</p>
+      <div class="cta-row rev">
+        <a class="btn btn-primary" href="https://wa.me/573218596840?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20les%20mando%20una%20foto%20de%20la%20pieza%20que%20necesito." target="_blank" rel="noopener">Mandar foto por WhatsApp</a>
+        <a class="btn btn-ghost" href="#productos">Volver a productos</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="fgrid">
+      <div>
+        <b>Ferretería La Tuerca</b>
+        <p>Tornillería, herramienta, pintura y eléctricos. En Bello desde 1991. Si no la tenemos, la conseguimos.</p>
+      </div>
+      <div>
+        <b>Visítanos</b>
+        <p>Carrera 50 # 44-31<br>Bello Centro, Bello<br>Lun a vie 7 a. m. – 6:30 p. m. · Sáb 7 a. m. – 4 p. m. · Dom 8 a. m. – 12 m.</p>
+      </div>
+      <div class="fcol">
+        <b>Enlaces</b>
+        <a href="#productos">Productos y precios</a>
+        <a href="#horario">Horario y ubicación</a>
+        <a href="/portafolio/">← Ver portafolio</a>
+      </div>
+    </div>
+    <div class="fbot">
+      <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio.</span>
+      <a href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Ferreter%C3%ADa%20La%20Tuerca" target="_blank" rel="noopener">Quiero una página así →</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var items=document.querySelectorAll('.rev');
+  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
+    items.forEach(function(el){el.classList.add('in')});return;
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
+  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
+  items.forEach(function(el){io.observe(el)});
+})();
+</script>
 </body>
 </html>

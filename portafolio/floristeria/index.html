@@ -1,22 +1,450 @@
 <!doctype html>
-<html lang="es" data-niche="Floristería">
+<html lang="es">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Flor de Mayo — Floristería en Laureles · Concepto PairX</title>
-<meta name="description" content="Ramos de temporada, arreglos en caja y flores para eventos. Pide antes de las 2:00 p. m. y llega hoy mismo. Concepto de página web diseñado por PairX; negocio ficticio.">
-<meta name="theme-color" content="#fbf3f2">
+<title>Flor de Mayo — Floristería en Laureles · Ejemplo de PairX</title>
+<meta name="description" content="Ramos de temporada, arreglos en caja y flores para eventos en Laureles, Medellín. Entrega el mismo día antes de las 2:00 p. m. Ejemplo ilustrativo hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2032%2032'%3E%3Crect%20width%3D'32'%20height%3D'32'%20rx%3D'7'%20fill%3D'%23b23a5b'%2F%3E%3Ctext%20x%3D'16'%20y%3D'22'%20font-family%3D'Arial%2Csans-serif'%20font-weight%3D'800'%20font-size%3D'17'%20text-anchor%3D'middle'%20fill%3D'%23fffafa'%3EF%3C%2Ftext%3E%3C%2Fsvg%3E">
+<meta name="theme-color" content="#173E2B">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173E2B'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23E4A4BA'%3EF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Jost:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../demo.css?v=6">
-<style>:root{--bg:#fbf3f2;--bg-2:#f5e4e4;--surface:#fffafa;--ink:#3d1424;--muted:#7a5562;--line:#efd6da;--line-2:#c9a1ac;--acc:#b23a5b;--acc-h:#9a2d4c;--on-acc:#fffafa;--acc-2:#4f8a5c;--art-bg:linear-gradient(160deg,#f8d3dc,#de8299);--font-d:'Cormorant Garamond',Georgia,serif;--font-b:'Jost',system-ui,sans-serif;--d-w:600;--d-track:-.02em;--d-lh:.92;--strip-bg:#3d1424;--strip-ink:#fbf3f2;--r-art:240px 240px 24px 24px;--map-park:#d9ead2}</style>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --crema:#F9F3E9; --verde:#173E2B; --rosa:#E4A4BA;
+  --tenue:rgba(23,62,43,.64); --linea:rgba(23,62,43,.22);
+  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
+  --pad:clamp(20px,6vw,88px);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--crema);color:var(--verde);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+h1,h2,h3,blockquote{font-family:var(--serif);font-weight:500;margin:0;line-height:.98;letter-spacing:-.01em}
+h2{font-size:clamp(2rem,4.6vw,3.5rem)}
+em{font-style:italic}
+p{margin:0}
+a{color:inherit}
+svg{max-width:100%}
+/* aviso */
+.aviso{background:#F3EBDE;border-bottom:1px solid var(--linea);font-size:12px;letter-spacing:.02em}
+.aviso .in{max-width:1280px;margin:0 auto;padding:8px var(--pad);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center}
+.aviso a{text-decoration:none;border-bottom:1px solid rgba(23,62,43,.45)}
+.aviso .links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
+.aviso .pill{background:var(--verde);color:var(--crema);border-radius:2px;padding:4px 11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px;border:0}
+.aviso .pill:hover{background:#0f2b1e}
+/* cabecera */
+.head{border-bottom:1px solid var(--linea);background:var(--crema);position:sticky;top:0;z-index:20}
+.head .in{max-width:1280px;margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;gap:22px;justify-content:space-between}
+.marca{text-decoration:none;line-height:1;display:flex;align-items:center;gap:11px}
+.marca .flor{color:var(--rosa);font-size:1.4rem;line-height:1}
+.marca b{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.01em}
+.marca small{display:block;font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;color:var(--tenue);margin-top:3px;font-weight:500}
+.head nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
+.head nav a{text-decoration:none;color:var(--tenue);padding:4px 0;border-bottom:1px solid transparent}
+.head nav a:hover{color:var(--verde);border-color:var(--verde)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--verde);background:transparent;color:var(--verde);transition:background .2s,color .2s,transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.lleno{background:var(--verde);color:var(--crema)}
+.btn.lleno:hover{background:#0f2b1e}
+.btn:hover:not(.lleno){background:var(--verde);color:var(--crema)}
+.head .btn{padding:10px 16px;font-size:.6rem}
+/* portada */
+.portada{position:relative;max-width:1280px;margin:0 auto;padding:clamp(22px,4vw,46px) var(--pad) clamp(20px,3vw,34px);text-align:center}
+.lateral{position:absolute;top:50%;writing-mode:vertical-rl;font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--tenue)}
+.lateral.izq{left:12px;transform:translateY(-50%) rotate(180deg)}
+.lateral.der{right:12px;transform:translateY(-50%)}
+.ojo{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--tenue)}
+.portada h1{font-size:clamp(3rem,8.8vw,7.4rem);font-weight:500;margin:12px 0 0;letter-spacing:-.015em}
+.portada h1 em{font-style:italic;font-weight:400}
+.lema{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.9vw,1.45rem);letter-spacing:.01em;color:var(--tenue);margin-top:2px}
+.arco{position:relative;width:clamp(240px,27vw,336px);aspect-ratio:420/470;margin:clamp(18px,2.6vw,30px) auto 0;background:var(--verde);border-radius:1000px 1000px 6px 6px;overflow:visible}
+.arco::before{content:"";position:absolute;inset:9px;border:1px solid rgba(249,243,233,.4);border-radius:1000px 1000px 4px 4px;pointer-events:none;z-index:2}
+.arco svg{position:absolute;left:0;bottom:0;width:100%;height:auto;transform-origin:50% 96%;animation:mece 9s ease-in-out infinite alternate}
+@keyframes mece{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.sello{position:absolute;right:clamp(-14px,-2vw,-8px);bottom:18px;width:clamp(78px,10vw,102px);aspect-ratio:1;border-radius:50%;background:var(--rosa);color:var(--verde);display:grid;place-content:center;text-align:center;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;line-height:1.55;z-index:3;box-shadow:0 0 0 6px var(--crema)}
+.sello b{display:block;font-family:var(--serif);font-size:1.25rem;letter-spacing:0;text-transform:none;font-weight:600;line-height:1}
+.portada .sub{max-width:44ch;margin:clamp(18px,2.6vw,26px) auto 0;font-size:.95rem;color:var(--tenue);line-height:1.65}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin-top:18px;font-size:.72rem;letter-spacing:.08em;color:var(--tenue)}
+.meta b{font-weight:600;color:var(--verde)}
+/* banda */
+.banda{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
+.banda .in{max-width:1280px;margin:0 auto;padding:13px var(--pad);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--tenue)}
+.banda span{display:inline-flex;align-items:center;gap:16px;padding:0 16px}
+.banda span::after{content:"✦";color:var(--rosa);font-size:.8em}
+.banda span:last-child::after{content:""}
+/* arreglos */
+.arreglos{background:var(--verde);color:var(--crema);padding:clamp(50px,7vw,92px) 0}
+.arreglos .in{max-width:1180px;margin:0 auto;padding:0 var(--pad);position:relative}
+.marco{border:1px solid rgba(249,243,233,.28);padding:clamp(24px,4vw,52px)}
+.marco::before{content:"";position:absolute;inset:clamp(10px,1.4vw,16px);border:1px solid rgba(249,243,233,.12);pointer-events:none}
+.arreglos .cabecera{text-align:center;max-width:52ch;margin:0 auto clamp(26px,4vw,42px)}
+.arreglos .ojo{color:rgba(249,243,233,.55)}
+.arreglos h2{margin:8px 0 10px}
+.arreglos h2 em{color:var(--rosa)}
+.arreglos .cabecera p{font-size:.88rem;color:rgba(249,243,233,.7)}
+.ramos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,54px)}
+.grupo h3{font-family:var(--sans);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--crema);border-bottom:1px solid rgba(228,164,186,.6);padding-bottom:9px;display:flex;justify-content:space-between;align-items:baseline}
+.grupo h3 i{font-family:var(--serif);font-size:1rem;letter-spacing:0;text-transform:none;color:rgba(249,243,233,.5);font-style:italic}
+.grupo ul{list-style:none;margin:0;padding:0}
+.grupo li{padding:13px 0;border-bottom:1px solid rgba(249,243,233,.14)}
+.grupo .fila{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
+.grupo .nom{font-family:var(--serif);font-size:1.2rem;line-height:1.2}
+.grupo .pre{font-size:.76rem;font-weight:500;color:var(--rosa);white-space:nowrap;letter-spacing:.04em}
+.grupo .des{font-size:.74rem;line-height:1.5;color:rgba(249,243,233,.58);margin-top:3px;max-width:30ch}
+.arreglos .pie{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center;margin-top:clamp(26px,4vw,42px);text-align:center}
+.arreglos .pie p{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:rgba(249,243,233,.72)}
+.arreglos .btn{border-color:var(--rosa);background:var(--rosa);color:var(--verde)}
+.arreglos .btn:hover{background:var(--crema);border-color:var(--crema);color:var(--verde)}
+/* como funciona */
+.como{padding:clamp(48px,7vw,88px) 0}
+.como .in{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.como .cab{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--linea)}
+.como .cab p{font-size:.84rem;color:var(--tenue);max-width:40ch;justify-self:end;line-height:1.65}
+.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,34px);margin-top:28px;counter-reset:paso}
+.paso{position:relative;padding-top:20px;border-top:2px solid var(--verde)}
+.paso::before{counter-increment:paso;content:"0" counter(paso);font-family:var(--serif);font-size:1.9rem;color:var(--rosa);line-height:1;display:block;margin-bottom:8px}
+.paso h3{font-family:var(--serif);font-size:1.18rem;line-height:1.2;margin-bottom:6px}
+.paso p{font-size:.78rem;line-height:1.55;color:var(--tenue)}
+/* fechas */
+.fechas{background:#F3EBDE;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:clamp(46px,6vw,80px) 0}
+.fechas .in{max-width:1280px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,60px);align-items:center}
+.fechas h2 em{font-style:italic}
+.fechas .nota{font-size:.86rem;color:var(--tenue);max-width:34ch;margin-top:10px;line-height:1.65}
+.fechas .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.cita{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--linea)}
+.cita .fecha{flex:none;width:62px;height:62px;border-radius:50%;background:var(--rosa);display:grid;place-content:center;text-align:center;font-size:.5rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;color:var(--verde)}
+.cita .fecha b{display:block;font-family:var(--serif);font-size:1.25rem;letter-spacing:0;line-height:1;font-weight:600}
+.cita h3{font-family:var(--serif);font-size:1.1rem;line-height:1.2;margin-bottom:3px}
+.cita p{font-size:.74rem;line-height:1.5;color:var(--tenue)}
+.fechas .btn{margin-top:20px}
+/* historia */
+.historia{background:var(--rosa);padding:clamp(50px,7vw,94px) 0;text-align:center}
+.historia .in{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
+.historia .ojo{color:rgba(23,62,43,.65)}
+.historia blockquote{font-size:clamp(1.7rem,4vw,3.1rem);line-height:1.1;margin:12px auto 0;max-width:26ch}
+.historia blockquote em{font-style:italic}
+.historia .firma{margin-top:14px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,62,43,.7)}
+.historia .datos{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:clamp(30px,4vw,44px) auto 0;border-top:1px solid rgba(23,62,43,.35);padding-top:18px;gap:14px}
+.historia .datos b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);font-weight:500;line-height:1}
+.historia .datos span{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(23,62,43,.7)}
+/* visita */
+.visita{padding:clamp(50px,7vw,92px) 0}
+.visita .in{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
+.visita .cabecera{text-align:center;max-width:50ch;margin:0 auto clamp(26px,4vw,38px)}
+.visita .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);max-width:960px;margin:0 auto}
+.horario{list-style:none;margin:0;padding:0}
+.horario li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linea);font-size:.88rem}
+.horario b{font-weight:600}
+.horario span{font-variant-numeric:tabular-nums;color:var(--tenue)}
+.estado{display:inline-flex;align-items:center;gap:8px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--linea);padding:7px 12px;margin-top:16px}
+.estado i{width:6px;height:6px;border-radius:50%;background:var(--verde)}
+.donde .dire{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.3;margin-bottom:16px}
+.donde .dire small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tenue);margin-bottom:8px}
+.donde .nota{font-size:.78rem;line-height:1.6;color:var(--tenue);margin-top:16px;max-width:34ch}
+.donde .btn{margin-top:4px}
+/* final */
+.final{background:var(--verde);color:var(--crema);text-align:center;padding:clamp(56px,8vw,100px) 0}
+.final .in{max-width:900px;margin:0 auto;padding:0 var(--pad)}
+.final h2{font-size:clamp(2.2rem,5.6vw,4.3rem);max-width:18ch;margin:0 auto}
+.final h2 em{color:var(--rosa)}
+.final p{margin:16px auto 26px;max-width:40ch;color:rgba(249,243,233,.75);font-size:.9rem}
+.final .btn{background:var(--rosa);border-color:var(--rosa);color:var(--verde)}
+.final .btn:hover{background:var(--crema);border-color:var(--crema);color:var(--verde)}
+.pie{border-top:1px solid var(--linea);font-size:.7rem;color:var(--tenue);letter-spacing:.02em}
+.pie .in{max-width:1280px;margin:0 auto;padding:22px var(--pad);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
+.pie a{color:var(--verde);text-decoration:underline;text-underline-offset:3px}
+/* movimiento */
+html.js [data-rev]{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
+html.js [data-rev].vis{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
+  html.js [data-rev]{opacity:1;transform:none}
+  .arco svg{animation:none}
+}
+@media (max-width:960px){
+  .head nav{display:none}
+  .arreglos .ramos{grid-template-columns:1fr;gap:0}
+  .grupo{margin-bottom:24px}
+  .como .cab{grid-template-columns:1fr}
+  .como .cab p{justify-self:start}
+  .pasos{grid-template-columns:1fr 1fr}
+  .fechas .in{grid-template-columns:1fr}
+  .visita .rejilla{grid-template-columns:1fr}
+  .lateral{display:none}
+  .portada h1{font-size:clamp(2.9rem,12.4vw,5rem)}
+  .marco{padding:20px}
+}
+@media (max-width:520px){
+  .aviso .in{padding:8px 16px;font-size:11px}
+  .aviso .links{gap:12px}
+  .head .in{padding:12px 16px}
+  .head .btn{padding:9px 12px}
+  .marca b{font-size:1.3rem}
+  .marca small{display:none}
+  .portada{padding-left:16px;padding-right:16px}
+  .acciones .btn{width:100%;justify-content:center}
+  .arco{width:min(78vw,300px)}
+  .sello{width:84px;font-size:.44rem;letter-spacing:.06em}
+  .sello b{font-size:1.05rem}
+  .pasos{grid-template-columns:1fr;gap:22px}
+  .fechas .grid{grid-template-columns:1fr}
+  .historia .datos{grid-template-columns:1fr;gap:18px;text-align:left;max-width:280px}
+  .arreglos .in,.como .in,.fechas .in,.visita .in,.final .in{padding-left:16px;padding-right:16px}
+  .marco::before{inset:6px}
+}
+</style>
 </head>
 <body>
-<noscript><p style="padding:24px">Flor de Mayo · Floristería. Concepto de PairX: activa JavaScript para ver la página completa.</p></noscript>
-<script>window.SITE={"niche":"Floristería","name":"Flor de Mayo","mono":"F","layout":"split","art":["ramo","girasol","rosa"],"navCta":"Pedir flores","orderLabel":"Ver mi pedido","waText":"Hola Flor de Mayo, quiero un ramo de rosas para entregar hoy a las 4:00 p. m. en Laureles.","hero":{"kicker":"Floristería · Laureles","h1":"Flores del día, / <em>entregadas</em> / en tu barrio.","sub":"Ramos de temporada, arreglos en caja y flores para eventos. Pide antes de las 2:00 p. m. y llega hoy mismo.","cta1":"Ver arreglos","cta2":"Pedir por WhatsApp","chips":[["★ 5,0","· 134 reseñas"],["Entrega hoy","antes de las 2 p. m."]]},"strip":["Rosas","Girasoles","Ramos de temporada","Arreglos en caja","Plantas","Flores para eventos"],"catalog":{"kicker":"Arreglos","title":"Para decir <em>lo que sientes</em>","sub":"Cada arreglo lleva tarjeta escrita a mano. Domicilio en Medellín.","navLabel":"Arreglos","tabs":[{"name":"Ramos","items":[["Ramo del día","Flores de temporada en papel kraft","$65.000","ramo"],["Docena de rosas","Rosas rojas de exportación","$95.000","rosa"],["Girasoles","Seis girasoles con follaje","$70.000","girasol"]]},{"name":"Arreglos","items":[["Arreglo en caja","Rosas y hortensias en caja de lino","$120.000","rosa"],["Centro de mesa","Para cenas y celebraciones","$110.000","ramo"],["Condolencias","Corona o arreglo de pie","$180.000","ramo"]]},{"name":"Plantas","items":[["Suculenta en maceta","Barro cocido, fácil de cuidar","$35.000","maceta"],["Orquídea","Phalaenopsis en vasija","$85.000","maceta"],["Monstera","Planta grande para interior","$95.000","maceta"]]}]},"feats":[["Entrega el mismo día","Pide antes de las 2:00 p. m. y llega hoy."],["Tarjeta a mano","Escribimos tu mensaje con buena letra."],["Foto antes de salir","Te mandamos el arreglo por WhatsApp antes del envío."],["Flores frescas","Llegan del oriente antioqueño cada mañana."]],"about":{"kicker":"Nuestra historia","quote":"“Cada ramo empieza con una pregunta: <em>¿para quién es?</em>”","sig":"— Mayo Restrepo, florista","facts":[["2009","primer ramo"],["30+","flores de temporada"],["Hoy","entrega en Medellín"]],"bg":"linear-gradient(160deg,#f4a9bb,#b23a5b)"},"galleryTitle":"Hecho <em>a mano</em>","gallery":[["ramo","Ramo de temporada","linear-gradient(160deg,#f8d3dc,#de8299)","w h"],["girasol","Girasoles","linear-gradient(160deg,#f7d774,#e0a82e)"],["maceta","Plantas","linear-gradient(160deg,#a8d5b0,#4f8a5c)"],["rosa","Rosas","linear-gradient(160deg,#e46a8a,#8d1e3c)","w"]],"reviewsTitle":"Momentos <em>que acompañamos</em>","reviews":[["Mandaron foto del ramo antes de salir. Mi mamá lloró de la emoción.","Valentina O.","Pedido de cumpleaños"],["Los centros de mesa de la boda quedaron preciosos.","Juan Pablo y Mariana","Boda en Envigado"],["Pedí a la 1:00 p. m. y llegó a las 4:00.","Felipe A.","Laureles"]],"visitTitle":"Ven a <em>elegir</em> tus flores","hours":[["Lunes a sábado","8:00 a. m. – 7:00 p. m.",[1,2,3,4,5,6]],["Domingos","9:00 a. m. – 2:00 p. m.",[0]]],"sched":["09:00-14:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00"],"address":"Circular 4 # 70-25","barrio":"Laureles","city":"Medellín","faq":[["¿Hasta qué hora puedo pedir para hoy?","Hasta las 2:00 p. m. para entregas el mismo día en Medellín."],["¿Puedo elegir las flores?","Sí, escríbenos qué te gusta y armamos el arreglo contigo."],["¿Hacen flores para eventos?","Sí: bodas, grados y empresas. Cotiza con una semana de anticipación."]],"final":{"h2":"¿Para quién <em>es el ramo</em>?","p":"Cuéntanos la ocasión y te ayudamos a elegir.","cta":"Pedir por WhatsApp"},"banner":{"style":"bar","tag":"Flor de la semana","text":"Girasoles de La Ceja · ramo de 6 a $48.000 hasta el domingo"},"special":{"type":"dates","kicker":"Fechas que no se olvidan","title":"Te las recordamos <em>por WhatsApp</em>","text":"Dinos la fecha y una semana antes te escribimos para que no te coja la tarde.","items":[["14 feb","San Valentín","Reserva desde el 1 de febrero."],["Mayo","Día de la madre","El ramo más pedido del año."],["Sept","Amor y amistad","Arreglos con chocolates."],["Siempre","Cumpleaños","Tarjeta escrita a mano incluida."]],"cta":"Recordarme mis fechas"},"owner":{"style":"letter","name":"Mayo Restrepo","role":"Florista","kicker":"Una nota de Mayo","note":"Cada mañana voy a la plaza a escoger las flores una por una. Si me cuenta para quién es el ramo y qué le quiere decir, yo me encargo de que lo diga sin palabras.","sign":"Mayo","art":"rosa"}};</script>
-<script src="../demo.js?v=7"></script>
+
+<div class="aviso">
+  <div class="in">
+    <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
+    <span class="links">
+      <a href="/portafolio/">← Ver portafolio</a>
+      <a class="pill" href="https://wa.me/573218596840?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Flor%20de%20Mayo">Quiero una página así</a>
+    </span>
+  </div>
+</div>
+
+<header class="head">
+  <div class="in">
+    <a class="marca" href="#inicio"><span class="flor" aria-hidden="true">✿</span><span><b>Flor de Mayo</b><small>Floristería · Laureles, Medellín</small></span></a>
+    <nav aria-label="Principal">
+      <ul>
+        <li><a href="#arreglos">Arreglos</a></li>
+        <li><a href="#fechas">Fechas</a></li>
+        <li><a href="#visita">Visita</a></li>
+      </ul>
+    </nav>
+    <a class="btn lleno" href="https://wa.me/573218596840?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir flores</a>
+  </div>
+</header>
+
+<main id="inicio">
+  <section class="portada" aria-labelledby="titulo">
+    <span class="lateral izq" aria-hidden="true">Est. 2009 · Medellín</span>
+    <span class="lateral der" aria-hidden="true">Flores frescas cada mañana</span>
+    <p class="ojo" data-rev>Floristería · Laureles</p>
+    <h1 id="titulo" data-rev>Flor de <em>Mayo</em></h1>
+    <p class="lema" data-rev>Flores del día, <em>entregadas</em> en tu barrio.</p>
+
+    <div class="arco" data-rev>
+      <svg viewBox="0 0 420 470" role="img" aria-label="Ramo de rosas y follaje atado con una cinta">
+        <g transform="translate(210 452) scale(1.1) translate(-210 -452)">
+        <g fill="none" stroke="#F9F3E9" stroke-width="2.2" stroke-linecap="round" opacity=".9">
+          <path d="M210 448C204 360 178 300 146 246"/>
+          <path d="M210 448C208 352 200 288 196 216"/>
+          <path d="M212 448C220 358 246 292 278 244"/>
+          <path d="M214 448C232 380 282 330 326 300"/>
+        </g>
+        <g fill="#F9F3E9" opacity=".95">
+          <path d="M171 336c-24-10-44 2-48 22 22 4 40-6 48-22Z"/>
+          <path d="M249 340c22-12 44-2 50 18-22 6-42-2-50-18Z"/>
+          <path d="M190 296c-20-2-32 12-30 30 18-2 30-12 30-30Z"/>
+          <path d="M236 282c18-6 32 4 32 22-18 0-30-8-32-22Z"/>
+          <path d="M290 336c18 2 28 16 24 32-16-2-26-14-24-32Z"/>
+        </g>
+        <g fill="#E4A4BA">
+          <circle cx="140" cy="212" r="52"/>
+          <circle cx="228" cy="158" r="58"/>
+          <circle cx="308" cy="228" r="46"/>
+          <circle cx="196" cy="256" r="34" opacity=".92"/>
+        </g>
+        <g fill="none" stroke="#173E2B" stroke-width="2" stroke-linecap="round" opacity=".8">
+          <path d="M116 200c10-16 28-20 44-12 14 8 16 26 4 36-12 10-30 6-34-6-2-8 4-14 12-14 6 0 10 4 10 10"/>
+          <path d="M204 140c14-18 40-16 52 2 10 16-4 34-22 32-12-2-18-12-14-22 4-8 14-10 20-6"/>
+          <path d="M290 220c8-14 24-16 34-6 8 8 6 22-6 26-8 2-16-4-14-12 2-6 8-8 12-6"/>
+        </g>
+        <g fill="#F9F3E9" opacity=".9">
+          <circle cx="140" cy="208" r="4"/><circle cx="232" cy="152" r="4.5"/><circle cx="310" cy="226" r="3.6"/>
+        </g>
+        <g>
+          <path d="M236 398c-18-8-34 2-36 18 14 4 28-4 36-18Z" fill="#F9F3E9"/>
+          <path d="M236 398c18-8 34 2 36 18-14 4-28-4-36-18Z" fill="#F9F3E9"/>
+          <circle cx="236" cy="404" r="7" fill="#E4A4BA" stroke="#173E2B" stroke-width="1.6"/>
+          <path d="M226 414c-6 16-2 26 6 34M246 414c6 16 2 26-6 34" fill="none" stroke="#E4A4BA" stroke-width="3" stroke-linecap="round"/>
+        </g>
+        <g fill="#F9F3E9" opacity=".55">
+          <circle cx="112" cy="150" r="2"/><circle cx="330" cy="160" r="2.5"/><circle cx="96" cy="270" r="2"/><circle cx="346" cy="292" r="2.4"/>
+        </g>
+        </g>
+      </svg>
+      <span class="sello">Entrega<b>Hoy</b>antes de las 2</span>
+    </div>
+
+    <p class="sub" data-rev>Ramos de temporada, arreglos en caja y flores para eventos. Pide antes de las 2:00 p. m. y llega hoy mismo.</p>
+    <div class="acciones" data-rev>
+      <a class="btn lleno" href="https://wa.me/573218596840?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir por WhatsApp</a>
+      <a class="btn" href="#arreglos">Ver arreglos</a>
+    </div>
+    <p class="meta" data-rev><span><b>★ 5,0</b> · 134 reseñas</span><span><b>Entrega hoy</b> · antes de las 2 p. m.</span></p>
+  </section>
+
+  <div class="banda" aria-hidden="true">
+    <div class="in">
+      <span>Rosas</span><span>Girasoles</span><span>Ramos de temporada</span><span>Arreglos en caja</span><span>Plantas</span><span>Flores para eventos</span>
+    </div>
+  </div>
+
+  <section class="arreglos" id="arreglos" aria-labelledby="t-arreglos">
+    <div class="in">
+      <div class="marco">
+        <div class="cabecera" data-rev>
+          <p class="ojo">Arreglos</p>
+          <h2 id="t-arreglos">Para decir <em>lo que sientes</em></h2>
+          <p>Cada arreglo lleva tarjeta escrita a mano. Domicilio en Medellín.</p>
+        </div>
+        <div class="ramos">
+          <div class="grupo" data-rev>
+            <h3>Ramos <i>01</i></h3>
+            <ul>
+              <li><div class="fila"><span class="nom">Ramo del día</span><span class="pre">$65.000</span></div><p class="des">Flores de temporada en papel kraft</p></li>
+              <li><div class="fila"><span class="nom">Docena de rosas</span><span class="pre">$95.000</span></div><p class="des">Rosas rojas de exportación</p></li>
+              <li><div class="fila"><span class="nom">Girasoles</span><span class="pre">$70.000</span></div><p class="des">Seis girasoles con follaje</p></li>
+            </ul>
+          </div>
+          <div class="grupo" data-rev>
+            <h3>Arreglos <i>02</i></h3>
+            <ul>
+              <li><div class="fila"><span class="nom">Arreglo en caja</span><span class="pre">$120.000</span></div><p class="des">Rosas y hortensias en caja de lino</p></li>
+              <li><div class="fila"><span class="nom">Centro de mesa</span><span class="pre">$110.000</span></div><p class="des">Para cenas y celebraciones</p></li>
+              <li><div class="fila"><span class="nom">Condolencias</span><span class="pre">$180.000</span></div><p class="des">Corona o arreglo de pie</p></li>
+            </ul>
+          </div>
+          <div class="grupo" data-rev>
+            <h3>Plantas <i>03</i></h3>
+            <ul>
+              <li><div class="fila"><span class="nom">Suculenta en maceta</span><span class="pre">$35.000</span></div><p class="des">Barro cocido, fácil de cuidar</p></li>
+              <li><div class="fila"><span class="nom">Orquídea</span><span class="pre">$85.000</span></div><p class="des">Phalaenopsis en vasija</p></li>
+              <li><div class="fila"><span class="nom">Monstera</span><span class="pre">$95.000</span></div><p class="des">Planta grande para interior</p></li>
+            </ul>
+          </div>
+        </div>
+        <div class="pie" data-rev>
+          <p>Cuéntanos la ocasión y armamos el arreglo contigo.</p>
+          <a class="btn" href="https://wa.me/573218596840?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir por WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="como" aria-labelledby="t-como">
+    <div class="in">
+      <div class="cab" data-rev>
+        <div>
+          <p class="ojo" style="margin-bottom:10px">Cómo funciona</p>
+          <h2 id="t-como">De la plaza <em>a tu puerta</em></h2>
+        </div>
+        <p>Pedimos las flores cada mañana en la plaza. Tú eliges el arreglo y nosotros nos encargamos del resto.</p>
+      </div>
+      <div class="pasos">
+        <div class="paso" data-rev><h3>Elige el arreglo</h3><p>Ramos, arreglos en caja o plantas. Si no sabes cuál, te ayudamos.</p></div>
+        <div class="paso" data-rev><h3>Cuéntanos para quién</h3><p>Escribimos tu mensaje a mano en una tarjeta antes de que salga.</p></div>
+        <div class="paso" data-rev><h3>Te mandamos la foto</h3><p>Antes del envío te mostramos el arreglo por WhatsApp.</p></div>
+        <div class="paso" data-rev><h3>Llega hoy mismo</h3><p>Pide antes de las 2:00 p. m. y entregamos en Medellín.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="fechas" id="fechas" aria-labelledby="t-fechas">
+    <div class="in">
+      <div class="intro" data-rev>
+        <p class="ojo" style="margin-bottom:10px">Fechas que no se olvidan</p>
+        <h2 id="t-fechas">Te las recordamos <em>por WhatsApp</em></h2>
+        <p class="nota">Dinos la fecha y una semana antes te escribimos para que no te coja la tarde.</p>
+        <a class="btn lleno" href="https://wa.me/573218596840?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20que%20me%20recuerden%20una%20fecha.">Recordarme mis fechas</a>
+      </div>
+      <div class="grid" data-rev>
+        <div class="cita"><span class="fecha"><b>14</b>feb</span><div><h3>San Valentín</h3><p>Reserva desde el 1 de febrero.</p></div></div>
+        <div class="cita"><span class="fecha"><b>05</b>mayo</span><div><h3>Día de la madre</h3><p>El ramo más pedido del año.</p></div></div>
+        <div class="cita"><span class="fecha"><b>09</b>sept</span><div><h3>Amor y amistad</h3><p>Arreglos con chocolates.</p></div></div>
+        <div class="cita"><span class="fecha"><b>∞</b>siempre</span><div><h3>Cumpleaños</h3><p>Tarjeta escrita a mano incluida.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="historia" aria-labelledby="t-historia">
+    <div class="in">
+      <p class="ojo" data-rev>Nuestra historia</p>
+      <blockquote id="t-historia" data-rev>“Cada ramo empieza con una pregunta: <em>¿para quién es?</em>”</blockquote>
+      <p class="firma" data-rev>— Mayo Restrepo, florista</p>
+      <div class="datos" data-rev>
+        <div><b>2009</b><span>primer ramo</span></div>
+        <div><b>30+</b><span>flores de temporada</span></div>
+        <div><b>Hoy</b><span>entrega en Medellín</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="visita" id="visita" aria-labelledby="t-visita">
+    <div class="in">
+      <div class="cabecera" data-rev>
+        <p class="ojo" style="margin-bottom:10px">Horario y ubicación</p>
+        <h2 id="t-visita">Ven a <em>elegir</em> tus flores</h2>
+      </div>
+      <div class="rejilla">
+        <div data-rev>
+          <ul class="horario">
+            <li><b>Lunes a sábado</b><span>8:00 a. m. – 7:00 p. m.</span></li>
+            <li><b>Domingos</b><span>9:00 a. m. – 2:00 p. m.</span></li>
+          </ul>
+          <p class="estado" id="estado"><i aria-hidden="true"></i><span>Consultando horario…</span></p>
+        </div>
+        <div class="donde" data-rev>
+          <p class="dire"><small>Flor de Mayo · Laureles</small>Circular 4 # 70-25<br>Medellín</p>
+          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Circular%204%20%2370-25%20Laureles%20Medellin" target="_blank" rel="noopener">Cómo llegar</a>
+          <p class="nota">También entregamos en toda Medellín. Pide antes de las 2:00 p. m. para recibirlo hoy.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="final" aria-labelledby="t-final">
+    <div class="in">
+      <h2 id="t-final" data-rev>¿Para quién <em>es el ramo</em>?</h2>
+      <p data-rev>Cuéntanos la ocasión y te ayudamos a elegir. Te mandamos una foto antes de que salga.</p>
+      <a class="btn" data-rev href="https://wa.me/573218596840?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir por WhatsApp</a>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="in">
+    <span>Flor de Mayo · Circular 4 # 70-25 · Laureles, Medellín</span>
+    <span>Negocio ficticio. Ejemplo ilustrativo hecho por <a href="/portafolio/">PairX</a>.</span>
+  </div>
+</footer>
+
+<script>
+document.documentElement.classList.add('js');
+(function(){
+  var sched=["09:00-14:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00"];
+  function abierto(){
+    var d=new Date(Date.now()-5*3600*1000), min=d.getUTCHours()*60+d.getUTCMinutes();
+    var r=sched[d.getUTCDay()].split('-'), a=r[0].split(':'), b=r[1].split(':');
+    return min>=(+a[0]*60+ +a[1]) && min<(+b[0]*60+ +b[1]);
+  }
+  function pinta(){
+    var e=document.getElementById('estado'); if(!e) return;
+    var ok=abierto();
+    e.lastElementChild.textContent=ok?'Abierto ahora · te esperamos':'Cerrado ahora · abre a las 8:00 a. m.';
+    e.firstElementChild.style.background=ok?'#173E2B':'#E4A4BA';
+  }
+  pinta(); setInterval(pinta,60000);
+
+  var nodos=[].slice.call(document.querySelectorAll('[data-rev]'));
+  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
+    nodos.forEach(function(n){n.classList.add('vis')}); return;
+  }
+  var obs=new IntersectionObserver(function(es){
+    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
+  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
+  nodos.forEach(function(n){obs.observe(n)});
+})();
+</script>
 </body>
 </html>
