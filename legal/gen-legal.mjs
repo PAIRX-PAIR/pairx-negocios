@@ -302,7 +302,7 @@ const PAGES = {
   }
 };
 
-const CSS = `:root{--night:#0c0a0a;--night-2:#151312;--night-line:#36302c;--cream:#f2ece5;--cream-muted:#b0a69c;--paper:#f6f3ed;--surface:#fffdf9;--line:#ddd6ca;--ink:#1d1916;--ink-muted:#5e554e;--crimson:#B0122C;--crimson-fresh:#E0263F;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"IBM Plex Serif",Georgia,serif}
+const CSS = `:root{--night:#17191D;--night-2:#151312;--night-line:#36302c;--cream:#f2ece5;--cream-muted:#b0a69c;--paper:#f6f3ed;--surface:#fffdf9;--line:#ddd6ca;--ink:#1d1916;--ink-muted:#5e554e;--crimson:#244CFF;--crimson-fresh:#7893FF;--sans:"IBM Plex Sans",system-ui,-apple-system,"Segoe UI",sans-serif;--mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;--serif:"IBM Plex Serif",Georgia,serif}
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
 body{margin:0;background:var(--paper);color:var(--ink);font:400 1.02rem/1.7 var(--sans);-webkit-font-smoothing:antialiased}
@@ -361,7 +361,7 @@ for (const [key, p] of Object.entries(PAGES)) {
 <title>${SEO[key] || p.title + " — PairX"}</title>
 <meta name="description" content="${p.lead.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;").slice(0, 155)}">
 <link rel="canonical" href="https://pairx-web.vercel.app/legal/${key === "index" ? "" : key + "/"}">
-<meta name="theme-color" content="#0c0a0a">
+<meta name="theme-color" content="#17191D">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">

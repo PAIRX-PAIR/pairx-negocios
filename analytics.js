@@ -37,7 +37,7 @@
   var css = ".pxc{position:fixed;left:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:400;width:min(420px,calc(100% - 32px));padding:18px 18px 16px;border-radius:16px;background:rgba(18,15,14,.96);color:#f2ece5;font:400 .92rem/1.5 'IBM Plex Sans',system-ui,sans-serif;box-shadow:inset 0 0 0 1px rgba(255,255,255,.09),0 24px 50px -18px rgba(0,0,0,.8);transform:translateY(16px);opacity:0;transition:transform .45s cubic-bezier(.23,1,.32,1),opacity .3s ease}" +
     ".pxc.in{transform:none;opacity:1}.pxc b{display:block;margin-bottom:4px;font-weight:600;font-size:1rem}.pxc p{margin:0;color:#b0a69c}.pxc a{color:#f2ece5}" +
     ".pxc .r{display:flex;gap:8px;margin-top:14px}.pxc button{flex:1;min-height:44px;border:0;border-radius:999px;font:600 .9rem/1 inherit;font-family:inherit;cursor:pointer;touch-action:manipulation}" +
-    ".pxc .y{background:#B0122C;color:#fff}.pxc .n{background:transparent;color:#f2ece5;box-shadow:inset 0 0 0 1.5px #4a423c}.pxc button:focus-visible{outline:2px solid #E0263F;outline-offset:2px}" +
+    ".pxc .y{background:#244CFF;color:#fff}.pxc .n{background:transparent;color:#f2ece5;box-shadow:inset 0 0 0 1.5px #4a423c}.pxc button:focus-visible{outline:2px solid #7893FF;outline-offset:2px}" +
     "@media (prefers-reduced-motion:reduce){.pxc{transition:none}}@media (max-width:600px){.pxc{left:12px;bottom:calc(84px + env(safe-area-inset-bottom,0px))}}";
 
   function banner() {

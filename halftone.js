@@ -8,7 +8,7 @@
   var canvas = root.querySelector("canvas"), ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  var CREAM = [244, 239, 230], CRIMSON = [224, 38, 63];
+  var CREAM = [232, 235, 237], ACENTO = [120, 147, 255];
   var FONT = '700 100px "Bricolage Grotesque", system-ui, sans-serif';
   var RADIUS = 80, STRIDE = 8; /* x, y, vx, vy, hx, hy, r, esX */
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -89,7 +89,7 @@
         dots[j] = x; dots[j + 1] = y; dots[j + 2] = vx; dots[j + 3] = vy;
       }
       var k = Math.min(1, Math.hypot(x - hx, y - hy) / 28), isX = dots[j + 7];
-      ctx.fillStyle = mix(isX ? CRIMSON : CREAM, isX ? CREAM : CRIMSON, k);
+      ctx.fillStyle = mix(isX ? ACENTO : CREAM, isX ? CREAM : ACENTO, k);
       ctx.beginPath();
       ctx.arc(x, y, dots[j + 6], 0, 6.2832);
       ctx.fill();

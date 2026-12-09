@@ -3,8 +3,8 @@
   "short_name": "PairX",
   "start_url": "/",
   "display": "browser",
-  "background_color": "#0c0a0a",
-  "theme_color": "#0c0a0a",
+  "background_color": "#17191D",
+  "theme_color": "#17191D",
   "lang": "es-CO",
   "icons": [
     {
