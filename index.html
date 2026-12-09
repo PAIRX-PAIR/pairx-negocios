@@ -774,6 +774,11 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .suite-head .h2{margin:18px 0 20px}
 .suite-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,2vw,22px);list-style:none;margin:0;padding:0}
 .suite-card{position:relative;display:flex;flex-direction:column;gap:12px;padding:clamp(22px,2.6vw,30px);border-radius:24px;background:linear-gradient(160deg,color-mix(in srgb,var(--app) 14%,transparent),rgba(255,255,255,.03) 55%);box-shadow:inset 0 0 0 1px var(--ln);overflow:hidden}
+.suite-story{margin:2px 0 4px;padding:14px 16px;border-radius:14px;background:rgba(0,0,0,.25);box-shadow:inset 0 0 0 1px var(--ln);font-size:.92rem;line-height:1.5;color:var(--muted)}
+.suite-story p{margin:0 0 8px}.suite-story p:last-child{margin:0}
+.suite-story b{color:var(--fg)}
+.suite-story-k{font:600 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--app)!important}
+.suite-story small{display:block;margin-top:8px;font:500 .7rem/1.3 var(--mono);letter-spacing:.04em;color:var(--muted);opacity:.8}
 .suite-card::before{content:"";position:absolute;inset:0 0 auto;height:3px;background:linear-gradient(90deg,var(--app),var(--app-2))}
 .suite-top{display:flex;align-items:center;gap:14px;margin-bottom:6px}
 .suite-logo{width:56px;height:56px;flex:none;border-radius:14px;box-shadow:0 14px 28px -14px var(--app)}
@@ -1017,6 +1022,12 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         </div>
         <p class="suite-frase">Del plano a la obra, sin perder un peso en el camino.</p>
         <p class="suite-desc">Presupuestos, compras, caja, cronograma y el portal del dueño de la obra.</p>
+        <div class="suite-story">
+          <p class="suite-story-k">Ejemplo · Fabián, arquitecto</p>
+          <p>Fabián tenía un estudio pequeño. Perdía tardes enteras haciendo cotizaciones y yendo y viniendo entre la obra, las compras y la caja.</p>
+          <p>Con Trazo, presupuesto, compras y cronograma quedan en un solo lugar. Según nuestras cuentas, le devuelve unas <b>36 horas al mes</b>.</p>
+          <small>Caso ilustrativo. Cifra calculada por PairX, no un resultado garantizado.</small>
+        </div>
         <p class="suite-fit">Para arquitectos y constructoras</p>
         <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
         <div class="suite-ctas">
