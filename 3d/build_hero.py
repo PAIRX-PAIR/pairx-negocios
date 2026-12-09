@@ -43,11 +43,11 @@ def mat(name, color, metal=0.0, rough=0.5, spec=0.5, coat=0.0):
     except Exception: pass
     return m
 
-alu = mat("alu", hexc("#d9c9d3"), metal=1.0, rough=0.28)
-alu_dark = mat("alu_dark", hexc("#2a2230"), metal=1.0, rough=0.35)
+alu = mat("alu", hexc("#e8b3ab"), metal=1.0, rough=0.3)
+alu_dark = mat("alu_dark", hexc("#3a1a2c"), metal=1.0, rough=0.35)
 black_glass = mat("bezel", hexc("#050408"), metal=0.0, rough=0.08, coat=0.6)
 key_mat = mat("keys", hexc("#1b1620"), metal=0.0, rough=0.55)
-pad_mat = mat("pad", hexc("#8f7a90"), metal=0.6, rough=0.25)
+pad_mat = mat("pad", hexc("#c98e8a"), metal=0.8, rough=0.25)
 hinge_mat = mat("hinge", hexc("#17121b"), metal=1.0, rough=0.4)
 
 screen_mat = bpy.data.materials.new("screen_holdout"); screen_mat.use_nodes = True
@@ -63,12 +63,12 @@ except Exception: pass
 tcr = rn.nodes.new("ShaderNodeTexCoord"); sep = rn.nodes.new("ShaderNodeSeparateXYZ")
 rmp = rn.nodes.new("ShaderNodeMapRange"); rmp.inputs["From Min"].default_value = -1.0; rmp.inputs["From Max"].default_value = 1.0
 ramp = rn.nodes.new("ShaderNodeValToRGB")
-ramp.color_ramp.elements[0].color = hexc("#1a020e"); ramp.color_ramp.elements[1].color = hexc("#a81c6a")
-ramp.color_ramp.elements.new(0.5).color = hexc("#4a0828")
+ramp.color_ramp.elements[0].color = hexc("#1e0208"); ramp.color_ramp.elements[1].color = hexc("#c4183e")
+ramp.color_ramp.elements.new(0.5).color = hexc("#6a0c22")
 rn.links.new(tcr.outputs["Object"], sep.inputs[0]); rn.links.new(sep.outputs["Z"], rmp.inputs["Value"])
 rn.links.new(rmp.outputs[0], ramp.inputs["Fac"]); rn.links.new(ramp.outputs[0], bsdf.inputs["Base Color"])
 lw = rn.nodes.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
-mul = rn.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 1.6
+mul = rn.nodes.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = 0.7
 rn.links.new(lw.outputs["Fresnel"], mul.inputs[0])
 rn.links.new(mul.outputs[0], bsdf.inputs["Emission Strength"])
 bsdf.inputs["Emission Color"].default_value = hexc("#0a4dff")
@@ -134,8 +134,8 @@ def rock(name, loc, size, seed, rot):
     o.data.materials.append(rock_mat)
     bpy.ops.object.shade_flat()
     return o
-rock_top = rock("rock_top", (0.36, 0.0, 0.34), 0.12, 7, (0.6, 0.4, 0.9))
-rock_bot = rock("rock_bot", (-0.24, -0.06, -0.06), 0.15, 21, (0.3, -0.5, 0.2))
+rock_top = rock("rock_top", (0.36, -0.02, 0.40), 0.12, 7, (0.6, 0.4, 0.9))
+rock_bot = rock("rock_bot", (-0.10, -0.16, -0.02), 0.15, 21, (0.3, -0.5, 0.2))
 
 # ---------- cámara y luces ----------
 cam_d = bpy.data.cameras.new("cam"); cam_d.lens = 52

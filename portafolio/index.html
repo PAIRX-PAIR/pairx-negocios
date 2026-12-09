@@ -82,7 +82,7 @@ button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:poin
 
 /* Rejilla de trabajos */
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(40px,5vw,72px) clamp(24px,3vw,44px);padding:24px 0 clamp(80px,10vw,140px)}
-.card{display:block;text-decoration:none;opacity:1;transform:none;transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
+.card{display:block;text-decoration:none;opacity:1;transform:none;padding:clamp(12px,1.6vw,18px) clamp(12px,1.6vw,18px) clamp(16px,2vw,22px);border-radius:20px;background:linear-gradient(160deg,color-mix(in srgb,var(--c0) 20%,var(--night-2)),var(--night-2) 72%);box-shadow:inset 0 0 0 1px rgba(255,255,255,.07);transition:opacity .5s var(--ease-out),transform .6s var(--ease-out)}
 .card.out{display:none}
 .card.enter{opacity:0;transform:translateY(24px)}
 .card:nth-child(4n+2),.card:nth-child(4n+3){}
