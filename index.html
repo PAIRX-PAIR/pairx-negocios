@@ -205,8 +205,15 @@ em{font-style:normal}
 @media (min-width:901px) and (min-height:560px){
   .hero{min-height:100svh;display:flex;align-items:center;padding:clamp(84px,12vh,124px) 0 clamp(20px,4vh,44px)}
   .hero .wrap{width:100%}
-  .hero h1{font-size:clamp(2.6rem,min(1rem + 5.4vw,12vh),6.2rem);margin-bottom:clamp(12px,2vh,22px)}
-  .hero .lead{font-size:clamp(.98rem,2.2vh,1.2rem)}
+  .hero{--B:clamp(12px,1.9vh,1rem);font-size:var(--B)}
+  .hero h1{font-size:min(12vh,calc(1rem + 5.4vw),6.2rem);margin-bottom:clamp(12px,2vh,22px)}
+  .hero .lead{font-size:calc(var(--B)*1.2)}
+  .hero .eyebrow{font-size:calc(var(--B)*.78)}
+  .hero .btn{font-size:calc(var(--B)*.98);min-height:calc(var(--B)*3)}
+  .hero-meta{font-size:calc(var(--B)*.8)}
+  .hero .picker-label{font-size:calc(var(--B)*.78)}
+  .hero .chip{font-size:calc(var(--B)*.92);min-height:calc(var(--B)*2.4)}
+  .hero .see-full{font-size:calc(var(--B)*.86)}
   .hero-ctas{margin-top:clamp(14px,2.6vh,30px)}.hero-meta{margin-top:clamp(12px,2vh,24px)}
   .scene{width:min(100%,70vh);margin-inline:auto}
   .hero-right{align-self:start;margin-top:clamp(0px,1vh,12px)}
