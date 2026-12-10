@@ -666,18 +666,15 @@ em{font-style:normal}
 .reel.dragging *{pointer-events:none}
 .work{flex:none;width:252px;scroll-snap-align:start;perspective:1000px}
 .work:nth-child(even){padding-top:34px}
-.dev{position:relative;display:block;width:252px;aspect-ratio:9/19.2;border-radius:42px;padding:10px;background:linear-gradient(140deg,#4a4a4f 0%,#1b1b1e 22%,#2b2b2f 60%,#0e0e10 100%);box-shadow:inset 0 0 0 1.5px #77777d,inset 0 0 0 3px #0b0b0c,0 50px 60px -30px rgba(40,0,8,.85),0 24px 24px -18px rgba(0,0,0,.6);will-change:transform;text-decoration:none}
-.dev .scr{position:relative;display:block;height:100%;border-radius:33px;overflow:hidden;background:var(--c0,#111);isolation:isolate}
-.dev .ph{position:absolute;inset:0;display:grid;place-content:center;gap:6px;text-align:center;padding:20px;color:var(--c2,#fff);background:linear-gradient(160deg,var(--c0),color-mix(in srgb,var(--c1) 35%,var(--c0)))}
-.dev .ph b{font:600 1.2rem/1.1 var(--sans);letter-spacing:-.02em}
-.dev .ph small{font:500 .7rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.dev .scr::before{content:"9:41";position:absolute;left:24px;top:13px;z-index:2;font:600 11px/1 var(--sans);color:var(--c2,#fff)}
-.dev iframe{position:absolute;left:0;top:34px;width:390px;height:2600px;border:0;transform-origin:0 0;transform:scale(var(--s,.595)) translateY(var(--y,0px));pointer-events:none;opacity:0;transition:opacity .5s ease,transform .9s var(--ease-out);background:#fff}
-.dev iframe.ready{opacity:1}
-.dev .isl{position:absolute;z-index:3;top:18px;left:50%;width:30%;height:22px;border-radius:999px;background:#000;transform:translateX(-50%)}
-.dev .gl{position:absolute;inset:0;z-index:4;border-radius:42px;pointer-events:none;background:linear-gradient(115deg,rgba(255,255,255,0) 32%,rgba(255,255,255,.13) 44%,rgba(255,255,255,0) 56%);mix-blend-mode:screen}
+.dev{position:relative;display:block;width:252px;aspect-ratio:9/19.2;border-radius:42px;container-type:inline-size;box-shadow:0 50px 60px -30px rgba(40,0,8,.85),0 24px 24px -18px rgba(0,0,0,.6);will-change:transform;text-decoration:none}
+/* Marco renderizado en Blender (3d/build_phone.py) con la pantalla transparente; capturas de 3d/shots.mjs */
+.dev .scr{position:absolute;inset:3.57cqw;border-radius:13.1cqw;overflow:hidden;background:var(--c0,#111);isolation:isolate}
+.dev .scr::before{content:"9:41";position:absolute;left:9.5cqw;top:5.2cqw;z-index:2;font:600 4.4cqw/1 var(--sans);color:var(--sbt,var(--c2,#fff))}
+.dev .scr::after{content:"";position:absolute;left:0;right:0;top:0;height:13.5cqw;z-index:1;background:var(--sb,var(--c0))}
+.dev .shot{position:absolute;left:0;top:13.5cqw;width:100%;height:auto;transform:translateY(var(--y,0%));transition:transform .9s var(--ease-out)}
+.dev .frame{position:absolute;z-index:3;left:-2.381%;top:-.744%;width:104.762%;height:101.563%;max-width:none;pointer-events:none}
 @media (hover:hover) and (pointer:fine){
-  .work:hover .dev iframe{--y:-1650px;transition:opacity .5s ease,transform 9s linear}
+  .work:hover .dev .shot{--y:-55%;transition:transform 9s linear}
 }
 .cap{margin-top:22px;padding-top:16px;border-top:1px solid rgba(255,255,255,.22)}
 .cap .num{font:500 .72rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,245,243,.7)}
@@ -786,12 +783,9 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .reel-snd:focus-visible{outline:2px solid var(--ultra-fresh);outline-offset:2px}
 @media (max-width:900px){.reels-row{grid-auto-flow:column;grid-template-columns:none;grid-auto-columns:min(62%,260px);overflow-x:auto;overscroll-behavior-x:contain;scroll-snap-type:x mandatory;padding-bottom:6px}.reel-card{scroll-snap-align:center}}
 
-/* Carga: brillo sobre la vista previa del teléfono y barra fina al abrir otra página */
-.dev .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,transparent 30%,rgba(255,255,255,.08) 45%,transparent 60%) 0 0/250% 100%;animation:shim 1.4s linear infinite;pointer-events:none}
-@keyframes shim{to{background-position:-250% 0}}
+/* Carga: barra fina al abrir otra página */
 #navload{position:fixed;left:0;top:0;height:3px;width:0;z-index:9999;background:linear-gradient(90deg,var(--ultra,#004AFD),#6A9BFF);box-shadow:0 0 12px #6A9BFF;pointer-events:none;opacity:0;transition:width 8s cubic-bezier(.1,.7,.2,1),opacity .2s}
 #navload.go{opacity:1;width:92%}
-@media (prefers-reduced-motion:reduce){.dev .ph::after{animation:none}}
 
 /* ---------- Apps listas (Trazo, Faena, Libra) ---------- */
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
@@ -1784,32 +1778,29 @@ form.addEventListener("submit", e => {
 $("#again").addEventListener("click", () => { done.classList.remove("show"); form.reset(); form.elements.name.focus(); });
 
 
-/* ===================== Portafolio: teléfonos con los sitios en vivo ===================== */
+/* ===================== Portafolio: teléfonos con capturas de cada sitio ===================== */
 const WORKS = window.PAIRX_WORKS || [];
 const reel = $("#reel");
 if (reel && WORKS.length) {
   const wHref = w => w.href ? w.href.replace(/^\//, "") : "portafolio/" + w.slug + "/";
   reel.innerHTML = WORKS.map((w, i) => `<article class="work" style="--c0:${w.colors[0]};--c1:${w.colors[1]};--c2:${w.colors[2]}">
     <a class="dev" href="${wHref(w)}" aria-label="${w.niche} ${w.name}: abrir la página de ejemplo">
-      <span class="scr"><span class="ph" aria-hidden="true"><small>${w.niche}</small><b>${w.name}</b></span><iframe data-src="${wHref(w)}?preview" title="Vista previa de ${w.name}" tabindex="-1" aria-hidden="true"></iframe></span>
-      <span class="isl" aria-hidden="true"></span><span class="gl" aria-hidden="true"></span>
+      <span class="scr"><img class="shot" src="media/portafolio/${w.slug}.webp" alt="" width="585" height="2850" loading="lazy" decoding="async" draggable="false"></span>
+      <img class="frame" src="media/phone-frame.webp" alt="" width="792" height="1638" loading="lazy" decoding="async" draggable="false">
     </a>
     <div class="cap"><span class="num">${String(i + 1).padStart(2, "0")} · ${w.niche}</span><h3>${w.name}</h3><p>${w.real ? "Propuesta real · " : ""}${w.barrio}, ${w.city}</p>
       <div class="acts"><a href="${wHref(w)}">Ver sitio →</a><button type="button" data-want="${w.slug}">Quiero una así</button></div></div>
   </article>`).join("");
   const items = $$(".work", reel), devs = $$(".dev", reel);
-  // Escala del iframe al ancho real del teléfono
-  const fit = () => devs.forEach(d => { const sc = $(".scr", d); d.style.setProperty("--s", (sc.clientWidth / 390).toFixed(4)); });
-  fit(); addEventListener("resize", fit);
-  // Carga perezosa: solo los teléfonos cerca de la vista
-  const lazy = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const f = $("iframe", e.target);
-    if (f && !f.src) { f.addEventListener("load", () => f.classList.add("ready"), { once: true }); f.src = f.dataset.src; }
-    lazy.unobserve(e.target);
-  }), { root: reel, rootMargin: "0px 280px" });
-  const outer = new IntersectionObserver(([e], o) => { if (e.isIntersecting) { items.forEach(it => lazy.observe(it)); o.disconnect(); } }, { rootMargin: "400px 0px" });
-  outer.observe(reel);
+  // La barra de estado toma el color de arriba de cada captura
+  const tint = img => {
+    const c = document.createElement("canvas"); c.width = c.height = 1;
+    const x = c.getContext("2d"); x.drawImage(img, 6, 3, 1, 1, 0, 0, 1, 1);
+    const [r, g, b] = x.getImageData(0, 0, 1, 1).data, dev = img.closest(".dev");
+    dev.style.setProperty("--sb", `rgb(${r},${g},${b})`);
+    dev.style.setProperty("--sbt", r * .299 + g * .587 + b * .114 > 140 ? "#161616" : "#fff");
+  };
+  $$(".shot", reel).forEach(img => img.complete && img.naturalWidth ? tint(img) : img.addEventListener("load", () => tint(img), { once: true }));
 
   // Contador y botones
   const prev = $("#reelPrev"), next = $("#reelNext"), count = $("#reelCount");

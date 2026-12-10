@@ -97,12 +97,11 @@ em{font-style:normal}
 .view .ph{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;color:var(--c2)}
 .view .ph b{font:600 1.6rem/1.1 var(--sans);letter-spacing:-.02em}
 .view .ph small{font:500 .74rem/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;opacity:.7}
-.view iframe{position:absolute;left:0;top:0;width:1440px;height:3800px;border:0;transform-origin:0 0;transform:scale(var(--s,.4)) translateY(var(--y,0px));pointer-events:none;opacity:0;transition:opacity .6s ease,transform 1s var(--ease-out)}
-.view iframe.ready{opacity:1}
+.view img{position:absolute;left:0;top:0;width:100%;height:auto;transform:translateY(var(--y,0%));transition:transform 1s var(--ease-out)}
 .hint{position:absolute;right:14px;bottom:14px;z-index:2;padding:8px 12px;border-radius:999px;background:rgba(20,6,15,.78);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);font:500 .74rem/1 var(--mono);color:var(--cream);opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s var(--ease-out)}
 @media (hover:hover) and (pointer:fine){
   .card:hover .shot{transform:translateY(-6px);box-shadow:0 0 0 1px rgba(255,255,255,.14),0 60px 90px -40px rgba(0,0,0,.95)}
-  .card:hover .view iframe{--y:-2700px;transition:opacity .6s ease,transform 12s linear}
+  .card:hover .view img{--y:-71%;transition:transform 12s linear}
   .card:hover .hint{opacity:1;transform:none}
   .card:hover .meta h2{color:#fff}
   .card:hover .open{background:var(--crimson);color:#fff;box-shadow:none}
@@ -143,7 +142,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
 @media (prefers-reduced-motion:reduce){
   .js [data-reveal],.js [data-split] .wi{opacity:1!important;transform:none!important;transition:opacity .3s ease}
   .card,.card.enter{transform:none;transition:opacity .2s ease}
-  .view iframe{transition:opacity .3s ease}
+  .view img{transition:none}
 }
 </style>
 </head>
@@ -226,20 +225,11 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const wHref = w => w.href ? ".." + w.href : w.slug + "/";
   grid.innerHTML = WORKS.map((w, i) => `<a class="card" data-cat="${w.cat}" href="${wHref(w)}" style="--c0:${w.colors[0]};--c1:${w.colors[1]};--c2:${w.colors[2]}">
     <div class="shot"><div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">${w.real ? "propuesta PairX · " + w.name : w.name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "") + ".co"}</span></div>
-      <div class="view"><span class="ph" aria-hidden="true"><small>${w.niche}</small><b>${w.name}</b></span><iframe data-src="${wHref(w)}?preview" title="Vista previa de ${w.name}" tabindex="-1" aria-hidden="true"></iframe><span class="hint" aria-hidden="true">Recorriendo la página…</span></div></div>
+      <div class="view"><span class="ph" aria-hidden="true"><small>${w.niche}</small><b>${w.name}</b></span><img src="../media/portafolio/${w.slug}-pc.webp" alt="" width="960" height="2533" loading="lazy" decoding="async"><span class="hint" aria-hidden="true">Recorriendo la página…</span></div></div>
     <div class="meta"><span class="n">${String(i + 1).padStart(2, "0")}</span><h2>${w.name}</h2><p>${w.niche} · ${w.barrio}, ${w.city}</p>
       <span class="side"><span class="tag">${STYLE[w.layout] || ""}</span><span class="sw" aria-hidden="true"><i style="background:${w.colors[0]}"></i><i style="background:${w.colors[1]}"></i><i style="background:${w.colors[2]}"></i></span><span class="open" aria-hidden="true">→</span></span></div>
   </a>`).join("");
   const cards = $$(".card", grid);
-  const fit = () => cards.forEach(c => { const v = $(".view", c); v.style.setProperty("--s", (v.clientWidth / 1440).toFixed(4)); });
-  fit(); addEventListener("resize", fit);
-  const lazy = new IntersectionObserver(es => es.forEach(e => {
-    if (!e.isIntersecting) return;
-    const f = $("iframe", e.target);
-    if (!f.src) { f.addEventListener("load", () => f.classList.add("ready"), { once: true }); f.src = f.dataset.src; }
-    lazy.unobserve(e.target);
-  }), { rootMargin: "300px 0px" });
-  cards.forEach(c => lazy.observe(c));
 
   /* Filtros */
   const cats = ["Todos", ...new Set(WORKS.map(w => w.cat))];
@@ -258,7 +248,6 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
         requestAnimationFrame(() => setTimeout(() => card.classList.remove("enter"), d + 20));
       }
     });
-    fit();
   });
 
   /* Revelado */
