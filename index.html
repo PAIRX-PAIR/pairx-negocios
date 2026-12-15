@@ -803,6 +803,23 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .medida span{display:block;font-size:.88rem;color:var(--muted);line-height:1.45;margin-top:3px}
 .medida a{color:inherit;text-decoration:underline;text-underline-offset:3px}
 .medida-tit{margin:0 0 8px;font:500 .74rem/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+/* Servicios (más que páginas web) */
+.servs{padding:clamp(72px,9vw,128px) 0}
+.servs .h2{margin:20px 0 22px;max-width:20ch}
+.servs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,1.6vw,22px);margin-top:clamp(32px,4vw,56px)}
+.serv{display:flex;flex-direction:column;gap:12px;padding:clamp(20px,2.2vw,30px);border-radius:20px;background:var(--bg-2);box-shadow:inset 0 0 0 1px var(--ln);transition:box-shadow .25s,transform .25s}
+.serv:hover{box-shadow:inset 0 0 0 1px var(--ln-2);transform:translateY(-3px)}
+.serv .n{font:500 .78rem/1 var(--mono);letter-spacing:.08em;color:var(--muted)}
+.serv h3{font:700 clamp(1.15rem,1.5vw,1.45rem)/1.15 var(--display);letter-spacing:-.02em}
+.serv p{color:var(--muted);line-height:1.5;flex:1}
+.serv p a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.serv>a{font-weight:600;color:var(--fg);text-decoration:none;display:inline-flex;gap:6px;min-height:44px;align-items:center}
+.serv>a:hover{color:var(--acc)}
+.serv-plan{box-shadow:inset 0 0 0 1px var(--ln-2)}
+.servs-note{margin-top:22px;color:var(--muted);max-width:70ch}
+.servs-note b{color:var(--fg)}
+@media (max-width:900px){.servs-grid{grid-template-columns:1fr 1fr}}
+@media (max-width:600px){.servs-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -814,6 +831,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
     <a class="brand" href="#top" aria-label="PairX, inicio"><i aria-hidden="true"></i>PairX</a>
     <nav class="nav-links" aria-label="Principal">
       <a href="#incluye">Qué incluye</a>
+      <a href="#servicios">Servicios</a>
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#cotiza">Planes</a>
       <a href="#portafolio">Portafolio</a>
@@ -958,6 +976,25 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       <li class="step"><span class="dot">02</span><h3>La diseñamos</h3><p>Con tus fotos, colores y textos. La ves completa antes de publicarla y ajustamos lo que no te convenza.</p><small>Tú apruebas</small></li>
       <li class="step"><span class="dot">03</span><h3>La publicamos</h3><p>Conectamos WhatsApp y Google, y te enseñamos a usarla en palabras normales.</p><small>Tu vitrina abierta</small></li>
     </ol>
+  </div>
+</section>
+
+<!-- ======================= SERVICIOS ======================= -->
+<section class="servs s-dark" id="servicios" aria-labelledby="servs-title">
+  <div class="wrap">
+    <p class="eyebrow" data-reveal>Más que páginas web</p>
+    <h2 class="h2" id="servs-title" data-split>Casi todo lo que tu negocio <em>necesite</em> en tecnología.</h2>
+    <p class="lead" data-reveal>Páginas, menús, rediseños, bots para redes y apps a tu medida. Tú nos cuentas, nosotros lo resolvemos y te cotizamos antes de empezar.</p>
+    <div class="servs-grid">
+      <article class="serv" data-reveal><span class="n">01</span><h3>Menús y cartas</h3><p>Menú digital con código QR o carta lista para imprimir, con tus platos, precios y fotos. Fácil de actualizar.</p><a href="#contacto" data-pick="medida">Cotizar un menú <span aria-hidden="true">→</span></a></article>
+      <article class="serv" data-reveal style="--i:1"><span class="n">02</span><h3>Rediseño de lo que ya tienes</h3><p>Logo, menú, volante, tarjeta, invitación o presentación: lo mejoramos y lo dejamos listo para usar.</p><a href="#contacto" data-pick="medida">Pedir un rediseño <span aria-hidden="true">→</span></a></article>
+      <article class="serv" data-reveal style="--i:2"><span class="n">03</span><h3>Bots y automatizaciones</h3><p>Respuestas, mensajes y tareas automáticas para tus redes sociales y tus cuentas, para que no pierdas tiempo ni ventas.</p><a href="#contacto" data-pick="medida">Contarnos mi caso <span aria-hidden="true">→</span></a></article>
+      <article class="serv" data-reveal style="--i:3"><span class="n">04</span><h3>Redes sociales</h3><p>Perfiles ordenados, publicaciones con tu estilo y todo conectado con tu página.</p><a href="#contacto" data-pick="medida">Arreglar mis redes <span aria-hidden="true">→</span></a></article>
+      <article class="serv" data-reveal style="--i:4"><span class="n">05</span><h3>Apps y herramientas a tu medida</h3><p>Pedidos, inventario, reservas o cuentas: una app hecha para cómo trabajas tú. Mira <a href="#apps">nuestras apps</a>.</p><a href="#contacto" data-pick="medida">Hablar de mi idea <span aria-hidden="true">→</span></a></article>
+      <article class="serv serv-plan" data-reveal style="--i:5"><span class="n">06</span><h3>Tu página web</h3><p>Vitrina, Local o Tienda: la vitrina de tu negocio en internet, con precios claros.</p><a href="#cotiza">Ver planes y precios <span aria-hidden="true">→</span></a></article>
+    </div>
+    <p class="servs-note" data-reveal>Por seguridad <b>no hacemos bots ni automatizaciones sobre WhatsApp ni WhatsApp Web</b>. Todo lo demás, cuéntanoslo.</p>
+    <p class="servs-note" data-reveal>¿Conoces a alguien que necesite algo de esto? <b>Recomiéndanos</b>: nos ayudas a seguir creciendo y a ellos a resolver su problema.</p>
   </div>
 </section>
 
@@ -1237,7 +1274,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
   <div class="wrap">
     <div class="foot-top">
       <div><a class="brand" href="#top"><i aria-hidden="true" style="width:22px;height:22px;border-radius:5px;background:var(--ultra);box-shadow:inset 0 0 0 4px var(--night),inset 0 0 0 5px var(--ultra)"></i>PairX</a><p style="margin-top:14px">Páginas web a la medida para negocios y emprendedores. Tu negocio, abierto en internet todo el día.</p><a class="social" href="https://www.tiktok.com/@pairx00" target="_blank" rel="noopener me" aria-label="PairX en TikTok (@pairx00)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg>TikTok · @pairx00</a></div>
-      <nav aria-label="Pie de página"><a href="#top">Inicio</a><a href="#cotiza">Planes</a><a href="#portafolio">Portafolio</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
+      <nav aria-label="Pie de página"><a href="#top">Inicio</a><a href="#servicios">Servicios</a><a href="#cotiza">Planes</a><a href="#portafolio">Portafolio</a><a href="#preguntas">Preguntas</a><a href="#contacto">Contacto</a></nav>
     </div>
     <div class="legal"><span>© <span id="year">2026</span> PairX</span><nav class="legal-links" aria-label="Legal"><a href="legal/aviso-legal/">Aviso legal</a><a href="legal/privacidad/">Datos personales</a><a href="legal/terminos/">Términos y condiciones</a><a href="legal/cookies/">Cookies</a><a href="legal/">PQR</a><a href="#" data-consent hidden>Preferencias de cookies</a></nav><span>Los negocios del portafolio son ejemplos ilustrativos</span></div>
   </div>
