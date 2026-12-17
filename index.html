@@ -820,6 +820,47 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .servs-note b{color:var(--fg)}
 @media (max-width:900px){.servs-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.servs-grid{grid-template-columns:1fr}}
+
+/* ===== Minimal White ===== */
+:root{--night:#f4f4f3;--night-2:#fff;--night-3:#ececea;--night-line:#dddbd6;--night-line-2:#b9b6b0;--cream:#0d0d0d;--cream-muted:#585856;--paper:#f4f4f3;--surface:#fff;--sunken:#ececea;--line:#dddbd6;--line-strong:#8f8c86;--ink:#0d0d0d;--ink-muted:#585856;--ultra:#0d0d0d;--ultra-fresh:#0d0d0d;--ultra-deep:#2a2a2a;--ultra-wash:#e8e7e4;--on-ultra:#fff;--pink:#d9d7d2;--plum:#77746e;--radius-md:18px;--radius-sm:12px}
+body{background:#f4f4f3;color:#0d0d0d}
+main>section:not(.hero),.foot{--bg:#f4f4f3;--bg-2:#fff;--bg-3:#ececea;--fg:#0d0d0d;--muted:#585856;--ln:#dddbd6;--ln-2:#b9b6b0;--acc:#0d0d0d;--ring:#f4f4f3;background:#f4f4f3!important;color:#0d0d0d}
+main>section:not(.hero){padding-block:clamp(72px,9vw,128px);border-top:1px solid #dddbd6}
+.h2{font-size:clamp(2.3rem,1.3rem + 3.6vw,4.8rem)!important;letter-spacing:-.045em}
+.hero h1 em,.h2 em{font:italic 400 1.08em/1 "Instrument Serif","Cormorant Garamond",Georgia,serif!important;color:#7a7264!important;letter-spacing:-.02em}
+.btn,.nav .btn{border-radius:999px}
+.btn-primary,.nav .btn{background:#0d0d0d!important;color:#fff!important;box-shadow:none}
+.nav-in{background:rgba(255,255,255,.85)!important;color:#0d0d0d!important;box-shadow:0 6px 24px rgba(0,0,0,.08),inset 0 0 0 1px #e3e1dc!important}
+.nav a:not(.btn){color:#0d0d0d!important}
+.nav .brand,.nav .logo{text-transform:uppercase;letter-spacing:.12em}
+.hero{background:linear-gradient(180deg,#fbfbfa,#ececea)!important;color:#0d0d0d!important;--acc:#0d0d0d;--muted:#585856}
+.hero::after,.mtn,#stage,.hero .picker{display:none!important}
+.hero h1{color:#0d0d0d!important;font-weight:600}
+.hero .lead,.hero-meta,.hero .eyebrow{color:#3d3d3b!important}
+.hero-meta span::before{color:#0d0d0d}
+.hero .btn-ghost{color:#0d0d0d;box-shadow:inset 0 0 0 1px #0d0d0d}
+.hero-right{max-width:none;position:relative;height:min(58vh,520px);min-height:300px}
+@media (min-width:961px){.hero{padding:92px 0 18px!important}.stats{margin-top:8px;padding-top:16px}}
+.cromo{position:absolute;inset:0;width:100%;height:100%}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:clamp(20px,4vh,48px);padding-top:22px;border-top:1px solid #d6d4cf;text-align:center}
+.stats b{display:block;font:700 clamp(1.4rem,1rem + 1.4vw,2.2rem)/1.1 var(--sans)}
+.stats span{font-size:.85rem;color:#585856}
+.band{background:#0d0d0d;color:#fff;border:0}
+.band-track span::after{background:#fff}
+
+/* Toque dorado */
+:root{--oro:#b08a3c;--oro-claro:#e2c275}
+.hero h1 em,.h2 em{color:#a47d2e!important}
+.eyebrow::before{background:var(--oro)!important;height:2px}
+.hero-meta span::before,.pcard-feat svg{color:var(--oro)!important}
+.stats{border-top-color:var(--oro)}
+.stats b{color:#8c6a22}
+.btn-primary,.nav .btn{box-shadow:inset 0 0 0 1.5px var(--oro)!important}
+.btn-primary:hover,.nav .btn:hover{background:var(--oro)!important;color:#0d0d0d!important}
+.pcard:has(input:checked){box-shadow:inset 0 0 0 2px var(--oro)!important}
+.band-track span::after{background:var(--oro-claro)!important}
+.suite-story{background:#fff!important;box-shadow:inset 0 0 0 1px #e3e1dc!important}
+.hero .btn-ghost{box-shadow:inset 0 0 0 1px var(--oro)}
 </style>
 </head>
 <body>
@@ -863,15 +904,15 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
     <div class="hero-grid">
       <div class="hero-copy">
         <p class="eyebrow" data-reveal>PairX · Páginas web para negocios y emprendedores</p>
-        <h1 id="hero-title" data-split>La tecnología de tu negocio empieza <span class="nw"><em>aquí</em>.</span></h1>
-        <p class="lead" data-reveal style="--i:2">Hacemos la página de tu negocio con tus productos, tu horario y un botón directo a tu WhatsApp. Tú nos cuentas; nosotros nos encargamos de lo técnico.</p>
+        <h1 id="hero-title" data-split>Haz crecer <span class="nw">tu <em>marca</em></span></h1>
+        <p class="lead" data-reveal style="--i:2">Soluciones digitales para negocios que buscan más: tu página, con tus productos y un botón directo a tu WhatsApp.</p>
         <div class="hero-ctas" data-reveal style="--i:3">
           <a class="btn btn-primary magnet" href="#cotiza"><span class="btn-in">Cotizar mi página <span class="arw">→</span></span></a>
-          <a class="btn btn-ghost" href="portafolio/"><span class="btn-in">Ver ejemplos por giro</span></a>
+          <a class="btn btn-ghost" href="portafolio/"><span class="btn-in">Ver portafolio</span></a>
         </div>
         <div class="hero-meta"><span>Desde $229.000</span><span>Hecha desde cero</span><span>Lista para celular</span></div>
       </div>
-      <div class="hero-right">
+      <div class="hero-right"><canvas class="cromo" aria-hidden="true"></canvas>
       <div class="scene" id="stage" data-reveal style="--i:2" role="img" aria-label="Laptop con la página web de un negocio de ejemplo, sobre un fondo de montañas de cristal">
         <div class="lapgroup">
           <div class="lapscreen" id="lapscreen"><img id="lapimg" class="on" src="media/hero/panaderia.webp" alt="" width="1024" height="640" decoding="async"><img id="lapimg2" src="" alt="" width="1024" height="640" decoding="async"></div>
@@ -885,6 +926,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         </div>
       </div>
     </div>
+  <div class="stats"><div><b>$229.000</b><span>Páginas desde</span></div><div><b>13</b><span>Ejemplos por tipo de negocio</span></div><div><b>3</b><span>Apps listas para probar</span></div></div>
   </div>
 </section>
 
@@ -1287,7 +1329,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 </div>
 
 <script src="analytics.js" defer></script>
-<script src="halftone.js" defer></script>
+<script src="halftone.js?v=2" defer></script>
 <script src="portafolio/sitios.js"></script>
 <script>
 (() => {
@@ -1905,6 +1947,24 @@ onScroll();
 (function(){var b=document.createElement("div");b.id="navload";document.body.appendChild(b);
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;requestAnimationFrame(function(){b.classList.add("go")});});
 addEventListener("pageshow",function(){b.classList.remove("go")});})();
+</script>
+<script>
+(()=>{const c=document.querySelector('.cromo');if(!c)return;const x=c.getContext('2d');let W,H,mx=0,my=0,vis=true;
+const size=()=>{const r=c.getBoundingClientRect(),d=Math.min(devicePixelRatio,2);W=r.width;H=r.height;c.width=W*d;c.height=H*d;x.setTransform(d,0,0,d,0,0)};
+const rot=(p,a,b,g)=>{let[X,Y,Z]=p,t;t=Y*Math.cos(a)-Z*Math.sin(a);Z=Y*Math.sin(a)+Z*Math.cos(a);Y=t;t=X*Math.cos(b)+Z*Math.sin(b);Z=-X*Math.sin(b)+Z*Math.cos(b);X=t;t=X*Math.cos(g)-Y*Math.sin(g);Y=X*Math.sin(g)+Y*Math.cos(g);return[t,Y,Z]};
+const rings=[[1,.34,1.1,.2,.3,0],[.82,.22,-.5,.9,-.4,1],[1.18,.13,.3,-.8,1.2,0]];
+const draw=ms=>{const t=ms/9000,q=[];x.clearRect(0,0,W,H);const S=Math.min(W,H)*.34;
+for(const[R,w,a,b,g,dark]of rings){const N=240,M=9,pt=(i,j)=>{const u=i/N*Math.PI*2,v=(j/M-.5)*w*2,tw=u*1.5+t*3,r=R+v*Math.cos(tw);return rot(rot([r*Math.cos(u),r*Math.sin(u),v*Math.sin(tw)],a,b+t*2,g),my*.25,mx*.35,0)};
+for(let i=0;i<N;i++)for(let j=0;j<M;j++){const P=[pt(i,j),pt(i+1,j),pt(i+1,j+1),pt(i,j+1)],A=P[2].map((v,k)=>v-P[0][k]),B=P[3].map((v,k)=>v-P[1][k]);
+let n=[A[1]*B[2]-A[2]*B[1],A[2]*B[0]-A[0]*B[2],A[0]*B[1]-A[1]*B[0]];const l=Math.hypot(...n)||1;n=n.map(v=>v/l);if(n[2]<0)n=n.map(v=>-v);
+const band=.5+.5*Math.sin(n[1]*3.4+n[0]*2),spec=Math.pow(Math.max(0,n[0]*-.4+n[1]*-.6+n[2]*.7),18);
+let L=dark?18+band*150+spec*200:140+band*105+spec*120;L=Math.max(8,Math.min(255,L))|0;q.push([P.reduce((z,p)=>z+p[2],0),P,L,R<.9])}}
+q.sort((a,b)=>a[0]-b[0]);for(const[,P,L,G]of q){x.beginPath();P.forEach((p,k)=>{const f=4/(4-p[2]);x[k?'lineTo':'moveTo'](W/2+p[0]*S*f,H/2+p[1]*S*f)});x.fillStyle=x.strokeStyle=G?`rgb(${Math.min(255,L*1.04)|0},${L*.84|0},${L*.48|0})`:`rgb(${L},${L},${Math.max(0,L-3)})`;x.lineWidth=.8;x.fill();x.stroke()}};
+size();addEventListener('resize',()=>{size();draw(1800)});
+const still=matchMedia('(prefers-reduced-motion:reduce)').matches;draw(1800);
+new IntersectionObserver(e=>vis=e[0].isIntersecting).observe(c);
+addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1},{passive:true});
+let last=0;const loop=ms=>{if(vis&&ms-last>33){last=ms;draw(ms+1800)}requestAnimationFrame(loop)};if(!still)requestAnimationFrame(loop)})();
 </script>
 </body>
 </html>
