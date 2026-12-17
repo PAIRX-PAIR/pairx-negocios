@@ -21,16 +21,16 @@ window.PAIRX_WORKS = [
   "slug": "barberia",
   "cat": "Belleza",
   "niche": "Barbería",
-  "name": "Navaja Norte",
+  "name": "Harlow & Sons",
   "barrio": "Usaquén",
   "city": "Bogotá",
   "layout": "poster",
-  "tagline": "Fade, barba y navaja caliente.",
-  "sub": "Cortes clásicos y modernos con toalla caliente y navaja. Agenda en dos toques y llega sin esperar.",
+  "tagline": "Entra caminando hasta la silla.",
+  "sub": "Recorre la barbería al deslizar, mira los precios y reserva tu turno por WhatsApp.",
   "colors": [
-   "#111317",
-   "#d6a54a",
-   "#f1ece4"
+   "#0f141e",
+   "#b8893a",
+   "#f1eee8"
   ],
   "art": "poste"
  },
