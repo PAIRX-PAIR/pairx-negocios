@@ -9,7 +9,8 @@ const root = fileURLToPath(new URL("..", import.meta.url));
 const base = process.env.BASE || "http://localhost:5181";
 const chrome = process.env.CHROME ||
   process.env.USERPROFILE + "/.cache/puppeteer/chrome-headless-shell/win64-154.0.8037.57/chrome-headless-shell-win64/chrome-headless-shell.exe";
-const slugs = [...readFileSync(root + "portafolio/sitios.js", "utf8").matchAll(/"slug": "([^"]+)"/g)].map(m => m[1]);
+const slugs = [...readFileSync(root + "portafolio/sitios.js", "utf8").matchAll(/"slug": "([^"]+)"/g)].map(m => m[1])
+  .filter(s => !process.argv[2] || s === process.argv[2]); // node 3d/shots.mjs ropa -> solo esa
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
 const proc = spawn(chrome, ["--remote-debugging-port=9333", "--hide-scrollbars", "about:blank"], { stdio: "ignore" });

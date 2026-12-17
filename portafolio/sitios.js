@@ -215,9 +215,9 @@ window.PAIRX_WORKS = [
   "tagline": "Ropa que se siente tuya.",
   "sub": "Colecciones cortas para mujer y hombre, tallas XS a XXL. Separa tu talla por WhatsApp y te la enviamos o la recoges.",
   "colors": [
-   "#f3eee7",
-   "#b8442b",
-   "#171412"
+   "#ffffff",
+   "#0e0e0e",
+   "#151413"
   ],
   "art": "camisa"
  }
