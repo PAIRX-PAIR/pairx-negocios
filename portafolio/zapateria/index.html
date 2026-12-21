@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="libre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -130,6 +130,8 @@ dialog .x{float:right;font-size:1.5rem;line-height:1}
 }
 @media (prefers-reduced-motion:reduce){*,:root{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="../mas.css">
+<style>:root{--m-bg:#FFF4EF;--m-ink:#2A1713;--m-card:#fff;--m-acc:#2A1713;--m-acci:#fff}.mas{margin-top:100svh}</style>
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="hexS" viewBox="0 0 100 112"><path d="M50 5 L93 30 L93 82 L50 107 L7 82 L7 30 Z" fill="#fff" style="stroke:var(--hexS)" stroke-width="8" stroke-linejoin="round"/></symbol></svg>
@@ -189,6 +191,12 @@ dialog .x{float:right;font-size:1.5rem;line-height:1}
   <table><thead><tr><th>Talla</th><th>Largo del pie</th></tr></thead><tbody id="gbody"></tbody></table></dialog>
 <dialog id="dBag" aria-labelledby="bt"><button class="x" data-close aria-label="Cerrar">×</button><h2 id="bt">Tu pedido</h2><div id="items"></div><div class="tot"><span>Total</span><span id="total">$0</span></div><p id="shipnote"></p><a class="wa" id="send" target="_blank" rel="noopener">Enviar pedido por WhatsApp</a></dialog>
 
+<section class="mas" aria-label="Todos los tenis">
+  <h2>Todos los pares</h2><p class="m-sub">Elige uno para verlo arriba, con tu talla. Cada par vale $389.000 y el envío es gratis desde $400.000.</p>
+  <div class="m-grid" id="mgrid"></div>
+  <h2>Qué talla pedir</h2><p class="m-sub">Párate sobre una hoja, marca talón y punta, y mide en centímetros. Si quedas entre dos, pide la mayor.</p>
+  <table><thead><tr><th>Talla</th><th>Largo del pie</th></tr></thead><tbody id="mtallas"></tbody></table>
+</section>
 <script>
 (function(){
 "use strict";
@@ -261,18 +269,7 @@ function stop(){clearInterval(auto);auto=-1}
 /* rueda: un par por gesto */
 var hist=[],prevT=0,prevV=0,armed=true,lastStep=0,qd=0,qt=0;
 function step(d){stop();var now=performance.now();if(now-lastStep>=1200){lastStep=now;go(cur+d)}else{qd=d;if(!qt)qt=setTimeout(function(){qt=0;lastStep=performance.now();go(cur+qd)},1200-(now-lastStep))}}
-addEventListener("wheel",function(e){
-  if(small.matches||document.querySelector("dialog[open]")||e.ctrlKey)return;
-  e.preventDefault();
-  var k=e.deltaMode===1?33:e.deltaMode===2?innerHeight:1,x=e.deltaX*k,y=e.deltaY*k,v=Math.abs(y)>=Math.abs(x)?y:x,a=Math.abs(v),d=Math.sign(v),now=performance.now();
-  if(!d)return;
-  if(now-prevT>180||Math.sign(prevV)!==d){hist=[];armed=true}
-  else if(a<Math.abs(prevV)*.97)armed=true;
-  var last=hist.slice(-4),avg=last.reduce(function(n,m){return n+m},0)/(last.length||1);
-  if(armed&&(!hist.length||a>avg*1.35+2)){step(d);armed=false}
-  else if(hist.length>=2&&a>=avg*.98&&a>=8&&now-lastStep>=1200)step(d);
-  hist.push(a);prevT=now;prevV=v;
-},{passive:false});
+
 $("prev").onclick=function(){stop();go(cur-1)};$("next").onclick=function(){stop();go(cur+1)};
 addEventListener("keydown",function(e){if(document.querySelector("dialog[open]")||e.ctrlKey||e.metaKey||e.altKey)return;if(e.key==="ArrowLeft"){stop();go(cur-1)}else if(e.key==="ArrowRight"){stop();go(cur+1)}else if(e.key==="b"||e.key==="B"){addBag()}else if(e.key==="x"||e.key==="X"){$("guide").click()}else if(e.key==="y"||e.key==="Y"){$("wish").click()}});
 var tx=0,ty=0;
@@ -354,6 +351,11 @@ Promise.all([document.fonts.load("900 1em SG"),first.decode().catch(function(){}
 setTimeout(intro,2500);
 addEventListener("resize",function(){if(refW){measure();place(false)}});
 addEventListener("pointerdown",stop,{once:true});
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function arriba(){scrollTo({top:0,behavior:reduce?"auto":"smooth"})}
+function bt(x,f,p){var b=el("button","m-bt"+(p?" pri":""),x);b.type="button";b.onclick=f;return b}
+SHOES.forEach(function(o,i){var c=el("article","m-card"),p=el("div","m-foto");p.appendChild(fit(o,true));c.append(p,el("h3",null,o.name),el("small",null,o.way+" · "+money(PRICE)));var r=el("div","m-fila");r.appendChild(bt("Verlo arriba",function(){stop();go(i);arriba()},true));c.appendChild(r);$("mgrid").appendChild(c)});
+$("mtallas").innerHTML=$("gbody").innerHTML;
 })();
 </script>
 </body>

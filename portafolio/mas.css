@@ -1,0 +1,15 @@
+/* secciones bajo la portada de las demos de una sola pantalla; colores por página en --m-bg, --m-ink, --m-card, --m-acc, --m-acci */
+.mas{position:relative;z-index:35;background:var(--m-bg);color:var(--m-ink);padding:72px max(20px,6vw) 88px;box-shadow:0 -20px 50px rgba(0,0,0,.18);user-select:text}
+.mas h2{margin:0 0 8px;font-size:clamp(1.9rem,4vw,3.2rem);line-height:1.02}
+.mas h3{margin:0;font-size:1.15rem}.mas p{margin:6px 0 0;line-height:1.55}
+.mas .m-sub{opacity:.75;max-width:60ch;margin-bottom:28px}
+.mas .m-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));margin-bottom:56px}
+.mas .m-card{display:flex;flex-direction:column;gap:6px;background:var(--m-card);border-radius:18px;padding:20px;min-width:0}
+.mas .m-card small{opacity:.7}
+.mas .m-foto{position:relative;aspect-ratio:4/3}.mas .m-foto .fit{position:absolute!important;inset:0;margin:auto}
+.mas .m-fila{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:12px}
+.mas button.m-bt,.mas a.m-bt{font:inherit;font-weight:700;font-size:.9rem;cursor:pointer;border:1.5px solid currentColor;background:none;color:inherit;border-radius:99px;padding:9px 18px;text-decoration:none}
+.mas .m-bt.pri{background:var(--m-acc);border-color:var(--m-acc);color:var(--m-acci)}
+.mas table{border-collapse:collapse;width:min(360px,100%)}.mas td,.mas th{text-align:left;padding:8px 10px;border-bottom:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+.libre,.libre body{height:auto!important;overflow:visible!important}.libre{overflow-x:hidden!important}
+.libre .notice{z-index:400}
