@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Alto Nevado — Hotel de montaña en Manizales · Ejemplo PairX</title>
+<meta name="description" content="Recorre el hotel desde la entrada hasta la piscina de la azotea y pide tu reserva por WhatsApp. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#1d2f57">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d2f57'/%3E%3Cpath d='m3 25 10-17 5 8 3-5 8 14z' fill='%23fff'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300..600&amp;family=Playfair+Display&amp;display=swap" rel="stylesheet">
+<style>
+:root{--lav:#b9acd8;--ink:#1f2f5c;--nb:36px;--u:min(.06944vw,calc((100vh - var(--nb))/900));--serif:"Playfair Display",Georgia,serif;--sans:Montserrat,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{background:#1d2f57;color:#fff}
+body{font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid #fff;outline-offset:3px}
+.notice{position:fixed;inset:0 0 auto;height:var(--nb);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:#F8F7F4;color:#1d1b19;font:500 12px/1.2 system-ui,sans-serif}
+.notice div{display:flex;gap:14px;white-space:nowrap}.notice a{color:#2e48d6;font-weight:700}
+#stage,#ui{position:fixed;inset:var(--nb) 0 0;overflow:hidden}
+#stage{background:#24396b}
+.layer{position:absolute;inset:0;opacity:0;will-change:transform,opacity}
+.layer img{position:absolute;left:50%;top:50%;width:var(--iw);height:var(--ih);transform:translate(-50%,-50%);max-width:none}
+#flight{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+#shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(20,32,66,.5),transparent 30%,transparent 70%,rgba(20,32,66,.6))}
+#trace{position:absolute;width:calc(3*var(--u));margin-left:calc(-1.5*var(--u));border-radius:9px;transform-origin:50% 100%;opacity:0;background:linear-gradient(0deg,rgba(255,226,180,.25),#fff6e6 70%,#fff);box-shadow:0 0 calc(10*var(--u)) rgba(255,214,150,.9),0 0 calc(26*var(--u)) rgba(255,196,120,.55)}
+#ui{pointer-events:none;z-index:5;text-shadow:0 1px 12px rgba(10,20,50,.35)}
+#ui a,#ui button{pointer-events:auto}
+#ui>*,.tag{position:absolute}
+.util{top:calc(10*var(--u));left:calc(64*var(--u));right:calc(56*var(--u));display:flex;justify-content:space-between;font-size:max(10px,calc(11*var(--u)));letter-spacing:.28em;font-weight:500;text-transform:uppercase}
+.main{top:calc(36*var(--u));left:calc(64*var(--u));right:calc(56*var(--u));height:calc(56*var(--u));display:flex;align-items:center}
+.brand{font:400 calc(40*var(--u))/1 var(--serif);white-space:nowrap}
+.links{position:absolute;left:calc(410*var(--u));display:flex;gap:calc(41*var(--u));font-size:calc(16*var(--u));font-weight:500}
+.links button{padding-bottom:calc(8*var(--u));border-bottom:2px solid transparent}.links button.on{border-color:var(--lav)}
+.book{position:absolute;right:calc(66*var(--u));top:calc(4*var(--u));width:calc(212*var(--u));height:calc(47*var(--u));background:var(--lav)!important;color:var(--ink);font-size:calc(14*var(--u));letter-spacing:.24em;font-weight:600;text-shadow:none}
+.burger{position:absolute;right:0;top:calc(14*var(--u));width:calc(30*var(--u));height:calc(26*var(--u));display:flex;flex-direction:column;justify-content:space-between}.burger i{height:2px;background:#fff}
+.hero,.fin{left:calc(62*var(--u));top:calc(128*var(--u))}
+.eyebrow{font:400 calc(28*var(--u))/1.1 var(--serif)}
+.h1{font:400 calc(95*var(--u))/.98 var(--serif);margin-top:calc(4*var(--u));white-space:nowrap}
+.dots{left:calc(22*var(--u));top:calc(302*var(--u));display:flex;flex-direction:column;gap:calc(19*var(--u))}.dots i{width:calc(10*var(--u));height:calc(10*var(--u));border-radius:50%;background:rgba(232,231,238,.55)}.dots i:nth-child(2){background:#fff}
+.explore{right:calc(124*var(--u));bottom:calc(22*var(--u));width:calc(232*var(--u));height:calc(48*var(--u));white-space:nowrap;display:flex;align-items:center;justify-content:center;border:1.5px solid rgba(255,255,255,.85)!important;font-size:calc(13*var(--u));letter-spacing:.2em;font-weight:500}
+.round{right:calc(55*var(--u));bottom:calc(18*var(--u));width:calc(54*var(--u));height:calc(54*var(--u));border-radius:50%;background:var(--lav)!important;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:calc(5*var(--u));box-shadow:0 0 18px rgba(185,172,216,.45)}.round i{width:calc(18*var(--u));height:2px;background:var(--ink)}
+.rail{right:calc(72*var(--u));top:calc(158*var(--u));height:calc(520*var(--u));width:0}
+.rail>*{position:absolute;white-space:nowrap}
+.rail .top{transform:translateX(-50%);font-size:calc(17*var(--u));font-weight:600}
+.rail .line{top:calc(30*var(--u));bottom:0;width:1.5px;background:rgba(255,255,255,.8)}
+.rail .word{top:calc(178*var(--u));transform:translate(-50%,-50%) rotate(-90deg);font-size:calc(14*var(--u));font-weight:600;letter-spacing:.2em}
+.rail .dot{top:calc(267*var(--u));width:calc(16*var(--u));height:calc(16*var(--u));border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 0 0 4px rgba(185,172,216,.55),0 0 16px rgba(255,255,255,.8)}
+.rail .lab{right:calc(26*var(--u));top:calc(267*var(--u));transform:translateY(-50%);font-size:calc(14*var(--u));font-weight:600;letter-spacing:.2em}
+.stat{right:calc(24*var(--u));top:calc(330*var(--u));text-align:right;font:400 calc(22*var(--u))/1.2 var(--serif);opacity:0;transition:.5s}.stat small{display:block;font:600 calc(10*var(--u)) var(--sans);letter-spacing:.24em}
+.show{opacity:1!important;translate:0!important}
+.counter{left:calc(64*var(--u));bottom:calc(16*var(--u));line-height:1}
+.counter .sm{font-size:max(10px,calc(14*var(--u)));letter-spacing:.2em;font-weight:500}
+.counter .big{display:flex;align-items:flex-end;gap:calc(12*var(--u));height:0;overflow:hidden;opacity:0;transition:.5s}
+.counter.big-on .big{height:calc(42*var(--u));opacity:1;margin-top:calc(8*var(--u))}
+.counter .bw{font-size:calc(34*var(--u));font-weight:300;letter-spacing:.06em}.counter .num{font-size:calc(40*var(--u))}
+.info,.resi,.dashes,.tl{opacity:0;transition:opacity .5s}
+.info{right:calc(130*var(--u));bottom:calc(36*var(--u));font-size:max(10px,calc(12*var(--u)));letter-spacing:.22em;font-weight:600}
+.dashes{left:50%;translate:-50% 0;bottom:calc(40*var(--u));display:flex;gap:calc(8*var(--u))}.dashes i{width:calc(26*var(--u));height:2px;background:rgba(255,255,255,.35);transition:.4s}.dashes i.on{width:calc(40*var(--u));background:#fff}
+.resi{left:50%;translate:-50% 0;bottom:calc(66*var(--u));font-size:max(10px,calc(12*var(--u)));letter-spacing:.24em;font-weight:600;white-space:nowrap}
+.info.show,.resi.show,.dashes.show,.tl.show{translate:none}.resi.show,.dashes.show{translate:-50% 0!important}
+.tl{left:calc(330*var(--u));right:calc(400*var(--u));bottom:calc(30*var(--u));height:calc(30*var(--u))}
+.tl .ln{position:absolute;left:0;right:0;top:calc(9*var(--u));height:1px;background:rgba(255,255,255,.55)}
+.tl .tk{position:absolute;top:calc(17*var(--u));translate:-50% 0;font-size:max(9px,calc(10*var(--u)));letter-spacing:.1em;opacity:.85}
+.tl #scrub{position:absolute;top:calc(9*var(--u));width:10px;height:10px;border-radius:50%;background:var(--lav);translate:-50% -50%;box-shadow:0 0 10px var(--lav)}
+.tl #now{position:absolute;bottom:calc(24*var(--u));translate:-50% 0;white-space:nowrap;font-size:max(9px,calc(11*var(--u)));letter-spacing:.14em;font-weight:600}
+.tag{display:flex;flex-direction:column;align-items:center;transform:translate(-50%,-100%);opacity:0;transition:opacity .45s}
+.tag span{background:rgba(22,32,66,.6);backdrop-filter:blur(6px);border:1px solid rgba(255,255,255,.35);padding:calc(6*var(--u)) calc(11*var(--u));font-size:max(9px,calc(11*var(--u)));letter-spacing:.2em;font-weight:600;white-space:nowrap;translate:0 8px;scale:.92;transition:.5s cubic-bezier(.2,.9,.25,1.25)}
+.tag i{width:1px;height:0;background:rgba(255,255,255,.8);transition:height .45s .1s}
+.tag b{width:7px;height:7px;border-radius:50%;background:#fff;box-shadow:0 0 8px #fff;scale:0;transition:scale .35s .3s}
+.tag.show span{translate:0 0;scale:1}.tag.show i{height:calc(44*var(--u))}.tag.show b{scale:1}
+.fin p{font-size:max(12px,calc(15*var(--u)));margin-top:calc(16*var(--u));max-width:calc(460*var(--u));line-height:1.55}
+.fin .h1{line-height:1}
+.fcta{right:calc(124*var(--u));bottom:calc(22*var(--u));display:flex;gap:calc(12*var(--u))}
+.fcta button,.fcta a{height:calc(48*var(--u));padding:0 calc(26*var(--u));display:flex;align-items:center;font-size:max(10px,calc(13*var(--u)));letter-spacing:.22em;font-weight:600}
+.solid{background:var(--lav)!important;color:var(--ink);text-shadow:none}.ghost{border:1.5px solid rgba(255,255,255,.85)!important}
+.fx{opacity:0;filter:blur(10px);translate:0 26px;transition:.7s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.fin-on .fx,.fcta.fin-on{opacity:1;filter:none;translate:0 0}#ui .fin-on .fx a,#ui .fcta.fin-on *{pointer-events:auto}#ui .fcta:not(.fin-on) *{pointer-events:none}
+.fin-on .fx:nth-child(2){transition-delay:.08s}.fin-on .fx:nth-child(3){transition-delay:.16s}
+#scroller{height:1040vh}
+dialog{margin:auto;width:min(92vw,420px);max-height:90vh;border:0;border-radius:18px;padding:26px;background:#f8f7f4;color:#1f2f5c}
+dialog::backdrop{background:rgba(12,20,45,.6);backdrop-filter:blur(6px)}
+dialog h2{font:400 1.8rem var(--serif);margin-bottom:12px}
+dialog label{display:block;font-size:.72rem;letter-spacing:.14em;font-weight:600;text-transform:uppercase;margin-top:12px}
+dialog input,dialog select{display:block;width:100%;margin-top:5px;padding:11px;border:1px solid #c9c4dc;border-radius:10px;background:#fff}
+dialog .go{display:block;width:100%;margin-top:18px;padding:14px;border-radius:99px;background:#1f2f5c;color:#fff;font-weight:600;text-align:center}
+dialog .x{float:right;font-size:1.6rem;line-height:1}
+dialog ul{list-style:none}dialog li button{width:100%;text-align:left;padding:13px 0;border-bottom:1px solid #ddd8ea;font-weight:500}
+#tot{margin-top:14px;font-weight:600}
+@media (max-width:820px),(orientation:portrait) and (max-width:1024px){
+ :root{--u:min(.2564vw,calc((100vh - var(--nb))/760))}
+ .notice{font-size:11px;padding:0 10px}.notice div{gap:10px}
+ .util,.links,.dots{display:none!important}
+ .main{top:calc(18*var(--u));left:calc(20*var(--u));right:calc(20*var(--u));height:calc(44*var(--u))}
+ .brand{font-size:calc(21*var(--u))}
+ .book{right:calc(42*var(--u));top:calc(7*var(--u));width:auto;height:calc(32*var(--u));padding:0 calc(10*var(--u));font-size:calc(9*var(--u));letter-spacing:.14em}
+ .burger{top:calc(11*var(--u));width:calc(24*var(--u));height:calc(20*var(--u))}
+ .hero,.fin{left:calc(20*var(--u));right:calc(20*var(--u));top:calc(92*var(--u))}
+ .eyebrow{font-size:calc(19*var(--u))}.h1{font-size:calc(44*var(--u));white-space:normal;line-height:1.02}
+ .explore{left:calc(20*var(--u));right:auto;top:calc(232*var(--u));bottom:auto;width:calc(214*var(--u));height:calc(42*var(--u));font-size:calc(11*var(--u))}
+ .round{right:calc(20*var(--u));bottom:calc(20*var(--u));width:calc(46*var(--u));height:calc(46*var(--u))}
+ .rail{right:calc(24*var(--u));top:auto;bottom:calc(150*var(--u));height:calc(300*var(--u))}
+ .rail .word{top:calc(100*var(--u));font-size:11px}.rail .dot,.rail .lab{top:calc(180*var(--u))}.rail .lab{right:calc(18*var(--u));font-size:11px}
+ .stat{top:calc(220*var(--u));font-size:17px}
+ .counter{left:calc(20*var(--u));bottom:calc(20*var(--u))}.counter .bw{font-size:calc(24*var(--u))}.counter .num{font-size:calc(30*var(--u))}.counter.big-on .big{height:calc(32*var(--u))}
+ .info{right:calc(20*var(--u));bottom:calc(80*var(--u))}
+ .dashes{bottom:calc(132*var(--u))}.resi{bottom:calc(188*var(--u))}
+ .tl{left:calc(20*var(--u));right:calc(20*var(--u));bottom:calc(116*var(--u))}
+ .fcta{left:calc(20*var(--u));right:calc(20*var(--u));top:calc(362*var(--u));bottom:auto;flex-wrap:wrap;align-content:flex-start}
+ .fcta button,.fcta a{height:calc(40*var(--u));padding:0 calc(14*var(--u))}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="notice">
+  <span>Ejemplo de PairX · negocio ficticio</span>
+  <div><a href="/portafolio/">← Portafolio</a><a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Alto%20Nevado" target="_blank" rel="noopener">Quiero una así</a></div>
+</div>
+<div id="stage"></div>
+<div id="ui">
+  <div class="util"><span>Hotel de montaña</span><span>Manizales · Colombia</span></div>
+  <nav class="main" aria-label="Principal">
+    <a class="brand" href="#top">ALTO NEVADO</a>
+    <div class="links"><button data-t="0" class="on">Inicio</button><button data-t="2.45">Llegada</button><button data-t="4.3">Salón</button><button data-t="6.1">Suites</button><button data-t="9">Terraza</button></div>
+    <button class="book" data-book>RESERVAR</button>
+    <button class="burger" aria-label="Menú" id="menu"><i></i><i></i><i></i></button>
+  </nav>
+  <div class="hero" id="hero"><p class="eyebrow">Arriba del valle</p><h1 class="h1">VIVE SOBRE<br>LOS PINOS.</h1></div>
+  <div class="dots" id="dots" aria-hidden="true"><i></i><i></i><i></i></div>
+  <button class="explore" id="explore" data-t="2.45">VER EL RECORRIDO</button>
+  <button class="round" aria-label="Reservar" data-book><i></i><i></i><i></i></button>
+  <div class="rail" aria-hidden="true"><span class="top">02</span><span class="line"></span><span class="word">ALTURA</span><span class="dot"></span><span class="lab" id="lab">01</span></div>
+  <div class="stat" id="stat">48 m²<small>SUITE</small></div>
+  <div class="counter" id="counter"><p class="sm" id="csm">NIVEL DEL VALLE</p><p class="big"><span class="bw" id="cw">PLANTA BAJA</span><span class="num" id="cn"></span></p></div>
+  <p class="info" id="info">RECEPCIÓN 24 HORAS</p>
+  <div class="dashes" id="dashes" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
+  <p class="resi" id="resi">SUITE CON CHIMENEA</p>
+  <div class="tl" id="tl" aria-hidden="true"><div class="ln"></div><span class="tk" style="left:0">16:00</span><span class="tk" style="left:33.3%">17:30</span><span class="tk" style="left:66.7%">19:00</span><span class="tk" style="left:100%">20:30</span><div id="scrub"></div><div id="now"></div></div>
+  <div class="fin" id="fin"><p class="eyebrow fx">La cumbre</p><h2 class="h1 fx">DESPIERTA SOBRE<br>LAS NUBES.</h2><p class="fx">Madera, vidrio y luz de montaña. Suites desde $420.000 la noche con desayuno.</p></div>
+  <div class="fcta fx" id="fcta"><button class="solid" data-book>PEDIR RESERVA</button><button class="ghost" data-t="0">VOLVER ARRIBA</button></div>
+</div>
+<div id="scroller"></div>
+
+<dialog id="book" aria-labelledby="bt"><button class="x" data-close aria-label="Cerrar">×</button><h2 id="bt">Pide tu reserva</h2>
+  <label>Habitación<select id="room"><option value="420000">Suite con chimenea — $420.000</option><option value="890000">Penthouse atardecer — $890.000</option><option value="280000">Habitación valle — $280.000</option></select></label>
+  <label>Llegada<input type="date" id="in"></label><label>Noches<input type="number" id="nights" min="1" max="30" value="2"></label><label>Personas<input type="number" id="people" min="1" max="6" value="2"></label>
+  <p id="tot"></p><a class="go" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a></dialog>
+<dialog id="mdlg" aria-label="Menú"><button class="x" data-close aria-label="Cerrar">×</button><h2>Menú</h2><ul><li><button data-t="0">Inicio</button></li><li><button data-t="2.45">Llegada</button></li><li><button data-t="4.3">Salón</button></li><li><button data-t="6.1">Suites</button></li><li><button data-t="9">Terraza y piscina</button></li><li><button data-book>Reservar</button></li></ul></dialog>
+
+<script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js"></script>
+<script>
+(function(){
+"use strict";
+var CDN="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/";
+var STILLS=["152412_901ef06a-c597-4535-8085-8ac8a08beb68","152503_26bcfbd7-42a8-4f87-86dd-382db13582c7","152602_97a67783-cae7-4c36-b3ae-458e4c6949a0","152505_d2b56638-548d-4a55-8c4b-aac2d9bdf57e","155001_c4056915-14ea-4636-9e7e-05c4fbf296a9","152652_cbe78d90-364b-4c1e-869a-817819435823","152510_24a549a4-c8ef-4000-88b8-059e24f5d0ed"].map(function(n){return"https://images.higgs.ai/?default=1&output=webp&url="+encodeURIComponent(CDN+"hf_20261213_"+n+".png")+"&w=2400&q=85"});
+var CLIPS=["161927_b2a810dd-1463-4edd-bed7-b5499cc5327b","161930_d5746f74-e791-4735-910d-44fa2992512e","161933_f4aacb64-d042-490f-bf60-94f1864eed2a","161937_40a0f2b6-9401-430f-86c1-5dffd58d9c66","161940_0dd76633-2a94-49d9-abfc-fe0b5823d9f6"].map(function(n){return CDN+"hf_20261213_"+n+".mp4"});
+var SPANS=[[1.2,2.3],[2.45,3.7],[4.3,5.75],[6.45,7.5],[8,8.7]],AR=2688/1520;
+var KEYS=[
+[[0,1,1,0,0],[1.2,1,1,0,0],[1.8,1,1.38,0,-.19],[2.05,0,1.5,0,-.25]],
+[[1.7,0,1.22,0,.1],[2.05,1,1.1,0,-.02],[2.6,1,1.3,0,-.066],[3.2,1,1.8,0,-.4],[3.45,0,2.1,0,-.46]],
+[[3.15,0,1,0,0],[3.45,1,1.03,0,0],[4.3,1,1.12,0,0],[4.68,0,1.45,0,.22]],
+[[4.45,0,1.4,0,-.2],[4.78,1,1.3,0,-.15],[5.9,1,1.04,0,0],[6.6,1,1.08,0,0],[7,0,1.12,0,0]],
+[[6.45,0,1.06,0,0],[7,1,1.08,0,0],[8,1,1.14,0,0],[8.5,0,1.45,0,.22]],
+[[8.2,0,1.45,0,-.22],[8.55,1,1.25,0,-.12],[9,1,1.05,0,0],[9.3,0,1.06,0,0]],
+[[9,0,1.1,0,0],[9.3,1,1.05,0,0],[10,1,1,0,0]]];
+var TAGS=[["ENTRADA PRIVADA",1,.305,.7,2.15,2.62],["PARQUEADERO ASISTIDO",1,.74,.66,2.25,2.62],["BAR CON CHIMENEA",2,.14,.62,3.72,4.32],["CONSERJERÍA",2,.5,.62,3.86,4.32],["SALÓN DE HUÉSPEDES",2,.85,.7,4,4.32],["PISO 32 · SUITE",3,.55,.42,5.8,6.45],["PENTHOUSE",4,.55,.4,7.52,8],["PISCINA INFINITA",5,.38,.8,8.72,9.02],["CENA PRIVADA",5,.84,.62,8.8,9.02]];
+var $=function(i){return document.getElementById(i)},q=function(s){return[].slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches,small=Math.min(innerWidth,innerHeight)<820;
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))},ease=function(x){return x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2};
+var stage=$("stage"),W,H,iw,ih,state=[];
+var layers=STILLS.map(function(s,i){var d=document.createElement("div");d.className="layer";var im=new Image();im.alt="";im.decoding="async";if(i>1)im.loading="eager";im.src=s;d.appendChild(im);stage.appendChild(d);return d});
+var cv=document.createElement("canvas");cv.id="flight";stage.appendChild(cv);var cx=cv.getContext("2d");
+var trace=document.createElement("div");trace.id="trace";stage.appendChild(trace);
+var shade=document.createElement("div");shade.id="shade";stage.appendChild(shade);
+var tags=TAGS.map(function(t){var d=document.createElement("div");d.className="tag";d.innerHTML="<span>"+t[0]+"</span><i></i><b></b>";$("ui").appendChild(d);return d});
+function size(){W=stage.clientWidth;H=stage.clientHeight;if(W/H>AR){iw=W;ih=W/AR}else{ih=H;iw=H*AR}stage.style.setProperty("--iw",Math.ceil(iw)+"px");stage.style.setProperty("--ih",Math.ceil(ih)+"px");cv.width=W;cv.height=H;drawn=null}
+
+/* videos: se descargan y se convierten en cuadros para que sigan el scroll */
+var frames=[],cache=new Map(),loading=new Set(),drawn=null;
+function demux(buf){return new Promise(function(ok,fail){var file=MP4Box.createFile();file.onError=fail;file.onReady=function(info){var track=info.videoTracks[0],desc,samples=[];file.getTrackById(track.id).mdia.minf.stbl.stsd.entries.some(function(e){var b=e.avcC||e.hvcC||e.vpcC||e.av1C;if(!b)return false;var s=new DataStream(undefined,0,DataStream.BIG_ENDIAN);b.write(s);desc=new Uint8Array(s.buffer,8);return true});file.onSamples=function(i,u,l){samples.push.apply(samples,l);if(samples.length>=track.nb_samples)ok({track:track,samples:samples,desc:desc})};file.setExtractionOptions(track.id,null,{nbSamples:1e6});file.start()};buf.fileStart=0;file.appendBuffer(buf);file.flush()})}
+async function decodeClip(url){
+  var res=await fetch(url,{mode:"cors"});if(!res.ok)throw new Error("video");
+  var d=await demux(await res.arrayBuffer()),w=small?1280:1600,h=small?720:900,big=new OffscreenCanvas(w,h),bx=big.getContext("2d"),out=[],bad=null;
+  var dec=new VideoDecoder({output:function(f){bx.drawImage(f,0,0,w,h);var ts=f.timestamp;f.close();out.push({ts:ts,blob:big.convertToBlob({type:"image/jpeg",quality:.86})})},error:function(e){bad=e}});
+  dec.configure({codec:d.track.codec,codedWidth:d.track.video.width,codedHeight:d.track.video.height,description:d.desc});
+  d.samples.forEach(function(s){dec.decode(new EncodedVideoChunk({type:s.is_sync?"key":"delta",timestamp:Math.round(s.cts*1e6/s.timescale),data:s.data}))});
+  await dec.flush();dec.close();if(bad||!out.length)throw bad||new Error("sin cuadros");
+  out.sort(function(a,b){return a.ts-b.ts});return Promise.all(out.map(function(f){return f.blob}));
+}
+async function boot(){
+  if(typeof VideoDecoder==="undefined"||typeof MP4Box==="undefined"||reduce)return; /* sin soporte: quedan las fotos, que ya cuentan el recorrido */
+  for(var i=0;i<CLIPS.length;i++){try{frames[i]=await decodeClip(CLIPS[i]);dirty=true}catch(e){}}
+}
+function frameImg(c,i){
+  var list=frames[c];i=clamp(i,0,list.length-1);
+  for(var k=Math.max(0,i-3);k<=Math.min(list.length-1,i+8);k++)(function(key,blob){if(cache.has(key)||loading.has(key))return;loading.add(key);createImageBitmap(blob).then(function(b){loading.delete(key);cache.set(key,b);while(cache.size>(small?40:70)){var old=cache.keys().next().value;cache.get(old).close();cache.delete(old)}dirty=true})})(c*1000+k,list[k]);
+  for(var d=0;d<6;d++){if(cache.has(c*1000+i-d))return cache.get(c*1000+i-d);if(cache.has(c*1000+i+d))return cache.get(c*1000+i+d)}
+  return null;
+}
+function flight(t){
+  var c=-1,p=0;for(var k=0;k<SPANS.length;k++){if(t>=SPANS[k][0]){c=k;p=clamp((t-SPANS[k][0])/(SPANS[k][1]-SPANS[k][0]),0,1)}}
+  var op=c<0||!frames[c]?0:t<9?1:clamp((9.3-t)/.3,0,1);
+  if(op>0){var img=frameImg(c,Math.round(p*(frames[c].length-1)));if(img){if(img!==drawn){var s=Math.max(W/img.width,H/img.height),w=img.width*s,h=img.height*s;cx.drawImage(img,(W-w)/2,(H-h)/2,w,h);drawn=img}}else if(!drawn)op=0}
+  cv.style.opacity=op;return op===1;
+}
+function layer(k,t){
+  var a=KEYS[k],v;
+  if(t<a[0][0])v=a[0][0]===0?a[0]:[0,0,a[0][2],a[0][3],a[0][4]];
+  else if(t>=a[a.length-1][0]){v=a[a.length-1].slice();if(v[0]!==10)v[1]=0}
+  else for(var i=0;i<a.length-1;i++)if(t>=a[i][0]&&t<a[i+1][0]){var e=ease((t-a[i][0])/(a[i+1][0]-a[i][0]));v=a[i].map(function(x,j){return x+(a[i+1][j]-x)*e});break}
+  var op=v[1],sc=v[2],px=v[3],py=v[4];
+  if(k===6&&iw*sc>1.3*W)px+=(.5-(W/H<.6?.7:.645))*iw*sc/W;
+  var mx=Math.max(0,(iw*sc-W)/2/W),my=Math.max(0,(ih*sc-H)/2/H);px=clamp(px,-mx,mx);py=clamp(py,-my,my);
+  var el=layers[k];el.style.opacity=op;el.style.visibility=op<=.001?"hidden":"visible";el.style.transform="translate("+px*W+"px,"+py*H+"px) scale("+sc+")";
+  state[k]={op:op,sc:sc,px:px,py:py};
+}
+function set(el,txt){if(el.textContent!==txt){el.textContent=txt;if(!reduce&&el.animate)el.animate([{translate:"0 60%",opacity:0},{translate:"0 0",opacity:1}],280)}}
+var STEPS=[[4.35,1],[4.6,2],[4.85,3],[5,8],[5.12,14],[5.24,21],[5.36,27],[5.46,33],[5.56,34],[5.66,36],[5.76,32]];
+function show(id,on){$(id).classList.toggle("show",on)}
+function render(t){
+  for(var k=0;k<7;k++)layer(k,t);
+  var on=flight(t),hk=clamp((t-1.2)/.45,0,1);
+  ["hero","dots","explore"].forEach(function(id){var e=$(id);e.style.opacity=1-hk;e.style.filter="blur("+8*hk+"px)";e.style.translate="0 "+(-30*hk)+"px";e.style.visibility=hk>=1?"hidden":"visible"});
+  set($("csm"),t<8.1?"NIVEL DEL VALLE":"NIVEL DE LA CUMBRE");
+  $("counter").classList.toggle("big-on",t>=1.7);
+  if(t<4.35){set($("cw"),"PLANTA BAJA");$("cn").textContent=""}else{var n=1;STEPS.forEach(function(s){if(t>=s[0])n=s[1]});if(t>=6.45)n=Math.min(48,32+Math.floor((t-6.45)/1.05*16));set($("cw"),"PISO");set($("cn"),("0"+n).slice(-2))}
+  set($("info"),t<5.5?"RECEPCIÓN 24 HORAS":"48 m² · DESAYUNO INCLUIDO");show("info",t>=1.7&&t<9.25);
+  show("dashes",t>=1.7&&t<5.55);var ad=t<3.3?0:t<4.35?1:t<6.6?2:t<8.1?3:4;q("#dashes i").forEach(function(d,i){d.classList.toggle("on",i===ad)});
+  set($("lab"),t<1.7?"01":t<3.4?"LLEGADA":t<4.35?"SALÓN":t<5.6?"FACHADA":t<6.9?"SUITE":t<8.3?"VISTA":t<9.25?"AZOTEA":"01");
+  show("stat",t>=4.75&&t<5.6);show("resi",t>=5.6&&t<8.1);show("tl",t>=5.6&&t<9.25);
+  var f=clamp((t-5.6)/3.65,0,1),m=Math.round(f*270),hh=16+Math.floor(m/60);$("scrub").style.left=$("now").style.left=f*100+"%";$("now").style.translate=(-f*100)+"% 0";$("now").textContent=hh+":"+("0"+m%60).slice(-2)+" · "+(t<7?"HORA DORADA":t<8.2?"ATARDECER":"CENA");
+  TAGS.forEach(function(g,i){var s=state[g[1]],vis=t>=g[4]&&t<g[5]&&s.op>.4,el=tags[i];el.classList.toggle("show",vis);if(!vis)return;var sc=on?1:s.sc,px=on?0:s.px,py=on?0:s.py,x0=(W-iw)/2+g[2]*iw,y0=(H-ih)/2+g[3]*ih,x=W/2+(x0-W/2)*sc+px*W,y=H/2+(y0-H/2)*sc+py*H,half=el.offsetWidth/2+8;el.style.left=clamp(x,half,W-half)+"px";el.style.top=y+"px"});
+  var fin=t>=9.25;$("fin").classList.toggle("fin-on",fin);$("fcta").classList.toggle("fin-on",fin);
+  var s6=state[6];if(s6.op>.01){var mp=function(u,v){var x0=(W-iw)/2+u*iw,y0=(H-ih)/2+v*ih;return[W/2+(x0-W/2)*s6.sc+s6.px*W,H/2+(y0-H/2)*s6.sc+s6.py*H]},a=mp(.7715,.17),b=mp(.7715,.875),tk=clamp((t-9.5)/.5,0,1);trace.style.left=a[0]+"px";trace.style.top=a[1]+"px";trace.style.height=(b[1]-a[1])+"px";trace.style.transform="scaleY("+ease(tk)+")";trace.style.opacity=Math.min(1,3*tk)}else trace.style.opacity=0;
+  q(".links button").forEach(function(b,i){b.classList.toggle("on",i===(t<1.7?0:t<3.4?1:t<5.6?2:t<8.3?3:4))});
+}
+var cur=0,dirty=true,last=-1;
+function max(){return document.documentElement.scrollHeight-innerHeight}
+function target(){return clamp(scrollY/(max()*.96)*10,0,10)}
+function loop(){var g=target();if(reduce)cur=g;else{cur+=(g-cur)*.085;if(Math.abs(g-cur)<.0005)cur=g}if(cur!==last||dirty){dirty=false;render(cur);last=cur}requestAnimationFrame(loop)}
+
+function go(t){scrollTo({top:t/10*max()*.96,behavior:reduce?"auto":"smooth"})}
+q("[data-t]").forEach(function(b){b.addEventListener("click",function(){if($("mdlg").open)$("mdlg").close();go(+b.dataset.t)})});
+function link(){var r=$("room"),n=Math.max(1,+$("nights").value||1),total=+r.value*n,money="$"+total.toLocaleString("es-CO");$("tot").textContent="Total estimado: "+money+" ("+n+(n>1?" noches":" noche")+")";$("send").href="https://wa.me/573106995632?text="+encodeURIComponent("Hola Alto Nevado, quiero reservar.\nHabitación: "+r.options[r.selectedIndex].text.split(" — ")[0]+"\nLlegada: "+($("in").value||"por definir")+"\nNoches: "+n+"\nPersonas: "+$("people").value+"\nTotal estimado: "+money)}
+["room","in","nights","people"].forEach(function(i){$(i).addEventListener("input",link)});link();
+$("in").min=new Date().toISOString().slice(0,10);
+q("[data-book]").forEach(function(b){b.addEventListener("click",function(){if($("mdlg").open)$("mdlg").close();$("book").showModal()})});
+$("menu").onclick=function(){$("mdlg").showModal()};
+q("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.hasAttribute("data-close"))d.close()})});
+addEventListener("resize",function(){size();dirty=true});
+size();loop();boot();
+if(!reduce)[".util",".main","#hero","#counter",".round"].forEach(function(s,i){var e=document.querySelector(s);if(e&&e.animate)e.animate([{opacity:0,transform:"translateY("+(i<2?-14:28)+"px)"},{opacity:1,transform:"none"}],{duration:1000,delay:i*140,easing:"cubic-bezier(.2,.8,.2,1)",fill:"backwards"})});
+})();
+</script>
+</body>
+</html>

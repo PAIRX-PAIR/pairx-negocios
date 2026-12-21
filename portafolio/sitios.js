@@ -268,7 +268,20 @@ window.PAIRX_WORKS = [
   "sub": "Cuatro escenas con las gafas girando, color de lente y reserva por WhatsApp.",
   "colors": ["#000000", "#c6ff3d", "#f1f3ee"],
   "art": "bolsa"
+ },
+ {
+  "slug": "hotel",
+  "cat": "Servicios",
+  "niche": "Hotel de montaña",
+  "name": "Alto Nevado",
+  "barrio": "Cerro de Oro",
+  "city": "Manizales",
+  "layout": "editorial",
+  "tagline": "Vive sobre los pinos.",
+  "sub": "Baja y la cámara entra al hotel, sube 48 pisos y termina de noche. Reserva por WhatsApp.",
+  "colors": ["#1d2f57", "#b9acd8", "#e8e7ee"],
+  "art": "plano"
  }
 ];
 /* Las mejores primero */
-(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","marca","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
+(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","hotel","marca","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
