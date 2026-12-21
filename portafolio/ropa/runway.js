@@ -119,7 +119,7 @@
         row.innerHTML = '<img src="' + p.image + '" width="60" height="80" alt="' + p.name + '">' +
           '<div><h3>' + p.name + '</h3><p>Size ' + f.variant.o[0] + ' · Quantity ' + e.quantity + ' · ' + money(p.price) + '</p>' +
           '<a href="' + p.url + '" target="_blank" rel="noopener noreferrer">View original piece ↗</a></div>' +
-          '<button type="button" class="bag-remove" aria-label="Remove ' + p.name + '">×</button>';
+          '<button type="button" class="bag-remove" aria-label="Quitar ' + p.name + '">×</button>';
         row.querySelector('button').addEventListener('click', function () {
           self.entries = self.entries.filter(function (x) { return x !== e; });
           self.save();
