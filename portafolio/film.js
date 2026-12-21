@@ -69,10 +69,13 @@
     if (booted && !frames[c]) load(c); /* primero el video que se está viendo */
     if (frames[c]) {
       var id = want(c, Math.round((sm - c) * (frames[c].length - 1)));
-      if (id !== null && String(id) !== last) {
+      var ax = +story.dataset.ax || 0.5, m = story.dataset.axm; /* celular: "inicio,final" sigue al sujeto */
+      if (m && cv.width < cv.height) { m = m.split(","); ax = +m[0] + (m[1] - m[0]) * clamp((sm / N - 0.6) / 0.25, 0, 1); }
+      var mark = id + ":" + ax.toFixed(3);
+      if (id !== null && mark !== last) {
         var b = cache.get(id), k = Math.max(cv.width / b.width, cv.height / b.height);
-        cx.drawImage(b, (cv.width - b.width * k) * (+story.dataset.ax || 0.5), (cv.height - b.height * k) / 2, b.width * k, b.height * k);
-        last = String(id); cv.style.opacity = 1;
+        cx.drawImage(b, (cv.width - b.width * k) * ax, (cv.height - b.height * k) / 2, b.width * k, b.height * k);
+        last = mark; cv.style.opacity = 1;
       }
     }
     chs.forEach(function (el) {
