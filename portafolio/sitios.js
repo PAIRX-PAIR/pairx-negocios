@@ -244,3 +244,5 @@ window.PAIRX_WORKS = [
   "art": "bolsa"
  }
 ];
+/* Las mejores primero */
+(function(){var TOP=["gimnasio","arquitectura","tienda-fit","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
