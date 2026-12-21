@@ -294,7 +294,20 @@ window.PAIRX_WORKS = [
   "sub": "La miel cae, se vuelve frasco y cambia de color según la variedad. Pide por WhatsApp.",
   "colors": ["#f2e8d8", "#3b2412", "#e89a1c"],
   "art": "bolsa"
+ },
+ {
+  "slug": "farmacia",
+  "cat": "Comercio",
+  "niche": "Droguería",
+  "name": "Botica Clara",
+  "barrio": "La Italia",
+  "city": "Palmira",
+  "layout": "editorial",
+  "tagline": "Tu droguería, sin salir de casa.",
+  "sub": "Una cápsula que se abre al bajar, catálogo con buscador y pedido a domicilio por WhatsApp.",
+  "colors": ["#06201f", "#7dffd0", "#ff8a70"],
+  "art": "bolsa"
  }
 ];
 /* Las mejores primero */
-(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","hotel","belleza","marca","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
+(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","hotel","belleza","farmacia","marca","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
