@@ -8,7 +8,7 @@
   var canvas = root.querySelector("canvas"), ctx = canvas.getContext("2d");
   if (!ctx) return;
 
-  var CREAM = [198, 255, 52], ACENTO = [127, 58, 237];
+  var CREAM = [7, 36, 15], ACENTO = [64, 95, 250];
   var FONT = '700 100px "Bricolage Grotesque", system-ui, sans-serif';
   var RADIUS = 80, STRIDE = 8; /* x, y, vx, vy, hx, hy, r, esX */
   var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
