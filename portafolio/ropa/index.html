@@ -116,10 +116,11 @@ footer a{text-decoration:underline;text-underline-offset:3px}
   <nav aria-label="Menú principal">
     <a href="#top" aria-current="page">Runway</a>
     <a href="#coleccion">Colección</a>
+    <a href="#combina">Combina</a>
     <a href="#historia">La tienda</a>
     <a href="#visita">Visítanos</a>
   </nav>
-  <button type="button" id="open-bag" aria-label="Open styling bag"><svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"/></svg><span data-cart-count>0</span></button>
+  <button type="button" id="open-bag" aria-label="Abrir mi bolsa"><svg width="22" height="24" viewBox="0 0 24 26" fill="none" stroke="currentColor" stroke-width="1.3" aria-hidden="true"><path d="M4 8h16l1 16H3L4 8zM8 8V6a4 4 0 0 1 8 0v2"/></svg><span data-cart-count>0</span></button>
 </header>
 <main id="top">
   <runway-section id="Runway-template--28035983671601__the_runway_wdM8BG" class="rw rw--add-icon rw--popup rw--list has-dividers has-border"
@@ -169,6 +170,52 @@ footer a{text-decoration:underline;text-underline-offset:3px}
         </ul>
       </div>
     </div>
+  </section>
+
+  <section id="combina" class="combina">
+    <style>
+      .combina .mix{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+      .combina fieldset{border:1px solid rgba(21,20,19,.18);border-radius:14px;padding:16px;min-width:0}
+      .combina legend{font-weight:700;padding:0 6px}
+      .combina label{display:flex;justify-content:space-between;gap:10px;padding:8px 0;cursor:pointer}
+      .combina .res{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:20px;font-size:1.2rem}
+      .combina table{width:100%;border-collapse:collapse;margin-top:36px;font-size:.95rem}
+      .combina td,.combina th{border-bottom:1px solid rgba(21,20,19,.15);padding:9px 6px;text-align:left}
+      @media (max-width:760px){.combina .mix{grid-template-columns:1fr}}
+    </style>
+    <div class="wrap">
+      <div class="sec-head rv"><h2>Arma tu <em>combinación</em></h2><p>Escoge una prenda de arriba, una de abajo y un accesorio. Te mostramos el total y la pides de una.</p></div>
+      <div class="mix rv">
+        <fieldset><legend>Arriba</legend>
+          <label><span><input type="radio" name="m1" value="69000" data-n="Blusa de algodón" checked> Blusa de algodón</span><span>$69.000</span></label>
+          <label><span><input type="radio" name="m1" value="99000" data-n="Camisa de lino"> Camisa de lino</span><span>$99.000</span></label>
+          <label><span><input type="radio" name="m1" value="59000" data-n="Camiseta básica x2"> Camiseta básica x2</span><span>$59.000</span></label></fieldset>
+        <fieldset><legend>Abajo</legend>
+          <label><span><input type="radio" name="m2" value="119000" data-n="Jean recto" checked> Jean recto</span><span>$119.000</span></label>
+          <label><span><input type="radio" name="m2" value="89000" data-n="Falda plisada"> Falda plisada</span><span>$89.000</span></label>
+          <label><span><input type="radio" name="m2" value="109000" data-n="Pantalón chino"> Pantalón chino</span><span>$109.000</span></label></fieldset>
+        <fieldset><legend>Accesorio</legend>
+          <label><span><input type="radio" name="m3" value="159000" data-n="Tenis blancos"> Tenis blancos</span><span>$159.000</span></label>
+          <label><span><input type="radio" name="m3" value="79000" data-n="Bolso tejido" checked> Bolso tejido</span><span>$79.000</span></label>
+          <label><span><input type="radio" name="m3" value="45000" data-n="Gorra"> Gorra</span><span>$45.000</span></label></fieldset>
+      </div>
+      <div class="res"><strong id="mixTotal" aria-live="polite"></strong><a class="btn" id="mixSend" target="_blank" rel="noopener">Pedir esta combinación</a></div>
+      <table class="rv"><caption style="text-align:left;font-weight:700">Guía de tallas (medidas del cuerpo, en cm)</caption>
+        <thead><tr><th>Talla</th><th>Pecho</th><th>Cintura</th><th>Cadera</th></tr></thead>
+        <tbody><tr><td>XS</td><td>82–86</td><td>62–66</td><td>88–92</td></tr><tr><td>S</td><td>87–92</td><td>67–72</td><td>93–97</td></tr><tr><td>M</td><td>93–98</td><td>73–78</td><td>98–103</td></tr><tr><td>L</td><td>99–105</td><td>79–86</td><td>104–110</td></tr><tr><td>XL</td><td>106–112</td><td>87–94</td><td>111–117</td></tr><tr><td>XXL</td><td>113–120</td><td>95–103</td><td>118–125</td></tr></tbody></table>
+    </div>
+    <script>
+      (function(){
+        var box=document.getElementById('combina');
+        function upd(){
+          var t=0,n=[];box.querySelectorAll('input:checked').forEach(function(i){t+=+i.value;n.push(i.dataset.n)});
+          var m='$'+t.toLocaleString('es-CO');
+          document.getElementById('mixTotal').textContent='Total: '+m;
+          document.getElementById('mixSend').href='https://wa.me/573106995632?text='+encodeURIComponent('Hola Trama, quiero esta combinación: '+n.join(' + ')+' ('+m+'). Mi talla es: ');
+        }
+        box.addEventListener('change',upd);upd();
+      })();
+    </script>
   </section>
 
   <section id="historia">
@@ -256,12 +303,12 @@ footer a{text-decoration:underline;text-underline-offset:3px}
     <div class="foot-note"><span>Ejemplo ilustrativo · negocio ficticio · página de demostración hecha por PairX.</span><span>© <span id="year">2026</span> PairX</span></div>
   </div>
 </footer>
-<dialog id="bag-dialog" aria-label="Your styling bag">
-  <div class="bag-heading"><h2>Your styling bag</h2><button type="button" id="close-bag" aria-label="Close styling bag">×</button></div>
-  <p class="bag-note">A local outfit shortlist. No payment or order is collected here. Open a piece on the original demo to continue.</p>
+<dialog id="bag-dialog" aria-label="Mi bolsa">
+  <div class="bag-heading"><h2>Mi bolsa</h2><button type="button" id="close-bag" aria-label="Cerrar mi bolsa">×</button></div>
+  <p class="bag-note">Aquí guardas lo que te gustó. No se cobra nada en esta página: nos escribes por WhatsApp para separarlo.</p>
   <div id="bag-items"></div>
   <p id="bag-total"></p>
-  <button type="button" id="export-bag">Download outfit shortlist</button>
+  <button type="button" id="export-bag">Descargar mi lista</button>
 </dialog>
 <div id="bag-status" role="status" aria-live="polite"></div>
 <script src="/portafolio/ropa/runway.js" defer></script>

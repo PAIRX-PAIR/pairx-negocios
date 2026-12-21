@@ -123,6 +123,54 @@
     </section>
     <div class="after"></div>
 
+    <section class="turno" id="turno">
+      <style>
+        .turno{padding:calc(var(--u)*90) calc(var(--u)*66);border-top:1px solid rgba(20,24,33,.14);color:var(--ink);background:var(--paper)}
+        .turno h2{font-size:clamp(30px,calc(var(--u)*52),64px);margin-bottom:10px}
+        .turno h3{margin:26px 0 10px;font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
+        .turno .ops{display:flex;flex-wrap:wrap;gap:8px}
+        .turno button{font:600 .95rem Inter,system-ui,sans-serif;border:1px solid rgba(20,24,33,.25);border-radius:99px;padding:10px 16px;background:none;color:inherit;cursor:pointer}
+        .turno button[aria-pressed=true]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
+        .turno button:disabled{opacity:.3;cursor:not-allowed}
+        .turno .res{margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:1.1rem}
+        .turno .faq{margin-top:46px;max-width:720px}
+        .turno details{border-bottom:1px solid rgba(20,24,33,.18);padding:14px 0}
+        .turno summary{cursor:pointer;font-weight:600}
+        .turno p{line-height:1.6;margin-top:8px}
+        @media (max-width:760px){.turno{padding:56px 20px}}
+      </style>
+      <h2>Aparta tu silla.</h2>
+      <p>Elige servicio, día y hora. El mensaje sale listo por WhatsApp y te confirmamos el turno.</p>
+      <h3>Servicio</h3><div class="ops" data-g="s"><button type="button" data-v="25000" aria-pressed="true">Corte clásico</button><button type="button" data-v="30000" aria-pressed="false">Fade</button><button type="button" data-v="40000" aria-pressed="false">Corte + barba</button><button type="button" data-v="22000" aria-pressed="false">Afeitada clásica</button></div>
+      <h3>Día</h3><div class="ops" data-g="d" id="tDias"></div>
+      <h3>Hora</h3><div class="ops" data-g="h" id="tHoras"></div>
+      <div class="res"><strong id="tRes" aria-live="polite"></strong><a class="btn btn-ink" id="tSend" target="_blank" rel="noopener">Pedir turno</a></div>
+      <div class="faq">
+        <details><summary>¿Tengo que llegar con cita?</summary><p>No, pero con cita no haces fila.</p></details>
+        <details><summary>¿Cuánto dura un corte?</summary><p>Entre 30 y 45 minutos. Corte y barba, cerca de una hora.</p></details>
+        <details><summary>¿Puedo cambiar mi turno?</summary><p>Sí, escríbenos con dos horas de anticipación.</p></details>
+      </div>
+      <script>
+        (function(){
+          var box=document.getElementById('turno'),dias=document.getElementById('tDias'),horas=document.getElementById('tHoras');
+          function btn(txt,on){var b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',!!on);return b}
+          var hoy=new Date(),n=0;
+          for(var i=1;n<6;i++){var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i);if(d.getDay()===0)continue;var b=btn(d.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'}),n===0);b.dataset.dia=d.getDay();dias.appendChild(b);n++}
+          [['9:00 a. m.',9],['10:30 a. m.',10],['12:00 m.',12],['2:00 p. m.',14],['4:00 p. m.',16],['6:30 p. m.',18]].forEach(function(h){var b=btn(h[0],h[1]===10);b.dataset.h=h[1];horas.appendChild(b)});
+          function sel(g){return box.querySelector('[data-g='+g+'] [aria-pressed=true]')}
+          function upd(){
+            var sab=sel('d').dataset.dia==='6';
+            horas.querySelectorAll('button').forEach(function(b){var h=+b.dataset.h;b.disabled=sab?h>=19:h<10;if(b.disabled&&b.getAttribute('aria-pressed')==='true'){b.setAttribute('aria-pressed',false);horas.querySelector('button:not(:disabled)').setAttribute('aria-pressed',true)}});
+            var s=sel('s'),t=s.textContent+' · '+sel('d').textContent+' · '+sel('h').textContent,m='$'+(+s.dataset.v).toLocaleString('es-CO');
+            document.getElementById('tRes').textContent=t+' · '+m;
+            document.getElementById('tSend').href='https://wa.me/573106995632?text='+encodeURIComponent('Hola Harlow & Sons, quiero un turno: '+t+' ('+m+').');
+          }
+          box.addEventListener('click',function(e){var b=e.target.closest('.ops button');if(!b||b.disabled)return;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()});
+          upd();
+        })();
+      </script>
+    </section>
+
     <section class="visit" id="horario">
       <div>
         <h2 class="rv">Te esperamos en la silla.</h2>

@@ -14,7 +14,7 @@
   function product(id, name, vendor, price, values, ids, height, sheetHeight) {
     return {
       id: id, name: name, vendor: vendor, price: price,
-      legend: values === SHOE ? 'Shoe size' : 'Size',
+      legend: values === SHOE ? 'Talla de calzado' : 'Talla',
       values: values,
       variants: values.map(function (v, i) { return { id: ids[i], a: true, o: [v] }; }),
       image: ASSETS + 'source-' + id + '.webp',
@@ -84,7 +84,7 @@
       var self = this;
       list.forEach(function (it) {
         var f = self.find(it.id);
-        if (!f || !f.variant.a) throw new Error('Please choose an available size.');
+        if (!f || !f.variant.a) throw new Error('Elige una talla disponible.');
       });
       list.forEach(function (it) {
         var e = self.entries.filter(function (x) { return x.id === it.id; })[0];
@@ -93,7 +93,7 @@
       });
       this.save();
       this.render();
-      this.toast(list.length > 1 ? 'Look saved to your styling bag' : 'Piece saved to your styling bag');
+      this.toast(list.length > 1 ? 'Look guardado en tu bolsa' : 'Prenda guardada en tu bolsa');
     },
     toast: function (msg) {
       var el = document.getElementById('bag-status');
@@ -127,13 +127,13 @@
         });
         box.appendChild(row);
       });
-      if (!box.children.length) box.innerHTML = '<p class="bag-note">Your styling bag is empty. Choose a size beside a piece to save it.</p>';
-      document.getElementById('bag-total').textContent = total ? 'Reference subtotal ' + money(total) : '';
+      if (!box.children.length) box.innerHTML = '<p class="bag-note">Tu bolsa está vacía. Elige una talla en una prenda para guardarla.</p>';
+      document.getElementById('bag-total').textContent = total ? 'Subtotal de referencia ' + money(total) : '';
       document.getElementById('export-bag').disabled = !total;
     },
     download: function () {
       var self = this;
-      var parts = ['RUNWAY — STYLING SHORTLIST', 'Reference prices; no order or payment has been placed.', ''];
+      var parts = ['TRAMA — MI LISTA', 'Precios de referencia; no se ha hecho ningún pedido ni pago.', ''];
       this.entries.forEach(function (e) {
         var f = self.find(e.id);
         if (f) parts.push(f.item.name + ' · Size ' + f.variant.o[0] + ' · Quantity ' + e.quantity + '\n' + f.item.url);
@@ -782,7 +782,7 @@
       var btn = card.picker.querySelector('[data-rw-confirm]');
       var label = btn.querySelector('[data-rw-confirm-label]');
       btn.disabled = !variant;
-      label.textContent = variant ? label.dataset.add : 'Sold out';
+      label.textContent = variant ? label.dataset.add : 'Agotado';
       if (variant) { card.dataset.selected = variant.id; card.dataset.touched = '1'; }
     }
 
@@ -850,7 +850,7 @@
           self.checkComplete(panel);
           if (!self.reduced && self.mobile && navigator.vibrate) navigator.vibrate(12);
         } catch (err) {
-          panel.querySelector('[data-rw-msg]').textContent = err.message || 'Couldn’t add to bag. Please try again.';
+          panel.querySelector('[data-rw-msg]').textContent = err.message || 'No se pudo agregar. Inténtalo de nuevo.';
         }
         cards.forEach(function (c) { c.classList.remove('is-loading'); });
         if (button) button.classList.remove('is-loading');
@@ -884,7 +884,7 @@
         if (!c.classList.contains('is-picking')) self.openPicker(c);
       });
       this.reveal(pending[0]);
-      msg.textContent = 'Pick a size for: [items]'.replace('[items]', pending.map(function (c) { return c.dataset.title; }).join(', '));
+      msg.textContent = 'Elige la talla de: [items]'.replace('[items]', pending.map(function (c) { return c.dataset.title; }).join(', '));
     }
 
     reveal(card) {
