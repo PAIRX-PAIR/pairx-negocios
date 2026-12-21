@@ -255,7 +255,20 @@ window.PAIRX_WORKS = [
   "sub": "Doce colores que cambian toda la página, elige tu talla y pide por WhatsApp.",
   "colors": ["#ec8961", "#2a1a14", "#fce4d4"],
   "art": "bolsa"
+ },
+ {
+  "slug": "marca",
+  "cat": "Comercio",
+  "niche": "Marca propia de gafas",
+  "name": "Nova Lente",
+  "barrio": "Laureles",
+  "city": "Medellín",
+  "layout": "poster",
+  "tagline": "Míralo antes de que pase.",
+  "sub": "Cuatro escenas con las gafas girando, color de lente y reserva por WhatsApp.",
+  "colors": ["#000000", "#c6ff3d", "#f1f3ee"],
+  "art": "bolsa"
  }
 ];
 /* Las mejores primero */
-(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
+(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","marca","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
