@@ -195,13 +195,9 @@ window.PAIRX_WORKS = [
   "barrio": "Chapinero Alto",
   "city": "Bogotá",
   "layout": "poster",
-  "tagline": "Entrena a la hora que puedas.",
-  "sub": "Máquinas, pesas libres, clases y entrenador en piso. Abierto las 24 horas. Primera semana gratis.",
-  "colors": [
-   "#0b0c0d",
-   "#d4ff3a",
-   "#f4f4f0"
-  ],
+  "tagline": "Tu fuerza empieza aquí.",
+  "sub": "Recorre el gimnasio desde la entrada: zona de fuerza, planes y semana gratis. Abierto las 24 horas.",
+  "colors": ["#150b04", "#e8b48a", "#f8f7f4"],
   "art": "barra"
  },
  {
