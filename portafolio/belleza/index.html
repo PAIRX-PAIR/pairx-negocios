@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="libre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -63,6 +63,8 @@ dialog p{margin:8px 0}dialog .x{float:right;font-size:24px}
 }
 @media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 </style>
+<link rel="stylesheet" href="../mas.css">
+<style>:root{--m-bg:#FBF3E6;--m-ink:#3B2412;--m-card:#fff;--m-acc:#3B2412;--m-acci:#fff}.mas{margin-top:100svh}</style>
 </head>
 <body>
 <div class="notice">
@@ -93,6 +95,12 @@ dialog p{margin:8px 0}dialog .x{float:right;font-size:24px}
 <dialog id="use"><button class="x" data-close aria-label="Cerrar">×</button><h2>Cómo usarla</h2><p><b>Rostro:</b> una cucharadita sobre la piel limpia y húmeda, 10 minutos y enjuaga con agua tibia.</p><p><b>Cabello:</b> dos cucharadas con un poco de aceite, de medios a puntas, 20 minutos y lava.</p><p><b>Labios:</b> una capa fina antes de dormir.</p><p>Haz primero una prueba en el brazo. No la uses si eres alérgico al polen o a la miel, ni se la des a menores de un año.</p></dialog>
 <dialog id="bagd"><button class="x" data-close aria-label="Cerrar">×</button><h2>Tu pedido</h2><div id="items"></div><p id="total"></p><a class="wa" id="send" target="_blank" rel="noopener">Pedir por WhatsApp</a></dialog>
 
+<section class="mas" aria-label="Las tres mieles">
+  <h2>Las tres mieles</h2><p class="m-sub">La cosechan apicultores de fincas de Risaralda. No se calienta ni se mezcla, por eso puede cristalizar: es normal. Frascos de 350 g con tapa de madera.</p>
+  <div class="m-grid" id="mgrid"></div>
+  <h2>Cómo usarla</h2><p class="m-sub">Haz primero una prueba en el brazo.</p>
+  <div class="m-grid" style="margin-bottom:0"><div class="m-card"><h3>Rostro</h3><p>Una cucharadita sobre la piel limpia y húmeda, 10 minutos y enjuaga con agua tibia.</p></div><div class="m-card"><h3>Cabello</h3><p>Dos cucharadas con un poco de aceite, de medios a puntas, 20 minutos y lava.</p></div><div class="m-card"><h3>Labios</h3><p>Una capa fina antes de dormir.</p></div></div>
+</section>
 <script>
 (function(){
 "use strict";
@@ -163,6 +171,10 @@ $("add").onclick=function(){bag[cur]=(bag[cur]||0)+1;render();if(!reduce)$("coun
 q("[data-open]").forEach(function(b){b.onclick=function(){$(b.dataset.open).showModal()}});
 q("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.hasAttribute("data-close"))d.close()})});
 render();
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;return e}
+function arriba(){scrollTo({top:0,behavior:reduce?"auto":"smooth"})}
+function bt(x,f,p){var b=el("button","m-bt"+(p?" pri":""),x);b.type="button";b.onclick=f;return b}
+V.forEach(function(v,i){var c=el("article","m-card");c.append(el("h3",null,v.n),el("small",null,"$"+v.price.toLocaleString("es-CO")),el("p",null,v.t[2]));var r=el("div","m-fila");r.append(bt("Agregar",function(){choose(i);$("add").click();this.textContent="Agregada ✓"},true),bt("Ver frasco",function(){choose(i);arriba()}));c.appendChild(r);$("mgrid").appendChild(c)});
 })();
 </script>
 </body>
