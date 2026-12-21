@@ -24,8 +24,8 @@
     <a href="#inicio" data-t="0">Inicio</a>
     <a href="#fuerza" data-t="5.1">Zona de fuerza</a>
     <a href="#planes" data-t="6.9">Planes</a>
-    <a href="#clases" data-go="clases">Clases</a>
-    <a href="#horario" data-go="horario">Horario</a>
+    <a href="#semana" data-go="semana">Clases</a>
+    <a href="#info" data-go="info">Horario</a>
   </nav>
   <div class="nav-r">
     <a class="pill" href="https://wa.me/573106995632?text=Hola%20Hierro%2024%2C%20quiero%20la%20semana%20gratis." target="_blank" rel="noopener">Semana gratis</a>
@@ -96,36 +96,38 @@
 
 <div class="after">
   <div class="wrap">
-    <section id="empezar" aria-label="Cómo empezar">
-      <p class="kicker rv">Cómo empezar</p>
-      <h2 class="rv" style="--d:.06s">Tres pasos y<br>ya estás adentro.</h2>
-      <div class="grid3 steps">
-        <div class="card rv"><h3>Escríbenos</h3><p>Cuéntanos tu meta por WhatsApp. Respondemos de 5:00 a. m. a 10:00 p. m.</p></div>
-        <div class="card rv" style="--d:.08s"><h3>Semana gratis</h3><p>Entrena siete días sin pagar. Trae ropa cómoda y una toalla; el resto lo ponemos nosotros.</p></div>
-        <div class="card rv" style="--d:.16s"><h3>Elige tu plan</h3><p>Sin matrícula y sin permanencia. Congela tu plan cuando viajes.</p></div>
+    <section id="semana" aria-label="Arma tu semana">
+      <p class="kicker rv">Arma tu semana</p>
+      <h2 class="rv" style="--d:.06s">Elige tus clases<br>y tu plan.</h2>
+      <div class="board rv" style="--d:.1s">
+        <div class="days" id="days" role="tablist" aria-label="Día de la semana"></div>
+        <ul class="slots" id="slots" aria-live="polite"></ul>
+        <aside class="sum" aria-label="Tu semana">
+          <div class="t">Tu semana</div>
+          <p id="sumEmpty" class="muted">Aún no has reservado clases. Toca “Reservar” en las que quieras.</p>
+          <ul id="sumList" class="sumlist"></ul>
+          <div class="calc">
+            <div class="t">Plan</div>
+            <div class="seg" id="plans" role="group" aria-label="Plan">
+              <button type="button" data-p="89000" data-n="Estudiante" aria-pressed="false">Estudiante</button>
+              <button type="button" data-p="119000" data-n="Mensual" aria-pressed="true">Mensual</button>
+              <button type="button" data-p="99667" data-n="Trimestral" aria-pressed="false">Trimestral</button>
+            </div>
+            <label class="rng" for="dias">Entreno <b id="diasN">4</b> días por semana
+              <input type="range" id="dias" min="1" max="7" value="4"></label>
+            <div class="out"><span id="perVisit">$6.900</span><small>por visita, con tu plan <b id="planN">Mensual</b> ($<span id="planP">119.000</span> al mes)</small></div>
+          </div>
+          <a class="pill" id="sumWa" href="#" target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        </aside>
       </div>
     </section>
 
-    <section class="sec" id="clases" aria-label="Clases">
-      <p class="kicker rv">Clases incluidas</p>
-      <h2 class="rv" style="--d:.06s">Se suman<br>a tu plan.</h2>
-      <div class="grid3">
-        <div class="card rv"><div class="t">6:00 a. m.</div><h3>Funcional</h3><p>Lunes, miércoles y viernes. Circuitos con peso corporal y mancuernas.</p></div>
-        <div class="card rv" style="--d:.08s"><div class="t">7:00 p. m.</div><h3>Spinning</h3><p>Todos los días. Ritmo, música y cuestas para cerrar la jornada.</p></div>
-        <div class="card rv" style="--d:.16s"><div class="t">9:00 a. m.</div><h3>Movilidad</h3><p>Sábados. Estiramiento y trabajo de articulaciones para recuperar.</p></div>
-      </div>
-    </section>
-
-    <section class="sec" id="horario" aria-label="Horario y ubicación">
-      <p class="kicker rv">Horario y ubicación</p>
-      <h2 class="rv" style="--d:.06s">Abierto a la hora<br>que puedas.</h2>
-      <div class="hours">
-        <div class="card rv"><h3>24 horas</h3><ul class="list">
-          <li><span>Piso de pesas y máquinas</span><span>Todos los días, 24 h</span></li>
-          <li><span>Entrenador en piso</span><span>5:00 a. m. – 10:00 p. m.</span></li>
-          <li><span>Día de paso</span><span>$20.000</span></li>
-        </ul></div>
-        <div class="card rv" style="--d:.1s"><div class="t">Dónde estamos</div><h3 style="font-size:30px">Chapinero Alto, Bogotá</h3><p>Entrada por la calle, segundo piso, con casilleros y duchas. Escríbenos y te mandamos la ubicación exacta.</p><p style="margin-top:20px"><a class="pill" href="https://wa.me/573106995632?text=Hola%20Hierro%2024%2C%20%C2%BFme%20mandan%20la%20ubicaci%C3%B3n%3F" target="_blank" rel="noopener">Pedir ubicación</a></p></div>
+    <section class="sec" id="info" aria-label="Horario y ubicación">
+      <div class="infostrip rv">
+        <div><div class="t">Horario</div><b>24 horas</b><small>Entrenador en piso 5:00 a. m. – 10:00 p. m.</small></div>
+        <div><div class="t">Dónde</div><b>Chapinero Alto, Bogotá</b><small>Segundo piso, casilleros y duchas</small></div>
+        <div><div class="t">Día de paso</div><b>$20.000</b><small>Sin matrícula ni permanencia</small></div>
+        <a class="pill" href="https://wa.me/573106995632?text=Hola%20Hierro%2024%2C%20%C2%BFme%20mandan%20la%20ubicaci%C3%B3n%3F" target="_blank" rel="noopener">Pedir ubicación</a>
       </div>
     </section>
 
@@ -136,7 +138,7 @@
     </section>
 
     <footer class="foot">
-      <span>© Hierro 24 · Ejemplo ilustrativo; negocio ficticio.</span>
+      <span>© Hierro 24 · Ejemplo ilustrativo; negocio ficticio. Cupos y precios de ejemplo.</span>
       <a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Hierro%2024" target="_blank" rel="noopener">Página hecha por PairX →</a>
     </footer>
   </div>
@@ -145,5 +147,6 @@
 
 <script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js"></script>
 <script src="gym.js"></script>
+<script src="gym-info.js"></script>
 </body>
 </html>
