@@ -419,6 +419,12 @@ em{font-style:normal}
 .quote::before{content:"";position:absolute;z-index:-1;top:0;left:0;right:0;height:min(1100px,70%);background:radial-gradient(ellipse 46% 48% at 50% 46%,rgba(64,95,250,.17),transparent);pointer-events:none}
 .qhead{max-width:640px;margin-inline:auto;text-align:center}
 .qhead .lead{margin-inline:auto}
+.pnote{max-width:640px;margin:24px 0 0;padding:14px 18px;border-radius:14px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:.98rem;line-height:1.5}
+.qyear{margin-top:6px;padding-top:8px;border-top:1px dashed #9fd6bd;font-size:.82rem}
+.addmore{margin-top:14px}
+.addmore summary{cursor:pointer;font-weight:600;list-style:none;display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--line)}
+.addmore summary::-webkit-details-marker{display:none}
+.addmore .addons{margin-top:12px}
 .pswitch{position:relative;display:inline-grid;grid-template-columns:1fr 1fr;margin-top:28px;padding:4px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .pswitch button{position:relative;z-index:1;min-height:44px;padding:0 20px;border-radius:999px;font:600 .92rem/1 var(--sans);color:var(--muted);white-space:nowrap;transition:color .25s ease}
 .pswitch button[aria-pressed="true"]{color:var(--on-ultra)}
@@ -954,25 +960,25 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
     <div>
       <p class="eyebrow" data-reveal>El problema</p>
       <h2 class="h2" id="loss-title" data-split>Tus clientes te buscan <em>primero</em> en internet.</h2>
-      <p class="lead" data-reveal>Antes de ir, tu próximo cliente te busca en el celular. Si no te encuentra, le compra a otro. El tiquete muestra lo que se va en un día normal, y cómo lo resuelve tu página.</p>
+      <p class="lead" data-reveal>Antes de ir, tu próximo cliente te busca en el celular. Si no te encuentra, le compra a otro. Este tiquete es un ejemplo ilustrativo de un día cualquiera, no una medición. Muestra dónde se pueden perder clientes y cómo te ayuda una página.</p>
     </div>
     <div class="printer" id="printer" aria-label="Tiquete ilustrativo de lo que pierde un negocio sin página web">
       <div class="printer-mouth" aria-hidden="true"><i></i></div>
       <div class="slip-clip">
         <div class="slip">
-          <h3>LO QUE PIERDES SIN PÁGINA</h3>
-          <p class="sub" id="slip-date">Tu negocio · hoy</p>
+          <h3>UN DÍA SIN PÁGINA</h3>
+          <p class="sub" id="slip-date">Ejemplo ilustrativo</p>
           <hr>
-          <p class="cols"><span>LO QUE PASÓ</span><span>CLIENTES</span></p>
+          <p class="cols"><span>LO QUE PUDO PASAR</span><span>CLIENTES</span></p>
           <ul>
-            <li><span>Buscó “panadería cerca” y llegó a otra<small>Con página: apareces en Google y en Maps.</small></span><b>−1</b></li>
-            <li><span>Preguntó el horario a las 11:40 p. m. y nadie respondió<small>Con página: el horario está siempre visible.</small></span><b>−1</b></li>
-            <li><span>No vio el menú ni los precios y no pidió<small>Con página: ve tu catálogo y pide por WhatsApp.</small></span><b>−1</b></li>
+            <li><span>Buscó “panadería cerca” y llegó a otra<small>Con página: puedes aparecer en Google y en Maps.</small></span><b>−1</b></li>
+            <li><span>Preguntó el horario a las 11:40 p. m. y nadie respondió<small>Con página: tu horario siempre está a la vista.</small></span><b>−1</b></li>
+            <li><span>No vio el menú ni los precios y no pidió<small>Con página: puede ver tu catálogo y pedirte por WhatsApp.</small></span><b>−1</b></li>
             <li><span>Quiso recomendarte y no tenía qué enlace mandar<small>Con página: comparte tu enlace en un toque.</small></span><b>−1</b></li>
           </ul>
           <hr>
-          <div class="tot"><span>TOTAL</span><span><b>−4</b> clientes que no supieron que existías</span></div>
-          <p class="foot">Ejemplo de un día cualquiera · Con tu página, cada línea es una venta</p>
+          <div class="tot"><span>TOTAL</span><span><b>−4</b> posibles clientes en un día de ejemplo</span></div>
+          <p class="foot">Una página no garantiza ventas, pero abre tu vitrina las 24 horas.</p>
           <div class="barcode" aria-hidden="true"></div>
         </div>
       </div>
@@ -1186,11 +1192,7 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
       <h2 class="h2" id="quote-title" data-split>Precios claros, <em>sin</em> <span class="nw"><em>sorpresas</em>.</span></h2>
       <p class="lead" data-reveal>Elige tu plan, súmale lo que necesites y mándanos la cotización por WhatsApp. El precio final te lo confirmamos antes de empezar, sin compromiso.</p>
       <button type="button" class="combo-tag" data-reveal data-combo><b>Combo app + página</b> Si compras una app, tu página Vitrina o Local va al <em>50%</em> <span aria-hidden="true">→</span></button>
-      <div class="pswitch" role="group" aria-label="Cómo ver los precios" id="pswitch" data-reveal style="--i:2" data-period="inicial">
-        <span class="pswitch-thumb" aria-hidden="true"></span>
-        <button type="button" data-period="inicial" aria-pressed="true">Pago inicial</button>
-        <button type="button" data-period="anual" aria-pressed="false">Primer año completo</button>
-      </div>
+      <p class="pnote" data-reveal style="--i:2"><b>Así se paga:</b> una vez por diseñar y publicar tu página, y después un mensual pequeño que la mantiene en línea. El dominio propio es aparte y opcional.</p>
     </div>
     <p class="qlabel" id="ql-plan">1 · Elige tu plan</p>
     <div class="pcards" role="radiogroup" aria-labelledby="ql-plan" id="qplans"></div>
@@ -1200,7 +1202,7 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
     <div>
       <p class="qlabel" id="ql-add">2 · Suma lo que necesites</p>
       <div class="addons" role="group" aria-labelledby="ql-add" id="addons"></div>
-      <a class="folio-link" href="#portafolio" data-reveal style="--i:2"><span><b>¿No sabes qué pedir?</b>Mira 13 páginas de ejemplo, una por giro</span><i aria-hidden="true">→</i></a>
+      <a class="folio-link" href="#portafolio" data-reveal style="--i:2"><span><b>¿No sabes qué pedir?</b>Mira las páginas de ejemplo, una por giro</span><i aria-hidden="true">→</i></a>
     </div>
 
     <div class="qreceipt" data-reveal style="--i:2">
@@ -1212,10 +1214,11 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
         <div class="qlines" id="qlines" aria-live="polite"></div>
         <hr>
         <div class="qtot">
-          <p><span>Total desde</span><span class="big" id="qtotal">$0</span></p>
-          <p><span>Mensual desde</span><span id="qmes">$0</span></p>
+          <p><span>Pago único desde</span><span class="big" id="qtotal">$0</span></p>
+          <p><span>Cada mes desde</span><span id="qmes">$0</span></p>
+          <p class="qyear"><span>Primer año (pago único + 12 meses)</span><span id="qyear">$0</span></p>
         </div>
-        <p class="qnote" id="qnote">Precio de entrada: confirmamos el final según lo que necesites · sin compromiso · <a href="legal/terminos/" style="color:inherit;text-decoration:underline">términos</a></p>
+        <p class="qnote" id="qnote">Los valores son “desde”: te confirmamos el precio final por WhatsApp antes de empezar, sin compromiso · <a href="legal/terminos/" style="color:inherit;text-decoration:underline">términos</a></p>
         <div class="barcode" aria-hidden="true"></div>
       </div>
       <div class="qactions">
@@ -1290,8 +1293,9 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
     <div class="side">
       <p class="eyebrow" data-reveal>Empecemos</p>
       <h2 class="h2" id="contact-title" data-split>Cuéntanos de <em>tu</em> <span class="nw"><em>negocio</em>.</span></h2>
-      <p class="lead" data-reveal>Llena esto y se abre WhatsApp con tu mensaje listo. Te respondemos personalmente, sin bots.</p>
+      <p class="lead" data-reveal>Llena esto y se abre WhatsApp con tu mensaje listo; solo te falta enviarlo. Te responde una persona de PairX, no un robot.</p>
       <div class="alt" data-reveal style="--i:2">
+        <a class="btn btn-wa" href="https://wa.me/573106995632?text=Hola%20PairX%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><span class="btn-in">Prefiero escribir directo <span class="arw">→</span></span></a>
         <a class="btn btn-ghost" href="portafolio/"><span class="btn-in">Ver ejemplos por giro <span class="arw">→</span></span></a>
         <a class="btn btn-ghost" href="https://www.tiktok.com/@pairx00" target="_blank" rel="noopener"><span class="btn-in"><span class="tt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></span> TikTok</span></a>
       </div>
@@ -1311,7 +1315,7 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
       <div class="hp" aria-hidden="true"><label for="f-web">No llenar este campo</label><input id="f-web" name="website" tabindex="-1" autocomplete="off"></div>
       <p class="form-err" id="formErr" role="alert" hidden>Revisa los campos marcados en rojo para poder enviarte a WhatsApp.</p>
       <div class="send">
-        <small>Se abrirá WhatsApp con tu mensaje listo para enviar. No guardamos tus datos en esta página. Al enviarlo, autorizas el tratamiento de tus datos según nuestra <a href="legal/privacidad/" style="color:var(--ultra-fresh);font-weight:600">política de datos personales</a>.</small>
+        <small>Al tocar el botón se abre WhatsApp con tu mensaje ya escrito; solo tienes que enviarlo. Usamos tus datos únicamente para responderte, según nuestra <a href="legal/privacidad/" style="color:var(--ultra-fresh);font-weight:600">política de datos personales</a>.</small>
         <button class="btn btn-primary magnet" type="submit" id="fSubmit" aria-live="polite"><span class="btn-in"><span class="spin" aria-hidden="true"></span><span class="lbl">Enviar por WhatsApp</span> <span class="arw">→</span></span></button>
       </div>
       <div class="done" id="done" role="status" aria-live="polite">
@@ -1608,7 +1612,6 @@ addEventListener("resize", () => { mq.half = 0; });
 if (!reduce) watch(band, mq);
 
 /* ===================== Tiquete que se imprime ===================== */
-$("#slip-date").textContent = "Tu negocio · " + today;
 new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $("#printer").classList.add("printing"); o.disconnect(); } }, { threshold: .35 }).observe($("#printer"));
 
 /* ===================== Vista previa que sigue al cursor ===================== */
@@ -1678,7 +1681,6 @@ Object.entries(CONFIG.plans).forEach(([id, p]) => {
 $$(".pcard", qplans).forEach(card => card.addEventListener("click", e => {
   if (!e.target.closest(".pcard-pick")) $("input", card).click();
 }));
-const pswitch = $("#pswitch");
 function rollPrice(el, to) {
   const from = Number(el.dataset.v || to), start = performance.now();
   el.dataset.v = to;
@@ -1691,31 +1693,30 @@ function rollPrice(el, to) {
   };
   requestAnimationFrame(step);
 }
-function renderPrices(period) {
+function renderPrices() {
   $$(".pcard", qplans).forEach(card => {
-    const p = CONFIG.plans[card.dataset.id], year = period === "anual";
+    const p = CONFIG.plans[card.dataset.id];
     const pp = planPrice(card.dataset.id), combo = pp !== p.price;
-    rollPrice($(".pcard-n", card), year ? pp + p.mant * CONFIG.months : pp);
-    $(".pcard-per", card).textContent = (year ? "desde · primer año" : "desde · pago inicial") + (combo ? " · 50% con app" : "");
-    $(".pcard-sub", card).textContent = year ? `Pago inicial ${cop(pp)} + 12 meses de ${cop(p.mant)}` : `+ mantenimiento desde ${cop(p.mant)}/mes`;
+    rollPrice($(".pcard-n", card), pp);
+    $(".pcard-per", card).textContent = "pago único desde" + (combo ? " · 50% con app" : "");
+    $(".pcard-sub", card).textContent = `+ mantenimiento desde ${cop(p.mant)}/mes`;
     card.classList.toggle("is-combo", combo);
   });
 }
-pswitch.addEventListener("click", e => {
-  const b = e.target.closest("button");
-  if (!b) return;
-  pswitch.dataset.period = b.dataset.period;
-  $$("button", pswitch).forEach(x => x.setAttribute("aria-pressed", String(x === b)));
-  renderPrices(b.dataset.period);
-});
-renderPrices("inicial");
+renderPrices();
 const check = `<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3L13 4.5"/></svg>`;
 CONFIG.addons.forEach(a => {
   const price = addonPrice(a);
   addonsEl.insertAdjacentHTML("beforeend", `<label class="addon" data-id="${a.id}"><input type="checkbox" value="${a.id}"><span class="box">${check}</span><span class="t"><b>${a.name}</b><small>${a.hint}</small></span><span class="p">${price}</span></label>`);
 });
 qplans.addEventListener("change", e => { qState.plan = e.target.value; renderQuote(); });
-addonsEl.addEventListener("change", e => { e.target.checked ? qState.add.add(e.target.value) : qState.add.delete(e.target.value); renderQuote(); });
+const MORE = ["logo", "google", "ingles", "correo"];
+const moreBox = document.createElement("details");
+moreBox.className = "addmore";
+moreBox.innerHTML = `<summary>Más extras (${MORE.length}) <span class="pm" aria-hidden="true"></span></summary><div class="addons" id="addonsMore"></div>`;
+addonsEl.after(moreBox);
+MORE.forEach(id => { const l = $(`.addon[data-id="${id}"]`, addonsEl); if (l) $("#addonsMore").appendChild(l); });
+addonsEl.parentNode.addEventListener("change", e => { e.target.checked ? qState.add.add(e.target.value) : qState.add.delete(e.target.value); renderQuote(); });
 $("#qfolio").textContent = "N.º " + String(Math.floor(Math.random() * 9000) + 1000);
 $("#qdate").textContent = today;
 
@@ -1732,7 +1733,7 @@ function quoteLines() {
 }
 function renderQuote() {
   // Complementos incluidos en el plan: se marcan y se bloquean
-  $$(".addon", addonsEl).forEach(l => {
+  $$(".addon").forEach(l => {
     const a = CONFIG.addons.find(x => x.id === l.dataset.id), inp = $("input", l), inc = a.includedIn && a.includedIn.includes(qState.plan);
     inp.disabled = !!inc;
     if (inc) { inp.checked = true; qState.add.add(a.id); }
@@ -1753,10 +1754,11 @@ function renderQuote() {
   have.forEach(n => { if (n.classList.contains("leave")) return; n.classList.add("leave"); setTimeout(() => { if (n.classList.contains("leave")) n.remove(); }, reduce ? 0 : 360); });
   // mantener el orden del recibo igual al de las líneas
   want.forEach(ln => { const n = qlines.querySelector(`.qline[data-key="${ln.key}"]`); if (n) qlines.appendChild(n); });
-  renderPrices(pswitch.dataset.period);
+  renderPrices();
   const t = quoteTotals();
   $("#qtotal").textContent = cop(t.once);
   $("#qmes").textContent = cop(t.month) + "/mes";
+  $("#qyear").textContent = cop(t.once + t.month * 12);
   $("#qSend").href = waLink(quoteText());
 }
 function quoteTotals() {
@@ -1770,7 +1772,7 @@ function quoteText() {
   const p = CONFIG.plans[qState.plan];
   const extras = CONFIG.addons.filter(a => qState.add.has(a.id) && !(a.includedIn && a.includedIn.includes(qState.plan))).map(a => "· " + a.name + " (" + addonPrice(a) + ")");
   const t = quoteTotals();
-  return [`Hola PairX, quiero cotizar ${qState.add.has("app") ? "una app y una página web" : "una página web"}.`, ``, `Plan: ${p.name}${comboOn() ? ` (combo con app: 50% → ${cop(planPrice(qState.plan))})` : ""}`, extras.length ? `Adicionales:\n${extras.join("\n")}` : `Sin adicionales`, ``, `Total desde: ${cop(t.once)} + ${cop(t.month)}/mes`, ``, `¿Me pueden enviar la cotización?`].join("\n");
+  return [`Hola PairX, quiero cotizar ${qState.add.has("app") ? "una app y una página web" : "una página web"}.`, ``, `Plan: ${p.name}${comboOn() ? ` (combo con app: 50% → ${cop(planPrice(qState.plan))})` : ""}`, extras.length ? `Adicionales:\n${extras.join("\n")}` : `Sin adicionales`, ``, `Pago único desde: ${cop(t.once)}`, `Cada mes desde: ${cop(t.month)}`, `Primer año (pago único + 12 meses): ${cop(t.once + t.month * 12)}`, ``, `¿Me pueden enviar la cotización?`].join("\n");
 }
 const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 renderQuote();
