@@ -336,6 +336,8 @@ footer a:hover{color:var(--amber)}
   .scan{display:none}
 }
 </style>
+<link rel="stylesheet" href="../motion.css">
+<style>.mv{--mv-bg:#0f1e2e;--mv-ink:#EDF0F3;--mv-1:#E09A1A;--mv-2:#7a4d08;--mv-3:#EDF0F3;--mv-top:64px}.mv-txt h1{font-family:var(--display);font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:.98;margin:12px 0 18px;text-transform:uppercase;color:#fff}.mv-txt h1 em{color:var(--amber);font-style:normal;background:none}.mv-txt .eyebrow,.mv-txt .hero-sub{color:#c6d2de}.mv-txt .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}.mv-txt .cta-row{margin-top:20px}</style>
 </head>
 <body>
 <a class="skip" href="#inicio">Saltar al contenido</a>
@@ -357,7 +359,7 @@ footer a:hover{color:var(--amber)}
     <nav class="nav-links" aria-label="Principal">
       <a href="#cotizador">Cotizador</a>
       <a href="#proceso">Cómo trabajamos</a>
-      <a href="#taller">El taller</a>
+      
       <a href="#horario">Horario</a>
     </nav>
     <a class="btn btn-ink head-cta" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20quiero%20cotizar%20una%20revisi%C3%B3n%20para%20mi%20carro." target="_blank" rel="noopener">
@@ -369,93 +371,21 @@ footer a:hover{color:var(--amber)}
 
 <main id="inicio">
   <!-- 01 · hero -->
-  <section class="hero">
-    <div class="wrap hero-grid">
-      <div>
-        <p class="eyebrow">Taller de barrio · desde 1998</p>
+  <section class="mv" data-mv="revoluciones" data-pasos="Nos mandas la placa|Diagnóstico con fotos|Apruebas el precio|Entrega con garantía" aria-label="Presentación">
+<div class="mv-pin">
+<div class="mv-txt">
+<p class="eyebrow">Taller de barrio · desde 1998</p>
         <h1>Primero el <em>precio.</em><br>Después la llave.</h1>
         <p class="hero-sub">Frenos, aceite, suspensión y diagnóstico computarizado. Mándanos la placa por WhatsApp y te respondemos hoy con el valor antes de que traigas el carro.</p>
         <div class="cta-row">
           <a class="btn btn-amber" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20mi%20carro%20es%20un%20Spark%20GT%20y%20suena%20al%20frenar.%20%C2%BFMe%20cotizan%20las%20pastillas%3F" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
           <a class="btn btn-ghost" href="#cotizador">Armar mi cotización</a>
         </div>
-        <div class="trust">
-          <span><span class="stars">★★★★★</span> <b>4,9</b> · reseñas de ejemplo</span>
-          <span><b>Garantía</b> escrita de 3 meses</span>
-          <span><b>6 bahías</b> · 28 años</span>
-          <span><b>Recogemos</b> a 5 km</span>
-        </div>
-      </div>
-
-      <div class="screen" aria-label="Pantalla de diagnóstico del taller">
-        <div class="screen-top">
-          <span>Bahía 01 · diagnóstico</span>
-          <b>En línea</b>
-        </div>
-        <div class="screen-art">
-          <svg viewBox="0 0 560 380" role="img" aria-labelledby="art-t art-d">
-            <title id="art-t">Carro en la bahía de diagnóstico</title>
-            <desc id="art-d">Ilustración técnica de un carro visto de lado, con marcas de medición y dos notas: nivel de aceite y grosor de las pastillas de freno.</desc>
-            <ellipse cx="281" cy="291" rx="206" ry="7" fill="#000" opacity=".35"/>
-            <path d="M34 288h492" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="3 7"/>
-            <g stroke="rgba(255,255,255,.16)" stroke-width="1">
-              <path d="M110 296v8M156 296v5M202 296v8M300 296v5M360 296v8M406 296v5M452 296v8"/>
-            </g>
-            <g fill="none" stroke="#E9EEF3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M66 236C66 218 76 210 96 206L168 198C184 196 192 186 200 166C208 144 226 130 252 126L330 126C356 126 372 138 384 158L400 186C410 196 428 200 452 204C478 208 496 216 496 234L496 248L452 248A46 46 0 0 0 360 248L202 248A46 46 0 0 0 110 248Z" fill="rgba(224,154,26,.05)"/>
-              <path d="M300 164v80M382 164v76M206 166v74" opacity=".55" stroke-width="2"/>
-              <path d="M204 166l-11 4 2 9 11-4z" fill="#E9EEF3" opacity=".8" stroke-width="1.5"/>
-            </g>
-            <g fill="rgba(233,238,243,.1)" stroke="#E9EEF3" stroke-width="2" stroke-linejoin="round">
-              <path d="M214 162L244 134Q250 130 258 130L300 130L300 162Z"/>
-              <path d="M308 162L308 130L344 130Q356 130 364 138L382 162Z"/>
-            </g>
-            <g fill="#E9EEF3" opacity=".65">
-              <rect x="268" y="183" width="20" height="5" rx="2.5"/>
-              <rect x="330" y="183" width="20" height="5" rx="2.5"/>
-            </g>
-            <g>
-              <rect x="74" y="221" width="30" height="11" rx="3" fill="#E09A1A" opacity=".9"/>
-              <rect x="478" y="210" width="18" height="12" rx="2" fill="#E09A1A" opacity=".75"/>
-            </g>
-            <g fill="none" stroke="#E9EEF3" stroke-width="2.5">
-              <circle cx="156" cy="248" r="40" fill="#0B1A29"/>
-              <circle cx="406" cy="248" r="40" fill="#0B1A29"/>
-              <circle cx="156" cy="248" r="27" stroke="#E09A1A" stroke-width="2" stroke-dasharray="5 6"/>
-              <circle cx="406" cy="248" r="27" stroke="#E09A1A" stroke-width="2" stroke-dasharray="5 6"/>
-              <circle cx="156" cy="248" r="12" fill="#E09A1A" stroke="none"/>
-              <circle cx="406" cy="248" r="12" fill="#E09A1A" stroke="none"/>
-            </g>
-            <g fill="none" stroke="rgba(224,154,26,.65)" stroke-width="1" stroke-dasharray="3 4">
-              <path d="M132 196L96 150L62 150"/>
-              <path d="M420 186L480 150L512 150"/>
-            </g>
-            <g fill="#E9EEF3" opacity=".85">
-              <circle cx="132" cy="196" r="2.6"/>
-              <circle cx="420" cy="186" r="2.6"/>
-            </g>
-            <g font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.6" fill="rgba(255,255,255,.55)">
-              <text x="62" y="141">ACEITE <tspan fill="#E09A1A">4,2 L</tspan></text>
-              <text x="512" y="141" text-anchor="end">PASTILLAS <tspan fill="#E09A1A">3 MM</tspan></text>
-              <text x="258" y="337" text-anchor="middle">2,56 M ENTRE EJES</text>
-            </g>
-            <g stroke="rgba(224,154,26,.55)" stroke-width="1">
-              <path d="M110 311v12M406 311v12M110 317h296"/>
-            </g>
-            <g fill="none" stroke="#E09A1A" stroke-width="1.4" opacity=".9">
-              <circle cx="156" cy="248" r="52" stroke-dasharray="2 6"/>
-            </g>
-          </svg>
-          <span class="scan" aria-hidden="true"></span>
-        </div>
-        <div class="screen-foot">
-          <div><small>Puntos revisados</small><b>32</b></div>
-          <div><small>Tiempo</small><b>40 min</b></div>
-          <div><small>Diagnóstico</small><b>$90.000</b></div>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+<canvas aria-hidden="true"></canvas>
+<p class="mv-paso"></p>
+</div>
+</section>
 
   <div class="strip" aria-label="El taller en cifras">
     <div class="wrap strip-grid">
@@ -640,49 +570,7 @@ footer a:hover{color:var(--amber)}
   </section>
 
   <!-- 04 · el taller -->
-  <section id="taller" class="sec dark on-dark">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <p class="kicker"><b>04</b> / El taller</p>
-          <h2>Tres hermanos<br>y una <em>regla</em>.</h2>
-        </div>
-        <p>Nada se cambia sin tu aprobación. Ni una pastilla, ni un bombillo, ni un filtro de $12.000.</p>
-      </div>
-
-      <div class="taller-grid">
-        <blockquote data-rev>“Si el cliente no entiende qué le estás cobrando, <em>no vuelve</em>.”</blockquote>
-        <div class="taller-side" data-rev style="--d:.08s">
-          <p>Nuestro papá abrió la primera bahía en 1998 con esa frase pegada en la pared. Carlos, Fabián y Andrés siguen con la misma costumbre: mostrar la pieza vieja, explicar el precio y esperar el sí antes de tocar nada.</p>
-          <p class="sig">— Carlos, Fabián y Andrés Ruiz · mecánicos</p>
-        </div>
-      </div>
-
-      <div class="taller-stats">
-        <div><b>1998</b><span>Año en que abrió</span></div>
-        <div><b>6</b><span>Bahías y 4 elevadores</span></div>
-        <div><b>3 meses</b><span>De garantía por escrito</span></div>
-      </div>
-
-      <div class="reviews">
-        <figure class="review" data-rev>
-          <span class="stars" aria-label="5 de 5">★★★★★</span>
-          <p>Me mandaron la foto de las pastillas gastadas y el precio antes de cambiarlas. Por fin un taller que explica.</p>
-          <small>Luis F. · Chevrolet Spark GT</small>
-        </figure>
-        <figure class="review" data-rev style="--d:.06s">
-          <span class="stars" aria-label="5 de 5">★★★★★</span>
-          <p>Pedí la cotización a las 8:00 y a las 8:20 ya tenía el valor con repuestos incluidos.</p>
-          <small>Paola C. · Renault Sandero</small>
-        </figure>
-        <figure class="review" data-rev style="--d:.12s">
-          <span class="stars" aria-label="5 de 5">★★★★★</span>
-          <p>Me recogieron el carro en la oficina y me lo devolvieron el mismo día, con la orden por WhatsApp.</p>
-          <small>Germán T. · Mazda 3</small>
-        </figure>
-      </div>
-    </div>
-  </section>
+  
 
   <!-- 05 · horario -->
   <section id="horario" class="sec">
@@ -786,7 +674,7 @@ footer a:hover{color:var(--amber)}
         <b>En esta página</b>
         <a href="#cotizador">Cotizador y precios</a>
         <a href="#proceso">Cómo trabajamos</a>
-        <a href="#taller">El taller</a>
+        
         <a href="#horario">Horario y ubicación</a>
       </div>
     </div>
@@ -890,3 +778,4 @@ footer a:hover{color:var(--amber)}
   render();
 })();
 </script>
+<script src="../motion.js"></script>
