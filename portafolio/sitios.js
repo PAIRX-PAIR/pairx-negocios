@@ -216,5 +216,18 @@ window.PAIRX_WORKS = [
    "#151413"
   ],
   "art": "camisa"
+ },
+ {
+  "slug": "arquitectura",
+  "cat": "Servicios",
+  "niche": "Estudio de arquitectura",
+  "name": "Estudio Umbral",
+  "barrio": "Granada",
+  "city": "Cali",
+  "layout": "editorial",
+  "tagline": "Arquitectura a la medida.",
+  "sub": "Casas y espacios comerciales diseñados desde una hoja en blanco. Agenda una primera reunión por WhatsApp.",
+  "colors": ["#ffffff", "#171717", "#737373"],
+  "art": "plano"
  }
 ];
