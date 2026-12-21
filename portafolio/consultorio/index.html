@@ -435,6 +435,8 @@ footer.site .col p{margin-top:0}
   .map .ripple,.art .orbit{animation:none}
 }
 </style>
+<link rel="stylesheet" href="../motion.css">
+<style>.mv{--mv-bg:#EAF4F0;--mv-ink:#0B2B29;--mv-1:#0C7B79;--mv-2:#0C7B79;--mv-3:#0B2B29;--mv-top:68px}.mv-txt h1{font-size:clamp(2.4rem,4.6vw,4.2rem);line-height:1.02;margin:12px 0 16px}.mv-txt h1 .ln,.mv-txt h1 .ln span{display:block;transform:none!important;opacity:1!important}.mv-txt .actions{margin-top:20px}</style>
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -483,51 +485,21 @@ footer.site .col p{margin-top:0}
 
 <main id="main" tabindex="-1">
 
-  <section class="hero" aria-labelledby="hero-title">
-    <div class="wrap hero-g">
-      <div class="hero-copy">
-        <p class="kick">Consultorio odontológico &middot; Cabecera, Bucaramanga</p>
+  <section class="mv" data-mv="palabras" data-pasos="Valoración sin costo|Plan claro el mismo día|Tratamiento a tu ritmo|Control y seguimiento" aria-label="Presentación">
+<div class="mv-pin">
+<div class="mv-txt">
+<p class="kick">Consultorio odontológico &middot; Cabecera, Bucaramanga</p>
         <h1 id="hero-title"><span class="ln"><span>Una sonrisa sana,</span></span><span class="ln"><span><em>sin miedo</em> al dentista.</span></span></h1>
         <p class="lead">Limpieza, ortodoncia, diseño de sonrisa y urgencias. Agenda tu valoración por WhatsApp y sal con el plan, el precio y los tiempos claros antes de que te toquemos un diente.</p>
         <div class="actions">
           <a class="btn btn-pri" href="https://wa.me/573106995632?text=Hola%20Sonr%C3%ADa%2C%20quiero%20agendar%20una%20valoraci%C3%B3n%20para%20esta%20semana." target="_blank" rel="noopener"><svg aria-hidden="true"><use href="#i-wa"/></svg>Agendar valoración</a>
           <a class="btn btn-sec" href="#tratamientos">Ver precios <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
         </div>
-        <ul class="chips" aria-label="Datos del consultorio">
-          <li><span class="star" aria-hidden="true">★★★★★</span><strong>4,9</strong> · reseñas de ejemplo</li>
-          <li><strong>Valoración</strong> sin costo</li>
-          <li><span class="live-dot" aria-hidden="true"></span><strong>Urgencias</strong> el mismo día</li>
-        </ul>
-      </div>
-      <div class="hero-art">
-        <div class="art" aria-hidden="true">
-          <span class="corner tl"></span><span class="corner tr"></span>
-          <span class="orbit"></span>
-          <svg class="tooth-big" viewBox="-110 -120 220 250" fill="none">
-            <path d="M-62 -34C-62 -76 -34 -92 0 -92S62 -76 62 -34c0 26 -11 40 -18 68 -6 24 -9 54 -25 54 -13 0 -11 -36 -19 -56 -4 -10 -8 -14 -10 -14s-6 4 -10 14c-8 20 -6 56 -19 56 -16 0 -19 -30 -25 -54 -7 -28 -18 -42 -18 -68Z" fill="rgba(241,248,245,.13)" stroke="#F1F8F5" stroke-width="2.6" stroke-linejoin="round"/>
-            <path d="M-42 -46C-38 -66 -22 -76 0 -78" stroke="#F1F8F5" stroke-width="2.2" stroke-linecap="round" opacity=".55"/>
-            <path d="M-30 -6c12 8 26 10 40 4M-24 14c10 5 20 6 30 2" stroke="#F1F8F5" stroke-width="2" stroke-linecap="round" opacity=".5"/>
-            <path d="M-14 34c4 6 8 10 14 10s10 -4 14 -10" stroke="#F1F8F5" stroke-width="2.2" stroke-linecap="round" opacity=".7"/>
-            <path d="M78 -86l4 11 11 4-11 4-4 11-4-11-11-4 11-4zM-84 40l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F1F8F5" opacity=".65"/>
-          </svg>
-          <span class="arc-tag">Cabecera &middot; Bucaramanga</span>
-          <span class="arc-tag-2">Cuidado sin prisa</span>
-        </div>
-        <div class="stamp">Valoración<b>Sin costo</b></div>
-        <div class="card">
-          <div class="card-h"><span>Sonría &middot; Ficha de valoración</span><i>N.º 01</i></div>
-          <dl>
-            <div class="row"><dt>Paciente</dt><dd>Tú</dd></div>
-            <div class="row"><dt>Sede</dt><dd>Cra. 35 # 48-12, 304</dd></div>
-            <div class="row"><dt>Duración</dt><dd>40 minutos</dd></div>
-            <div class="row val"><dt>Valor</dt><dd>$0</dd></div>
-          </dl>
-          <p class="inc">Incluye <b>revisión completa, radiografía panorámica y plan escrito</b> con precios y tiempos.</p>
-          <div class="card-f"><span class="barcode" aria-hidden="true"></span><span>Válida esta semana</span></div>
-        </div>
-      </div>
-    </div>
-  </section>
+</div>
+<canvas aria-hidden="true"></canvas>
+<p class="mv-paso"></p>
+</div>
+</section>
 
   <div class="figures" role="group" aria-label="Sonría en cifras">
     <ul class="wrap">
@@ -695,42 +667,7 @@ footer.site .col p{margin-top:0}
       </div>
     </div>
   </section>
-  <section class="sec band" id="opiniones" aria-labelledby="r-title">
-    <div class="wrap">
-      <div class="rev-top rv">
-        <div>
-          <p class="kick">05 &mdash; Lo que dicen</p>
-          <h2 id="r-title">Vecinos que ya <em>sonríen</em>.</h2>
-        </div>
-        <div class="score">
-          <span class="big" aria-hidden="true">4,9</span>
-          <div>
-            <p class="st" aria-hidden="true">★★★★★</p>
-            <p class="sr">Calificación promedio: 4,9 de 5.</p>
-            <p class="st"><span>reseñas de ejemplo</span></p>
-          </div>
-        </div>
-      </div>
-      <div class="revs">
-        <article class="rev rv">
-          <p class="stars" aria-hidden="true">★★★★★</p>
-          <blockquote><p>“Llegué con pánico y salí con un plan en la mano. Me explicó cada precio antes de tocarme un diente, y la limpieza no dolió nada.”</p></blockquote>
-          <footer><b>Marcela R.</b><span>Cabecera &middot; Limpieza y calzas</span></footer>
-        </article>
-        <article class="rev rv" style="--d:.08s">
-          <p class="stars" aria-hidden="true">★★★★★</p>
-          <blockquote><p>“Me hice la ortodoncia acá. Siempre puntuales, me mandaban recordatorio por WhatsApp y nunca me subieron la cuota.”</p></blockquote>
-          <footer><b>Andrés G.</b><span>San Alonso &middot; Ortodoncia</span></footer>
-        </article>
-        <article class="rev rv" style="--d:.16s">
-          <p class="stars" aria-hidden="true">★★★★★</p>
-          <blockquote><p>“Un domingo me desperté con un dolor de muela tremendo. Me respondieron, me vieron esa tarde y me quitaron el dolor.”</p></blockquote>
-          <footer><b>Luz D.</b><span>Girón &middot; Urgencia</span></footer>
-        </article>
-      </div>
-      <p class="rev-note rv" style="--d:.2s">Reseñas de ejemplo para esta demostración</p>
-    </div>
-  </section>
+  
 
   <section class="sec" id="visita" aria-labelledby="v-title">
     <div class="wrap">
@@ -1099,5 +1036,6 @@ footer.site .col p{margin-top:0}
   }
 })();
 </script>
+<script src="../motion.js"></script>
 </body>
 </html>
