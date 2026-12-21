@@ -211,3 +211,4 @@ textarea.nt{width:100%;min-height:78px;border:2px solid var(--ink);border-radius
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
 .pick .bdg[hidden]{display:none}
 @media(max-width:819px),(max-aspect-ratio:1/1){.mybox span:first-of-type{white-space:nowrap}.mybox{white-space:nowrap}}
+dialog.dr:not([open]){display:none}
