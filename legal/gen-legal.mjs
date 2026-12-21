@@ -361,7 +361,7 @@ for (const [key, p] of Object.entries(PAGES)) {
 <title>${SEO[key] || p.title + " — PairX"}</title>
 <meta name="description" content="${p.lead.replace(/<[^>]+>/g, "").replace(/"/g, "&quot;").slice(0, 155)}">
 <link rel="canonical" href="https://pairx-web.vercel.app/legal/${key === "index" ? "" : key + "/"}">
-<meta name="theme-color" content="#E9E0D0">
+<meta name="theme-color" content="#d9fced">
 <link rel="icon" href="/favicon.ico" sizes="any">
 <link rel="icon" href="/favicon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="/apple-touch-icon.png">
