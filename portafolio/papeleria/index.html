@@ -352,6 +352,20 @@ footer{background:var(--paper);border-top:2px solid var(--ink);padding:36px 0 24
   .ticker-track{width:auto;flex-wrap:wrap;justify-content:center;transform:none;padding:0 10px;row-gap:4px}
 }
 
+.estante{height:230vh;--p:0}
+.estante .pin{position:sticky;top:62px;height:calc(100vh - 112px);height:calc(100svh - 112px);min-height:520px;overflow:hidden;background:#3a2414;display:flex;align-items:flex-end;padding:0 max(16px,4vw) 5vh}
+.estante img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.puerta{position:absolute;top:0;bottom:0;width:50.2%;background:linear-gradient(180deg,#FFF9EC,#EBDCBC);display:flex;align-items:flex-start;padding-top:18vh;will-change:transform;box-shadow:0 0 40px rgba(20,10,0,.35)}
+.puerta span{font-family:inherit;font-weight:800;font-size:13vw;line-height:1;color:rgba(31,42,68,.16);letter-spacing:-.04em}
+.puerta::after{content:"";position:absolute;top:38%;height:22%;width:14px;border-radius:9px;background:#D9C49A;box-shadow:inset 0 2px 4px #fff,0 4px 8px rgba(0,0,0,.2)}
+.puerta.izq{left:0;justify-content:flex-end;transform:translateX(calc(var(--p)*-92%))}.puerta.izq::after{right:18px}
+.puerta.der{right:0;justify-content:flex-start;transform:translateX(calc(var(--p)*92%))}.puerta.der::after{left:18px}
+.estante .hero-copy{position:relative;z-index:2;background:rgba(255,251,242,.94);border-radius:22px;padding:clamp(18px,2.6vw,34px);max-width:590px}
+.estante h1{font-size:clamp(2.1rem,1.1rem + 3vw,3.6rem);line-height:.96;margin:8px 0 14px}
+.estante h1 em{background:linear-gradient(transparent 64%,var(--sun) 64%,var(--sun) 94%,transparent 94%);color:var(--blue)}
+.abre{position:absolute;right:18px;bottom:16px;z-index:2;margin:0;background:var(--paper);border-radius:99px;padding:7px 14px;font-size:.72rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;opacity:calc(1 - var(--p)*4)}
+@media (max-width:760px){.estante .pin{height:calc(100svh - 120px)}.estante .hero-copy{padding:16px}.estante .lead,.estante .proof{display:none}.abre{display:none}}
+@media (prefers-reduced-motion:reduce){.estante{height:auto;--p:1}}
 </style>
 <noscript><style>.rv{opacity:1;transform:none}.sheet-list .box path{stroke-dashoffset:0}.ticker-track{width:auto;flex-wrap:wrap;transform:none}</style></noscript>
 </head>
@@ -385,7 +399,11 @@ footer{background:var(--paper);border-top:2px solid var(--ink);padding:36px 0 24
 </header>
 
 <main id="main">
-  <section class="hero wrap" id="top" aria-label="Presentación">
+  <section class="estante" id="top" aria-label="Presentación">
+    <div class="pin">
+      <img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261119_114337_4c8a8d52-cd31-4cd5-aafa-8463e0e4cbb0.png&amp;w=2048&amp;q=85" alt="Estante de la papelería con un rollo de papel, una regla y una pieza de madera">
+      <div class="puerta izq" aria-hidden="true"><span>Borra</span></div>
+      <div class="puerta der" aria-hidden="true"><span>dor</span></div>
     <div class="hero-copy">
       <p class="eyebrow">Papelería y miscelánea · Cedritos, Bogotá</p>
       <h1>La lista del colegio, <em>resuelta en una sola vuelta.</em></h1>
@@ -403,35 +421,7 @@ footer{background:var(--paper);border-top:2px solid var(--ink);padding:36px 0 24
         <li>Domicilio en <b>Cedritos</b></li>
       </ul>
     </div>
-
-    <div class="hero-art" role="img" aria-label="Hoja de cuaderno con la lista escolar de tercero: cuadernos, colores, esferos, regla y diccionario, con un total de 46.400 pesos.">
-      <div class="art-back" aria-hidden="true"></div>
-      <div class="sheet" aria-hidden="true">
-        <span class="tape"></span>
-        <div class="sheet-top"><span class="mono">Lista escolar</span><span class="mono">3.º · 2026</span></div>
-        <p class="sheet-title">Lo que pide <span>3.º</span></p>
-        <ul class="sheet-list">
-          <li style="--i:0"><span class="box"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1L12.9 4.6"/></svg></span>Cuaderno 100 hojas × 4<b>$16.800</b></li>
-          <li style="--i:1"><span class="box"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1L12.9 4.6"/></svg></span>Colores × 24<b>$24.900</b></li>
-          <li style="--i:2"><span class="box"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1L12.9 4.6"/></svg></span>Esferos × 3<b>$2.700</b></li>
-          <li style="--i:3"><span class="box"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1L12.9 4.6"/></svg></span>Regla 30 cm<b>$2.000</b></li>
-          <li style="--i:4"><span class="box"><svg viewBox="0 0 16 16"><path d="M3.2 8.6l3.1 3.1L12.9 4.6"/></svg></span>Diccionario escolar<b>$18.500</b></li>
-        </ul>
-        <div class="sheet-foot">
-          <span>Armado <small>sin costo</small></span>
-          <b>$46.400</b>
-        </div>
-      </div>
-      <div class="tag-float" aria-hidden="true"><span>Fotocopia</span><b>$100</b></div>
-      <div class="stamp" aria-hidden="true"><b>Borrador</b>Cedritos · Bogotá</div>
-      <svg class="pencil" viewBox="0 0 40 170" aria-hidden="true">
-        <path d="M8 30h24v92H8z" fill="#FFD34E" stroke="#1F2A44" stroke-width="3"/>
-        <path d="M8 8h24v22H8z" fill="#D83A2C" stroke="#1F2A44" stroke-width="3"/>
-        <path d="M8 30h24" stroke="#1F2A44" stroke-width="3"/>
-        <path d="M32 36v80" stroke="#1F2A44" stroke-width="2" opacity=".35"/>
-        <path d="M8 122h24l-12 34z" fill="#F4EAD6" stroke="#1F2A44" stroke-width="3" stroke-linejoin="round"/>
-        <path d="M15 146l5-14 5 14z" fill="#1F2A44"/>
-      </svg>
+      <p class="abre" aria-hidden="true">Desliza para abrir</p>
     </div>
   </section>
 
@@ -966,5 +956,6 @@ footer{background:var(--paper);border-top:2px solid var(--ink);padding:36px 0 24
   update();
 })();
 </script>
+<script>(function(){var e=document.querySelector(".estante");if(!e||matchMedia("(prefers-reduced-motion: reduce)").matches)return;function f(){var r=e.getBoundingClientRect();e.style.setProperty("--p",Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)*1.25)).toFixed(3))}addEventListener("scroll",f,{passive:true});addEventListener("resize",f);f()})();</script>
 </body>
 </html>
