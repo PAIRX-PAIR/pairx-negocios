@@ -435,6 +435,13 @@ img{max-width:100%}
 @media (prefers-reduced-transparency:reduce){
   .site-head,.mobile-bar{background:var(--white);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
+.hero-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:35% 60%}
+.hero::before{background:linear-gradient(90deg,rgba(9,28,21,.12) 25%,rgba(9,28,21,.82) 62%)!important}
+.hero>.wrap{position:relative;z-index:1}.hero::before{z-index:1}
+.hero-grid{grid-template-columns:1fr minmax(0,540px)!important;min-height:min(72vh,620px)}
+.hero-copy{grid-column:2}
+@media (max-width:980px){.hero{padding-top:0!important}.hero-video{position:relative;height:46vh;display:block;object-position:28% 60%}.hero::before{display:none}
+.hero-grid{grid-template-columns:1fr!important;min-height:0;padding-top:22px}.hero-copy{grid-column:1}}
 </style>
 </head>
 <body>
@@ -491,7 +498,7 @@ img{max-width:100%}
 
   <!-- HERO -->
   <section class="hero" aria-label="Presentación de Huellitas">
-    <svg class="hero-trail" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 560C220 640 330 380 560 420s330 220 560 60 280-330 420-300" fill="none" stroke="#F7C948" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round" opacity=".55"/></svg>
+    <video class="hero-video" src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260814_034538_de4032ce-5035-473d-a5b1-0e2224635a6a.mp4" autoplay muted loop playsinline preload="auto" aria-label="Un perro descansa junto a su dueña frente a la ventana"></video>
     <div class="wrap hero-grid">
       <div class="hero-copy">
         <p class="status-pill" style="--i:0"><i aria-hidden="true"></i><span id="estado-hero">Abierto ahora</span><span class="sep" aria-hidden="true">·</span><span>Urgencias 24 h</span></p>
@@ -506,44 +513,6 @@ img{max-width:100%}
           <li>+4.000 pacientes</li>
           <li>5 veterinarios</li>
         </ul>
-      </div>
-
-      <div class="hero-art">
-        <div class="art-blob" aria-hidden="true"></div>
-        <div class="art-ring" aria-hidden="true"></div>
-        <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Urgencias 24 horas, Huellitas">
-          <circle cx="60" cy="60" r="58" fill="#F7C948" stroke="#0F221B" stroke-width="2"/>
-          <defs><path id="orbita" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
-          <text><textPath href="#orbita">URGENCIAS 24 HORAS · HUELLITAS ·</textPath></text>
-          <use href="#paw" x="45" y="45" width="30" height="30" fill="#0F221B"/>
-        </svg>
-
-        <article class="carnet" aria-label="Carné de salud de Luna, gata criolla de 2 años">
-          <div class="carnet-top">
-            <span class="carnet-brand"><svg aria-hidden="true"><use href="#paw"/></svg>Huellitas</span>
-            <span class="carnet-no">Carné No. 0412</span>
-          </div>
-          <div class="carnet-id">
-            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 96 96"><use href="#gato"/></svg></span>
-            <div>
-              <p class="carnet-name">Luna</p>
-              <p>Gata criolla · 2 años</p>
-              <p class="tutor">Tutora: Andrea G.</p>
-            </div>
-            <div class="stamp" role="img" aria-label="Vacunas al día"><span>AL DÍA</span><small>Huellitas</small></div>
-          </div>
-          <ul class="carnet-rows">
-            <li><span>Triple felina</span><b><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Al día</b></li>
-            <li><span>Rabia</span><b><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Al día</b></li>
-            <li><span>Desparasitación</span><b><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Al día</b></li>
-          </ul>
-          <div class="carnet-foot">
-            <div><span>Próximo recordatorio</span><b>24 feb 2027</b></div>
-            <span class="bell" aria-hidden="true"><svg><use href="#i-bell"/></svg></span>
-          </div>
-        </article>
-
-        <p class="art-note"><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Recordatorio enviado 15 días antes</p>
       </div>
     </div>
 
@@ -1028,5 +997,6 @@ img{max-width:100%}
   }
 })();
 </script>
+<script>if(matchMedia("(prefers-reduced-motion: reduce)").matches)document.querySelector(".hero-video").removeAttribute("autoplay"),document.querySelector(".hero-video").pause();</script>
 </body>
 </html>
