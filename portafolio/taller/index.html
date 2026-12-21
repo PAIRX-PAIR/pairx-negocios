@@ -2,399 +2,770 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Mecánica Ruiz — Taller mecánico en Kennedy · Ejemplo PairX</title>
-<meta name="description" content="Frenos, aceite, suspensión y diagnóstico computarizado en Kennedy, Bogotá. Cotiza por WhatsApp con la placa. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
+<meta name="description" content="Frenos, aceite, suspensión y diagnóstico computarizado en Kennedy, Bogotá. Arma tu cotización, mira el precio y envíala por WhatsApp. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#0D0D0D">
+<meta name="theme-color" content="#EDF0F3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Anton&family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <script>document.documentElement.classList.add('js')</script>
 <style>
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:#0D0D0D;color:#F2F2F2;font-family:'Space Grotesk',system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-:root{--bg:#0D0D0D;--ink:#F2F2F2;--acc:#D4FF3F;--muted:rgba(242,242,242,.62);--line:rgba(242,242,242,.16);--panel:#151515;--pad:clamp(20px,5vw,64px)}
-a{color:inherit}
+/* ============ base ============ */
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+:root{
+  --paper:#EDF0F3;--white:#FFFFFF;--ink:#12263A;--ink-soft:#4A5B6C;
+  --amber:#E09A1A;--amber-text:#946000;--amber-soft:#FBEBCB;
+  --line:rgba(18,38,58,.14);--line-2:rgba(18,38,58,.28);
+  --pad:clamp(18px,4.4vw,56px);--max:1240px;
+  --display:'Anton','Arial Narrow',system-ui,sans-serif;
+  --sans:'Inter Tight',system-ui,-apple-system,sans-serif;
+  --mono:'JetBrains Mono',ui-monospace,monospace;
+  --ease:cubic-bezier(.22,1,.36,1);
+}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 16px/1.6 var(--sans);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.03;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 img,svg{max-width:100%}
-.wrap{max-width:1240px;margin:0 auto;padding-inline:var(--pad)}
-.notice{background:#D4FF3F;color:#0D0D0D;font-size:11.5px;line-height:1.5;display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between;padding:7px var(--pad)}
-.notice p{margin:0;font-weight:500}
-.notice-links{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
-.nlink{text-decoration:none;border-bottom:1px solid rgba(13,13,13,.4);padding-bottom:1px;font-weight:600;white-space:nowrap}
-.nlink:hover{border-color:#0D0D0D;background:rgba(13,13,13,.08)}
-.ncta{display:inline-block;background:#0D0D0D;color:#D4FF3F;text-decoration:none;font-weight:700;padding:5px 10px;border-radius:2px;white-space:nowrap}
-.ncta:hover{background:#232323}
-header{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:20px 0 6px}
-.brand{display:flex;align-items:center;gap:12px;text-decoration:none}
-.mark{width:44px;height:44px;background:#D4FF3F;color:#0D0D0D;display:grid;place-items:center;font-family:'Archivo Black',sans-serif;font-size:20px;flex:none;clip-path:polygon(0 0,100% 0,100% 72%,72% 100%,0 100%)}
-.brand b{display:block;font-family:'Archivo Black',sans-serif;font-size:19px;letter-spacing:.02em;line-height:1;text-transform:uppercase}
-.brand small{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:var(--muted);margin-top:6px}
-nav{display:flex;align-items:center;gap:clamp(12px,2.2vw,28px)}
-nav a{text-decoration:none;font-size:13px;font-weight:500;color:var(--muted)}
-nav a:hover{color:#D4FF3F}
-nav .btn{padding:11px 18px;font-size:13px}
-.btn{display:inline-flex;align-items:center;gap:.55em;padding:16px 24px;border:1px solid transparent;font-weight:700;font-size:15px;text-decoration:none;border-radius:2px;transition:transform .2s ease,background .2s ease,color .2s ease}
-.btn-primary{background:#D4FF3F;color:#0D0D0D}
-.btn-primary:hover{background:#e2ff7d;transform:translateY(-2px)}
-.btn-ghost{border-color:rgba(242,242,242,.35);color:#F2F2F2}
-.btn-ghost:hover{border-color:#D4FF3F;color:#D4FF3F;transform:translateY(-2px)}
-.hero{display:grid;grid-template-columns:1.08fr .92fr;gap:clamp(24px,4vw,54px);align-items:center;padding-block:clamp(28px,4vw,54px) clamp(40px,6vw,76px)}
-.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:11px;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:#D4FF3F;border:1px solid rgba(212,255,63,.35);padding:7px 11px;border-radius:2px;margin-bottom:22px}
-.eyebrow::before{content:"";width:7px;height:7px;background:#D4FF3F;border-radius:50%}
-h1{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.9rem,7.6vw,6.4rem);line-height:.88;letter-spacing:-.025em;margin:0 0 24px;max-width:12ch}
-h1 em{font-style:normal;color:#D4FF3F}
-.hero-sub{color:var(--muted);font-size:15.5px;line-height:1.65;max-width:46ch;margin:0 0 28px}
-.cta-row{display:flex;flex-wrap:wrap;gap:12px}
-.chips{display:flex;flex-wrap:wrap;gap:20px;margin-top:26px;font-size:12px;color:var(--muted)}
-.chips b{color:#F2F2F2;font-weight:600}
-.chips .star{color:#D4FF3F;letter-spacing:.08em}
-.art{position:relative;border:1px solid rgba(212,255,63,.32);background:#101010;background-image:linear-gradient(rgba(212,255,63,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(212,255,63,.07) 1px,transparent 1px);background-size:26px 26px;padding:clamp(14px,2vw,24px)}
-.art::before,.art::after{content:"";position:absolute;width:14px;height:14px;border:2px solid #D4FF3F}
-.art::before{top:-1px;left:-1px;border-right:0;border-bottom:0}
-.art::after{bottom:-1px;right:-1px;border-left:0;border-top:0}
-.art-top{display:flex;justify-content:space-between;align-items:center;font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;color:rgba(212,255,63,.75);margin-bottom:6px}
-.art svg{display:block;width:100%;height:auto}
-.gear{position:absolute;top:12px;right:10px;width:44%;opacity:.5;animation:spin 26s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-.quote-tag{position:absolute;left:calc(-1 * clamp(0px,2vw,20px));bottom:clamp(10px,2vw,18px);background:#0D0D0D;border:1px solid #D4FF3F;padding:12px 14px;min-width:190px;box-shadow:8px 8px 0 rgba(212,255,63,.14)}
-.quote-tag b{display:block;font-size:10px;letter-spacing:.2em;text-transform:uppercase;color:#D4FF3F;margin-bottom:7px}
-.quote-tag span{display:block;font-size:12.5px;line-height:1.45;color:#F2F2F2}
-.quote-tag small{display:block;font-size:10.5px;color:var(--muted);margin-top:6px}
-.ticker{background:#D4FF3F;color:#0D0D0D;overflow:hidden;border-block:1px solid #0D0D0D}
-.ticker-track{display:flex;width:max-content;animation:slide 34s linear infinite}
-.ticker span{display:block;white-space:nowrap;font-size:12px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:12px 0}
-.ticker span i{padding:0 16px;font-style:normal;opacity:.6}
-@keyframes slide{to{transform:translateX(-50%)}}
-section{padding-block:clamp(56px,8vw,104px)}
-.sec-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:16px 40px;margin-bottom:clamp(28px,4vw,48px)}
-.kicker{font-size:10.5px;letter-spacing:.24em;text-transform:uppercase;color:#D4FF3F;margin:0 0 14px;font-weight:600}
-.kicker b{color:var(--muted);font-weight:500}
-h2{font-family:'Archivo Black',sans-serif;font-weight:400;text-transform:uppercase;font-size:clamp(2.2rem,4.8vw,3.8rem);line-height:.92;letter-spacing:-.02em;margin:0}
-h2 em{font-style:normal;color:#D4FF3F}
-.sec-head p{color:var(--muted);font-size:14px;line-height:1.6;max-width:40ch;margin:0}
-.price-grid{display:grid;grid-template-columns:1.65fr .85fr;gap:clamp(28px,4vw,56px);align-items:start}
-.group{margin-bottom:34px}
-.group h3{display:flex;align-items:center;gap:12px;font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:#D4FF3F;margin:0 0 6px;font-weight:600}
-.group h3 span{font-family:'Archivo Black',sans-serif;color:rgba(242,242,242,.3);font-size:15px;letter-spacing:0}
-.prow{display:grid;grid-template-columns:1fr auto;gap:8px 20px;padding:15px 0;border-bottom:1px dashed rgba(242,242,242,.18);transition:background .2s ease,padding .2s ease}
-.prow:hover{background:rgba(212,255,63,.05);padding-inline:8px}
-.prow .nm{font-weight:600;font-size:14.5px}
-.prow .d{grid-column:1;color:var(--muted);font-size:12.5px;line-height:1.4}
-.prow .pr{grid-row:1/3;grid-column:2;align-self:center;font-family:'Archivo Black',sans-serif;font-size:17px;color:#D4FF3F;white-space:nowrap}
-.note{font-size:12px;color:var(--muted);line-height:1.55;margin:22px 0 0;border-left:2px solid rgba(212,255,63,.4);padding-left:12px}
-.side{border:1px solid rgba(212,255,63,.4);background:#111;padding:clamp(20px,2.6vw,28px);position:relative}
-.side h3{font-family:'Archivo Black',sans-serif;text-transform:uppercase;font-size:1.35rem;line-height:1;margin:0 0 10px}
-.side p{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 18px}
-.side .btn{width:100%;justify-content:center;font-size:14px;padding:14px 16px}
-.facts-list{list-style:none;margin:22px 0 0;padding:18px 0 0;border-top:1px solid var(--line);display:grid;gap:12px}
-.facts-list li{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:12.5px;line-height:1.45;color:var(--muted)}
-.facts-list li b{color:#D4FF3F;font-family:'Archivo Black',sans-serif;font-size:11px;padding-top:1px}
-.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(14px,2.4vw,28px);counter-reset:step}
-.step{border-top:1px solid rgba(212,255,63,.45);padding-top:20px;position:relative}
-.step::before{content:"";position:absolute;top:-5px;left:0;width:9px;height:9px;background:#D4FF3F}
-.step .n{font-family:'Archivo Black',sans-serif;font-size:clamp(2rem,4vw,3.2rem);line-height:1;color:transparent;-webkit-text-stroke:1.5px #D4FF3F;display:block;margin-bottom:14px}
-.step h3{font-size:13px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 8px;color:#D4FF3F}
-.step p{margin:0;font-size:13px;line-height:1.55;color:var(--muted)}
-.step .tag{display:inline-block;margin-top:14px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;border:1px solid var(--line);padding:4px 7px;color:var(--muted)}
-.about{background:#D4FF3F;color:#0D0D0D}
-.about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(32px,5vw,70px);align-items:start}
-.about .kicker{color:#0D0D0D}
-.about .kicker b{color:rgba(13,13,13,.7)}
-.about h2{color:#0D0D0D}
-.about blockquote{font-size:clamp(1.5rem,3.1vw,2.35rem);font-weight:700;line-height:1.2;letter-spacing:-.02em;margin:10px 0 18px;max-width:22ch}
-.about blockquote em{font-style:normal;text-decoration:underline;text-decoration-thickness:3px;text-underline-offset:4px}
-.about .sig{font-size:13px;font-weight:600;opacity:.8}
-.about .note{color:rgba(13,13,13,.72);border-color:rgba(13,13,13,.4);max-width:44ch}
-.about-facts{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;border-top:1px solid rgba(13,13,13,.28);padding-top:22px;margin-top:30px}
-.about-facts b{display:block;font-family:'Archivo Black',sans-serif;font-size:clamp(1.6rem,3vw,2.4rem);line-height:1}
-.about-facts span{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;margin-top:6px;opacity:.72;line-height:1.4}
-.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(18px,3vw,38px);margin-top:clamp(36px,5vw,60px);padding-top:clamp(24px,4vw,36px);border-top:1px solid var(--line)}
-.review p{font-size:14px;line-height:1.55;margin:0 0 10px}
-.review p::before{content:"“";color:#D4FF3F;font-family:'Archivo Black',sans-serif;margin-right:3px}
-.review small{font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
-.visit-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,60px);align-items:start}
-.hours{border-top:1px solid var(--line)}
-.hrow{display:grid;grid-template-columns:1fr auto;gap:14px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13.5px}
-.hrow span{color:var(--muted)}
-.hrow .off{color:#D4FF3F}
-.addr{margin-top:22px}
-.addr b{display:block;font-family:'Archivo Black',sans-serif;font-size:clamp(1.25rem,2.2vw,1.6rem);text-transform:uppercase;line-height:1.15}
-.addr span{display:block;color:var(--muted);font-size:13px;line-height:1.55;margin-top:8px}
-.map{border:1px solid rgba(212,255,63,.35);padding:10px;background:#101010}
+a{color:inherit}
+h1,h2,h3,p,figure,blockquote{margin:0}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;touch-action:manipulation}
+::selection{background:var(--amber);color:var(--ink)}
+:focus-visible{outline:2px solid var(--amber-text);outline-offset:3px;border-radius:3px}
+.on-dark :focus-visible{outline-color:var(--amber)}
+.wrap{width:100%;max-width:var(--max);margin-inline:auto;padding-inline:var(--pad)}
+.skip{position:absolute;left:-9999px;top:0;z-index:200;background:var(--ink);color:#fff;padding:12px 18px;font-weight:600;text-decoration:none}
+.skip:focus{left:12px;top:12px}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ============ botones ============ */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:50px;padding:0 24px;border:1px solid transparent;border-radius:4px;font:600 15px/1 var(--sans);text-decoration:none;white-space:nowrap;transition:transform .18s var(--ease),background-color .2s ease,border-color .2s ease,color .2s ease}
+.btn:active{transform:scale(.98)}
+.btn-amber{background:var(--amber);color:var(--ink);box-shadow:inset 0 1px 0 rgba(255,255,255,.35)}
+.btn-ink{background:var(--ink);color:#fff}
+.btn-ghost{box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink)}
+.btn svg{width:18px;height:18px;flex:none}
+@media (hover:hover) and (pointer:fine){
+  .btn-amber:hover{background:#EFA92B;transform:translateY(-2px)}
+  .btn-ink:hover{background:#1C3550;transform:translateY(-2px)}
+  .btn-ghost:hover{box-shadow:inset 0 0 0 1px var(--ink);transform:translateY(-2px)}
+}
+.linkbtn{display:inline-flex;align-items:center;gap:7px;font:500 12.5px/1 var(--mono);letter-spacing:.04em;color:var(--ink-soft);text-decoration:none;padding:8px 0;border-bottom:1px solid var(--line-2)}
+.linkbtn:hover{color:var(--ink);border-color:var(--ink)}
+
+/* ============ barra PairX ============ */
+.notice{background:var(--ink);color:rgba(255,255,255,.78);font-size:11.5px;line-height:1.4;padding:8px var(--pad);display:flex;flex-wrap:wrap;gap:6px 18px;align-items:center;justify-content:space-between}
+.notice p{margin:0;display:flex;align-items:center;gap:8px}
+.notice p::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);flex:none}
+.notice nav{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.notice a{text-decoration:none;color:#fff;font-weight:500;border-bottom:1px solid rgba(255,255,255,.3);padding-bottom:1px}
+.notice a:hover{border-color:var(--amber)}
+.notice .ncta{background:var(--amber);color:var(--ink);font-weight:700;border:0;padding:5px 10px;border-radius:3px}
+.notice .ncta:hover{background:#EFA92B}
+
+/* ============ cabecera ============ */
+.head{position:sticky;top:0;z-index:60;background:rgba(237,240,243,.86);backdrop-filter:blur(14px) saturate(150%);-webkit-backdrop-filter:blur(14px) saturate(150%);border-bottom:1px solid transparent;transition:border-color .3s ease,box-shadow .3s ease}
+.head.stuck{border-bottom-color:var(--line);box-shadow:0 12px 30px -24px rgba(18,38,58,.6)}
+.head-in{display:flex;align-items:center;gap:clamp(14px,2.4vw,34px);min-height:72px}
+.brand{display:flex;align-items:center;gap:11px;text-decoration:none;margin-right:auto}
+.brand-mark{width:40px;height:40px;flex:none;display:grid;place-items:center;background:var(--ink);color:var(--amber);font-family:var(--display);font-size:19px;letter-spacing:.02em;clip-path:polygon(0 0,100% 0,100% 74%,74% 100%,0 100%)}
+.brand b{display:block;font:600 17px/1 var(--sans);letter-spacing:-.01em}
+.brand small{display:block;font:400 10.5px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--ink-soft);margin-top:6px}
+.nav-links{display:flex;align-items:center;gap:2px}
+.nav-links a{padding:9px 12px;border-radius:4px;text-decoration:none;font-size:14px;font-weight:500;color:var(--ink-soft);transition:color .2s ease,background-color .2s ease}
+@media (hover:hover) and (pointer:fine){.nav-links a:hover{color:var(--ink);background:rgba(18,38,58,.06)}}
+.head-cta{min-height:42px;padding:0 16px;font-size:14px}
+
+/* ============ hero ============ */
+.hero{padding-block:clamp(34px,5vw,66px) clamp(38px,5vw,64px)}
+.hero-grid{display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(28px,4.5vw,60px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font:500 10.5px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:20px}
+.eyebrow::before{content:"";width:22px;height:1px;background:var(--amber)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(2.3rem,5.2vw,4.25rem);line-height:1.03;letter-spacing:-.005em;text-transform:uppercase}
+h1 em{display:inline-block;font-style:normal;background:var(--amber);line-height:1;padding:0 .1em;vertical-align:baseline}
+.hero-sub{margin-top:22px;font-size:clamp(15px,1.1vw,17px);line-height:1.62;color:var(--ink-soft);max-width:44ch}
+.cta-row{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.trust{display:grid;grid-template-columns:repeat(2,minmax(0,auto));justify-content:start;gap:9px 26px;margin-top:26px;padding-top:20px;border-top:1px solid var(--line);font:500 11.5px/1.5 var(--mono);letter-spacing:.02em;color:var(--ink-soft)}
+.trust span{white-space:nowrap}
+.trust b{color:var(--ink);font-weight:700}
+.trust .stars{color:var(--amber-text);letter-spacing:.06em}
+/* ============ panel diagnóstico (hero) ============ */
+.screen{position:relative;background:var(--ink);color:#fff;padding:14px 14px 12px;border-radius:6px;box-shadow:0 40px 80px -50px rgba(18,38,58,.9),inset 0 0 0 1px rgba(255,255,255,.06);overflow:hidden}
+.screen::before{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(224,154,26,.09) 1px,transparent 1px),linear-gradient(90deg,rgba(224,154,26,.09) 1px,transparent 1px);background-size:28px 28px;pointer-events:none}
+.screen-top{position:relative;display:flex;justify-content:space-between;gap:12px;padding:2px 6px 12px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.screen-top b{color:var(--amber);font-weight:500;display:inline-flex;align-items:center;gap:7px}
+.screen-top b::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);animation:blink 1.8s steps(2,start) infinite}
+@keyframes blink{50%{opacity:.25}}
+.screen-art{position:relative;border:1px solid rgba(255,255,255,.08);border-radius:4px;overflow:hidden;background:rgba(8,18,30,.35)}
+.screen-art svg{display:block;width:100%;height:auto}
+.scan{position:absolute;left:0;right:0;top:0;height:2px;background:linear-gradient(90deg,transparent,rgba(224,154,26,.85),transparent);box-shadow:0 0 18px 2px rgba(224,154,26,.45);animation:scan 5.5s cubic-bezier(.45,0,.55,1) infinite;pointer-events:none}
+@keyframes scan{0%{top:16%}50%{top:78%}100%{top:16%}}
+.screen-foot{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:12px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.1);border-radius:4px;overflow:hidden}
+.screen-foot div{background:var(--ink);padding:12px 14px}
+.screen-foot small{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.5);margin-bottom:7px}
+.screen-foot b{display:block;font:400 clamp(17px,1.8vw,22px)/1 var(--display);letter-spacing:.02em;color:#fff}
+.screen-foot div:last-child b{color:var(--amber)}
+
+/* ============ franja de datos ============ */
+.strip{border-block:1px solid var(--line);background:var(--paper)}
+.strip-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+.strip-grid div{padding:clamp(20px,2.6vw,30px) 0;border-left:1px solid var(--line);padding-inline:clamp(14px,2vw,28px)}
+.strip-grid div:first-child{border-left:0;padding-left:0}
+.strip-grid b{display:block;font:400 clamp(2rem,3.6vw,3.1rem)/.9 var(--display);letter-spacing:.01em;text-transform:uppercase}
+.strip-grid b i{font-style:normal;color:var(--amber-text);font-size:.55em;vertical-align:.25em;margin-left:.15em}
+.strip-grid span{display:block;margin-top:8px;font:500 10.5px/1.45 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:var(--ink-soft)}
+
+/* ============ cabeceras de sección ============ */
+section{scroll-margin-top:82px}
+.sec{padding-block:clamp(56px,7.5vw,104px)}
+.sec-white{background:var(--white)}
+.sec-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:18px clamp(28px,5vw,72px);align-items:end;margin-bottom:clamp(30px,4vw,52px)}
+.kicker{display:flex;align-items:center;gap:10px;font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--amber-text);margin-bottom:16px}
+.kicker b{color:var(--ink);font-weight:700}
+.kicker::before{content:"";width:9px;height:9px;background:var(--amber);flex:none}
+h2{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(2.1rem,5.2vw,4.2rem);line-height:.94;letter-spacing:.005em}
+h2 em{font-style:normal;color:var(--amber-text)}
+.on-dark h2 em{color:var(--amber)}
+.sec-head > p{font-size:15px;line-height:1.62;color:var(--ink-soft);max-width:42ch;justify-self:end}
+.on-dark .sec-head > p{color:rgba(255,255,255,.68)}
+
+/* ============ cotizador ============ */
+.cot{display:grid;grid-template-columns:minmax(0,1.32fr) minmax(300px,.68fr);gap:clamp(26px,4vw,56px);align-items:start}
+.svc-group{margin-bottom:30px}
+.svc-group h3{display:flex;align-items:center;gap:12px;font:500 10.5px/1 var(--mono);letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);margin:0 0 8px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.svc-group h3 b{color:var(--white);background:var(--ink);font-weight:700;padding:4px 6px;border-radius:2px;letter-spacing:.06em}
+.svc-list{display:grid}
+.svc{position:relative;display:grid;grid-template-columns:24px minmax(0,1fr) auto;column-gap:14px;align-items:center;padding:15px 12px 15px 10px;border-bottom:1px solid var(--line);cursor:pointer;transition:background-color .18s ease}
+.svc:hover{background:rgba(18,38,58,.035)}
+.svc input{position:absolute;width:1px;height:1px;opacity:0;pointer-events:none}
+.svc:has(input:focus-visible){outline:2px solid var(--amber-text);outline-offset:-2px;border-radius:3px}
+.svc:has(input:checked){background:rgba(224,154,26,.1)}
+.svc-box{grid-row:1 / span 2;width:22px;height:22px;border:1.5px solid var(--line-2);border-radius:3px;display:grid;place-items:center;background:#fff;transition:background-color .18s ease,border-color .18s ease}
+.svc-box::after{content:"";width:10px;height:5px;border-left:2px solid var(--ink);border-bottom:2px solid var(--ink);transform:rotate(-45deg) translate(1px,-1px) scale(0);transition:transform .2s var(--ease)}
+.svc input:checked ~ .svc-box{background:var(--amber);border-color:var(--amber)}
+.svc input:checked ~ .svc-box::after{transform:rotate(-45deg) translate(1px,-1px) scale(1)}
+.svc-txt{min-width:0}
+.svc-txt b{display:block;font:600 15px/1.3 var(--sans);letter-spacing:-.005em}
+.svc-txt span{display:block;margin-top:3px;font-size:12.5px;line-height:1.45;color:var(--ink-soft)}
+.svc-txt .pop{display:inline-block;margin-left:8px;font:700 9px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink);background:var(--amber);padding:3px 5px;border-radius:2px;vertical-align:1px}
+.svc-price{grid-column:3;grid-row:1 / span 2;font:700 14px/1 var(--mono);letter-spacing:-.01em;white-space:nowrap}
+.cot-note{display:flex;gap:10px;align-items:flex-start;font-size:12.5px;line-height:1.55;color:var(--ink-soft);max-width:60ch;margin-top:4px}
+.cot-note::before{content:"";width:3px;align-self:stretch;background:var(--amber);flex:none}
+
+/* ticket / orden */
+.ticket{position:sticky;top:96px;background:var(--paper);border:1px solid var(--ink);border-radius:5px;box-shadow:10px 10px 0 rgba(18,38,58,.1)}
+.ticket-head{display:flex;justify-content:space-between;align-items:center;gap:10px;background:var(--ink);color:#fff;padding:12px 16px;font:500 10px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase}
+.ticket-head b{color:var(--amber);display:inline-flex;align-items:center;gap:7px;font-weight:500}
+.ticket-head b::before{content:"";width:6px;height:6px;border-radius:50%;background:currentColor}
+.ticket-body{padding:16px 16px 18px}
+.ticket-label{font:500 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+.sel{list-style:none;margin:0 0 14px;padding:0;display:grid;gap:0}
+.sel li{display:flex;justify-content:space-between;gap:12px;padding:8px 0;border-bottom:1px dashed var(--line-2);font-size:13px;line-height:1.4}
+.sel li span:last-child{font-family:var(--mono);font-size:12.5px;font-weight:500;white-space:nowrap}
+.sel-empty{padding:12px 0 14px;font-size:13px;line-height:1.5;color:var(--ink-soft);border-bottom:1px dashed var(--line-2);margin-bottom:14px}
+.ticket-total{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding-top:4px}
+.ticket-total span{font:500 10.5px/1.3 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink-soft)}
+.ticket-total b{font:400 clamp(1.9rem,3vw,2.4rem)/1 var(--display);letter-spacing:.01em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.ticket-meta{display:flex;justify-content:space-between;gap:12px;padding:10px 0 14px;border-bottom:1px dashed var(--line-2);font-size:12.5px;color:var(--ink-soft)}
+.ticket-meta b{color:var(--ink);font-family:var(--mono);font-weight:700;font-size:12px}
+.plate{margin:14px 0 12px}
+.plate label{display:block;font:500 9.5px/1 var(--mono);letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:7px}
+.plate input{width:100%;height:44px;padding:0 12px;border:1px solid var(--line-2);border-radius:3px;background:#fff;font:700 15px/1 var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ink);transition:border-color .2s ease,box-shadow .2s ease}
+.plate input::placeholder{color:rgba(74,91,108,.55);font-weight:400;letter-spacing:.08em}
+.plate input:focus{outline:none;border-color:var(--amber-text);box-shadow:0 0 0 3px rgba(224,154,26,.28)}
+.ticket .btn{width:100%}
+.ticket-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.ticket-foot small{font-size:11.5px;line-height:1.45;color:var(--ink-soft);max-width:22ch}
+.clear{font:500 11px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-soft);text-decoration:underline;text-underline-offset:3px;padding:8px 0}
+.clear:hover{color:var(--ink)}
+.ticket-note{margin-top:14px;padding-top:12px;border-top:1px dashed var(--line-2);font-size:12px;line-height:1.55;color:var(--ink-soft)}
+
+/* ============ proceso ============ */
+.steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(16px,2.4vw,32px)}
+.steps::before{content:"";position:absolute;left:0;right:0;top:7px;height:1px;background:var(--line-2)}
+
+.step{position:relative;padding-top:36px}
+.step::before{content:"";position:absolute;top:0;left:0;width:15px;height:15px;border-radius:50%;background:var(--paper);border:2px solid var(--amber);z-index:1}
+.step .time{display:inline-block;font:700 12px/1 var(--mono);letter-spacing:.06em;color:var(--amber-text);padding:5px 7px;background:rgba(224,154,26,.16);border-radius:2px}
+.step h3{font:700 clamp(17px,1.5vw,20px)/1.2 var(--sans);letter-spacing:-.015em;margin:12px 0 7px}
+.step p{font-size:13.5px;line-height:1.6;color:var(--ink-soft);margin:0 0 12px}
+.step .tag{display:inline-block;font:500 9.5px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-soft);border:1px solid var(--line-2);padding:5px 7px;border-radius:2px}
+/* ============ bloque oscuro: el taller + reseñas ============ */
+.dark{background:var(--ink);color:#fff;position:relative;overflow:hidden}
+.dark::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);background-size:56px 56px;pointer-events:none}
+.dark .wrap{position:relative}
+.on-dark .kicker{color:var(--amber)}
+.on-dark .kicker b{color:rgba(255,255,255,.6)}
+.on-dark h2{color:#fff}
+.taller-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,76px);align-items:end}
+.taller-grid blockquote{font:400 clamp(1.55rem,3vw,2.5rem)/1.14 var(--display);text-transform:uppercase;letter-spacing:.01em;margin-top:var(--gap,0);max-width:18ch}
+.taller-grid blockquote em{font-style:normal;color:var(--amber)}
+.taller-side p{font-size:14.5px;line-height:1.68;color:rgba(255,255,255,.7);max-width:42ch}
+.taller-side .sig{margin-top:16px;font:500 11.5px/1.5 var(--mono);letter-spacing:.08em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+.taller-stats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(30px,4vw,48px);border-top:1px solid rgba(255,255,255,.16)}
+.taller-stats div{padding:20px 0 0;border-left:1px solid rgba(255,255,255,.16);padding-left:clamp(14px,2vw,26px)}
+.taller-stats div:first-child{border-left:0;padding-left:0}
+.taller-stats b{display:block;font:400 clamp(1.8rem,3.4vw,2.9rem)/.9 var(--display);letter-spacing:.01em;color:var(--amber)}
+.taller-stats span{display:block;margin-top:8px;font:500 10px/1.45 var(--mono);letter-spacing:.13em;text-transform:uppercase;color:rgba(255,255,255,.55)}
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:clamp(14px,2vw,24px);margin-top:clamp(36px,5vw,60px)}
+.review{border:1px solid rgba(255,255,255,.14);border-radius:5px;padding:20px 20px 18px;background:rgba(255,255,255,.035)}
+.review .stars{display:block;font-size:11px;letter-spacing:.22em;color:var(--amber);margin-bottom:12px}
+.review p{font-size:14px;line-height:1.6;color:rgba(255,255,255,.9);margin-bottom:14px}
+.review small{display:block;font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.5)}
+
+/* ============ horario y mapa ============ */
+.visit{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(28px,5vw,64px);align-items:start}
+.status{display:inline-flex;align-items:center;gap:8px;font:500 11px/1 var(--mono);letter-spacing:.1em;text-transform:uppercase;padding:7px 10px;border-radius:999px;border:1px solid var(--line-2);color:var(--ink-soft);margin-bottom:22px}
+.status::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ink-soft)}
+.status.open{border-color:rgba(31,122,74,.4);color:#175C36;background:rgba(31,122,74,.08)}
+.status.open::before{background:#1F7A4A;box-shadow:0 0 0 3px rgba(31,122,74,.18)}
+.hours{border-top:1.5px solid var(--ink)}
+.hrow{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:15px 0;border-bottom:1px solid var(--line);font-size:14px}
+.hrow span{color:var(--ink-soft)}
+.hrow b{font-family:var(--mono);font-weight:500;font-size:13px;text-align:right}
+.hrow b.off{color:var(--amber-text);text-transform:uppercase;letter-spacing:.08em;font-size:11.5px}
+.addr{margin-top:26px;display:grid;gap:6px}
+.addr b{font:400 clamp(1.3rem,2.2vw,1.75rem)/1.12 var(--display);text-transform:uppercase;letter-spacing:.01em}
+.addr span{font-size:14px;line-height:1.6;color:var(--ink-soft);max-width:40ch}
+.pay{display:flex;flex-wrap:wrap;gap:7px;margin-top:18px}
+.pay span{font:500 10.5px/1 var(--mono);letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--line-2);padding:7px 9px;border-radius:2px;color:var(--ink-soft)}
+.map{border:1px solid var(--line-2);border-radius:5px;overflow:hidden;background:#F7F9FA;box-shadow:0 24px 50px -40px rgba(18,38,58,.7)}
 .map svg{display:block;width:100%;height:auto}
-.final{background:#D4FF3F;color:#0D0D0D;text-align:center;padding-block:clamp(64px,9vw,116px)}
-.final .kicker{color:#0D0D0D;opacity:.7}
-.final h2{font-size:clamp(2.4rem,6.2vw,5rem);max-width:19ch;margin:0 auto 16px}
-.final p{font-size:15.5px;line-height:1.6;max-width:46ch;margin:0 auto 28px;opacity:.8}
-.final .btn-primary{background:#0D0D0D;color:#D4FF3F;border-color:#0D0D0D}
-.final .btn-primary:hover{background:#1c1c1c}
-.final .btn-ghost{border-color:rgba(13,13,13,.4);color:#0D0D0D}
-.final .btn-ghost:hover{border-color:#0D0D0D;background:rgba(13,13,13,.06)}
-footer{padding:36px 0 30px;font-size:12.5px;color:var(--muted)}
-.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:26px}
-footer b{display:block;font-size:10.5px;letter-spacing:.2em;text-transform:uppercase;color:#F2F2F2;margin-bottom:10px}
-footer p{margin:0;line-height:1.6;max-width:34ch}
-footer a{display:block;text-decoration:none;margin-bottom:7px;color:var(--muted)}
-footer a:hover{color:#D4FF3F}
-.fbot{display:flex;flex-wrap:wrap;gap:10px 20px;justify-content:space-between;border-top:1px solid var(--line);margin-top:26px;padding-top:16px;font-size:11.5px}
-.js .rev{opacity:0;transform:translateY(16px);transition:opacity .55s ease,transform .55s ease}
-.js .rev.in{opacity:1;transform:none}
-@media (max-width:980px){
- .hero{grid-template-columns:1fr;padding-top:20px}
- .price-grid{grid-template-columns:1fr}
- .side{order:2}
- .steps{grid-template-columns:1fr 1fr}
- .about-grid,.visit-grid{grid-template-columns:1fr}
- .reviews{grid-template-columns:1fr}
- .fgrid{grid-template-columns:1fr 1fr}
- .art{max-width:560px}
+.map figcaption{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:11px 14px;border-top:1px solid var(--line);font:500 10px/1.4 var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-soft);background:#fff}
+.map figcaption b{color:var(--ink)}
+
+/* ============ cierre ============ */
+.final{background:var(--amber);color:var(--ink);padding-block:clamp(56px,8vw,100px);position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;inset:0;background-image:repeating-linear-gradient(-45deg,rgba(18,38,58,.08) 0 2px,transparent 2px 14px);pointer-events:none;opacity:.5}
+.final .wrap{position:relative;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:24px clamp(28px,5vw,72px);align-items:end}
+.final .kicker{color:var(--ink);margin-bottom:16px}
+.final .kicker::before{background:var(--ink)}
+.final h2{font-size:clamp(2.2rem,5.6vw,4.6rem);max-width:14ch}
+.final p{font-size:15px;line-height:1.62;color:rgba(18,38,58,.78);max-width:40ch;margin-bottom:20px}
+.final .cta-row{margin-top:0}
+
+/* ============ pie ============ */
+footer{background:var(--ink);color:rgba(255,255,255,.66);padding:clamp(36px,4.5vw,56px) 0 28px;font-size:13px;line-height:1.6}
+.fgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:28px}
+footer b{display:block;font:500 10px/1 var(--mono);letter-spacing:.18em;text-transform:uppercase;color:#fff;margin-bottom:12px}
+footer p{max-width:34ch;margin:0}
+footer a{display:block;width:fit-content;text-decoration:none;margin-bottom:8px;color:rgba(255,255,255,.66)}
+footer a:hover{color:var(--amber)}
+.fbot{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px 20px;margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.14);font-size:11.5px}
+.fbot a{display:inline;color:var(--amber);font-weight:600;margin:0}
+
+/* ============ barra móvil ============ */
+.mbar{display:none}
+
+/* ============ aparición ============ */
+.js [data-rev]{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .8s var(--ease);transition-delay:var(--d,0s)}
+.js [data-rev].in{opacity:1;transform:none}
+
+/* ============ responsive ============ */
+@media (max-width:1080px){
+  .hero-grid{grid-template-columns:1fr;gap:34px}
+  .screen{max-width:640px}
+  .hero-sub{max-width:56ch}
+  .cot{grid-template-columns:1fr}
+  .ticket{position:static}
+  .taller-grid,.visit{grid-template-columns:1fr}
+  .final .wrap{grid-template-columns:1fr;align-items:start}
+  .sec-head{grid-template-columns:1fr}
+  .sec-head > p{justify-self:start}
+}
+@media (max-width:820px){
+  .head-in{flex-wrap:wrap;gap:0 12px;padding-top:10px;min-height:0}
+  .brand{padding-bottom:10px}
+  .head-cta{margin-left:auto;margin-bottom:10px}
+  .nav-links{order:3;width:100%;overflow-x:auto;gap:2px;padding:0 0 8px;border-top:1px solid var(--line);padding-top:8px;scrollbar-width:none}
+  .nav-links::-webkit-scrollbar{display:none}
+  .nav-links a{white-space:nowrap;padding:8px 10px;font-size:13px;background:rgba(18,38,58,.05)}
+  .steps{grid-template-columns:1fr 1fr;row-gap:34px}
+  .steps::after{display:none}
+  .reviews{grid-template-columns:1fr}
+  .strip-grid{grid-template-columns:1fr 1fr}
+  .strip-grid div{border-left:0;border-top:1px solid var(--line);padding-inline:0}
+  .strip-grid div:nth-child(-n+2){border-top:0}
+  .strip-grid div:nth-child(even){border-left:1px solid var(--line);padding-left:20px;padding-right:0}
+  section{scroll-margin-top:112px}
+  .ticket{position:static}
 }
 @media (max-width:640px){
- nav a:not(.btn){display:none}
- .steps{grid-template-columns:1fr;gap:26px}
- .step{display:grid;grid-template-columns:56px 1fr;column-gap:14px;border-top:0;border-left:1px solid rgba(212,255,63,.4);padding:0 0 0 18px}
- .step::before{top:2px;left:-5px}
- .step .n{grid-row:1/4;margin:0;font-size:1.9rem}
- .step .tag{margin-top:10px;justify-self:start}
- .about-facts{grid-template-columns:1fr 1fr}
- .fgrid{grid-template-columns:1fr}
- .quote-tag{position:static;margin-top:14px;box-shadow:none;min-width:0}
- h1{font-size:clamp(2.6rem,12.5vw,3.5rem)}
+  .trust{grid-template-columns:1fr;gap:7px}
+  .trust b{font-weight:600}
+  h1{font-size:clamp(2.45rem,11.2vw,3.4rem)}
+  h2{font-size:clamp(1.9rem,8.6vw,2.7rem)}
+  .btn{min-height:52px}
+  .cta-row .btn{flex:1 1 auto}
+  .screen-foot div{padding:10px 10px}
+  .screen-foot small{font-size:8.5px;letter-spacing:.1em}
+  .steps{grid-template-columns:1fr;gap:0}
+  .steps::before{left:7px;right:auto;top:0;bottom:0;width:1px;height:auto}
+
+  .step{padding:0 0 30px 34px}
+  .step:last-child{padding-bottom:0}
+  .step::before{top:2px}
+  .svc{grid-template-columns:24px minmax(0,1fr);column-gap:12px;padding-inline:4px}
+  .svc-price{grid-column:2;grid-row:3;margin-top:5px}
+  .svc-box{grid-row:1 / span 2}
+  .taller-stats b{font-size:1.7rem}
+  .taller-stats span{font-size:9px}
+  .fgrid{grid-template-columns:1fr}
+  .brand b{font-size:16px}
+  .brand small{font-size:9.5px;letter-spacing:.04em}
+  .brand-mark{width:36px;height:36px;font-size:17px}
+  .head-cta{min-height:40px;padding:0 12px;font-size:13px;gap:7px}
+  .head-cta svg{width:15px;height:15px}
+  .notice{font-size:11px}
+  .nav-links a{padding:8px 9px}
+  body{padding-bottom:calc(68px + env(safe-area-inset-bottom,0px))}
+  .mbar{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:70;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.94);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .35s var(--ease)}
+  .mbar.on{transform:none}
+  .mbar a{flex:1;min-height:48px;font-size:14px;padding:0 10px}
+  .mbar a.ghost{flex:0 0 auto;box-shadow:inset 0 0 0 1px var(--line-2);color:var(--ink);background:#fff}
+}
+@media (max-width:380px){
+  .strip-grid b{font-size:1.7rem}
+  .screen{padding:10px}
 }
 @media (prefers-reduced-motion:reduce){
- *,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
- .rev{opacity:1!important;transform:none!important}
+  html{scroll-behavior:auto}
+  *,*::before,*::after{animation:none!important;transition:none!important}
+  .js [data-rev]{opacity:1!important;transform:none!important}
+  .scan{display:none}
 }
 </style>
 </head>
 <body>
+<a class="skip" href="#inicio">Saltar al contenido</a>
+
 <div class="notice">
   <p>Ejemplo ilustrativo hecho por PairX · negocio ficticio</p>
-  <div class="notice-links">
-    <a class="nlink" href="/portafolio/">← Ver portafolio</a>
+  <nav aria-label="Enlaces PairX">
+    <a href="/portafolio/">← Portafolio</a>
     <a class="ncta" href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Mec%C3%A1nica%20Ruiz" target="_blank" rel="noopener">Quiero una página así</a>
-  </div>
+  </nav>
 </div>
 
-<header class="wrap">
-  <a class="brand" href="#inicio" aria-label="Mecánica Ruiz, inicio">
-    <span class="mark" aria-hidden="true">MR</span>
-    <span><b>Mecánica Ruiz</b><small>Taller · Kennedy · Bogotá</small></span>
-  </a>
-  <nav aria-label="Navegación principal">
-    <a href="#servicios">Servicios</a>
-    <a href="#proceso">Cómo trabajamos</a>
-    <a href="#horario">Horario</a>
-    <a class="btn btn-primary" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20mi%20carro%20es%20un%20Spark%20GT.%20Suena%20al%20frenar%2C%20%C2%BFme%20cotizan%20las%20pastillas%3F" target="_blank" rel="noopener">Cotizar</a>
-  </nav>
+<header class="head" id="head">
+  <div class="wrap head-in">
+    <a class="brand" href="#inicio" aria-label="Mecánica Ruiz, inicio">
+      <span class="brand-mark" aria-hidden="true">MR</span>
+      <span><b>Mecánica Ruiz</b><small>Taller · Kennedy · Bogotá</small></span>
+    </a>
+    <nav class="nav-links" aria-label="Principal">
+      <a href="#cotizador">Cotizador</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#taller">El taller</a>
+      <a href="#horario">Horario</a>
+    </nav>
+    <a class="btn btn-ink head-cta" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20quiero%20cotizar%20una%20revisi%C3%B3n%20para%20mi%20carro." target="_blank" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.5 15.3L2 22l4.9-1.4A10 10 0 1 0 12 2Zm5.3 14c-.2.6-1.2 1.2-1.7 1.2-.5.1-1 .1-1.7-.1-.4-.1-1-.3-1.7-.6-2.9-1.3-4.8-4.3-5-4.5-.1-.2-1.1-1.5-1.1-2.8 0-1.3.7-2 .9-2.2.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 1.9c.1.2.1.3 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.1 1 2.1 1.4 2.4 1.5.3.1.5.1.7-.1l.9-1c.2-.3.4-.2.7-.1l1.8.9c.3.1.5.2.6.3.1.2.1.9-.2 1.5Z"/></svg>
+      WhatsApp
+    </a>
+  </div>
 </header>
 
 <main id="inicio">
-  <section class="wrap hero">
-    <div>
-      <p class="eyebrow">Taller · Kennedy · Bogotá</p>
-      <h1>El precio <em>antes</em> de tocar.</h1>
-      <p class="hero-sub">Frenos, aceite, suspensión y diagnóstico computarizado. Cotiza por WhatsApp con la placa y te respondemos el mismo día.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20mi%20carro%20es%20un%20Spark%20GT.%20Suena%20al%20frenar%2C%20%C2%BFme%20cotizan%20las%20pastillas%3F" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
-        <a class="btn btn-ghost" href="#servicios">Ver tarifas</a>
+  <!-- 01 · hero -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div>
+        <p class="eyebrow">Taller de barrio · desde 1998</p>
+        <h1>Primero el <em>precio.</em><br>Después la llave.</h1>
+        <p class="hero-sub">Frenos, aceite, suspensión y diagnóstico computarizado. Mándanos la placa por WhatsApp y te respondemos hoy con el valor antes de que traigas el carro.</p>
+        <div class="cta-row">
+          <a class="btn btn-amber" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20mi%20carro%20es%20un%20Spark%20GT%20y%20suena%20al%20frenar.%20%C2%BFMe%20cotizan%20las%20pastillas%3F" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
+          <a class="btn btn-ghost" href="#cotizador">Armar mi cotización</a>
+        </div>
+        <div class="trust">
+          <span><span class="stars">★★★★★</span> <b>4,9</b> · reseñas de ejemplo</span>
+          <span><b>Garantía</b> escrita de 3 meses</span>
+          <span><b>6 bahías</b> · 28 años</span>
+          <span><b>Recogemos</b> a 5 km</span>
+        </div>
       </div>
-      <div class="chips">
-        <span><span class="star">★★★★★</span> <b>4,9</b> · 97 reseñas</span>
-        <span><b>Garantía</b> 3 meses</span>
-        <span><b>6 bahías</b> · desde 1998</span>
-      </div>
-    </div>
-    <div class="art">
-      <div class="art-top"><span>Bahía 01 · diagnóstico</span><span>MR-1998</span></div>
-      <svg viewBox="0 0 520 390" role="img" aria-label="Ilustración técnica de un carro en el taller, dibujada en líneas color lima">
-        <title>Carro en la bahía de diagnóstico</title>
-        <g class="gear" style="transform-origin:390px 120px">
-          <circle cx="390" cy="120" r="58" fill="none" stroke="#D4FF3F" stroke-width="20" stroke-dasharray="14 11" opacity=".55"/>
-          <circle cx="390" cy="120" r="38" fill="none" stroke="#D4FF3F" stroke-width="2" opacity=".8"/>
-          <circle cx="390" cy="120" r="12" fill="none" stroke="#D4FF3F" stroke-width="2" opacity=".8"/>
-        </g>
-        <g stroke="rgba(212,255,63,.45)" stroke-width="1">
-          <path d="M40 300H480M40 300V70" stroke-dasharray="4 6"/>
-          <path d="M40 70h8M40 300h8M472 300h8" stroke-width="2"/>
-        </g>
-        <g fill="none" stroke="#D4FF3F" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-          <path d="M78 282c0-24 6-44 22-54l26-10 48-40c10-8 22-12 36-12h78l38 42 50 10c26 6 40 20 44 42l2 22"/>
-          <path d="M78 282h30M452 282h-30" opacity=".7"/>
-          <path d="M170 282a34 34 0 0 0 68 0M356 282a34 34 0 0 0 68 0"/>
-          <path d="M188 178l34-32c6-6 14-8 22-8h16l-2 40z"/>
-          <path d="M278 138h36l30 40h-64z"/>
-          <path d="M246 178v78M330 178v78" opacity=".55"/>
-          <path d="M430 234h16" stroke-width="6"/>
-          <path d="M96 226h18" stroke-width="3" opacity=".6"/>
-        </g>
-        <g fill="none" stroke="#D4FF3F" stroke-width="2">
-          <circle cx="204" cy="282" r="34" fill="#0D0D0D"/><circle cx="204" cy="282" r="13"/>
-          <circle cx="390" cy="282" r="34" fill="#0D0D0D"/><circle cx="390" cy="282" r="13"/>
-        </g>
-        <g fill="#D4FF3F">
-          <circle cx="90" cy="86" r="3"/><circle cx="470" cy="316" r="3"/>
-        </g>
-        <g fill="rgba(212,255,63,.8)" font-family="'Space Grotesk',sans-serif" font-size="10" letter-spacing="2">
-          <text x="60" y="60">EJE DELANTERO</text>
-          <text x="356" y="340">DIAGNÓSTICO</text>
-        </g>
-      </svg>
-      <div class="quote-tag">
-        <b>Cotización por WhatsApp</b>
-        <span>Precio antes de empezar.</span>
-        <small>Fotos de cada pieza · Tu aprobación primero</small>
+
+      <div class="screen" aria-label="Pantalla de diagnóstico del taller">
+        <div class="screen-top">
+          <span>Bahía 01 · diagnóstico</span>
+          <b>En línea</b>
+        </div>
+        <div class="screen-art">
+          <svg viewBox="0 0 560 380" role="img" aria-labelledby="art-t art-d">
+            <title id="art-t">Carro en la bahía de diagnóstico</title>
+            <desc id="art-d">Ilustración técnica de un carro visto de lado, con marcas de medición y dos notas: nivel de aceite y grosor de las pastillas de freno.</desc>
+            <ellipse cx="281" cy="291" rx="206" ry="7" fill="#000" opacity=".35"/>
+            <path d="M34 288h492" stroke="rgba(255,255,255,.22)" stroke-width="1" stroke-dasharray="3 7"/>
+            <g stroke="rgba(255,255,255,.16)" stroke-width="1">
+              <path d="M110 296v8M156 296v5M202 296v8M300 296v5M360 296v8M406 296v5M452 296v8"/>
+            </g>
+            <g fill="none" stroke="#E9EEF3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M66 236C66 218 76 210 96 206L168 198C184 196 192 186 200 166C208 144 226 130 252 126L330 126C356 126 372 138 384 158L400 186C410 196 428 200 452 204C478 208 496 216 496 234L496 248L452 248A46 46 0 0 0 360 248L202 248A46 46 0 0 0 110 248Z" fill="rgba(224,154,26,.05)"/>
+              <path d="M300 164v80M382 164v76M206 166v74" opacity=".55" stroke-width="2"/>
+              <path d="M204 166l-11 4 2 9 11-4z" fill="#E9EEF3" opacity=".8" stroke-width="1.5"/>
+            </g>
+            <g fill="rgba(233,238,243,.1)" stroke="#E9EEF3" stroke-width="2" stroke-linejoin="round">
+              <path d="M214 162L244 134Q250 130 258 130L300 130L300 162Z"/>
+              <path d="M308 162L308 130L344 130Q356 130 364 138L382 162Z"/>
+            </g>
+            <g fill="#E9EEF3" opacity=".65">
+              <rect x="268" y="183" width="20" height="5" rx="2.5"/>
+              <rect x="330" y="183" width="20" height="5" rx="2.5"/>
+            </g>
+            <g>
+              <rect x="74" y="221" width="30" height="11" rx="3" fill="#E09A1A" opacity=".9"/>
+              <rect x="478" y="210" width="18" height="12" rx="2" fill="#E09A1A" opacity=".75"/>
+            </g>
+            <g fill="none" stroke="#E9EEF3" stroke-width="2.5">
+              <circle cx="156" cy="248" r="40" fill="#0B1A29"/>
+              <circle cx="406" cy="248" r="40" fill="#0B1A29"/>
+              <circle cx="156" cy="248" r="27" stroke="#E09A1A" stroke-width="2" stroke-dasharray="5 6"/>
+              <circle cx="406" cy="248" r="27" stroke="#E09A1A" stroke-width="2" stroke-dasharray="5 6"/>
+              <circle cx="156" cy="248" r="12" fill="#E09A1A" stroke="none"/>
+              <circle cx="406" cy="248" r="12" fill="#E09A1A" stroke="none"/>
+            </g>
+            <g fill="none" stroke="rgba(224,154,26,.65)" stroke-width="1" stroke-dasharray="3 4">
+              <path d="M132 196L96 150L62 150"/>
+              <path d="M420 186L480 150L512 150"/>
+            </g>
+            <g fill="#E9EEF3" opacity=".85">
+              <circle cx="132" cy="196" r="2.6"/>
+              <circle cx="420" cy="186" r="2.6"/>
+            </g>
+            <g font-family="'JetBrains Mono',monospace" font-size="9.5" letter-spacing="1.6" fill="rgba(255,255,255,.55)">
+              <text x="62" y="141">ACEITE <tspan fill="#E09A1A">4,2 L</tspan></text>
+              <text x="512" y="141" text-anchor="end">PASTILLAS <tspan fill="#E09A1A">3 MM</tspan></text>
+              <text x="258" y="337" text-anchor="middle">2,56 M ENTRE EJES</text>
+            </g>
+            <g stroke="rgba(224,154,26,.55)" stroke-width="1">
+              <path d="M110 311v12M406 311v12M110 317h296"/>
+            </g>
+            <g fill="none" stroke="#E09A1A" stroke-width="1.4" opacity=".9">
+              <circle cx="156" cy="248" r="52" stroke-dasharray="2 6"/>
+            </g>
+          </svg>
+          <span class="scan" aria-hidden="true"></span>
+        </div>
+        <div class="screen-foot">
+          <div><small>Puntos revisados</small><b>32</b></div>
+          <div><small>Tiempo</small><b>40 min</b></div>
+          <div><small>Diagnóstico</small><b>$90.000</b></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <div class="ticker" aria-hidden="true">
-    <div class="ticker-track">
-      <span>Precio antes de empezar <i>●</i> Revisión de frenos gratis este mes <i>●</i> Fotos del trabajo <i>●</i> Garantía escrita de 3 meses <i>●</i> Llega sin cita de 7:00 a 9:00 a. m. <i>●</i> Te avisamos cuando esté listo <i>●</i></span>
-      <span>Precio antes de empezar <i>●</i> Revisión de frenos gratis este mes <i>●</i> Fotos del trabajo <i>●</i> Garantía escrita de 3 meses <i>●</i> Llega sin cita de 7:00 a 9:00 a. m. <i>●</i> Te avisamos cuando esté listo <i>●</i></span>
+  <div class="strip" aria-label="El taller en cifras">
+    <div class="wrap strip-grid">
+      <div><b>1998</b><span>Abrió el taller</span></div>
+      <div><b>6</b><span>Bahías de trabajo</span></div>
+      <div><b>32</b><span>Puntos de revisión</span></div>
+      <div><b>3<i>meses</i></b><span>Garantía escrita</span></div>
     </div>
   </div>
 
-  <section id="servicios" class="wrap">
-    <div class="sec-head rev">
-      <div>
-        <p class="kicker">02 / Servicios</p>
-        <h2>Tarifas <em>claras</em></h2>
-      </div>
-      <p>Precios base para carros particulares. Repuestos aparte, siempre con tu aprobación.</p>
-    </div>
-    <div class="price-grid">
-      <div class="rev">
-        <div class="group">
-          <h3><span>01</span> Mantenimiento</h3>
-          <div class="prow"><span class="nm">Cambio de aceite</span><span class="d">Aceite sintético y filtro, 45 min</span><span class="pr">$120.000</span></div>
-          <div class="prow"><span class="nm">Sincronización</span><span class="d">Bujías, filtros y escáner</span><span class="pr">$280.000</span></div>
-          <div class="prow"><span class="nm">Revisión preventiva</span><span class="d">32 puntos antes de viajar</span><span class="pr">$90.000</span></div>
-          <div class="prow"><span class="nm">Lavado de motor</span><span class="d">Desengrase y secado</span><span class="pr">$45.000</span></div>
-        </div>
-        <div class="group">
-          <h3><span>02</span> Reparación</h3>
-          <div class="prow"><span class="nm">Frenos</span><span class="d">Pastillas delanteras, mano de obra</span><span class="pr">$180.000</span></div>
-          <div class="prow"><span class="nm">Suspensión</span><span class="d">Revisión y cambio de amortiguadores</span><span class="pr">$220.000</span></div>
-          <div class="prow"><span class="nm">Embrague</span><span class="d">Cambio de kit completo</span><span class="pr">$650.000</span></div>
-        </div>
-        <div class="group">
-          <h3><span>03</span> Diagnóstico</h3>
-          <div class="prow"><span class="nm">Escáner computarizado</span><span class="d">Lectura de fallas y reporte</span><span class="pr">$60.000</span></div>
-          <div class="prow"><span class="nm">Revisión para compra</span><span class="d">Antes de comprar un usado</span><span class="pr">$150.000</span></div>
-          <div class="prow"><span class="nm">Aire acondicionado</span><span class="d">Carga y revisión de fugas</span><span class="pr">$130.000</span></div>
-        </div>
-        <p class="note">¿Necesitas cita? Para diagnóstico no. Para reparaciones, escríbenos y te reservamos la bahía.</p>
-      </div>
-      <aside class="side rev">
-        <h3>Sin sorpresas</h3>
-        <p>Nadie toca una pieza sin que tú lo apruebes. Te mandamos el precio y las fotos por WhatsApp.</p>
-        <a class="btn btn-primary" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20les%20mando%20la%20placa%20de%20mi%20carro%20para%20que%20me%20coticen." target="_blank" rel="noopener">Cotizar con mi placa →</a>
-        <ul class="facts-list">
-          <li><b>01</b><span>Precio antes de empezar, por WhatsApp.</span></li>
-          <li><b>02</b><span>Fotos de las piezas: antes y después.</span></li>
-          <li><b>03</b><span>Garantía escrita de 3 meses en mano de obra.</span></li>
-          <li><b>04</b><span>Repuestos originales u homologados: tú eliges.</span></li>
-          <li><b>05</b><span>Recogemos tu carro en un radio de 5 km.</span></li>
-        </ul>
-      </aside>
-    </div>
-  </section>
-
-  <section id="proceso" class="wrap">
-    <div class="sec-head rev">
-      <div>
-        <p class="kicker">03 / Así trabajamos</p>
-        <h2>Tu carro, <em>paso a paso</em></h2>
-      </div>
-      <p>Un solo rule: nada se cambia sin avisarte. Este es el recorrido desde que llega hasta que sale.</p>
-    </div>
-    <div class="steps">
-      <article class="step rev"><span class="n">01</span><h3>Diagnóstico</h3><p>Revisamos y te mandamos fotos y video por WhatsApp.</p><span class="tag">Sin costo al reparar</span></article>
-      <article class="step rev"><span class="n">02</span><h3>Precio</h3><p>Te decimos cuánto cuesta antes de empezar.</p><span class="tag">Tu aprobación</span></article>
-      <article class="step rev"><span class="n">03</span><h3>Arreglo</h3><p>Solo hacemos lo que tú apruebas.</p><span class="tag">Fotos del proceso</span></article>
-      <article class="step rev"><span class="n">04</span><h3>Entrega</h3><p>Con garantía de 3 meses por escrito.</p><span class="tag">Te avisamos</span></article>
-    </div>
-    <div class="reviews">
-      <div class="review rev"><p>Me mandaron fotos de las pastillas viejas. Por fin un taller honesto.</p><small>Luis F. · Chevrolet Spark</small></div>
-      <div class="review rev"><p>La cotización llegó el mismo día y respetaron el precio.</p><small>Paola C. · Renault Sandero</small></div>
-      <div class="review rev"><p>Me avisaron por WhatsApp cuando estaba listo.</p><small>Germán T. · Mazda 3</small></div>
-    </div>
-  </section>
-
-  <section class="about">
+  <!-- 02 · cotizador -->
+  <section id="cotizador" class="sec sec-white">
     <div class="wrap">
-      <div class="about-grid">
-        <div class="rev">
-          <p class="kicker" style="color:#0D0D0D"><b>04 / El taller</b></p>
-          <h2>Palabra de taller</h2>
-          <blockquote>“Tres hermanos, un taller y una regla: <em>nada se cambia sin avisarte</em>.”</blockquote>
-          <p class="sig">— Hermanos Ruiz · mecánicos desde 1998</p>
-          <div class="about-facts">
-            <div><b>1998</b><span>abrió el taller</span></div>
-            <div><b>6</b><span>bahías</span></div>
-            <div><b>3 meses</b><span>de garantía</span></div>
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><b>02</b> / Cotizador</p>
+          <h2>Arma tu <em>cotización</em> aquí.</h2>
+        </div>
+        <p>Marca lo que necesita tu carro. Te mostramos el total y el tiempo en taller, y el mensaje de WhatsApp se arma solo.</p>
+      </div>
+
+      <div class="cot">
+        <form class="cot-list" id="svcForm" novalidate>
+          <div class="svc-group" role="group" aria-labelledby="g1">
+            <h3 id="g1"><b>01</b> Mantenimiento</h3>
+            <div class="svc-list">
+              <label class="svc">
+                <input type="checkbox" data-name="Cambio de aceite" data-price="120000" data-mins="45">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Cambio de aceite</b><span>Aceite sintético y filtro nuevo · 45 min</span></span>
+                <span class="svc-price">$120.000</span>
+              </label>
+              <label class="svc">
+                <input type="checkbox" data-name="Sincronización" data-price="280000" data-mins="120">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Sincronización</b><span>Bujías, filtros y escáner · 2 h</span></span>
+                <span class="svc-price">$280.000</span>
+              </label>
+              <label class="svc">
+                <input type="checkbox" data-name="Revisión preventiva" data-price="90000" data-mins="40">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Revisión preventiva<span class="pop">Más pedida</span></b><span>32 puntos antes de viajar · 40 min</span></span>
+                <span class="svc-price">$90.000</span>
+              </label>
+              <label class="svc">
+                <input type="checkbox" data-name="Lavado de motor" data-price="45000" data-mins="30">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Lavado de motor</b><span>Desengrase y secado · 30 min</span></span>
+                <span class="svc-price">$45.000</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="svc-group" role="group" aria-labelledby="g2">
+            <h3 id="g2"><b>02</b> Reparación</h3>
+            <div class="svc-list">
+              <label class="svc">
+                <input type="checkbox" data-name="Pastillas de freno" data-price="180000" data-mins="120">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Pastillas de freno</b><span>Delanteras, mano de obra · 2 h</span></span>
+                <span class="svc-price">$180.000</span>
+              </label>
+              <label class="svc">
+                <input type="checkbox" data-name="Suspensión" data-price="220000" data-mins="180">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Suspensión</b><span>Revisión y cambio de amortiguadores · 3 h</span></span>
+                <span class="svc-price">$220.000</span>
+              </label>
+              <label class="svc">
+                <input type="checkbox" data-name="Kit de embrague" data-price="650000" data-mins="360">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Kit de embrague</b><span>Cambio completo · queda para el día siguiente</span></span>
+                <span class="svc-price">$650.000</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="svc-group" role="group" aria-labelledby="g3">
+            <h3 id="g3"><b>03</b> Diagnóstico</h3>
+            <div class="svc-list">
+              <label class="svc">
+                <input type="checkbox" data-name="Escáner computarizado" data-price="60000" data-mins="20">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Escáner computarizado</b><span>Lectura de fallas y reporte escrito · 20 min</span></span>
+                <span class="svc-price">$60.000</span>
+              </label>
+              <label class="svc">
+                <input type="checkbox" data-name="Revisión antes de comprar usado" data-price="150000" data-mins="60">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Revisión antes de comprar un usado</b><span>Informe con fotos para negociar · 1 h</span></span>
+                <span class="svc-price">$150.000</span>
+              </label>
+              <label class="svc">
+                <input type="checkbox" data-name="Aire acondicionado" data-price="130000" data-mins="90">
+                <span class="svc-box" aria-hidden="true"></span>
+                <span class="svc-txt"><b>Aire acondicionado</b><span>Carga de gas y revisión de fugas · 1 h 30</span></span>
+                <span class="svc-price">$130.000</span>
+              </label>
+            </div>
+          </div>
+
+          <p class="cot-note">Los precios son de mano de obra. Los repuestos van aparte y siempre te los cotizamos antes de comprarlos. Este mes la revisión de frenos no tiene costo si dejas el carro para otro servicio.</p>
+          <noscript><p class="cot-note" style="margin-top:14px">Sin JavaScript no se puede sumar el total aquí, pero puedes escribirnos directo por WhatsApp y te cotizamos igual.</p></noscript>
+        </form>
+
+        <aside class="ticket" aria-labelledby="ticket-h">
+          <div class="ticket-head">
+            <span id="ticket-h">Orden de trabajo</span>
+            <b>Borrador</b>
+          </div>
+          <div class="ticket-body">
+            <p class="ticket-label">Servicios marcados</p>
+            <ul class="sel" id="selList" hidden></ul>
+            <p class="sel-empty" id="selEmpty">Aún no has marcado nada. Elige uno o varios servicios de la izquierda.</p>
+
+            <div class="ticket-total">
+              <span>Total estimado</span>
+              <b id="total">$0</b>
+            </div>
+            <div class="ticket-meta">
+              <span>Tiempo en taller</span>
+              <b id="tiempo">—</b>
+            </div>
+
+            <div class="plate">
+              <label for="placa">Tu placa (opcional)</label>
+              <input id="placa" name="placa" type="text" inputmode="text" maxlength="7" autocomplete="off" spellcheck="false" placeholder="ABC 123">
+            </div>
+
+            <a class="btn btn-amber" id="waBtn" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20quiero%20cotizar%20una%20revisi%C3%B3n%20para%20mi%20carro." target="_blank" rel="noopener">Pedir diagnóstico por WhatsApp</a>
+
+            <div class="ticket-foot">
+              <small>Te responde una persona, no un robot.</small>
+              <button class="clear" type="button" id="clearBtn">Limpiar</button>
+            </div>
+
+            <p class="ticket-note">Al enviar la orden no se cobra nada: primero revisamos, luego te confirmamos el precio final.</p>
+          </div>
+        </aside>
+      </div>
+      <p class="sr" id="live" aria-live="polite"></p>
+    </div>
+  </section>
+  <!-- 03 · proceso -->
+  <section id="proceso" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><b>03</b> / Cómo trabajamos</p>
+          <h2>Un día en el <em>taller</em>.</h2>
+        </div>
+        <p>Si dejas el carro antes de las 9, casi siempre sale el mismo día. Así avanza tu orden, hora por hora.</p>
+      </div>
+
+      <div class="steps">
+        <article class="step" data-rev>
+          <span class="time">07:00</span>
+          <h3>Llegas o te lo recogemos</h3>
+          <p>Parqueadero propio y sala de espera con café. Si estás a menos de 5 km, vamos por el carro.</p>
+          <span class="tag">Sin cita</span>
+        </article>
+        <article class="step" data-rev style="--d:.06s">
+          <span class="time">07:40</span>
+          <h3>Diagnóstico y fotos</h3>
+          <p>Escáner, revisión de 32 puntos y fotos de lo que encontramos. Te las mandamos al WhatsApp.</p>
+          <span class="tag">40 min</span>
+        </article>
+        <article class="step" data-rev style="--d:.12s">
+          <span class="time">09:00</span>
+          <h3>Precio y aprobación</h3>
+          <p>Te decimos el valor con repuestos. Si no apruebas, no se toca nada y el diagnóstico no se cobra.</p>
+          <span class="tag">Tu decisión</span>
+        </article>
+        <article class="step" data-rev style="--d:.18s">
+          <span class="time">17:00</span>
+          <h3>Entrega y garantía</h3>
+          <p>Pago con tarjeta, Nequi, Daviplata o efectivo. Garantía escrita de 3 meses en la mano de obra.</p>
+          <span class="tag">Mismo día</span>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 · el taller -->
+  <section id="taller" class="sec dark on-dark">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><b>04</b> / El taller</p>
+          <h2>Tres hermanos<br>y una <em>regla</em>.</h2>
+        </div>
+        <p>Nada se cambia sin tu aprobación. Ni una pastilla, ni un bombillo, ni un filtro de $12.000.</p>
+      </div>
+
+      <div class="taller-grid">
+        <blockquote data-rev>“Si el cliente no entiende qué le estás cobrando, <em>no vuelve</em>.”</blockquote>
+        <div class="taller-side" data-rev style="--d:.08s">
+          <p>Nuestro papá abrió la primera bahía en 1998 con esa frase pegada en la pared. Carlos, Fabián y Andrés siguen con la misma costumbre: mostrar la pieza vieja, explicar el precio y esperar el sí antes de tocar nada.</p>
+          <p class="sig">— Carlos, Fabián y Andrés Ruiz · mecánicos</p>
+        </div>
+      </div>
+
+      <div class="taller-stats">
+        <div><b>1998</b><span>Año en que abrió</span></div>
+        <div><b>6</b><span>Bahías y 4 elevadores</span></div>
+        <div><b>3 meses</b><span>De garantía por escrito</span></div>
+      </div>
+
+      <div class="reviews">
+        <figure class="review" data-rev>
+          <span class="stars" aria-label="5 de 5">★★★★★</span>
+          <p>Me mandaron la foto de las pastillas gastadas y el precio antes de cambiarlas. Por fin un taller que explica.</p>
+          <small>Luis F. · Chevrolet Spark GT</small>
+        </figure>
+        <figure class="review" data-rev style="--d:.06s">
+          <span class="stars" aria-label="5 de 5">★★★★★</span>
+          <p>Pedí la cotización a las 8:00 y a las 8:20 ya tenía el valor con repuestos incluidos.</p>
+          <small>Paola C. · Renault Sandero</small>
+        </figure>
+        <figure class="review" data-rev style="--d:.12s">
+          <span class="stars" aria-label="5 de 5">★★★★★</span>
+          <p>Me recogieron el carro en la oficina y me lo devolvieron el mismo día, con la orden por WhatsApp.</p>
+          <small>Germán T. · Mazda 3</small>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 · horario -->
+  <section id="horario" class="sec">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <p class="kicker"><b>05</b> / Horario y ubicación</p>
+          <h2>Queda en <em>Kennedy</em>.</h2>
+        </div>
+        <p>Sobre la Avenida 1 de Mayo, a cuatro cuadras del parque. Entras con el carro y sales caminando si quieres.</p>
+      </div>
+
+      <div class="visit">
+        <div>
+          <p class="status" id="status">Lunes a viernes 7:30 a. m. – 6:00 p. m.</p>
+          <div class="hours">
+            <div class="hrow"><span>Lunes a viernes</span><b>7:30 a. m. – 6:00 p. m.</b></div>
+            <div class="hrow"><span>Sábados</span><b>8:00 a. m. – 1:00 p. m.</b></div>
+            <div class="hrow"><span>Domingos y festivos</span><b class="off">Cerrado</b></div>
+            <div class="hrow"><span>Diagnóstico sin cita</span><b>7:30 – 9:00 a. m.</b></div>
+          </div>
+          <div class="addr">
+            <b>Avenida 1 de Mayo # 72-40</b>
+            <span>Kennedy, Bogotá. Parqueadero propio y sala de espera. Escríbenos por WhatsApp y te respondemos el mismo día.</span>
+          </div>
+          <div class="pay">
+            <span>Tarjeta</span><span>Nequi</span><span>Daviplata</span><span>Efectivo</span><span>Transferencia</span>
           </div>
         </div>
-        <div class="rev">
-          <p style="font-size:clamp(1.05rem,1.8vw,1.3rem);line-height:1.5;font-weight:600;margin:0 0 18px">Nuestro papá decía que un cliente vuelve cuando le explican qué tiene el carro.</p>
-          <p class="note" style="margin-top:0">Por eso le mandamos foto de cada pieza antes de cambiarla, y el precio antes de tocar nada.</p>
-          <p class="sig" style="margin-top:18px">— Carlos y Fabián</p>
-        </div>
+
+        <figure class="map">
+          <svg viewBox="0 0 560 300" role="img" aria-label="Mapa de referencia: el taller queda sobre la Avenida 1 de Mayo, en Kennedy, Bogotá">
+            <rect width="560" height="300" fill="#F7F9FA"/>
+            <g fill="rgba(18,38,58,.05)">
+              <rect x="34" y="34" width="86" height="52" rx="3"/>
+              <rect x="146" y="30" width="60" height="56" rx="3"/>
+              <rect x="322" y="196" width="88" height="62" rx="3"/>
+              <rect x="446" y="42" width="80" height="70" rx="3"/>
+              <rect x="40" y="212" width="70" height="46" rx="3"/>
+            </g>
+            <g stroke="rgba(18,38,58,.07)" stroke-width="1">
+              <path d="M0 40H560M0 80H560M0 120H560M0 240H560M0 280H560M40 0V300M80 0V300M120 0V300M160 0V300M200 0V300M240 0V300M280 0V300M320 0V300M360 0V300M400 0V300M440 0V300M480 0V300M520 0V300"/>
+            </g>
+            <g stroke="rgba(18,38,58,.13)" stroke-width="7" stroke-linecap="square">
+              <path d="M150 0v300M292 0v300M434 0v300"/>
+              <path d="M0 96h560"/>
+            </g>
+            <path d="M-10 216L570 152" stroke="#E09A1A" stroke-width="14"/>
+            <path d="M-10 216L570 152" stroke="#fff" stroke-width="1.5" stroke-dasharray="9 12" opacity=".85"/>
+            <circle cx="300" cy="158" r="36" fill="rgba(224,154,26,.2)"/>
+            <path d="M300 130c-11 0-20 9-20 20 0 14 20 32 20 32s20-18 20-32c0-11-9-20-20-20z" fill="#12263A"/>
+            <circle cx="300" cy="150" r="6.5" fill="#E09A1A"/>
+            <g>
+              <rect x="336" y="84" width="188" height="54" rx="4" fill="#fff" stroke="rgba(18,38,58,.16)"/>
+              <text x="352" y="107" fill="#12263A" font-family="'Inter Tight',sans-serif" font-size="13.5" font-weight="700">Mecánica Ruiz</text>
+              <text x="352" y="125" fill="#4A5B6C" font-family="'Inter Tight',sans-serif" font-size="11">Av. 1 de Mayo # 72-40</text>
+            </g>
+            <g>
+              <rect x="228" y="206" width="25" height="25" rx="3" fill="#fff" stroke="rgba(18,38,58,.22)"/>
+              <text x="240.5" y="224" text-anchor="middle" fill="#12263A" font-family="'Inter Tight',sans-serif" font-size="11.5" font-weight="700">P</text>
+            </g>
+            <text x="22" y="24" fill="rgba(18,38,58,.5)" font-family="'JetBrains Mono',monospace" font-size="9" letter-spacing="2">KENNEDY · BOGOTÁ</text>
+            <text x="22" y="286" fill="rgba(18,38,58,.45)" font-family="'JetBrains Mono',monospace" font-size="8.5" letter-spacing="1.4">AV. 1 DE MAYO</text>
+          </svg>
+          <figcaption><span><b>P</b> parqueadero propio</span><span>Referencia del barrio · no es un mapa real</span></figcaption>
+        </figure>
       </div>
     </div>
   </section>
 
-  <section id="horario" class="wrap">
-    <div class="sec-head rev">
-      <div>
-        <p class="kicker">05 / Horario y ubicación</p>
-        <h2>Trae tu carro <em>a revisión</em></h2>
-      </div>
-      <p>Quedamos en Kennedy, sobre la Avenida 1 de Mayo. Parqueadero propio y sala de espera.</p>
-    </div>
-    <div class="visit-grid">
-      <div class="rev">
-        <div class="hours">
-          <div class="hrow"><span>Lunes a viernes</span><b>7:30 a. m. – 6:00 p. m.</b></div>
-          <div class="hrow"><span>Sábados</span><b>8:00 a. m. – 1:00 p. m.</b></div>
-          <div class="hrow"><span>Domingos</span><b class="off">Cerrado</b></div>
-        </div>
-        <div class="addr">
-          <b>Avenida 1 de Mayo # 72-40</b>
-          <span>Kennedy, Bogotá<br>Teléfono y WhatsApp: escríbenos y te respondemos el mismo día.</span>
-        </div>
-      </div>
-      <div class="map rev">
-        <svg viewBox="0 0 540 310" role="img" aria-label="Mapa ilustrado del taller en Kennedy, Bogotá">
-          <title>Mapa de referencia: Avenida 1 de Mayo # 72-40, Kennedy</title>
-          <rect width="540" height="310" fill="#101010"/>
-          <g stroke="rgba(212,255,63,.14)" stroke-width="1">
-            <path d="M0 62H540M0 132H540M0 208H540M0 268H540M74 0V310M160 0V310M252 0V310M342 0V310M430 0V310"/>
-          </g>
-          <path d="M0 186 540 150" stroke="rgba(212,255,63,.5)" stroke-width="9"/>
-          <path d="M92 0 140 310" stroke="rgba(242,242,242,.25)" stroke-width="5"/>
-          <circle cx="342" cy="162" r="36" fill="rgba(212,255,63,.14)"/>
-          <path d="M342 132c-11 0-19 8-19 18 0 13 19 29 19 29s19-16 19-29c0-10-8-18-19-18z" fill="#D4FF3F"/>
-          <circle cx="342" cy="150" r="6" fill="#0D0D0D"/>
-          <text x="370" y="156" fill="#F2F2F2" font-family="'Space Grotesk',sans-serif" font-size="13" font-weight="700">Mecánica Ruiz</text>
-          <text x="370" y="174" fill="rgba(242,242,242,.6)" font-family="'Space Grotesk',sans-serif" font-size="11">Avenida 1 de Mayo # 72-40</text>
-          <text x="24" y="24" fill="rgba(212,255,63,.7)" font-family="'Space Grotesk',sans-serif" font-size="9" letter-spacing="2">KENNEDY · BOGOTÁ</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
+  <!-- 06 · cierre -->
   <section class="final">
     <div class="wrap">
-      <p class="kicker rev">06 / Cotiza hoy</p>
-      <h2 class="rev">Manda la placa y te cotizamos hoy.</h2>
-      <p class="rev">Describe el ruido o la falla y te respondemos con precio antes de que traigas el carro.</p>
-      <div class="cta-row rev" style="justify-content:center">
-        <a class="btn btn-primary" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20mi%20carro%20es%20un%20Spark%20GT.%20Suena%20al%20frenar%2C%20%C2%BFme%20cotizan%20las%20pastillas%3F" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
-        <a class="btn btn-ghost" href="#servicios">Volver a tarifas</a>
+      <div>
+        <p class="kicker"><b>06</b> / Cotiza hoy</p>
+        <h2>Manda la placa. Te damos el precio hoy.</h2>
+      </div>
+      <div>
+        <p>Cuéntanos qué se siente raro: un ruido, un testigo encendido, un pedal largo. Con eso y la placa te respondemos con el valor.</p>
+        <div class="cta-row">
+          <a class="btn btn-ink" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20mi%20carro%20es%20un%20Spark%20GT%20y%20suena%20al%20frenar.%20%C2%BFMe%20cotizan%20las%20pastillas%3F" target="_blank" rel="noopener">Escribir por WhatsApp →</a>
+          <a class="btn btn-ghost" href="#cotizador">Armar la cotización</a>
+        </div>
       </div>
     </div>
   </section>
@@ -405,37 +776,117 @@ footer a:hover{color:#D4FF3F}
     <div class="fgrid">
       <div>
         <b>Mecánica Ruiz</b>
-        <p>Taller mecánico en Kennedy, Bogotá. Frenos, aceite, suspensión y diagnóstico computarizado.</p>
+        <p>Taller mecánico en Kennedy, Bogotá. Frenos, aceite, suspensión y diagnóstico computarizado desde 1998.</p>
       </div>
       <div>
         <b>Visítanos</b>
-        <p>Avenida 1 de Mayo # 72-40<br>Kennedy, Bogotá<br>Lun a vie 7:30 a. m. – 6 p. m. · Sáb 8 a. m. – 1 p. m.</p>
+        <p>Avenida 1 de Mayo # 72-40<br>Kennedy, Bogotá<br>Lun a vie 7:30 a. m. – 6:00 p. m.<br>Sáb 8:00 a. m. – 1:00 p. m.</p>
       </div>
       <div>
-        <b>Enlaces</b>
-        <a href="#servicios">Servicios y tarifas</a>
+        <b>En esta página</b>
+        <a href="#cotizador">Cotizador y precios</a>
         <a href="#proceso">Cómo trabajamos</a>
-        <a href="/portafolio/">← Ver portafolio</a>
+        <a href="#taller">El taller</a>
+        <a href="#horario">Horario y ubicación</a>
       </div>
     </div>
     <div class="fbot">
       <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio.</span>
-      <a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Mec%C3%A1nica%20Ruiz" target="_blank" rel="noopener" style="color:#D4FF3F;text-decoration:none;font-weight:700">Quiero una página así →</a>
+      <a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Mec%C3%A1nica%20Ruiz" target="_blank" rel="noopener">Quiero una página así →</a>
     </div>
   </div>
 </footer>
 
+<div class="mbar" id="mbar">
+  <a class="btn btn-amber" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20quiero%20cotizar%20una%20revisi%C3%B3n%20para%20mi%20carro." target="_blank" rel="noopener">Cotizar</a>
+  <a class="btn ghost" href="#cotizador">Precios</a>
+</div>
+
 <script>
 (function(){
-  var items=document.querySelectorAll('.rev');
-  if(!('IntersectionObserver' in window)||matchMedia('(prefers-reduced-motion: reduce)').matches){
-    items.forEach(function(el){el.classList.add('in')});return;
+  var d=document;
+  var head=d.getElementById('head'), mbar=d.getElementById('mbar');
+  function onScroll(){
+    var y=window.pageYOffset||d.documentElement.scrollTop||0;
+    if(head) head.classList.toggle('stuck', y>8);
+    if(mbar) mbar.classList.toggle('on', y>520);
   }
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}});
-  },{rootMargin:'0px 0px -8% 0px',threshold:.08});
-  items.forEach(function(el){io.observe(el)});
+  window.addEventListener('scroll', onScroll, {passive:true});
+  onScroll();
+
+  var revs=[].slice.call(d.querySelectorAll('[data-rev]'));
+  var reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!('IntersectionObserver' in window)||reduce){
+    revs.forEach(function(el){el.classList.add('in')});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+    },{rootMargin:'0px 0px -8% 0px',threshold:.06});
+    revs.forEach(function(el){io.observe(el)});
+  }
+
+  var st=d.getElementById('status');
+  if(st){
+    var now=new Date(), day=now.getDay(), h=now.getHours()+now.getMinutes()/60;
+    var open=(day>=1&&day<=5&&h>=7.5&&h<18)||(day===6&&h>=8&&h<13);
+    st.textContent = open
+      ? 'Abierto ahora · cierra a las '+(day===6?'1:00 p. m.':'6:00 p. m.')
+      : 'Cerrado ahora · abre lunes a viernes 7:30 a. m.';
+    st.classList.toggle('open', open);
+  }
+
+  var form=d.getElementById('svcForm');
+  if(!form) return;
+  var checks=[].slice.call(form.querySelectorAll('input[type=checkbox]'));
+  var list=d.getElementById('selList'), empty=d.getElementById('selEmpty'), totalEl=d.getElementById('total'),
+      timeEl=d.getElementById('tiempo'), wa=d.getElementById('waBtn'), plate=d.getElementById('placa'),
+      clearBtn=d.getElementById('clearBtn'), live=d.getElementById('live');
+  var WA='https://wa.me/573106995632?text=';
+  var money=function(n){ return '$'+n.toLocaleString('es-CO'); };
+  var dur=function(m){
+    if(!m) return '—';
+    if(m<60) return m+' min';
+    var hh=Math.floor(m/60), r=m%60;
+    return r ? hh+' h '+r+' min' : hh+' h';
+  };
+  function render(){
+    var sel=[], total=0, mins=0;
+    checks.forEach(function(c){
+      if(c.checked){ var p=+c.dataset.price, m=+c.dataset.mins; sel.push({n:c.dataset.name,p:p}); total+=p; mins+=m; }
+    });
+    list.textContent='';
+    sel.forEach(function(s){
+      var li=d.createElement('li'), a=d.createElement('span'), b=d.createElement('span');
+      a.textContent=s.n; b.textContent=money(s.p);
+      li.appendChild(a); li.appendChild(b); list.appendChild(li);
+    });
+    list.hidden=!sel.length;
+    empty.hidden=!!sel.length;
+    totalEl.textContent=money(total);
+    timeEl.textContent=dur(mins);
+    var pv=(plate.value||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+    var msg=sel.length
+      ? 'Hola Mecánica Ruiz, quiero cotizar: '+sel.map(function(s){ return s.n+' ('+money(s.p)+')'; }).join(', ')+'. Total estimado '+money(total)+'.'
+      : 'Hola Mecánica Ruiz, quiero cotizar una revisión para mi carro.';
+    if(pv) msg+=' Placa '+pv+'.';
+    wa.href=WA+encodeURIComponent(msg);
+    wa.textContent=sel.length ? 'Enviar cotización por WhatsApp' : 'Pedir diagnóstico por WhatsApp';
+    if(live) live.textContent=sel.length
+      ? sel.length+' servicio'+(sel.length>1?'s':'')+' marcado'+(sel.length>1?'s':'')+'. Total estimado '+money(total)+'. Tiempo en taller '+dur(mins)+'.'
+      : 'Ningún servicio marcado.';
+  }
+  checks.forEach(function(c){ c.addEventListener('change',render); });
+  plate.addEventListener('input',function(){
+    var v=plate.value.toUpperCase().replace(/[^A-Z0-9 ]/g,'').slice(0,7);
+    if(v!==plate.value) plate.value=v;
+    render();
+  });
+  clearBtn.addEventListener('click',function(){
+    checks.forEach(function(c){ c.checked=false; });
+    plate.value='';
+    render();
+    if(checks[0]) checks[0].focus();
+  });
+  render();
 })();
 </script>
-</body>
-</html>

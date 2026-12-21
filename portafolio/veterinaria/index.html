@@ -1,433 +1,1030 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Huellitas · Veterinaria en Ciudad Jardín, Cali</title>
-<meta name="description" content="Consulta, vacunas, peluquería y urgencias 24 horas para perros y gatos en Ciudad Jardín, Cali. Ejemplo ilustrativo hecho por PairX; negocio ficticio.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Huellitas · Veterinaria 24 horas en Ciudad Jardín, Cali | Ejemplo PairX</title>
+<meta name="description" content="Consulta, vacunas, peluquería y urgencias 24 horas para perros y gatos en Ciudad Jardín, Cali. Revisa si es urgencia, mira los precios y agenda por WhatsApp. Ejemplo ilustrativo hecho por PairX; negocio ficticio.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0E3B2E">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_CO">
+<meta property="og:title" content="Huellitas · Veterinaria 24 horas en Ciudad Jardín, Cali">
+<meta property="og:description" content="Cuidamos a quien te cuida a ti. Consulta, vacunas, peluquería y urgencias 24 horas para perros y gatos. Ejemplo ilustrativo hecho por PairX.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230E3B2E'/%3E%3Cg fill='%23F7C948'%3E%3Cellipse cx='16' cy='21.5' rx='7.6' ry='6.4'/%3E%3Cellipse cx='6.6' cy='13.6' rx='3.2' ry='4'/%3E%3Cellipse cx='12.2' cy='7.6' rx='3.1' ry='4.2'/%3E%3Cellipse cx='19.8' cy='7.6' rx='3.1' ry='4.2'/%3E%3Cellipse cx='25.4' cy='13.6' rx='3.2' ry='4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Manrope:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700;800&amp;family=Newsreader:ital,opsz,wght@0,6..72,400..700;1,6..72,400..700&amp;display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add('js');</script>
+<noscript><style>.tabs,.burger,.mobile-menu{display:none!important}.tab-panel[hidden]{display:block!important;margin-top:18px}</style></noscript>
 <style>
-:root{--cielo:#B9E5EC;--cacao:#3D231E;--amarillo:#FFD33D;--crema:#FFF9EC;--serif:"Fraunces",Georgia,serif;--sans:"Manrope",system-ui,sans-serif}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;font-family:var(--sans);color:var(--cacao);background:var(--crema);-webkit-font-smoothing:antialiased}
-h1,h2,h3,p,ul,dl,dd,figure,blockquote{margin:0}
-ul{padding:0;list-style:none}
+:root{
+  --ink:#0F221B;
+  --green:#0E3B2E;
+  --green-2:#15503F;
+  --green-3:#1D634F;
+  --paper:#F2F4EE;
+  --paper-2:#E7EBE3;
+  --white:#FCFCF9;
+  --coral:#FF6B4A;
+  --coral-bg:#E2604E;
+  --coral-ink:#C13D22;
+  --butter:#F7C948;
+  --muted:#4A5A53;
+  --line:rgba(15,34,27,.14);
+  --serif:"Newsreader",Georgia,"Times New Roman",serif;
+  --sans:"Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --ease-out:cubic-bezier(.23,1,.32,1);
+  --ease-drawer:cubic-bezier(.32,.72,0,1);
+  --gutter:clamp(18px,4.5vw,56px);
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;font-family:var(--sans);font-size:1rem;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+h1,h2,h3,p,ul,ol,dl,dd,figure,blockquote,fieldset,legend,address{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
 svg{display:block}
 a{color:inherit}
-.aviso{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;background:var(--cacao);color:rgba(255,249,236,.78);padding:7px clamp(12px,3vw,24px);font-size:.64rem;letter-spacing:.1em;text-transform:uppercase}
-.aviso a{color:var(--amarillo);text-decoration:none;border-bottom:1px solid rgba(255,211,61,.45)}
-.aviso .px{background:var(--amarillo);color:var(--cacao);padding:.4em .9em;border-radius:999px;font-weight:800;letter-spacing:.04em;border:0;white-space:nowrap}
-.barra{max-width:1240px;margin:auto;padding:11px clamp(16px,4vw,40px);display:flex;align-items:center;justify-content:space-between;gap:20px}
-header{position:sticky;top:0;z-index:30;background:rgba(255,249,236,.94);border-bottom:1px solid rgba(61,35,30,.16);backdrop-filter:blur(10px)}
-.marca{display:flex;align-items:center;gap:9px;text-decoration:none;font-family:var(--serif);font-size:1.75rem;font-weight:600;letter-spacing:-.03em;line-height:1}
-.marca svg{width:29px;height:29px;fill:var(--cacao)}
-.marca small{display:block;font-family:var(--sans);font-size:.55rem;letter-spacing:.2em;text-transform:uppercase;font-weight:700;margin-top:4px;color:rgba(61,35,30,.6)}
-nav{display:flex;gap:24px;font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;font-weight:700}
-nav a{text-decoration:none;padding-bottom:3px;border-bottom:2px solid transparent}
-nav a:hover{border-color:var(--cacao)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:.5em;font-family:var(--sans);font-weight:800;font-size:.76rem;letter-spacing:.09em;text-transform:uppercase;text-decoration:none;padding:1em 1.5em;border-radius:999px;border:2.5px solid var(--cacao);color:var(--cacao);background:transparent;transition:transform .18s ease,box-shadow .18s ease;cursor:pointer}
-.btn.amarillo{background:var(--amarillo);box-shadow:0 4px 0 var(--cacao)}
-.btn:hover{transform:translateY(-2px);box-shadow:0 6px 0 rgba(61,35,30,.35)}
-.btn.mini{padding:.7em 1.1em;font-size:.66rem;box-shadow:0 3px 0 var(--cacao)}
-.portada{display:grid;grid-template-columns:1.04fr .96fr;align-items:center;background:var(--cielo);padding:clamp(14px,2vw,28px) clamp(16px,4.5vw,64px) clamp(26px,4vw,48px);border-bottom:2px solid var(--cacao);position:relative;overflow:hidden}
-.escena{position:relative;display:grid;place-items:center;min-height:clamp(300px,42vw,510px)}
-.escena .disco{position:absolute;width:min(86%,420px);aspect-ratio:1;border-radius:50%;background:var(--crema);border:2px solid rgba(61,35,30,.2)}
-.escena .perro{position:relative;width:min(94%,400px);height:auto;filter:drop-shadow(0 16px 0 rgba(61,35,30,.1))}
-.chip{position:absolute;font-family:var(--serif);font-size:clamp(.9rem,1.2vw,1.1rem);background:var(--crema);border:2px solid var(--cacao);border-radius:999px;padding:.28em .72em;box-shadow:0 3px 0 rgba(61,35,30,.28);z-index:3}
-.chip.gau{left:1%;top:13%;transform:rotate(-8deg)}
-.chip.miau{right:-1%;bottom:9%;transform:rotate(5deg);background:var(--amarillo)}
-.sello{position:absolute;top:-4px;right:1%;width:clamp(86px,9vw,116px);z-index:4;animation:gira 26s linear infinite}
-.sello text{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.12em;fill:var(--cacao)}
-@keyframes gira{to{transform:rotate(360deg)}}
-.texto{padding:clamp(18px,3vw,34px) 0 clamp(18px,3vw,34px) clamp(0px,2vw,24px)}
-.ojo{display:flex;align-items:center;gap:10px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;font-weight:800}
-.ojo::before{content:"";width:26px;height:2px;background:var(--cacao)}
-h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.6rem,6.4vw,5.7rem);line-height:.92;letter-spacing:-.035em;margin:.26em 0 .3em}
-h1 em{font-style:italic;padding:0 .06em;background:linear-gradient(transparent 64%,var(--amarillo) 64%,var(--amarillo) 90%,transparent 90%)}
-.texto .sub{max-width:36ch;font-size:clamp(.94rem,1.1vw,1.05rem);line-height:1.6;color:rgba(61,35,30,.82)}
-.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
-.rating{display:flex;flex-wrap:wrap;gap:8px;margin-top:18px;font-size:.7rem;letter-spacing:.02em}
-.rating span{border:1.5px solid rgba(61,35,30,.35);background:rgba(255,249,236,.55);border-radius:999px;padding:.45em .85em}
-.cinta{background:var(--cacao);color:var(--amarillo);overflow:hidden;padding:11px 0;border-bottom:2px solid var(--cacao)}
-.pista{display:flex;width:max-content;animation:corre 34s linear infinite}
-.pista span{white-space:nowrap;font-family:var(--serif);font-size:clamp(1rem,1.4vw,1.22rem);padding-right:2.4em}
-.pista b{color:var(--crema);font-weight:400}
-.cinta:hover .pista{animation-play-state:paused}
-@keyframes corre{to{transform:translateX(-50%)}}
-.seccion{padding:clamp(52px,7.5vw,92px) clamp(16px,5vw,64px)}
-.env{max-width:1160px;margin:auto}
-.kicker{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;font-weight:800;color:rgba(61,35,30,.65)}
-.titulo{font-family:var(--serif);font-size:clamp(2rem,4.3vw,3.5rem);line-height:1;letter-spacing:-.03em;font-weight:600;margin-top:12px}
-.titulo em{font-style:italic}
-.entrada{max-width:46ch;margin-top:14px;line-height:1.6;color:rgba(61,35,30,.72);font-size:.94rem}
-.servicios{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(24px,5vw,70px)}
-.lado{position:sticky;top:92px;align-self:start}
-.nota{margin-top:26px;border:2px solid var(--cacao);border-radius:14px;padding:14px 16px;background:var(--cielo);font-size:.8rem;line-height:1.5;max-width:280px;box-shadow:5px 5px 0 rgba(61,35,30,.14)}
-.grupo{padding:20px 0;border-top:2px solid var(--cacao)}
-.grupo:first-child{border-top:0;padding-top:0}
-.grupo h3{display:flex;justify-content:space-between;align-items:baseline;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;margin-bottom:6px}
-.grupo h3 span{font-family:var(--serif);font-size:1rem;letter-spacing:0;color:rgba(61,35,30,.4)}
-.grupo li{display:flex;align-items:baseline;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(61,35,30,.14)}
-.grupo li:last-child{border-bottom:0;padding-bottom:0}
-.grupo b{display:block;font-size:.98rem;font-weight:700}
-.grupo small{display:block;margin-top:2px;font-size:.75rem;color:rgba(61,35,30,.58)}
-.precio{font-family:var(--serif);font-size:1.15rem;font-weight:600;white-space:nowrap}
-.hechos{background:var(--cielo);border-top:2px solid var(--cacao);border-bottom:2px solid var(--cacao)}
-.cuatro{display:grid;grid-template-columns:1fr 1fr;border-left:1px solid rgba(61,35,30,.3)}
-.hecho{padding:clamp(20px,3vw,30px);border-right:1px solid rgba(61,35,30,.3);border-bottom:1px solid rgba(61,35,30,.3)}
-.hecho:nth-child(n+3){border-bottom:0}
-.hecho h3{font-family:var(--serif);font-size:1.15rem;font-weight:600;letter-spacing:-.01em}
-.hecho h3::before{content:"";display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--amarillo);border:1.5px solid var(--cacao);margin-right:9px;vertical-align:2px}
-.hecho p{margin-top:6px;font-size:.82rem;line-height:1.5;color:rgba(61,35,30,.7)}
-.paciente{background:var(--cielo)}
-.ficha{position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:clamp(24px,4vw,50px);background:var(--crema);border:2px solid var(--cacao);border-radius:22px;padding:clamp(24px,4vw,46px);box-shadow:10px 10px 0 rgba(61,35,30,.18)}
-.badge{position:absolute;top:-15px;right:26px;background:var(--amarillo);border:2px solid var(--cacao);border-radius:999px;padding:.42em .9em;font-size:.74rem;font-weight:800;transform:rotate(4deg);z-index:2}
-.ficha .arte{position:relative;display:grid;place-items:center}
-.ficha .circulo{position:absolute;width:min(100%,290px);aspect-ratio:1;border-radius:50%;background:var(--amarillo);border:2px solid var(--cacao)}
-.ficha .arte svg{position:relative;width:min(92%,250px);height:auto}
-.ficha dl{display:grid;grid-template-columns:auto 1fr;gap:9px 20px;margin:18px 0 24px;max-width:330px;font-size:.85rem}
-.ficha dt{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800;color:rgba(61,35,30,.55);align-self:center}
-.ficha dd{font-weight:700}
-.voces{background:var(--cacao);color:var(--crema)}
-.voces .kicker{color:rgba(255,249,236,.6)}
-.dos{display:grid;grid-template-columns:.82fr 1.18fr;gap:clamp(30px,5vw,72px);align-items:center;margin-top:clamp(26px,4vw,44px)}
-.polaroid{background:var(--crema);color:var(--cacao);padding:clamp(18px,2.5vw,26px);border-radius:4px;transform:rotate(-2deg);box-shadow:0 9px 0 rgba(0,0,0,.22);max-width:350px}
-.polaroid .kicker{font-size:.6rem}
-.polaroid .gran{font-family:var(--serif);font-size:clamp(1.6rem,2.4vw,2.05rem);line-height:1.05;margin:8px 0 12px}
-.polaroid p{font-size:.83rem;line-height:1.62;color:rgba(61,35,30,.78)}
-.polaroid .firma{display:block;margin-top:14px;font-family:var(--serif);font-style:italic;font-size:1.7rem;transform:rotate(-3deg);color:var(--cacao)}
-.voces blockquote{font-family:var(--serif);font-size:clamp(1.6rem,3vw,2.6rem);line-height:1.12;font-weight:500;letter-spacing:-.02em}
-.voces blockquote span{color:var(--amarillo);font-style:italic}
-.voces cite{display:block;margin-top:16px;font-style:normal;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(255,249,236,.62)}
-.cifras{display:flex;flex-wrap:wrap;gap:clamp(22px,4vw,44px);margin-top:30px}
-.cifras b{display:block;font-family:var(--serif);font-size:1.85rem;line-height:1;color:var(--amarillo)}
-.cifras span{display:block;margin-top:4px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,249,236,.55)}
-.resenas{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(34px,5vw,58px);border-top:1px solid rgba(255,249,236,.25)}
-.resenas figure{padding:24px 26px 4px;border-left:1px solid rgba(255,249,236,.16)}
-.resenas figure:first-child{border-left:0;padding-left:0}
-.resenas blockquote{font-family:var(--sans);font-size:.86rem;line-height:1.6;color:rgba(255,249,236,.9)}
-.resenas blockquote::before{content:"“";display:block;font-family:var(--serif);font-size:2.4rem;line-height:.6;color:var(--amarillo);margin-bottom:8px}
-.resenas figcaption{margin-top:12px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,249,236,.5)}
-.visita{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,70px);margin-top:clamp(24px,4vw,40px)}
-.estado{display:inline-flex;align-items:center;gap:8px;margin:18px 0 4px;font-size:.66rem;letter-spacing:.14em;text-transform:uppercase;font-weight:800;border:1.5px solid currentColor;border-radius:999px;padding:.5em .9em;color:#2c6b48}
-.estado i{width:8px;height:8px;border-radius:50%;background:currentColor}
-.estado.cerrado{color:#a83a27}
-.horario li{display:flex;justify-content:space-between;gap:18px;padding:11px 0;border-bottom:1px solid rgba(61,35,30,.16);font-size:.87rem}
-.horario li.hoy{font-weight:800}
-.horario li.hoy b::after{content:" · hoy";font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:#8a5b00}
-.direccion{font-family:var(--serif);font-size:clamp(1.45rem,2.4vw,2rem);line-height:1.12;margin-top:22px}
-.aviso-jornada{display:flex;gap:10px;align-items:flex-start;margin-top:18px;background:var(--amarillo);border:2px solid var(--cacao);border-radius:12px;padding:12px 14px;font-size:.79rem;line-height:1.45;font-weight:600}
-.aviso-jornada b{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:2px}
-.visita .btn{margin-top:18px}
-.faq details{border-bottom:1px solid rgba(61,35,30,.18)}
-.faq details:first-child{border-top:1px solid rgba(61,35,30,.18)}
-.faq summary{display:flex;justify-content:space-between;gap:14px;align-items:center;padding:16px 0;font-weight:700;font-size:.92rem;cursor:pointer;list-style:none}
-.faq summary::-webkit-details-marker{display:none}
-.faq summary::after{content:"+";font-family:var(--serif);font-size:1.4rem;line-height:1;color:rgba(61,35,30,.5)}
-.faq details[open] summary::after{content:"–"}
-.faq p{padding:0 0 16px;font-size:.84rem;line-height:1.6;color:rgba(61,35,30,.7)}
-.final{background:var(--cielo);text-align:center;position:relative;overflow:hidden;border-top:2px solid var(--cacao)}
-.final::before{content:"";position:absolute;left:50%;top:50%;width:min(70vw,620px);aspect-ratio:1;border:2px solid rgba(61,35,30,.14);border-radius:50%;transform:translate(-50%,-50%)}
-.final>*{position:relative}
-.final h2{font-family:var(--serif);font-size:clamp(2.3rem,5.8vw,4.8rem);line-height:.98;letter-spacing:-.035em;font-weight:600;margin:0 auto;max-width:18ch}
-.final h2 em{font-style:italic}
-.final p{max-width:42ch;margin:18px auto 26px;font-size:.94rem;line-height:1.6;color:rgba(61,35,30,.75)}
-.pie{background:var(--cacao);color:rgba(255,249,236,.66);padding:32px clamp(16px,5vw,64px);display:flex;flex-wrap:wrap;gap:22px 40px;align-items:center;justify-content:space-between;font-size:.78rem;line-height:1.6}
-.pie b{display:block;font-family:var(--serif);font-size:1.35rem;color:var(--crema);font-weight:600}
-.pie nav{display:flex;gap:20px;font-size:.64rem;letter-spacing:.14em;text-transform:uppercase}
-.pie a{text-decoration:none}
-.pie nav a{border-bottom:1px solid rgba(255,249,236,.3);padding-bottom:2px}
-[data-rev]{opacity:0;transform:translateY(14px);transition:opacity .6s ease,transform .6s ease}
-[data-rev].vis{opacity:1;transform:none}
-@media(max-width:900px){
-  nav{display:none}
-  .portada{grid-template-columns:1fr;padding-top:10px}
-  .texto{order:-1;padding:16px 0 0}
-  .escena{min-height:0;margin-top:10px}
-  .escena .perro{width:min(88%,330px)}
-  .sello{top:2px;right:2%}
-  .servicios,.ficha,.dos,.visita{grid-template-columns:1fr}
-  .lado{position:static}
-  .ficha .arte{order:-1}
-  .ficha .circulo{width:min(72%,250px)}
-  .ficha .arte svg{width:min(66%,220px)}
-  .cuatro{grid-template-columns:1fr}
-  .hecho{border-bottom:1px solid rgba(61,35,30,.3)}
-  .hecho:last-child{border-bottom:0}
-  .resenas{grid-template-columns:1fr}
-  .resenas figure{padding:18px 0;border-left:0;border-bottom:1px solid rgba(255,249,236,.16)}
-  .resenas figure:last-child{border-bottom:0}
-  .polaroid{transform:rotate(-1.5deg);max-width:100%}
+button{font:inherit;color:inherit;-webkit-tap-highlight-color:transparent}
+img{max-width:100%}
+[hidden]{display:none!important}
+::selection{background:var(--butter);color:var(--ink)}
+:focus-visible{outline:3px solid var(--green);outline-offset:3px;border-radius:8px}
+.hero :focus-visible,.triage :focus-visible,.sec-vacunas .reminder-card :focus-visible,.final :focus-visible,.pie :focus-visible,.aviso :focus-visible{outline-color:var(--butter)}
+.sec-familias :focus-visible{outline-color:var(--ink)}
+.skip{position:fixed;left:12px;top:10px;z-index:200;background:var(--ink);color:var(--paper);padding:.7em 1.1em;border-radius:10px;text-decoration:none;font-weight:700;transform:translateY(-160%);transition:transform .18s var(--ease-out)}
+.skip:focus{transform:none}
+.wrap{width:100%;max-width:1280px;margin-inline:auto;padding-inline:var(--gutter)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
+/* ---------- Barra de demostración PairX ---------- */
+.aviso{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px 16px;background:var(--ink);color:rgba(242,244,238,.82);padding:8px clamp(12px,3vw,24px);font-size:.74rem;letter-spacing:.01em;line-height:1.4}
+.aviso a{color:var(--butter);text-decoration:none;font-weight:600}
+.aviso .px{background:var(--butter);color:var(--ink);padding:.42em .95em;border-radius:999px;font-weight:800;white-space:nowrap}
+@media (hover:hover) and (pointer:fine){.aviso a:hover{text-decoration:underline}.aviso .px:hover{text-decoration:none;background:#FFD766}}
+
+/* ---------- Cabecera ---------- */
+.site-head{position:sticky;top:0;z-index:70;background:rgba(252,252,249,.9);-webkit-backdrop-filter:blur(14px) saturate(140%);backdrop-filter:blur(14px) saturate(140%);border-bottom:1px solid transparent;transition:border-color .25s ease,box-shadow .25s ease}
+.site-head.stuck{border-bottom-color:var(--line);box-shadow:0 12px 30px -24px rgba(15,34,27,.5)}
+.head-in{display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:74px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink);flex:none}
+.brand .logo{width:40px;height:40px;border-radius:12px;background:var(--green);color:var(--butter);display:grid;place-items:center;flex:none}
+.brand .logo svg{width:23px;height:23px}
+.brand-txt b{display:block;font-family:var(--serif);font-size:1.5rem;font-weight:600;letter-spacing:-.02em;line-height:1}
+.brand-txt small{display:block;font-size:.62rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin-top:3px;white-space:nowrap}
+.nav{display:flex;gap:2px}
+.nav a{padding:9px 13px;border-radius:999px;text-decoration:none;font-size:.92rem;font-weight:600;color:var(--muted);transition:color .18s ease,background-color .18s ease}
+.nav a[aria-current="true"]{color:var(--ink);background:rgba(15,34,27,.07)}
+@media (hover:hover) and (pointer:fine){.nav a:hover{color:var(--ink);background:rgba(15,34,27,.06)}}
+.head-cta{display:flex;align-items:center;gap:8px;flex:none}
+.burger{display:none;width:44px;height:44px;border-radius:12px;border:1.5px solid var(--line);background:var(--white);cursor:pointer;padding:0;place-items:center;align-content:center;gap:5px}
+.burger span{display:block;width:18px;height:2px;border-radius:2px;background:var(--ink);transition:transform .22s var(--ease-out),opacity .18s ease}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(7px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+.mobile-menu{display:none}
+
+/* ---------- Botones ---------- */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:48px;padding:.78em 1.35em;border-radius:999px;font-family:var(--sans);font-weight:700;font-size:.95rem;line-height:1.1;letter-spacing:.005em;text-decoration:none;border:1.5px solid transparent;cursor:pointer;touch-action:manipulation;transition:transform .16s var(--ease-out),background-color .2s ease,color .2s ease,border-color .2s ease,box-shadow .2s ease}
+.btn svg{width:1.15em;height:.78em;flex:none;transition:transform .2s var(--ease-out)}
+.btn:active{transform:scale(.97)}
+.btn-butter{background:var(--butter);color:var(--ink)}
+.btn-green{background:var(--green);color:var(--paper)}
+.btn-coral{background:var(--coral);color:var(--ink)}
+.btn-outline{border-color:rgba(15,34,27,.35);color:var(--ink);background:transparent}
+.btn-ghost-light{border-color:rgba(242,244,238,.42);color:var(--paper);background:transparent}
+.btn-sm{min-height:42px;padding:.6em 1.15em;font-size:.88rem}
+.btn-lg{min-height:56px;padding:.95em 1.7em;font-size:1.02rem}
+@media (hover:hover) and (pointer:fine){
+  .btn:hover svg{transform:translateX(3px)}
+  .btn-butter:hover{background:#FFD766}
+  .btn-green:hover{background:var(--green-2)}
+  .btn-coral:hover{background:#FF7F62}
+  .btn-outline:hover{border-color:var(--ink);background:var(--white)}
+  .btn-ghost-light:hover{border-color:var(--paper);background:rgba(242,244,238,.08)}
 }
-@media(prefers-reduced-motion:reduce){
+
+/* ---------- Hero ---------- */
+.hero{position:relative;background:var(--green);color:var(--paper);overflow:hidden;padding:clamp(26px,3.6vw,52px) 0 clamp(26px,3.6vw,42px)}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(58% 72% at 82% 32%,rgba(29,99,79,.62),transparent 72%);pointer-events:none}
+.hero-trail{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;opacity:.5}
+.hero-grid{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(20px,3.6vw,52px);align-items:center}
+.hero-copy h1{font-family:var(--serif);font-weight:600;font-size:clamp(2.7rem,1.25rem + 4.45vw,4.75rem);line-height:.94;letter-spacing:-.025em;margin:22px 0 22px;max-width:none}
+.hero-copy h1 em{font-style:italic;font-weight:500;color:var(--butter)}
+.status-pill{display:inline-flex;align-items:center;gap:8px;padding:8px 14px;border-radius:999px;border:1px solid rgba(242,244,238,.28);background:rgba(242,244,238,.08);font-size:.82rem;font-weight:600;letter-spacing:.01em;color:var(--paper);line-height:1.3}
+.status-pill i{width:8px;height:8px;border-radius:50%;background:var(--butter);box-shadow:0 0 0 4px rgba(247,201,72,.2);flex:none}
+.status-pill.closed i{background:var(--coral);box-shadow:0 0 0 4px rgba(255,107,74,.24)}
+.status-pill .sep{opacity:.5}
+.hero-lead{max-width:44ch;font-size:clamp(1.02rem,.98rem + .3vw,1.18rem);line-height:1.62;color:rgba(242,244,238,.84)}
+.hero-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.trust{display:flex;flex-wrap:wrap;gap:8px 0;margin-top:28px;font-size:.86rem;color:rgba(242,244,238,.82)}
+.trust li{display:flex;align-items:center;gap:7px}
+.trust li+li{padding-left:22px;position:relative}
+.trust li+li::before{content:"";position:absolute;left:9px;top:50%;width:4px;height:4px;border-radius:50%;background:rgba(242,244,238,.45);transform:translateY(-50%)}
+.trust b{color:var(--paper);font-weight:800}
+.trust .star{color:var(--butter)}
+
+.hero-art{position:relative;display:grid;place-items:center;min-height:clamp(430px,40vw,540px);padding-bottom:16px}
+.art-blob{position:absolute;left:50%;top:50%;width:min(88%,440px);aspect-ratio:1;border-radius:50%;background:var(--coral-bg);transform:translate(-48%,-50%)}
+.art-ring{position:absolute;left:50%;top:50%;width:min(104%,524px);aspect-ratio:1;border-radius:50%;border:1.5px dashed rgba(247,201,72,.45);transform:translate(-48%,-50%);pointer-events:none}
+.seal{position:absolute;z-index:4;top:-6px;right:1%;width:clamp(92px,8.4vw,112px);height:auto;animation:spin 30s linear infinite;filter:drop-shadow(0 10px 16px rgba(0,0,0,.25))}
+.seal text{font-family:var(--sans);font-size:9.5px;font-weight:700;letter-spacing:.12em;fill:var(--ink)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.carnet{position:relative;z-index:2;width:min(100%,384px);background:#FBF9F2;color:var(--ink);border-radius:20px;padding:20px 22px 36px;transform:rotate(3deg);box-shadow:0 36px 60px -24px rgba(0,0,0,.55)}
+.carnet-top{display:flex;justify-content:space-between;align-items:center;gap:10px;padding-bottom:12px;border-bottom:1.5px solid var(--ink)}
+.carnet-brand{display:flex;align-items:center;gap:8px;font-family:var(--serif);font-size:1.18rem;font-weight:600;letter-spacing:-.01em;line-height:1}
+.carnet-brand svg{width:20px;height:20px;color:var(--green)}
+.carnet-no{font-size:.66rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);border:1.5px solid rgba(15,34,27,.25);border-radius:999px;padding:.34em .72em;white-space:nowrap}
+.carnet-id{display:flex;align-items:center;gap:13px;padding:16px 0 14px}
+.carnet-id .avatar{width:68px;height:68px;border-radius:50%;flex:none;overflow:hidden;border:1.5px solid var(--ink)}
+.carnet-id .avatar svg{width:100%;height:100%}
+.carnet-id .carnet-name{font-family:var(--serif);font-size:1.85rem;line-height:1;font-weight:600;letter-spacing:-.015em}
+.carnet-id p{font-size:.79rem;color:var(--muted);margin-top:3px;line-height:1.35}
+.carnet-id .tutor{font-weight:700;color:var(--ink);font-size:.78rem;margin-top:2px}
+.stamp{flex:none;margin-left:auto;width:74px;height:74px;border-radius:50%;border:2px solid var(--coral-ink);color:var(--coral-ink);display:grid;place-content:center;text-align:center;line-height:1;transform:rotate(-11deg);box-shadow:inset 0 0 0 2.5px #FBF9F2,inset 0 0 0 4px var(--coral-ink);font-weight:800}
+.stamp span{display:block;font-size:.74rem;letter-spacing:.08em}
+.stamp small{display:block;font-size:.48rem;letter-spacing:.14em;text-transform:uppercase;margin-top:3px;font-weight:700}
+.carnet-rows{border-top:1px dashed rgba(15,34,27,.28)}
+.carnet-rows li{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 0;border-bottom:1px dashed rgba(15,34,27,.28);font-size:.86rem}
+.carnet-rows li span{font-weight:600}
+.carnet-rows li b{display:inline-flex;align-items:center;gap:6px;font-weight:700;font-size:.8rem;color:#1B6B4C;white-space:nowrap}
+.carnet-rows li b i{width:17px;height:17px;border-radius:50%;background:var(--green);color:var(--butter);display:grid;place-items:center;flex:none}
+.carnet-rows li b i svg{width:10px;height:10px}
+.carnet-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:13px}
+.carnet-foot span{display:block;font-size:.64rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+.carnet-foot b{display:block;font-family:var(--serif);font-size:1.18rem;font-weight:600;line-height:1.1;margin-top:2px}
+.carnet-foot .bell{width:30px;height:30px;border-radius:50%;background:var(--butter);color:var(--ink);display:grid;place-items:center;flex:none}
+.carnet-foot .bell svg{width:16px;height:16px}
+.art-note{position:absolute;z-index:5;left:0;bottom:-2px;display:inline-flex;align-items:center;gap:8px;background:#FBF9F2;color:var(--ink);font-size:.78rem;font-weight:700;padding:9px 14px;border-radius:999px;transform:rotate(-2.5deg);box-shadow:0 14px 26px -12px rgba(0,0,0,.5);white-space:nowrap;line-height:1.2}
+.art-note i{width:18px;height:18px;border-radius:50%;background:var(--green);color:var(--butter);display:grid;place-items:center;flex:none}
+.art-note i svg{width:10px;height:10px}
+.js .hero-copy > *{animation:rise .7s var(--ease-out) both;animation-delay:calc(var(--i,0)*70ms + 60ms)}
+.js .hero-art{animation:artIn .8s var(--ease-out) both;animation-delay:.18s}
+.js .carnet .stamp{animation:stampIn .5s cubic-bezier(.2,1.45,.35,1) .95s both}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+@keyframes artIn{from{opacity:0;transform:translateY(22px) scale(.97)}to{opacity:1;transform:none}}
+@keyframes stampIn{from{opacity:0;transform:rotate(-24deg) scale(1.5)}to{opacity:1;transform:rotate(-11deg) scale(1)}}
+
+.hero-facts{position:relative;display:grid;grid-template-columns:repeat(3,1fr);gap:16px clamp(16px,3vw,40px);margin-top:clamp(28px,4vw,46px);padding-top:22px;border-top:1px solid rgba(242,244,238,.18)}
+.hero-facts li{display:flex;gap:12px;align-items:flex-start;font-size:.88rem;line-height:1.45;color:rgba(242,244,238,.84)}
+.hero-facts .fi{flex:none;width:36px;height:36px;border-radius:11px;background:rgba(242,244,238,.1);display:grid;place-items:center;color:var(--butter)}
+.hero-facts .fi svg{width:19px;height:19px}
+.hero-facts b{display:block;font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:rgba(242,244,238,.64);font-weight:700;margin-bottom:2px}
+
+/* ---------- Secciones ---------- */
+.sec{padding:clamp(64px,8.5vw,112px) 0}
+.sec h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.1rem,1.2rem + 3.2vw,3.7rem);line-height:1;letter-spacing:-.022em}
+.sec h2 em{font-style:italic;font-weight:500}
+.sec-lead{max-width:50ch;margin-top:16px;font-size:1.02rem;line-height:1.62;color:var(--muted)}
+.lead-in{font-family:var(--serif);font-style:italic;font-weight:500;font-size:clamp(1.15rem,1rem + .5vw,1.4rem);line-height:1.2;color:var(--coral-ink);margin-bottom:10px}
+
+/* Servicios */
+.sec-services{background:var(--paper)}
+.sec-services h2 em{color:var(--coral-ink)}
+.services-grid{display:grid;grid-template-columns:.84fr 1.16fr;gap:clamp(32px,6vw,88px);align-items:start}
+.services-intro{position:sticky;top:104px}
+.note-card{display:flex;gap:11px;align-items:flex-start;background:var(--butter);border-radius:16px;padding:14px 16px;margin:24px 0 22px;font-size:.88rem;line-height:1.5;max-width:390px}
+.note-card .ni{flex:none;width:26px;height:26px;border-radius:50%;background:var(--ink);color:var(--butter);display:grid;place-items:center;margin-top:1px}
+.note-card .ni svg{width:15px;height:15px}
+.note-card b{font-weight:800}
+.services-panel{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(16px,2.4vw,28px);box-shadow:0 34px 60px -48px rgba(15,34,27,.4)}
+.tabs{display:flex;flex-wrap:wrap;gap:4px;padding:5px;background:#E9ECE4;border-radius:18px;margin-bottom:6px}
+.tabs [role="tab"]{flex:1 1 auto;min-height:44px;padding:.6em 1em;border:0;border-radius:14px;background:transparent;font-size:.88rem;font-weight:700;color:var(--muted);cursor:pointer;white-space:nowrap;transition:background-color .18s ease,color .18s ease,box-shadow .18s ease}
+.tabs [role="tab"][aria-selected="true"]{background:var(--ink);color:var(--paper);box-shadow:0 8px 16px -10px rgba(15,34,27,.6)}
+@media (hover:hover) and (pointer:fine){.tabs [role="tab"]:not([aria-selected="true"]):hover{background:rgba(255,255,255,.7);color:var(--ink)}}
+.tab-panel{animation:panelIn .24s var(--ease-out) both}
+@keyframes panelIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.price-list li{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:15px 0;border-bottom:1px dashed rgba(15,34,27,.18)}
+.price-list li:last-child{border-bottom:0;padding-bottom:4px}
+.price-list b{display:block;font-size:1.02rem;font-weight:700;line-height:1.3}
+.price-list small{display:block;font-size:.84rem;color:var(--muted);margin-top:2px;line-height:1.4}
+.price{font-family:var(--serif);font-size:1.32rem;font-weight:600;white-space:nowrap;letter-spacing:-.01em}
+.tag{display:inline-block;vertical-align:2px;margin-left:8px;background:var(--butter);color:var(--ink);border-radius:999px;padding:.18em .6em;font-size:.66rem;font-weight:800;letter-spacing:.02em;white-space:nowrap}
+.panel-foot{margin-top:10px;padding-top:16px;border-top:1.5px solid var(--ink);font-size:.86rem;line-height:1.5;color:var(--muted)}
+.panel-foot a{color:var(--ink);font-weight:700;text-decoration:underline;text-decoration-color:var(--coral);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* Urgencias / orientador */
+.sec-urgencias{background:var(--paper-2)}
+.urg-head{display:grid;grid-template-columns:1.12fr .88fr;gap:clamp(18px,4vw,64px);align-items:end;margin-bottom:clamp(24px,3.6vw,38px)}
+.sec-urgencias h2 em{color:var(--coral-ink)}
+.urg-pill{display:inline-flex;align-items:center;gap:8px;background:var(--coral);color:var(--ink);font-weight:800;font-size:.8rem;border-radius:999px;padding:.44em .9em;margin-bottom:16px;line-height:1.2}
+.urg-pill i{width:8px;height:8px;border-radius:50%;background:var(--ink);animation:pulse 1.9s ease-out infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(15,34,27,.4)}100%{box-shadow:0 0 0 9px rgba(15,34,27,0)}}
+.urg-head .sec-lead{margin-top:0;padding-bottom:6px}
+.triage{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(22px,3.6vw,52px);background:var(--green);color:var(--paper);border-radius:28px;padding:clamp(20px,3.4vw,42px)}
+.triage legend{font-weight:700;font-size:1.04rem;color:var(--paper);margin-bottom:12px;padding:0;line-height:1.3}
+.species{margin-bottom:26px}
+.seg{display:inline-flex;gap:4px;padding:4px;border-radius:999px;border:1.5px solid rgba(242,244,238,.22);background:rgba(242,244,238,.08)}
+.seg-btn{min-height:42px;padding:.5em 1.6em;border:0;border-radius:999px;background:transparent;color:var(--paper);font-weight:700;font-size:.92rem;cursor:pointer;transition:background-color .18s ease,color .18s ease}
+.seg-btn[aria-pressed="true"]{background:var(--paper);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.seg-btn:not([aria-pressed="true"]):hover{background:rgba(242,244,238,.12)}}
+.signs-label{font-size:.76rem;font-weight:700;letter-spacing:.09em;text-transform:uppercase;color:rgba(242,244,238,.68);margin:18px 0 10px}
+.signs-label:first-of-type{margin-top:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:44px;padding:.55em 1em;border-radius:999px;border:1.5px solid rgba(242,244,238,.3);background:rgba(242,244,238,.06);color:var(--paper);font-size:.9rem;font-weight:600;line-height:1.2;cursor:pointer;transition:background-color .16s ease,border-color .16s ease,color .16s ease,transform .12s var(--ease-out)}
+.chip:active{transform:scale(.97)}
+.chip[aria-pressed="true"]{background:var(--butter);border-color:var(--butter);color:var(--ink)}
+.chip-urgent[aria-pressed="true"]{background:var(--coral);border-color:var(--coral);color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.chip:not([aria-pressed="true"]):hover{border-color:var(--paper);background:rgba(242,244,238,.12)}}
+.triage-result{position:sticky;top:100px;align-self:start;display:flex;flex-direction:column;align-items:flex-start;background:var(--paper);color:var(--ink);border-radius:20px;padding:clamp(20px,2.6vw,30px);transition:background-color .25s ease}
+.triage-result[data-state="consulta"]{background:var(--butter)}
+.triage-result[data-state="urgencia"]{background:var(--coral)}
+.res-icon{width:46px;height:46px;border-radius:50%;background:var(--ink);color:var(--butter);display:grid;place-items:center;margin-bottom:16px;flex:none}
+.res-icon svg{width:22px;height:22px;display:none}
+.triage-result[data-state="vacio"] .ico-vacio,.triage-result[data-state="consulta"] .ico-consulta,.triage-result[data-state="urgencia"] .ico-urgencia{display:block}
+.res-tag{font-size:.72rem;font-weight:800;letter-spacing:.12em;text-transform:uppercase;margin-bottom:6px}
+.res-title{font-family:var(--serif);font-weight:600;font-size:clamp(1.55rem,1.3rem + 1vw,1.95rem);line-height:1.05;letter-spacing:-.015em}
+.res-text{margin-top:10px;font-size:.95rem;line-height:1.55}
+.res-list{margin-top:10px;font-size:.84rem;font-weight:700;line-height:1.45}
+.res-btn{margin-top:20px;width:100%;background:var(--ink);color:var(--paper)}
+.res-clear{margin-top:6px;align-self:center;min-height:40px;background:none;border:0;padding:8px 10px;font-size:.82rem;font-weight:700;text-decoration:underline;text-underline-offset:3px;cursor:pointer;color:var(--ink)}
+@media (hover:hover) and (pointer:fine){.res-btn:hover{background:#1E3A30}.res-clear:hover{text-decoration-thickness:2px}}
+.triage-note{margin-top:16px;max-width:84ch;font-size:.82rem;line-height:1.55;color:var(--muted)}
+
+/* Vacunas */
+.sec-vacunas{background:var(--butter);color:var(--ink);overflow:hidden}
+.vac-grid{display:grid;grid-template-columns:1.04fr .96fr;gap:clamp(32px,6vw,80px);align-items:center}
+.sec-vacunas h2 em{color:var(--green)}
+.pill-dark{display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--butter);font-weight:700;font-size:.8rem;border-radius:999px;padding:.46em .95em;margin-bottom:16px;line-height:1.2}
+.pill-dark svg{width:15px;height:15px}
+.sec-vacunas .sec-lead{color:rgba(15,34,27,.9)}
+.steps{margin-top:26px}
+.steps li{display:flex;gap:16px;padding:16px 0;border-top:1.5px solid rgba(15,34,27,.22)}
+.steps li:last-child{border-bottom:1.5px solid rgba(15,34,27,.22)}
+.steps .num{flex:none;width:38px;height:38px;border-radius:50%;border:1.5px solid var(--ink);display:grid;place-items:center;font-family:var(--serif);font-size:1.15rem;font-weight:600;line-height:1}
+.steps b{display:block;font-size:1rem;font-weight:800;line-height:1.35}
+.steps p{font-size:.9rem;line-height:1.5;color:rgba(15,34,27,.9);margin-top:2px;max-width:46ch}
+.reminder-wrap{position:relative;display:flex;justify-content:center;padding:18px 0 6px}
+.reminder-tag{position:absolute;top:0;left:2%;z-index:3;background:var(--white);color:var(--ink);font-size:.78rem;font-weight:700;padding:8px 14px;border-radius:999px;transform:rotate(-3deg);box-shadow:0 12px 22px -12px rgba(15,34,27,.45);line-height:1.2}
+.reminder-card{position:relative;width:min(100%,400px);background:var(--green);color:var(--paper);border-radius:24px;padding:22px 22px 18px;transform:rotate(2deg);box-shadow:0 34px 54px -28px rgba(15,34,27,.6)}
+.rem-head{display:flex;align-items:center;gap:10px;padding-bottom:14px;border-bottom:1px solid rgba(242,244,238,.18);margin-bottom:14px}
+.rem-avatar{width:38px;height:38px;border-radius:12px;background:var(--butter);color:var(--ink);display:grid;place-items:center;flex:none}
+.rem-avatar svg{width:20px;height:20px}
+.rem-head b{display:block;font-size:.95rem;font-weight:700;line-height:1.25}
+.rem-head small{display:block;font-size:.74rem;color:rgba(242,244,238,.68);line-height:1.3}
+.rem-time{margin-left:auto;font-size:.72rem;color:rgba(242,244,238,.68);white-space:nowrap}
+.bubble{background:var(--paper);color:var(--ink);border-radius:6px 18px 18px 18px;padding:16px 16px 12px;font-size:.9rem;line-height:1.5;box-shadow:0 12px 26px -16px rgba(0,0,0,.45)}
+.bubble p+p{margin-top:8px}
+.bubble-cta{display:flex;justify-content:space-between;align-items:center;background:var(--green);color:var(--paper);font-weight:700;border-radius:12px;padding:10px 12px;margin-top:12px;font-size:.86rem;line-height:1.2}
+.bubble small{display:block;text-align:right;margin-top:8px;font-size:.68rem;color:var(--muted)}
+.rem-foot{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:14px;padding-top:12px;border-top:1px dashed rgba(242,244,238,.28)}
+.rem-foot span{font-size:.7rem;letter-spacing:.08em;text-transform:uppercase;font-weight:700;color:rgba(242,244,238,.68)}
+.rem-foot b{font-family:var(--serif);font-size:1.3rem;font-weight:600;color:var(--butter);line-height:1}
+
+/* Familias */
+.sec-familias{background:var(--coral-bg);color:var(--ink);overflow:hidden}
+.fam-head{display:grid;grid-template-columns:1.2fr .8fr;gap:clamp(18px,4vw,64px);align-items:end;margin-bottom:clamp(28px,4vw,44px)}
+.sec-familias h2 em{color:var(--green)}
+.fam-lead{font-size:1.02rem;line-height:1.6;color:var(--ink);max-width:40ch;padding-bottom:6px}
+.fam-grid{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,52px);align-items:start}
+.doctor{background:#FBF9F2;color:var(--ink);border-radius:22px;padding:clamp(22px,3vw,32px);transform:rotate(-1.5deg);box-shadow:0 34px 54px -28px rgba(15,34,27,.55)}
+.doc-top{display:flex;align-items:center;gap:12px;padding-bottom:16px;border-bottom:1px dashed rgba(15,34,27,.28)}
+.doc-avatar{width:46px;height:46px;border-radius:50%;background:var(--green);color:var(--butter);display:grid;place-items:center;font-family:var(--serif);font-size:1.1rem;font-weight:600;flex:none}
+.doc-top b{display:block;font-size:.98rem;font-weight:800;line-height:1.3}
+.doc-top small{display:block;font-size:.78rem;color:var(--muted);line-height:1.3}
+.doc-quote{font-family:var(--serif);font-size:clamp(1.12rem,1rem + .45vw,1.3rem);line-height:1.45;margin-top:16px}
+.signature{display:block;font-family:var(--serif);font-style:italic;font-size:2rem;line-height:1;margin-top:12px;color:var(--green)}
+.doc-facts{display:flex;flex-wrap:wrap;gap:12px 24px;margin-top:20px;padding-top:16px;border-top:1px dashed rgba(15,34,27,.28);font-size:.8rem;color:var(--muted);font-weight:600}
+.doc-facts b{display:block;font-family:var(--serif);font-size:1.4rem;font-weight:600;color:var(--ink);line-height:1.1}
+.reviews{display:grid;gap:14px}
+.review{background:var(--white);border-radius:20px;padding:22px 24px}
+.review-big{padding:clamp(24px,3vw,34px)}
+.review blockquote{font-family:var(--serif);font-weight:500;line-height:1.25;letter-spacing:-.01em}
+.review-big blockquote{font-size:clamp(1.5rem,1.15rem + 1.4vw,2.1rem)}
+.review figcaption{margin-top:12px;font-size:.82rem;color:var(--muted);line-height:1.4}
+.review figcaption b{color:var(--ink);font-weight:800}
+.review-pair{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.review-pair blockquote{font-size:1.12rem}
+.google-line{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;font-size:.86rem;font-weight:700;color:var(--ink)}
+.google-line span{letter-spacing:.1em;font-size:.92rem}
+
+/* Visita */
+.sec-visita{background:var(--paper)}
+.sec-visita h2 em{color:var(--coral-ink)}
+.visita-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(32px,6vw,84px);align-items:start}
+.status-light{margin:20px 0 6px;border-color:rgba(15,34,27,.22);background:var(--white);color:var(--ink)}
+.status-light i{background:#1E8A5A;box-shadow:0 0 0 4px rgba(30,138,90,.16)}
+.status-light.closed i{background:var(--coral-ink);box-shadow:0 0 0 4px rgba(193,61,34,.14)}
+.hours{margin-top:14px}
+.hours li{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:2px 16px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.95rem}
+.hours b{font-weight:600}
+.hours li>span{color:var(--muted);font-size:.9rem;text-align:right}
+.hours li.hoy b{font-weight:800}
+.hours li.hoy b::after{content:"Hoy";display:inline-block;margin-left:8px;background:var(--butter);color:var(--ink);border-radius:999px;padding:.12em .55em;font-size:.66rem;font-weight:800;vertical-align:2px}
+.addr{font-style:normal;font-family:var(--serif);font-size:clamp(1.55rem,1.2rem + 1.4vw,2.25rem);font-weight:600;line-height:1.1;letter-spacing:-.015em;margin-top:24px}
+.pay{font-size:.88rem;color:var(--muted);margin-top:10px}
+.visita-actions{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.jornada{display:flex;gap:12px;align-items:flex-start;background:var(--butter);border-radius:16px;padding:14px 16px;margin-top:22px;font-size:.88rem;line-height:1.5}
+.jornada-ico{flex:none;width:30px;height:30px;border-radius:50%;background:var(--ink);color:var(--butter);display:grid;place-items:center}
+.jornada-ico svg{width:14px;height:14px}
+.jornada b{display:block;font-weight:800;font-size:.78rem;letter-spacing:.06em;text-transform:uppercase;margin-bottom:1px}
+.faq-wrap{background:var(--white);border:1px solid var(--line);border-radius:26px;padding:clamp(20px,3vw,34px);box-shadow:0 34px 60px -48px rgba(15,34,27,.4)}
+.faq-title{font-family:var(--serif);font-size:1.55rem;font-weight:600;letter-spacing:-.015em;line-height:1.15;margin-bottom:6px}
+.faq details{border-bottom:1px solid var(--line)}
+.faq details:last-child{border-bottom:0}
+.faq summary{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:700;font-size:.98rem;line-height:1.35;cursor:pointer;list-style:none}
+.faq summary::-webkit-details-marker{display:none}
+.faq .plus{flex:none;width:28px;height:28px;border-radius:50%;border:1.5px solid rgba(15,34,27,.25);display:grid;place-items:center;transition:transform .22s var(--ease-out),background-color .2s ease,border-color .2s ease}
+.faq .plus svg{width:12px;height:12px}
+.faq details[open] .plus{transform:rotate(45deg);background:var(--butter);border-color:var(--ink)}
+.faq details p{padding:0 36px 18px 0;font-size:.93rem;line-height:1.6;color:var(--muted);max-width:52ch}
+
+/* Cierre */
+.final{position:relative;overflow:hidden;background:var(--green);color:var(--paper);text-align:center;padding:clamp(72px,9.5vw,124px) 0}
+.final::before{content:"";position:absolute;left:50%;top:50%;width:min(78vw,680px);aspect-ratio:1;border:1.5px dashed rgba(247,201,72,.32);border-radius:50%;transform:translate(-50%,-50%);pointer-events:none}
+.final::after{content:"";position:absolute;left:50%;top:50%;width:min(52vw,440px);aspect-ratio:1;border-radius:50%;background:rgba(29,99,79,.55);transform:translate(-50%,-50%);pointer-events:none}
+.final-in{position:relative;z-index:1}
+.final h2{font-family:var(--serif);font-weight:600;font-size:clamp(2.4rem,1.3rem + 4.4vw,4.6rem);line-height:.98;letter-spacing:-.025em;max-width:16ch;margin:0 auto}
+.final h2 em{font-style:italic;font-weight:500;color:var(--butter)}
+.final p{max-width:42ch;margin:18px auto 28px;font-size:1.04rem;line-height:1.6;color:rgba(242,244,238,.86)}
+.final-actions{display:flex;flex-wrap:wrap;gap:14px 22px;justify-content:center;align-items:center}
+.final-link{display:inline-flex;align-items:center;min-height:44px;padding:0 6px;color:var(--paper);font-weight:700;font-size:.92rem;text-decoration:underline;text-decoration-color:rgba(247,201,72,.7);text-underline-offset:4px}
+
+/* Pie */
+.pie{background:var(--ink);color:rgba(242,244,238,.74);padding:clamp(36px,5vw,54px) 0 26px;font-size:.86rem;line-height:1.6}
+.pie-in{display:grid;grid-template-columns:auto 1fr auto;gap:22px 48px;align-items:center;padding-bottom:24px;border-bottom:1px solid rgba(242,244,238,.14)}
+.pie-brand{display:flex;align-items:center;gap:10px;color:var(--paper);font-family:var(--serif);font-size:1.5rem;font-weight:600;text-decoration:none;line-height:1}
+.pie-brand .logo{width:36px;height:36px;border-radius:10px;background:var(--butter);color:var(--ink);display:grid;place-items:center;flex:none}
+.pie-brand .logo svg{width:20px;height:20px}
+.pie-info{color:rgba(242,244,238,.74)}
+.pie nav{display:flex;flex-wrap:wrap;gap:8px 22px;justify-content:flex-end}
+.pie nav a{color:var(--paper);text-decoration:none;font-weight:600;font-size:.84rem;border-bottom:1px solid transparent;padding-bottom:2px}
+@media (hover:hover) and (pointer:fine){.pie nav a:hover{border-color:var(--butter)}}
+.pie-bottom{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px 24px;padding-top:18px;font-size:.78rem;color:rgba(242,244,238,.62)}
+
+/* Barra móvil */
+.mobile-bar{display:none}
+
+/* Revelados (solo con JS) */
+.js [data-rev]{opacity:0;transform:translateY(22px);transition:opacity .7s var(--ease-out),transform .7s var(--ease-out);transition-delay:var(--d,0s)}
+.js [data-rev].vis{opacity:1;transform:none}
+
+/* ---------- Adaptación ---------- */
+@media (max-width:1280px) and (min-width:981px){
+  .hero-copy h1{font-size:clamp(2.7rem,1.1rem + 3.7vw,4.75rem)}
+}
+@media (max-width:980px){
+  .hero-grid{grid-template-columns:1fr;gap:14px}
+  .hero-copy h1{max-width:14ch}
+  .hero-art{min-height:0;margin-top:8px;padding:10px 0 26px}
+  .art-blob{width:min(80%,360px)}
+  .art-ring{width:min(94%,430px)}
+  .seal{top:-4px;right:4%}
+  .services-grid,.urg-head,.triage,.vac-grid,.fam-head,.fam-grid,.visita-grid{grid-template-columns:1fr}
+  .services-intro,.triage-result{position:static}
+  .urg-head .sec-lead{padding-bottom:0}
+  .reminder-wrap{margin-top:6px}
+  .doctor{transform:rotate(-1deg)}
+}
+@media (max-width:900px){
+  .nav{display:none}
+  .burger{display:grid}
+  .mobile-menu:not([hidden]){display:grid;gap:2px;position:absolute;left:0;right:0;top:100%;background:var(--white);border-bottom:1px solid var(--line);box-shadow:0 26px 44px -26px rgba(15,34,27,.4);padding:8px var(--gutter) 22px;animation:menuIn .2s var(--ease-out) both}
+  .mobile-menu .m-link{padding:13px 4px;text-decoration:none;color:var(--ink);font-weight:700;font-size:1.05rem;border-bottom:1px solid var(--line)}
+  .mobile-menu .btn{margin-top:14px;width:100%}
+  .hero-facts{grid-template-columns:1fr;gap:14px}
+  .mobile-bar{position:fixed;left:0;right:0;bottom:0;z-index:60;display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px calc(10px + env(safe-area-inset-bottom,0px));background:rgba(252,252,249,.95);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);border-top:1px solid var(--line);transform:translateY(110%);visibility:hidden;transition:transform .28s var(--ease-drawer),visibility 0s linear .28s}
+  .mobile-bar.show{transform:none;visibility:visible;transition:transform .28s var(--ease-drawer),visibility 0s}
+  .mobile-bar .btn{width:100%;min-height:46px;font-size:.9rem;padding:.7em .9em}
+  .pie{padding-bottom:calc(92px + env(safe-area-inset-bottom,0px))}
+}
+@keyframes menuIn{from{opacity:0;transform:translateY(-8px)}to{opacity:1;transform:none}}
+@media (max-width:640px){
+  html{scroll-padding-top:80px}
+  .head-in{min-height:64px;gap:10px}
+  .brand .logo{width:36px;height:36px;border-radius:10px}
+  .brand-txt b{font-size:1.32rem}
+  .brand-txt small{display:none}
+  .hero{padding-top:26px}
+  .hero-copy h1{font-size:clamp(2.45rem,11vw,3.2rem);max-width:none}
+  .hero-art{padding-bottom:28px}
+  .art-note{left:2%;font-size:.72rem;padding:8px 12px}
+  .seal{right:-2px;top:-20px;width:84px}
+  .carnet{padding:18px 18px 34px;transform:rotate(2deg)}
+  .carnet-id{gap:11px}
+  .carnet-id .avatar{width:58px;height:58px}
+  .carnet-id .carnet-name{font-size:1.6rem}
+  .carnet-id p{font-size:.74rem}
+  .stamp{width:64px;height:64px}
+  .stamp span{font-size:.64rem}
+  .stamp small{font-size:.42rem}
+  .carnet-rows li{font-size:.82rem}
+  .triage{padding:20px 16px;border-radius:22px}
+  .services-panel,.faq-wrap{border-radius:22px}
+  .review-pair{grid-template-columns:1fr}
+  .doctor,.reminder-card{transform:none}
+  .reminder-tag{left:6px}
+  .pie-in{grid-template-columns:1fr;gap:14px}
+  .pie nav{justify-content:flex-start}
+  .urg-head,.fam-head{gap:14px}
+  .tabs [role="tab"]{flex:1 1 42%;padding:.6em .5em}
+}
+@media (max-width:380px){
+  .hero-copy h1{font-size:2.35rem}
+  .stamp{width:58px;height:58px}
+  .carnet-id .avatar{width:52px;height:52px}
+  .art-note{font-size:.68rem}
+}
+@media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
-  *,*::before,*::after{animation:none!important;transition:none!important}
-  [data-rev]{opacity:1;transform:none}
+  *,*::before,*::after{animation-duration:.01ms!important;animation-delay:0s!important;animation-iteration-count:1!important;transition-duration:.01ms!important;transition-delay:0s!important}
+  .seal,.urg-pill i{animation:none!important}
+  .js [data-rev]{opacity:1!important;transform:none!important}
+}
+@media (prefers-reduced-transparency:reduce){
+  .site-head,.mobile-bar{background:var(--white);-webkit-backdrop-filter:none;backdrop-filter:none}
 }
 </style>
 </head>
 <body>
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <symbol id="paw" viewBox="0 0 32 32"><circle cx="9.5" cy="9" r="3.4"/><circle cx="22.5" cy="9" r="3.4"/><circle cx="4.6" cy="16.4" r="3"/><circle cx="27.4" cy="16.4" r="3"/><path d="M16 13.6c5.2 0 8.4 4.4 8.4 8.4 0 3.5-3.1 5.2-8.4 5.2s-8.4-1.7-8.4-5.2c0-4 3.2-8.4 8.4-8.4Z"/></symbol>
-  <symbol id="perro" viewBox="0 0 420 480">
-    <ellipse cx="210" cy="462" rx="118" ry="13" fill="#3D231E" opacity=".12"/>
-    <path d="M286 396c48 12 78-20 70-56" fill="none" stroke="#3D231E" stroke-width="32" stroke-linecap="round"/>
-    <path d="M286 396c48 12 78-20 70-56" fill="none" stroke="#FFF9EC" stroke-width="18" stroke-linecap="round"/>
-    <path d="M132 152c-40-16-62 36-52 88 6 34 40 44 56 18 12-22 6-76-4-106Z" fill="#3D231E"/>
-    <path d="M288 152c40-16 62 36 52 88-6 34-40 44-56 18-12-22-6-76 4-106Z" fill="#3D231E"/>
-    <path d="M132 468c-14-80-6-168 78-168s92 88 78 168Z" fill="#FFF9EC" stroke="#3D231E" stroke-width="7" stroke-linejoin="round"/>
-    <path d="M174 468c-7-54 6-108 36-108s43 54 36 108Z" fill="#F5E7D2"/>
-    <path d="M158 414v42M262 414v42" stroke="#3D231E" stroke-width="6" stroke-linecap="round"/>
-    <path d="M140 266c44 30 98 30 140 0l-7 27c-40 22-86 22-126 0Z" fill="#FFD33D" stroke="#3D231E" stroke-width="6" stroke-linejoin="round"/>
-    <circle cx="210" cy="303" r="17" fill="#FFD33D" stroke="#3D231E" stroke-width="5"/>
-    <ellipse cx="210" cy="197" rx="104" ry="95" fill="#FFF9EC" stroke="#3D231E" stroke-width="7"/>
-    <ellipse cx="210" cy="237" rx="49" ry="36" fill="#F5E7D2"/>
-    <path d="M196 214h28c5 0 7 5 3 8l-14 12c-2 2-4 2-6 0l-14-12c-4-3-2-8 3-8Z" fill="#3D231E"/>
-    <path d="M210 234v9m0 0c-8 11-21 11-25 0m25 0c8 11 21 11 25 0" fill="none" stroke="#3D231E" stroke-width="5" stroke-linecap="round"/>
-    <circle cx="171" cy="181" r="9.5" fill="#3D231E"/><circle cx="249" cy="181" r="9.5" fill="#3D231E"/>
-    <circle cx="174" cy="178" r="3" fill="#FFF9EC"/><circle cx="252" cy="178" r="3" fill="#FFF9EC"/>
-    <path d="M156 158c9-7 20-8 29-3M265 158c-9-7-20-8-29-3" fill="none" stroke="#3D231E" stroke-width="4" stroke-linecap="round"/>
-    <g fill="#3D231E" opacity=".4"><circle cx="154" cy="247" r="3"/><circle cx="163" cy="258" r="2.5"/><circle cx="266" cy="247" r="3"/><circle cx="257" cy="258" r="2.5"/></g>
-    <ellipse cx="158" cy="462" rx="27" ry="13" fill="#FFF9EC" stroke="#3D231E" stroke-width="5"/>
-    <ellipse cx="262" cy="462" rx="27" ry="13" fill="#FFF9EC" stroke="#3D231E" stroke-width="5"/>
-    <path d="M150 460v-8M158 461v-9M166 460v-8M254 460v-8M262 461v-9M270 460v-8" stroke="#3D231E" stroke-width="2.5" stroke-linecap="round"/>
-  </symbol>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <symbol id="paw" viewBox="0 0 32 32"><ellipse cx="16" cy="21.5" rx="7.6" ry="6.4"/><ellipse cx="6.6" cy="13.6" rx="3.2" ry="4" transform="rotate(-22 6.6 13.6)"/><ellipse cx="12.2" cy="7.6" rx="3.1" ry="4.2" transform="rotate(-8 12.2 7.6)"/><ellipse cx="19.8" cy="7.6" rx="3.1" ry="4.2" transform="rotate(8 19.8 7.6)"/><ellipse cx="25.4" cy="13.6" rx="3.2" ry="4" transform="rotate(22 25.4 13.6)"/></symbol>
+  <symbol id="gato" viewBox="0 0 96 96"><circle cx="48" cy="48" r="48" fill="#F7C948"/><path d="M25 45 22 15l21 14zM71 45l3-30-21 14z" fill="#0F221B"/><path d="M28.5 37 27 23l10 7zM67.5 37 69 23l-10 7z" fill="#FF6B4A"/><ellipse cx="48" cy="55" rx="27" ry="23" fill="#0F221B"/><ellipse cx="37" cy="52" rx="5.2" ry="6" fill="#F2F4EE"/><ellipse cx="59" cy="52" rx="5.2" ry="6" fill="#F2F4EE"/><ellipse cx="37.5" cy="53" rx="2.2" ry="4.2" fill="#0F221B"/><ellipse cx="58.5" cy="53" rx="2.2" ry="4.2" fill="#0F221B"/><path d="M45 62h6l-3 3.5z" fill="#FF6B4A"/><path d="M48 65.5v3.2m0 0c-2.4 3.2-6 3-7.4.4M48 68.7c2.4 3.2 6 3 7.4.4" fill="none" stroke="#F2F4EE" stroke-width="1.8" stroke-linecap="round"/><path d="M22 60l8 1.6M22 67l8-1.2M74 60l-8 1.6M74 67l-8-1.2" stroke="#F2F4EE" stroke-width="1.6" stroke-linecap="round" opacity=".7"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 16"><path d="M1 8h21M15 2l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-check" viewBox="0 0 16 16"><path d="M3 8.5l3.2 3.2L13 4.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 7v5.3l3.4 2" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 4v16M4 12h16" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></symbol>
+  <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 17V11a6 6 0 0 1 12 0v6l1.6 2H4.4L6 17Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M10 21.2a2.2 2.2 0 0 0 4 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-info" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M12 11v6M12 7.4v.2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></symbol>
+  <symbol id="i-alert" viewBox="0 0 24 24"><path d="M12 3.5 22 20H2L12 3.5Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 9.5v5M12 17.2v.2" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+  <symbol id="i-cal" viewBox="0 0 24 24"><rect x="3.5" y="5" width="17" height="15.5" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3.5 10h17M8 3v4M16 3v4" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24"><path d="M4 5.5h16v11H10l-4.5 3.5v-3.5H4v-11Z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></symbol>
 </svg>
 
 <div class="aviso">
   <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
   <a href="/portafolio/">← Ver portafolio</a>
-  <a class="px" href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Huellitas">Quiero una página así</a>
+  <a class="px" href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Huellitas" target="_blank" rel="noopener">Quiero una página así</a>
 </div>
 
-<header>
-  <div class="barra">
-    <a class="marca" href="#" aria-label="Huellitas, inicio">
-      <svg viewBox="0 0 32 32" aria-hidden="true"><use href="#paw"/></svg>
-      <span>Huellitas<small>Veterinaria · Ciudad Jardín</small></span>
+<header class="site-head" id="top">
+  <div class="wrap head-in">
+    <a class="brand" href="#top" aria-label="Huellitas, inicio">
+      <span class="logo" aria-hidden="true"><svg><use href="#paw"/></svg></span>
+      <span class="brand-txt"><b>Huellitas</b><small>Veterinaria · Ciudad Jardín</small></span>
     </a>
-    <nav aria-label="Secciones">
+    <nav class="nav" aria-label="Principal">
       <a href="#servicios">Servicios</a>
-      <a href="#paciente">Pacientes</a>
+      <a href="#urgencias">Urgencias</a>
+      <a href="#vacunas">Vacunas</a>
       <a href="#visita">Visita</a>
     </nav>
-    <a class="btn amarillo mini" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20Luna%20(gata%2C%202%20a%C3%B1os)%20para%20esta%20semana.">Agendar</a>
+    <div class="head-cta">
+      <a class="btn btn-green btn-sm" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota." target="_blank" rel="noopener" aria-label="Agendar cita por WhatsApp">Agendar</a>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu-movil"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <div class="mobile-menu" id="menu-movil" hidden>
+    <a class="m-link" href="#servicios">Servicios y precios</a>
+    <a class="m-link" href="#urgencias">¿Es urgencia?</a>
+    <a class="m-link" href="#vacunas">Vacunas y recordatorios</a>
+    <a class="m-link" href="#visita">Horario y ubicación</a>
+    <a class="btn btn-butter" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota." target="_blank" rel="noopener">Agendar cita por WhatsApp <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
   </div>
 </header>
 
-<main>
-  <section class="portada">
-    <div class="escena">
-      <div class="disco" aria-hidden="true"></div>
-      <svg class="perro" viewBox="0 0 420 480" role="img" aria-label="Perro sentado con collar amarillo"><use href="#perro"/></svg>
-      <span class="chip gau">¡Guau!</span>
-      <span class="chip miau">Miau ♥</span>
-      <svg class="sello" viewBox="0 0 120 120" role="img" aria-label="Urgencias 24 horas, Huellitas">
-        <circle cx="60" cy="60" r="58" fill="#FFD33D" stroke="#3D231E" stroke-width="2"/>
-        <defs><path id="orbita" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
-        <text><textPath href="#orbita">URGENCIAS 24 HORAS · HUELLITAS ·</textPath></text>
-        <use href="#paw" x="45" y="45" width="30" height="30" fill="#3D231E"/>
-      </svg>
-    </div>
-    <div class="texto">
-      <p class="ojo">Veterinaria · Ciudad Jardín</p>
-      <h1>Cuidamos a<br>quien <em>te cuida</em><br>a ti.</h1>
-      <p class="sub">Consulta, vacunas, peluquería y urgencias para perros y gatos. Agenda por WhatsApp y te recordamos cada vacuna.</p>
-      <div class="acciones">
-        <a class="btn amarillo" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20Luna%20(gata%2C%202%20a%C3%B1os)%20para%20esta%20semana.">Agendar consulta</a>
-        <a class="btn" href="#servicios">Ver servicios</a>
-      </div>
-      <p class="rating"><span><b>★ 4,9</b> · 301 reseñas</span><span><b>Urgencias</b> 24 horas</span></p>
-    </div>
-  </section>
+<main id="contenido" tabindex="-1">
 
-  <div class="cinta" aria-label="Servicios de Huellitas">
-    <div class="pista">
-      <span>Consulta <b>✼</b> Vacunas <b>✼</b> Peluquería <b>✼</b> Desparasitación <b>✼</b> Urgencias 24 h <b>✼</b> Guardería <b>✼</b></span>
-      <span aria-hidden="true">Consulta <b>✼</b> Vacunas <b>✼</b> Peluquería <b>✼</b> Desparasitación <b>✼</b> Urgencias 24 h <b>✼</b> Guardería <b>✼</b></span>
-    </div>
-  </div>
-
-  <section class="seccion" id="servicios">
-    <div class="env servicios">
-      <div class="lado" data-rev>
-        <p class="kicker">Servicios</p>
-        <h2 class="titulo">Todo para<br><em>tu peludo</em></h2>
-        <p class="entrada">Salud, belleza y tienda en un mismo lugar. Atendemos perros y gatos con calma, sin afanes y explicándote todo.</p>
-        <p class="nota"><b>Precios para perros y gatos hasta 10 kg.</b><br>Te confirmamos si es más grande.</p>
+  <!-- HERO -->
+  <section class="hero" aria-label="Presentación de Huellitas">
+    <svg class="hero-trail" viewBox="0 0 1440 720" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><path d="M-40 560C220 640 330 380 560 420s330 220 560 60 280-330 420-300" fill="none" stroke="#F7C948" stroke-width="2" stroke-dasharray="2 14" stroke-linecap="round" opacity=".55"/></svg>
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="status-pill" style="--i:0"><i aria-hidden="true"></i><span id="estado-hero">Abierto ahora</span><span class="sep" aria-hidden="true">·</span><span>Urgencias 24 h</span></p>
+        <h1 style="--i:1">Cuidamos a quien<br> <em>te cuida</em> a ti.</h1>
+        <p class="hero-lead" style="--i:2">Consulta, vacunas, peluquería y urgencias las 24 horas para perros y gatos. Agenda por WhatsApp y te recordamos cada vacuna.</p>
+        <div class="hero-actions" style="--i:3">
+          <a class="btn btn-butter" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20una%20consulta%20para%20mi%20mascota." target="_blank" rel="noopener">Agendar consulta <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-ghost-light" href="#urgencias">¿Es urgencia? Revísalo</a>
+        </div>
+        <ul class="trust" style="--i:4" aria-label="Datos de confianza">
+          <li><span class="star" aria-hidden="true">★</span><span><b>4,9</b> · reseñas de ejemplo</span></li>
+          <li>+4.000 pacientes</li>
+          <li>5 veterinarios</li>
+        </ul>
       </div>
-      <div data-rev>
-        <div class="grupo">
-          <h3>Salud <span>01</span></h3>
-          <ul>
-            <li><div><b>Consulta general</b><small>Revisión completa y carné</small></div><span class="precio">$60.000</span></li>
-            <li><div><b>Vacuna triple felina</b><small>Incluye recordatorio</small></div><span class="precio">$70.000</span></li>
-            <li><div><b>Vacuna múltiple canina</b><small>Incluye recordatorio</small></div><span class="precio">$75.000</span></li>
-            <li><div><b>Desparasitación</b><small>Interna y externa</small></div><span class="precio">$45.000</span></li>
-          </ul>
-        </div>
-        <div class="grupo">
-          <h3>Belleza <span>02</span></h3>
-          <ul>
-            <li><div><b>Baño y corte</b><small>Con secado y perfume</small></div><span class="precio">$55.000</span></li>
-            <li><div><b>Corte de uñas</b><small>Rápido y sin estrés</small></div><span class="precio">$15.000</span></li>
-            <li><div><b>Baño medicado</b><small>Para piel sensible</small></div><span class="precio">$65.000</span></li>
-          </ul>
-        </div>
-        <div class="grupo">
-          <h3>Tienda <span>03</span></h3>
-          <ul>
-            <li><div><b>Concentrado premium</b><small>Bulto de 8 kg</small></div><span class="precio">$145.000</span></li>
-            <li><div><b>Arena para gato</b><small>Bolsa de 10 kg</small></div><span class="precio">$38.000</span></li>
-            <li><div><b>Juguetes</b><small>Huesos y pelotas</small></div><span class="precio">$12.000</span></li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
 
-  <section class="hechos" aria-label="Por qué elegir Huellitas">
-    <div class="env">
-      <div class="cuatro">
-        <div class="hecho" data-rev><h3>Urgencias 24 horas</h3><p>Siempre hay un veterinario de turno.</p></div>
-        <div class="hecho" data-rev><h3>Recordatorio de vacunas</h3><p>Te escribimos cuando toca la siguiente.</p></div>
-        <div class="hecho" data-rev><h3>Sin estrés</h3><p>Sala separada para gatos.</p></div>
-        <div class="hecho" data-rev><h3>Historial en línea</h3><p>Tu carné de vacunas siempre a la mano.</p></div>
-      </div>
-    </div>
-  </section>
+      <div class="hero-art">
+        <div class="art-blob" aria-hidden="true"></div>
+        <div class="art-ring" aria-hidden="true"></div>
+        <svg class="seal" viewBox="0 0 120 120" role="img" aria-label="Urgencias 24 horas, Huellitas">
+          <circle cx="60" cy="60" r="58" fill="#F7C948" stroke="#0F221B" stroke-width="2"/>
+          <defs><path id="orbita" d="M60 60m-43 0a43 43 0 1 1 86 0a43 43 0 1 1-86 0"/></defs>
+          <text><textPath href="#orbita">URGENCIAS 24 HORAS · HUELLITAS ·</textPath></text>
+          <use href="#paw" x="45" y="45" width="30" height="30" fill="#0F221B"/>
+        </svg>
 
-  <section class="seccion paciente" id="paciente">
-    <div class="env">
-      <div class="ficha" data-rev>
-        <span class="badge">¡Ya está sana!</span>
-        <div>
-          <p class="kicker">Paciente de la semana</p>
-          <h2 class="titulo">Conoce a <em>Lupe</em></h2>
-          <p class="entrada">Llegó con una patita lastimada y hoy corre por todo el parque. Le encantan las zanahorias y odia el secador.</p>
-          <dl>
-            <dt>Edad</dt><dd>4 años</dd>
-            <dt>Raza</dt><dd>Criolla de corazón</dd>
-            <dt>Le encanta</dt><dd>Las zanahorias</dd>
-          </dl>
-          <a class="btn amarillo" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20el%20control%20de%20Lupe.">Agendar control</a>
-        </div>
-        <div class="arte">
-          <div class="circulo" aria-hidden="true"></div>
-          <svg viewBox="0 0 420 480" role="img" aria-label="Ilustración de Lupe, la perra de la semana"><use href="#perro"/></svg>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion voces">
-    <div class="env">
-      <p class="kicker" data-rev>El equipo y las familias</p>
-      <div class="dos">
-        <div class="polaroid" data-rev>
-          <p class="kicker">De la doctora</p>
-          <p class="gran">Dra. Natalia Cárdenas</p>
-          <p>Tengo tres perros rescatados y una gata que manda en la casa. Aquí tratamos a cada paciente como si fuera nuestro, y te explicamos todo con calma, sin palabras raras.</p>
-          <span class="firma">Dra. Nata</span>
-        </div>
-        <div data-rev>
-          <blockquote>“Los tratamos como si fueran <span>nuestros</span>, porque en el fondo lo son.”</blockquote>
-          <cite>— Dra. Natalia Cárdenas, veterinaria</cite>
-          <div class="cifras">
-            <div><b>24 h</b><span>urgencias</span></div>
-            <div><b>5</b><span>veterinarios</span></div>
-            <div><b>+4.000</b><span>pacientes</span></div>
+        <article class="carnet" aria-label="Carné de salud de Luna, gata criolla de 2 años">
+          <div class="carnet-top">
+            <span class="carnet-brand"><svg aria-hidden="true"><use href="#paw"/></svg>Huellitas</span>
+            <span class="carnet-no">Carné No. 0412</span>
           </div>
-        </div>
-      </div>
-      <div class="resenas" data-rev>
-        <figure><blockquote>Atendieron a Max a las 2 de la mañana. Les debo todo.</blockquote><figcaption>Andrea G. · Dueña de Max</figcaption></figure>
-        <figure><blockquote>Me avisan por WhatsApp cuando toca la vacuna de Luna.</blockquote><figcaption>Jorge E. · Dueño de Luna</figcaption></figure>
-        <figure><blockquote>El baño medicado le quitó la alergia a mi perrita.</blockquote><figcaption>Claudia R. · Ciudad Jardín</figcaption></figure>
-      </div>
-    </div>
-  </section>
-
-  <section class="seccion" id="visita">
-    <div class="env">
-      <div data-rev>
-        <p class="kicker">Horario y ubicación</p>
-        <h2 class="titulo">Te esperamos<br><em>con tu peludo</em></h2>
-      </div>
-      <div class="visita">
-        <div data-rev>
-          <ul class="horario">
-            <li data-days="1,2,3,4,5,6"><b>Consulta: lunes a sábado</b><span>8:00 a. m. – 7:00 p. m.</span></li>
-            <li data-days="0"><b>Consulta: domingos</b><span>9:00 a. m. – 1:00 p. m.</span></li>
-            <li data-days=""><b>Urgencias</b><span>Todos los días, 24 horas</span></li>
+          <div class="carnet-id">
+            <span class="avatar" aria-hidden="true"><svg viewBox="0 0 96 96"><use href="#gato"/></svg></span>
+            <div>
+              <p class="carnet-name">Luna</p>
+              <p>Gata criolla · 2 años</p>
+              <p class="tutor">Tutora: Andrea G.</p>
+            </div>
+            <div class="stamp" role="img" aria-label="Vacunas al día"><span>AL DÍA</span><small>Huellitas</small></div>
+          </div>
+          <ul class="carnet-rows">
+            <li><span>Triple felina</span><b><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Al día</b></li>
+            <li><span>Rabia</span><b><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Al día</b></li>
+            <li><span>Desparasitación</span><b><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Al día</b></li>
           </ul>
-          <p class="estado" id="estado"><i aria-hidden="true"></i><span>Abierto ahora</span></p>
-          <p class="direccion">Calle 16 # 100-45<br>Ciudad Jardín, Cali</p>
-          <div class="aviso-jornada"><span>✚</span><p><b>Jornada</b>Vacunación antirrábica gratis el último sábado de cada mes.</p></div>
-          <a class="btn" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20necesito%20indicaciones%20para%20llegar%20a%20la%20veterinaria.">Pedir indicaciones</a>
+          <div class="carnet-foot">
+            <div><span>Próximo recordatorio</span><b>24 feb 2027</b></div>
+            <span class="bell" aria-hidden="true"><svg><use href="#i-bell"/></svg></span>
+          </div>
+        </article>
+
+        <p class="art-note"><i aria-hidden="true"><svg><use href="#i-check"/></svg></i>Recordatorio enviado 15 días antes</p>
+      </div>
+    </div>
+
+    <div class="wrap">
+      <ul class="hero-facts" aria-label="Datos de la clínica">
+        <li><span class="fi" aria-hidden="true"><svg><use href="#i-pin"/></svg></span><div><b>Dirección</b>Calle 16 # 100-45, Ciudad Jardín, Cali</div></li>
+        <li><span class="fi" aria-hidden="true"><svg><use href="#i-clock"/></svg></span><div><b>Horario</b>Lunes a sábado, 8:00 a. m. – 7:00 p. m.</div></li>
+        <li><span class="fi" aria-hidden="true"><svg><use href="#i-plus"/></svg></span><div><b>Urgencias</b>Todos los días, 24 horas</div></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section class="sec sec-services" id="servicios">
+    <div class="wrap services-grid">
+      <div class="services-intro" data-rev>
+        <p class="lead-in">Servicios y precios</p>
+        <h2>Todo para tu peludo, <em>en un solo lugar.</em></h2>
+        <p class="sec-lead">Salud, prevención, belleza y tienda en la misma clínica. Te explicamos cada paso con calma y sin palabras raras.</p>
+        <div class="note-card">
+          <span class="ni" aria-hidden="true"><svg><use href="#i-info"/></svg></span>
+          <p><b>Precios para mascotas de hasta 10 kg.</b> Si tu peludo es más grande, escríbenos y te confirmamos el valor.</p>
         </div>
-        <div class="faq" data-rev>
+        <a class="btn btn-outline" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20preguntar%20por%20un%20servicio." target="_blank" rel="noopener">Preguntar por WhatsApp <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+      </div>
+
+      <div class="services-panel" data-rev style="--d:.08s">
+        <div class="tabs" role="tablist" aria-label="Categorías de servicios">
+          <button type="button" role="tab" id="tab-salud" aria-controls="panel-salud" aria-selected="true" tabindex="0">Consulta y salud</button>
+          <button type="button" role="tab" id="tab-vacunas" aria-controls="panel-vacunas" aria-selected="false" tabindex="-1">Vacunas</button>
+          <button type="button" role="tab" id="tab-belleza" aria-controls="panel-belleza" aria-selected="false" tabindex="-1">Belleza</button>
+          <button type="button" role="tab" id="tab-tienda" aria-controls="panel-tienda" aria-selected="false" tabindex="-1">Tienda</button>
+        </div>
+
+        <div class="tab-panel" id="panel-salud" role="tabpanel" aria-labelledby="tab-salud" tabindex="0">
+          <ul class="price-list">
+            <li><div><b>Consulta general <span class="tag">Más pedido</span></b><small>Revisión completa, peso y carné</small></div><span class="price">$60.000</span></li>
+            <li><div><b>Consulta de control</b><small>Seguimiento y ajuste del tratamiento</small></div><span class="price">$45.000</span></li>
+            <li><div><b>Desparasitación</b><small>Interna y externa, según el peso</small></div><span class="price">$45.000</span></li>
+            <li><div><b>Profilaxis dental</b><small>Limpieza con ultrasonido</small></div><span class="price">$120.000</span></li>
+            <li><div><b>Ecografía abdominal</b><small>Informe el mismo día</small></div><span class="price">$110.000</span></li>
+          </ul>
+          <p class="panel-foot">Te confirmamos el valor antes de empezar. <a href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20preguntar%20por%20un%20servicio." target="_blank" rel="noopener">¿Dudas? Escríbenos</a>.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-vacunas" role="tabpanel" aria-labelledby="tab-vacunas" tabindex="0" hidden>
+          <ul class="price-list">
+            <li><div><b>Triple felina <span class="tag">Más pedido</span></b><small>Incluye recordatorio por WhatsApp</small></div><span class="price">$70.000</span></li>
+            <li><div><b>Múltiple canina</b><small>Incluye recordatorio por WhatsApp</small></div><span class="price">$75.000</span></li>
+            <li><div><b>Refuerzo de rabia</b><small>Carné y certificado incluidos</small></div><span class="price">$35.000</span></li>
+            <li><div><b>Leucemia felina</b><small>Para gatos que salen a la calle</small></div><span class="price">$65.000</span></li>
+          </ul>
+          <p class="panel-foot">Quince días antes de la próxima dosis te escribimos. <a href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20mi%20mascota." target="_blank" rel="noopener">Agendar vacuna</a>.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-belleza" role="tabpanel" aria-labelledby="tab-belleza" tabindex="0" hidden>
+          <ul class="price-list">
+            <li><div><b>Baño y corte <span class="tag">Más pedido</span></b><small>Secado, perfume y lazo</small></div><span class="price">$55.000</span></li>
+            <li><div><b>Baño medicado</b><small>Para piel sensible o con alergias</small></div><span class="price">$65.000</span></li>
+            <li><div><b>Corte de uñas</b><small>Rápido y sin estrés</small></div><span class="price">$15.000</span></li>
+            <li><div><b>Corte higiénico</b><small>Zona íntima y plantas de las patas</small></div><span class="price">$20.000</span></li>
+          </ul>
+          <p class="panel-foot">Trabajamos con cita para que no haya esperas largas. <a href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20un%20ba%C3%B1o%20para%20mi%20mascota." target="_blank" rel="noopener">Agendar baño</a>.</p>
+        </div>
+
+        <div class="tab-panel" id="panel-tienda" role="tabpanel" aria-labelledby="tab-tienda" tabindex="0" hidden>
+          <ul class="price-list">
+            <li><div><b>Concentrado premium</b><small>Bulto de 8 kg</small></div><span class="price">$145.000</span></li>
+            <li><div><b>Arena para gato</b><small>Bolsa de 10 kg</small></div><span class="price">$38.000</span></li>
+            <li><div><b>Juguetes</b><small>Huesos, pelotas y mordedores</small></div><span class="price">$12.000</span></li>
+            <li><div><b>Shampoo medicado</b><small>Frasco de 250 ml</small></div><span class="price">$32.000</span></li>
+          </ul>
+          <p class="panel-foot">¿No sabes cuál elegir? Cuéntanos la edad y el peso de tu mascota. <a href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20una%20recomendaci%C3%B3n%20de%20producto%20para%20mi%20mascota." target="_blank" rel="noopener">Pedir recomendación</a>.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- URGENCIAS / ORIENTADOR -->
+  <section class="sec sec-urgencias" id="urgencias">
+    <div class="wrap">
+      <div class="urg-head" data-rev>
+        <div>
+          <p class="urg-pill"><i aria-hidden="true"></i>Urgencias 24 horas</p>
+          <h2>¿Es urgencia? <em>Revísalo en 20 segundos.</em></h2>
+        </div>
+        <p class="sec-lead">Marca lo que estés notando en tu mascota. Te orientamos sobre qué tan pronto venir y le enviamos a nuestro equipo lo que nos cuentes.</p>
+      </div>
+
+      <div class="triage" id="triage" data-rev style="--d:.08s">
+        <div class="triage-controls">
+          <fieldset class="species">
+            <legend>1. ¿Tu mascota es perro o gato?</legend>
+            <div class="seg" role="group" aria-label="Especie de la mascota">
+              <button type="button" class="seg-btn" data-species="perro" aria-pressed="true">Perro</button>
+              <button type="button" class="seg-btn" data-species="gato" aria-pressed="false">Gato</button>
+            </div>
+          </fieldset>
+          <fieldset class="signs">
+            <legend>2. Marca lo que notes</legend>
+            <p class="signs-label" id="lbl-urgentes">Señales que no deben esperar</p>
+            <div class="chips" role="group" aria-labelledby="lbl-urgentes">
+              <button type="button" class="chip chip-urgent" data-level="urgente" aria-pressed="false">Le cuesta respirar</button>
+              <button type="button" class="chip chip-urgent" data-level="urgente" aria-pressed="false">Convulsión o temblor fuerte</button>
+              <button type="button" class="chip chip-urgent" data-level="urgente" aria-pressed="false">Sangrado que no para</button>
+              <button type="button" class="chip chip-urgent" data-level="urgente" aria-pressed="false">Atropello o caída fuerte</button>
+              <button type="button" class="chip chip-urgent" data-level="urgente" aria-pressed="false">Vómito con sangre</button>
+              <button type="button" class="chip chip-urgent" data-level="urgente" aria-pressed="false">No ha orinado en 24 horas</button>
+            </div>
+            <p class="signs-label" id="lbl-comunes">Otras molestias</p>
+            <div class="chips" role="group" aria-labelledby="lbl-comunes">
+              <button type="button" class="chip" data-level="comun" aria-pressed="false">Vómito o diarrea</button>
+              <button type="button" class="chip" data-level="comun" aria-pressed="false">No quiere comer</button>
+              <button type="button" class="chip" data-level="comun" aria-pressed="false">Cojera o dolor al caminar</button>
+              <button type="button" class="chip" data-level="comun" aria-pressed="false">Se rasca mucho o pierde pelo</button>
+              <button type="button" class="chip" data-level="comun" aria-pressed="false">Secreción en ojos o nariz</button>
+              <button type="button" class="chip" data-level="comun" aria-pressed="false">Bulto o herida leve</button>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="triage-result" id="resultado" data-state="vacio" aria-live="polite">
+          <div class="res-icon" aria-hidden="true">
+            <svg class="ico-vacio"><use href="#paw"/></svg>
+            <svg class="ico-consulta"><use href="#i-cal"/></svg>
+            <svg class="ico-urgencia"><use href="#i-alert"/></svg>
+          </div>
+          <p class="res-tag" id="res-tag">Orientación</p>
+          <h3 class="res-title" id="res-title">Marca lo que notes</h3>
+          <p class="res-text" id="res-text">En cuanto elijas una señal te decimos si conviene venir ya, hoy o esta semana.</p>
+          <p class="res-list" id="res-list" hidden></p>
+          <a class="btn res-btn" id="res-btn" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20necesito%20orientaci%C3%B3n%20con%20mi%20perro." target="_blank" rel="noopener">Prefiero escribir directamente</a>
+          <button type="button" class="res-clear" id="res-clear" hidden>Limpiar selección</button>
+        </div>
+      </div>
+
+      <p class="triage-note">Esta guía es orientativa y no reemplaza una consulta veterinaria. Si tu mascota está grave, ven de inmediato: las urgencias están abiertas las 24 horas.</p>
+    </div>
+  </section>
+
+  <!-- VACUNAS -->
+  <section class="sec sec-vacunas" id="vacunas">
+    <div class="wrap vac-grid">
+      <div data-rev>
+        <p class="pill-dark"><svg aria-hidden="true"><use href="#i-chat"/></svg>Recordatorio por WhatsApp</p>
+        <h2>Las vacunas no se olvidan solas. <em>Nosotros te avisamos.</em></h2>
+        <p class="sec-lead">Al terminar la consulta anotamos la fecha de la próxima dosis. Quince días antes te escribimos por WhatsApp para agendar.</p>
+        <ol class="steps">
+          <li><span class="num" aria-hidden="true">1</span><div><b>Queda anotada en su carné</b><p>Registramos la vacuna, el lote y la fecha de la próxima dosis.</p></div></li>
+          <li><span class="num" aria-hidden="true">2</span><div><b>Te llega el recordatorio</b><p>Quince días antes te escribimos con el nombre de tu mascota y la fecha.</p></div></li>
+          <li><span class="num" aria-hidden="true">3</span><div><b>Agendas en un mensaje</b><p>Respondes con el día que te sirve y te confirmamos la hora.</p></div></li>
+        </ol>
+      </div>
+
+      <div class="reminder-wrap" data-rev style="--d:.08s">
+        <p class="reminder-tag">Así se ve el recordatorio</p>
+        <div class="reminder-card" role="img" aria-label="Ejemplo de recordatorio de vacuna enviado por WhatsApp a Andrea: a Max ya le toca el refuerzo de la vacuna múltiple canina y se le propone agendar esta semana. Próxima dosis: 12 de marzo de 2027.">
+          <div class="rem-head">
+            <span class="rem-avatar" aria-hidden="true"><svg><use href="#paw"/></svg></span>
+            <div><b>Huellitas</b><small>Recordatorio de vacuna</small></div>
+            <span class="rem-time">9:02 a. m.</span>
+          </div>
+          <div class="bubble">
+            <p>Hola, Andrea 👋</p>
+            <p>A <b>Max</b> ya le toca el refuerzo de la vacuna múltiple canina. La dosis anterior fue el 12 de marzo. ¿Se la agendamos esta semana?</p>
+            <p class="bubble-cta">Sí, agendar <span aria-hidden="true">→</span></p>
+            <small>9:02 a. m. ✓✓</small>
+          </div>
+          <div class="rem-foot"><span>Próxima dosis</span><b>12 mar 2027</b></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAMILIAS -->
+  <section class="sec sec-familias" id="familias">
+    <div class="wrap">
+      <div class="fam-head" data-rev>
+        <h2>Los tratamos como si fueran <em>nuestros</em>.</h2>
+        <p class="fam-lead">Eso dicen las familias que ya nos conocen. Nosotros solo procuramos que cada visita sea tranquila, clara y a tiempo.</p>
+      </div>
+
+      <div class="fam-grid">
+        <aside class="doctor" data-rev aria-label="Nota de la doctora Natalia Cárdenas">
+          <div class="doc-top">
+            <span class="doc-avatar" aria-hidden="true">NC</span>
+            <div><b>Dra. Natalia Cárdenas</b><small>Médica veterinaria · Fundadora</small></div>
+          </div>
+          <p class="doc-quote">“Tengo tres perros rescatados y una gata que manda en la casa. Aquí tratamos a cada paciente como si fuera nuestro, y te explicamos todo con calma, sin palabras raras.”</p>
+          <span class="signature" aria-hidden="true">Dra. Nata</span>
+          <ul class="doc-facts">
+            <li><b>24 h</b>urgencias</li>
+            <li><b>5</b>veterinarios</li>
+            <li><b>+4.000</b>pacientes</li>
+          </ul>
+        </aside>
+
+        <div class="reviews" data-rev style="--d:.08s">
+          <figure class="review review-big">
+            <blockquote>“Atendieron a Max a las 2 de la mañana. Les debo todo.”</blockquote>
+            <figcaption><b>Andrea G.</b> · Dueña de Max · Urgencia nocturna</figcaption>
+          </figure>
+          <div class="review-pair">
+            <figure class="review">
+              <blockquote>“Me avisan por WhatsApp cuando toca la vacuna de Luna.”</blockquote>
+              <figcaption><b>Jorge E.</b> · Dueño de Luna</figcaption>
+            </figure>
+            <figure class="review">
+              <blockquote>“El baño medicado le quitó la alergia a mi perrita.”</blockquote>
+              <figcaption><b>Claudia R.</b> · Ciudad Jardín</figcaption>
+            </figure>
+          </div>
+          <p class="google-line"><span aria-hidden="true">★★★★★</span> 4,9 de ejemplo · reseñas de ejemplo</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- VISITA -->
+  <section class="sec sec-visita" id="visita">
+    <div class="wrap visita-grid">
+      <div class="visita-info" data-rev>
+        <h2>Te esperamos <em>con tu peludo.</em></h2>
+        <p class="status-pill status-light" id="pill-visita"><i aria-hidden="true"></i><span id="estado-visita">Abierto ahora</span><span class="sep" aria-hidden="true">·</span><span>Urgencias 24 h</span></p>
+        <ul class="hours" id="horas">
+          <li data-days="1,2,3,4,5,6"><b>Consulta: lunes a sábado</b><span>8:00 a. m. – 7:00 p. m.</span></li>
+          <li data-days="0"><b>Consulta: domingos</b><span>9:00 a. m. – 1:00 p. m.</span></li>
+          <li><b>Urgencias</b><span>Todos los días, 24 horas</span></li>
+        </ul>
+        <address class="addr">Calle 16 # 100-45<br>Ciudad Jardín, Cali</address>
+        <p class="pay">Recibimos efectivo, tarjeta, Nequi y Daviplata.</p>
+        <div class="visita-actions">
+          <a class="btn btn-green" href="https://www.google.com/maps/search/?api=1&amp;query=Calle+16+%23100-45%2C+Ciudad+Jard%C3%ADn%2C+Cali" target="_blank" rel="noopener">Cómo llegar <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+          <a class="btn btn-outline" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20necesito%20indicaciones%20para%20llegar%20a%20la%20veterinaria." target="_blank" rel="noopener">Pedir indicaciones</a>
+        </div>
+        <div class="jornada">
+          <span class="jornada-ico" aria-hidden="true"><svg><use href="#i-plus"/></svg></span>
+          <p><b>Jornada de vacunación</b>Vacuna antirrábica gratis el último sábado de cada mes. Trae el carné anterior de tu mascota.</p>
+        </div>
+      </div>
+
+      <div class="faq-wrap" data-rev style="--d:.08s">
+        <h3 class="faq-title">Preguntas frecuentes</h3>
+        <div class="faq">
           <details open>
-            <summary>¿Atienden urgencias de noche?</summary>
-            <p>Sí, las 24 horas. Llama o escribe y te decimos qué hacer mientras llegas.</p>
+            <summary>¿Atienden urgencias de noche?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Las urgencias son las 24 horas, todos los días. Escríbenos por WhatsApp y te decimos qué hacer mientras llegas.</p>
           </details>
           <details>
-            <summary>¿Cada cuánto vacuno a mi cachorro?</summary>
-            <p>Cada tres semanas hasta los cuatro meses. Te enviamos el calendario.</p>
+            <summary>¿Cada cuánto vacuno a mi cachorro?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Cada tres o cuatro semanas hasta los cuatro meses. En la consulta te entregamos el calendario completo y te avisamos por WhatsApp.</p>
           </details>
           <details>
-            <summary>¿Atienden animales exóticos?</summary>
-            <p>Conejos y aves pequeñas, con cita previa.</p>
+            <summary>¿Atienden conejos y aves?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Sí, con cita previa. Atendemos conejos, cuyes y aves pequeñas.</p>
+          </details>
+          <details>
+            <summary>¿Puedo llevar a mi gato si se estresa?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Sí. Tenemos una sala de espera separada para gatos y te damos una hora con poco movimiento.</p>
+          </details>
+          <details>
+            <summary>¿Qué formas de pago reciben?<span class="plus" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
+            <p>Efectivo, tarjeta débito y crédito, Nequi y Daviplata.</p>
           </details>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="seccion final">
-    <div class="env" data-rev>
-      <h2>¿Le toca la vacuna?<br><em>Agenda hoy</em>.</h2>
+  <!-- CIERRE -->
+  <section class="final" id="agendar">
+    <div class="wrap final-in" data-rev>
+      <h2>¿Le toca la vacuna? <em>Agéndala hoy.</em></h2>
       <p>Escríbenos el nombre de tu mascota y te damos la próxima hora disponible.</p>
-      <a class="btn amarillo" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20Luna%20(gata%2C%202%20a%C3%B1os)%20para%20esta%20semana.">Agendar consulta</a>
+      <div class="final-actions">
+        <a class="btn btn-butter btn-lg" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20la%20vacuna%20de%20mi%20mascota." target="_blank" rel="noopener">Agendar por WhatsApp <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+        <a class="final-link" href="#servicios">Ver servicios y precios</a>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="pie">
-  <div><b>Huellitas</b>Calle 16 # 100-45 · Ciudad Jardín, Cali<br>Urgencias todos los días, 24 horas</div>
-  <nav aria-label="Enlaces del pie">
-    <a href="/portafolio/">Ver portafolio</a>
-    <a href="#servicios">Servicios</a>
-    <a href="#visita">Visita</a>
-    <a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Huellitas">Hecho por PairX</a>
-  </nav>
+  <div class="wrap pie-in">
+    <a class="pie-brand" href="#top" aria-label="Huellitas, volver arriba"><span class="logo" aria-hidden="true"><svg><use href="#paw"/></svg></span>Huellitas</a>
+    <p class="pie-info">Calle 16 # 100-45 · Ciudad Jardín, Cali<br>Urgencias todos los días, 24 horas</p>
+    <nav aria-label="Enlaces del pie">
+      <a href="/portafolio/">Ver portafolio</a>
+      <a href="#servicios">Servicios</a>
+      <a href="#urgencias">Urgencias</a>
+      <a href="#visita">Visita</a>
+      <a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Huellitas" target="_blank" rel="noopener">Hecho por PairX</a>
+    </nav>
+  </div>
+  <div class="wrap pie-bottom">
+    <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio.</span>
+    <span>Huellitas · Veterinaria en Ciudad Jardín, Cali.</span>
+  </div>
 </footer>
+
+<div class="mobile-bar" id="mobile-bar" aria-label="Acciones rápidas">
+  <a class="btn btn-butter" href="https://wa.me/573106995632?text=Hola%20Huellitas%2C%20quiero%20agendar%20una%20cita%20para%20mi%20mascota." target="_blank" rel="noopener">Agendar cita</a>
+  <a class="btn btn-coral" href="#urgencias">Urgencias 24 h</a>
+</div>
 
 <script>
 (() => {
-  const bogota = new Date(new Date().toLocaleString("en-US", { timeZone: "America/Bogota" }));
-  const dia = bogota.getDay();
-  const hora = bogota.getHours() + bogota.getMinutes() / 60;
-  const abierto = dia === 0 ? hora >= 9 && hora < 13 : dia >= 1 && hora <= 6 && hora >= 8 && hora < 19;
-  const estado = document.getElementById("estado");
-  if (estado) {
-    estado.classList.toggle("cerrado", !abierto);
-    estado.querySelector("span").textContent = abierto ? "Abierto ahora" : "Cerrado · urgencias 24 h";
-  }
-  document.querySelectorAll(".horario li").forEach(li => {
-    const dias = li.dataset.days;
-    if (dias && dias.split(",").includes(String(dia))) li.classList.add("hoy");
+  const WA = "https://wa.me/573106995632?text=";
+  const wa = (texto) => WA + encodeURIComponent(texto);
+
+  /* 1. Estado abierto / cerrado con hora de Bogotá */
+  let dia = new Date().getDay();
+  let hora = 12;
+  try {
+    const partes = new Intl.DateTimeFormat("en-US", { timeZone: "America/Bogota", weekday: "short", hour: "2-digit", minute: "2-digit", hourCycle: "h23" }).formatToParts(new Date());
+    const mapa = { Sun: 0, Mon: 1, Tue: 2, Wed: 3, Thu: 4, Fri: 5, Sat: 6 };
+    const get = (t) => (partes.find((p) => p.type === t) || {}).value;
+    dia = mapa[get("weekday")] ?? dia;
+    hora = parseInt(get("hour"), 10) + parseInt(get("minute"), 10) / 60;
+  } catch (e) { /* sin zona horaria: se queda el valor por defecto */ }
+  const abierto = dia === 0 ? (hora >= 9 && hora < 13) : (hora >= 8 && hora < 19);
+  const textoEstado = abierto ? "Abierto ahora" : "Cerrado ahora";
+  ["estado-hero", "estado-visita"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.textContent = textoEstado;
+    const pill = el.closest(".status-pill");
+    if (pill) pill.classList.toggle("closed", !abierto);
   });
+  document.querySelectorAll("#horas li[data-days]").forEach((li) => {
+    if (li.dataset.days.split(",").includes(String(dia))) li.classList.add("hoy");
+  });
+
+  /* 2. Cabecera con sombra al hacer scroll */
+  const head = document.querySelector(".site-head");
+  const hero = document.querySelector(".hero");
+  if (head && hero && "IntersectionObserver" in window) {
+    const obsHead = new IntersectionObserver(([e]) => head.classList.toggle("stuck", !e.isIntersecting), { rootMargin: "-70px 0px 0px 0px", threshold: 0 });
+    obsHead.observe(hero);
+  }
+
+  /* 3. Menú móvil */
+  const burger = document.querySelector(".burger");
+  const menu = document.getElementById("menu-movil");
+  if (burger && menu) {
+    const cerrar = () => { menu.hidden = true; burger.setAttribute("aria-expanded", "false"); burger.setAttribute("aria-label", "Abrir menú"); };
+    const abrir = () => { menu.hidden = false; burger.setAttribute("aria-expanded", "true"); burger.setAttribute("aria-label", "Cerrar menú"); };
+    burger.addEventListener("click", () => (menu.hidden ? abrir() : cerrar()));
+    menu.querySelectorAll("a").forEach((a) => a.addEventListener("click", cerrar));
+    document.addEventListener("keydown", (e) => { if (e.key === "Escape" && !menu.hidden) { cerrar(); burger.focus(); } });
+    document.addEventListener("click", (e) => { if (!menu.hidden && !menu.contains(e.target) && !burger.contains(e.target)) cerrar(); });
+    window.addEventListener("resize", () => { if (window.innerWidth > 900 && !menu.hidden) cerrar(); });
+  }
+
+  /* 4. Pestañas de servicios */
+  const tabs = Array.from(document.querySelectorAll('[role="tab"]'));
+  const panels = tabs.map((t) => document.getElementById(t.getAttribute("aria-controls")));
+  const activarTab = (i, enfocar) => {
+    tabs.forEach((t, j) => {
+      const on = i === j;
+      t.setAttribute("aria-selected", String(on));
+      t.tabIndex = on ? 0 : -1;
+      if (panels[j]) panels[j].hidden = !on;
+      if (on && enfocar) t.focus();
+    });
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => activarTab(i, false));
+    t.addEventListener("keydown", (e) => {
+      let n = null;
+      if (e.key === "ArrowRight") n = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft") n = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") n = 0;
+      else if (e.key === "End") n = tabs.length - 1;
+      if (n !== null) { e.preventDefault(); activarTab(n, true); }
+    });
+  });
+
+  /* 5. Orientador de urgencias */
+  const triage = document.getElementById("triage");
+  if (triage) {
+    const chips = Array.from(triage.querySelectorAll(".chip"));
+    const segs = Array.from(triage.querySelectorAll(".seg-btn"));
+    const resultado = document.getElementById("resultado");
+    const resTag = document.getElementById("res-tag");
+    const resTitle = document.getElementById("res-title");
+    const resText = document.getElementById("res-text");
+    const resList = document.getElementById("res-list");
+    const resBtn = document.getElementById("res-btn");
+    const resClear = document.getElementById("res-clear");
+    let especie = "perro";
+
+    const actualizar = () => {
+      const marcados = chips.filter((c) => c.getAttribute("aria-pressed") === "true");
+      const urgentes = marcados.filter((c) => c.dataset.level === "urgente");
+      const nombres = marcados.map((c) => c.textContent.trim().toLowerCase());
+      const lista = nombres.join(", ");
+
+      if (!marcados.length) {
+        resultado.dataset.state = "vacio";
+        resTag.textContent = "Orientación";
+        resTitle.textContent = "Marca lo que notes";
+        resText.textContent = "En cuanto elijas una señal te decimos si conviene venir ya, hoy o esta semana.";
+        resList.hidden = true;
+        resList.textContent = "";
+        resClear.hidden = true;
+        resBtn.textContent = "Prefiero escribir directamente";
+        resBtn.href = wa("Hola Huellitas, necesito orientación con mi " + especie + ".");
+      } else if (urgentes.length) {
+        resultado.dataset.state = "urgencia";
+        resTag.textContent = "Urgencia · ven ahora";
+        resTitle.textContent = "Ven ahora. Estamos abiertos.";
+        resText.textContent = "Lo que marcaste puede complicarse rápido. No esperes a que empeore: te atendemos las 24 horas en Ciudad Jardín.";
+        resList.hidden = false;
+        resList.textContent = "Lo que marcaste: " + lista + ".";
+        resClear.hidden = false;
+        resBtn.textContent = "Avisar que voy en camino";
+        resBtn.href = wa("Hola Huellitas, voy en camino a urgencias con mi " + especie + ". Esto es lo que noto: " + lista + ". ¿Me esperan?");
+      } else {
+        resultado.dataset.state = "consulta";
+        resTag.textContent = "Consulta prioritaria";
+        resTitle.textContent = "Agenda hoy o mañana.";
+        resText.textContent = "No parece una urgencia, pero conviene revisarlo pronto. Escríbenos y te damos la próxima hora disponible.";
+        resList.hidden = false;
+        resList.textContent = "Lo que marcaste: " + lista + ".";
+        resClear.hidden = false;
+        resBtn.textContent = "Agendar consulta";
+        resBtn.href = wa("Hola Huellitas, quiero agendar una consulta para mi " + especie + ". Esto es lo que noto: " + lista + ".");
+      }
+    };
+
+    chips.forEach((c) => c.addEventListener("click", () => {
+      c.setAttribute("aria-pressed", String(c.getAttribute("aria-pressed") !== "true"));
+      actualizar();
+    }));
+    segs.forEach((b) => b.addEventListener("click", () => {
+      especie = b.dataset.species;
+      segs.forEach((x) => x.setAttribute("aria-pressed", String(x === b)));
+      actualizar();
+    }));
+    resClear.addEventListener("click", () => {
+      chips.forEach((c) => c.setAttribute("aria-pressed", "false"));
+      actualizar();
+    });
+    actualizar();
+  }
+
+  /* 6. Revelados al hacer scroll */
+  const rev = document.querySelectorAll("[data-rev]");
   if ("IntersectionObserver" in window) {
-    const io = new IntersectionObserver(entradas => entradas.forEach(e => {
-      if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
-    }), { threshold: 0.12 });
-    document.querySelectorAll("[data-rev]").forEach(el => io.observe(el));
+    const io = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (e.isIntersecting) { e.target.classList.add("vis"); io.unobserve(e.target); }
+      });
+    }, { threshold: 0.1, rootMargin: "0px 0px -6% 0px" });
+    rev.forEach((el) => io.observe(el));
   } else {
-    document.querySelectorAll("[data-rev]").forEach(el => el.classList.add("vis"));
+    rev.forEach((el) => el.classList.add("vis"));
+  }
+
+  /* 7. Barra móvil: aparece al salir del hero */
+  const barra = document.getElementById("mobile-bar");
+  if (barra && hero && "IntersectionObserver" in window) {
+    const obsBarra = new IntersectionObserver(([e]) => barra.classList.toggle("show", !e.isIntersecting), { rootMargin: "-80px 0px 0px 0px", threshold: 0 });
+    obsBarra.observe(hero);
+  }
+
+  /* 8. Enlace activo en la navegación */
+  const enlacesNav = Array.from(document.querySelectorAll('.nav a[href^="#"]'));
+  if (enlacesNav.length && "IntersectionObserver" in window) {
+    const secciones = enlacesNav.map((a) => document.querySelector(a.getAttribute("href"))).filter(Boolean);
+    const obsNav = new IntersectionObserver((entradas) => {
+      entradas.forEach((e) => {
+        if (!e.isIntersecting) return;
+        enlacesNav.forEach((a) => {
+          if (a.getAttribute("href") === "#" + e.target.id) a.setAttribute("aria-current", "true");
+          else a.removeAttribute("aria-current");
+        });
+      });
+    }, { rootMargin: "-45% 0px -50% 0px", threshold: 0 });
+    secciones.forEach((s) => obsNav.observe(s));
   }
 })();
 </script>

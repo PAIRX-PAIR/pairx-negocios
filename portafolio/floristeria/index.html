@@ -4,202 +4,344 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Flor de Mayo — Floristería en Laureles · Ejemplo de PairX</title>
-<meta name="description" content="Ramos de temporada, arreglos en caja y flores para eventos en Laureles, Medellín. Entrega el mismo día antes de las 2:00 p. m. Ejemplo ilustrativo hecho por PairX; negocio ficticio.">
+<meta name="description" content="Flores cortadas esta mañana en Santa Elena: arma tu ramo tallo por tallo, mira precios y pide por WhatsApp con entrega el mismo día en Medellín. Ejemplo ilustrativo hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#173E2B">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23173E2B'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23E4A4BA'%3EF%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#12241A">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%2316281D'/%3E%3Ccircle cx='16' cy='16' r='8.5' fill='%23B02E55'/%3E%3Ccircle cx='16' cy='16' r='3' fill='%23F0CBD8'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Jost:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=Instrument+Sans:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --crema:#F9F3E9; --verde:#173E2B; --rosa:#E4A4BA;
-  --tenue:rgba(23,62,43,.64); --linea:rgba(23,62,43,.22);
-  --serif:'Cormorant Garamond',Georgia,serif; --sans:'Jost',system-ui,sans-serif;
-  --pad:clamp(20px,6vw,88px);
+  --paper:#FBF6ED; --paper-2:#F4EAD8; --paper-3:#EFE1C9;
+  --ink:#16281D; --ink-2:rgba(22,40,29,.74); --ink-3:rgba(22,40,29,.64);
+  --line:rgba(22,40,29,.15); --line-2:rgba(22,40,29,.32);
+  --rose:#AE2C50; --rose-2:#C9557A; --rose-3:#F0CBD8; --gold:#D9971F; --leaf:#2E5A3C;
+  --deep:#12241A; --deep-2:#0C1B13; --on-deep:rgba(251,246,237,.74); --on-deep-2:rgba(251,246,237,.56);
+  --serif:'Fraunces',Georgia,'Times New Roman',serif;
+  --sans:'Instrument Sans',system-ui,-apple-system,'Segoe UI',sans-serif;
+  --ease:cubic-bezier(.22,1,.36,1);
+  --pad:clamp(16px,4vw,44px); --wrap:1240px;
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--crema);color:var(--verde);font-family:var(--sans);font-weight:400;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-h1,h2,h3,blockquote{font-family:var(--serif);font-weight:500;margin:0;line-height:.98;letter-spacing:-.01em}
-h2{font-size:clamp(2rem,4.6vw,3.5rem)}
-em{font-style:italic}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;-webkit-tap-highlight-color:transparent;scroll-behavior:smooth;scroll-padding-top:92px}
+body{margin:0;background:var(--paper);color:var(--ink);font:400 1rem/1.62 var(--sans);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+body::after{content:"";position:fixed;inset:0;z-index:90;pointer-events:none;opacity:.032;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");background-size:180px}
+h1,h2,h3,blockquote{margin:0;font-family:var(--serif);font-weight:500;line-height:.98;letter-spacing:-.025em;font-variation-settings:"SOFT" 0,"WONK" 0}
+em{font-style:italic;font-variation-settings:"SOFT" 30,"WONK" 1}
 p{margin:0}
 a{color:inherit}
-svg{max-width:100%}
+button{font:inherit;color:inherit}
+img,svg{max-width:100%}
+::selection{background:var(--rose);color:#fff}
+:focus-visible{outline:2px solid var(--rose);outline-offset:3px;border-radius:2px}
+.wrap{width:100%;max-width:var(--wrap);margin:0 auto;padding-inline:var(--pad)}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+
 /* aviso */
-.aviso{background:#F3EBDE;border-bottom:1px solid var(--linea);font-size:12px;letter-spacing:.02em}
-.aviso .in{max-width:1280px;margin:0 auto;padding:8px var(--pad);display:flex;flex-wrap:wrap;gap:6px 22px;justify-content:space-between;align-items:center}
-.aviso a{text-decoration:none;border-bottom:1px solid rgba(23,62,43,.45)}
-.aviso .links{display:flex;gap:18px;align-items:center;flex-wrap:wrap}
-.aviso .pill{background:var(--verde);color:var(--crema);border-radius:2px;padding:4px 11px;font-weight:500;letter-spacing:.08em;text-transform:uppercase;font-size:10.5px;border:0}
-.aviso .pill:hover{background:#0f2b1e}
+.aviso{background:var(--paper-2);border-bottom:1px solid var(--line);font-size:12.5px;letter-spacing:.01em}
+.aviso .in{max-width:var(--wrap);margin:0 auto;padding:8px var(--pad);display:flex;flex-wrap:wrap;gap:6px 20px;align-items:center;justify-content:space-between}
+.aviso .links{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}
+.aviso a{text-decoration:none;color:var(--ink-2)}
+.aviso a:hover{color:var(--ink)}
+.aviso .pill{background:var(--ink);color:var(--paper);border-radius:2px;padding:4px 11px;font-size:11px;font-weight:600;letter-spacing:.06em}
+.aviso .pill:hover{background:var(--rose);color:#fff}
+
+/* botones */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:52px;padding:0 26px;border:1px solid var(--ink);border-radius:2px;background:transparent;color:var(--ink);text-decoration:none;font:600 .8rem/1 var(--sans);letter-spacing:.12em;text-transform:uppercase;cursor:pointer;transition:background .25s,color .25s,border-color .25s,transform .16s var(--ease)}
+.btn:hover{background:var(--ink);color:var(--paper)}
+.btn:active{transform:translateY(1px)}
+.btn-ink{background:var(--ink);color:var(--paper)}
+.btn-ink:hover{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn-rose{background:var(--rose);border-color:var(--rose);color:#fff}
+.btn-rose:hover{background:var(--paper);border-color:var(--paper);color:var(--rose)}
+.btn-sm{min-height:44px;padding:0 18px;font-size:.72rem}
+.btn .ar{transition:transform .3s var(--ease)}
+.btn:hover .ar{transform:translateX(3px)}
+
 /* cabecera */
-.head{border-bottom:1px solid var(--linea);background:var(--crema);position:sticky;top:0;z-index:20}
-.head .in{max-width:1280px;margin:0 auto;padding:14px var(--pad);display:flex;align-items:center;gap:22px;justify-content:space-between}
-.marca{text-decoration:none;line-height:1;display:flex;align-items:center;gap:11px}
-.marca .flor{color:var(--rosa);font-size:1.4rem;line-height:1}
-.marca b{font-family:var(--serif);font-weight:600;font-size:1.5rem;letter-spacing:.01em}
-.marca small{display:block;font-size:.54rem;letter-spacing:.3em;text-transform:uppercase;color:var(--tenue);margin-top:3px;font-weight:500}
-.head nav ul{display:flex;gap:28px;list-style:none;margin:0;padding:0;font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500}
-.head nav a{text-decoration:none;color:var(--tenue);padding:4px 0;border-bottom:1px solid transparent}
-.head nav a:hover{color:var(--verde);border-color:var(--verde)}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:9px;text-decoration:none;font-family:var(--sans);font-size:.68rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;padding:14px 24px;border:1px solid var(--verde);background:transparent;color:var(--verde);transition:background .2s,color .2s,transform .2s}
-.btn:hover{transform:translateY(-2px)}
-.btn.lleno{background:var(--verde);color:var(--crema)}
-.btn.lleno:hover{background:#0f2b1e}
-.btn:hover:not(.lleno){background:var(--verde);color:var(--crema)}
-.head .btn{padding:10px 16px;font-size:.6rem}
+.head{position:sticky;top:0;z-index:50;background:rgba(251,246,237,.88);backdrop-filter:blur(16px) saturate(150%);-webkit-backdrop-filter:blur(16px) saturate(150%);border-bottom:1px solid transparent;transition:border-color .3s,background .3s}
+.head.scrolled{border-bottom-color:var(--line);background:rgba(251,246,237,.97)}
+.head-in{max-width:var(--wrap);margin:0 auto;padding:13px var(--pad);display:flex;align-items:center;gap:22px;justify-content:space-between}
+.marca{display:flex;align-items:center;gap:10px;text-decoration:none;min-height:44px}
+.marca svg{width:26px;height:26px;flex:none}
+.marca b{display:block;font-family:var(--serif);font-size:1.32rem;font-weight:600;letter-spacing:-.02em;line-height:1}
+.marca small{display:block;font-size:.6rem;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-top:4px;font-weight:500}
+.nav-desk{display:flex;gap:26px;list-style:none;margin:0;padding:0}
+.nav-desk a{position:relative;text-decoration:none;font-size:.72rem;font-weight:500;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-2);padding:6px 0;transition:color .2s}
+.nav-desk a::after{content:"";position:absolute;left:0;right:0;bottom:0;height:1px;background:var(--rose);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.nav-desk a:hover{color:var(--ink)}
+.nav-desk a:hover::after{transform:scaleX(1)}
+.head-acts{display:flex;align-items:center;gap:10px}
+.prog{position:absolute;left:0;bottom:-1px;height:2px;width:100%;background:var(--rose);transform:scaleX(var(--p,0));transform-origin:left;transition:transform .1s linear}
+.burger{display:none;width:46px;height:46px;border:1px solid var(--line-2);border-radius:2px;background:transparent;cursor:pointer;padding:0;place-items:center}
+.burger span{display:block;width:18px;height:1.5px;background:var(--ink);margin:3.5px auto;transition:transform .3s var(--ease),opacity .2s}
+.burger[aria-expanded="true"] span:nth-child(1){transform:translateY(5px) rotate(45deg)}
+.burger[aria-expanded="true"] span:nth-child(2){opacity:0}
+.burger[aria-expanded="true"] span:nth-child(3){transform:translateY(-5px) rotate(-45deg)}
+
+/* menú móvil */
+.menu{position:fixed;inset:0;z-index:60;background:var(--paper);padding:calc(18px + env(safe-area-inset-top)) var(--pad) 28px;display:flex;flex-direction:column;gap:8px;overflow-y:auto;overscroll-behavior:contain;transform:translateY(-102%);visibility:hidden;transition:transform .5s cubic-bezier(.7,0,.2,1),visibility .5s}
+.menu.open{transform:none;visibility:visible}
+.menu-top{display:flex;align-items:center;justify-content:space-between;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.menu nav{display:flex;flex-direction:column;margin-top:12px}
+.menu nav a{text-decoration:none;font-family:var(--serif);font-size:clamp(1.9rem,8vw,2.6rem);letter-spacing:-.03em;padding:14px 0;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;gap:12px}
+.menu nav a span{font-family:var(--sans);font-size:.7rem;letter-spacing:.14em;color:var(--ink-3)}
+.menu .btn{margin-top:auto}
+.menu .pie-nota{font-size:.76rem;color:var(--ink-2);line-height:1.5;margin-top:14px}
+
 /* portada */
-.portada{position:relative;max-width:1280px;margin:0 auto;padding:clamp(22px,4vw,46px) var(--pad) clamp(20px,3vw,34px);text-align:center}
-.lateral{position:absolute;top:50%;writing-mode:vertical-rl;font-size:.6rem;letter-spacing:.34em;text-transform:uppercase;color:var(--tenue)}
-.lateral.izq{left:12px;transform:translateY(-50%) rotate(180deg)}
-.lateral.der{right:12px;transform:translateY(-50%)}
-.ojo{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;font-weight:500;color:var(--tenue)}
-.portada h1{font-size:clamp(3rem,8.8vw,7.4rem);font-weight:500;margin:12px 0 0;letter-spacing:-.015em}
-.portada h1 em{font-style:italic;font-weight:400}
-.lema{font-family:var(--serif);font-style:italic;font-size:clamp(1.1rem,1.9vw,1.45rem);letter-spacing:.01em;color:var(--tenue);margin-top:2px}
-.arco{position:relative;width:clamp(240px,27vw,336px);aspect-ratio:420/470;margin:clamp(18px,2.6vw,30px) auto 0;background:var(--verde);border-radius:1000px 1000px 6px 6px;overflow:visible}
-.arco::before{content:"";position:absolute;inset:9px;border:1px solid rgba(249,243,233,.4);border-radius:1000px 1000px 4px 4px;pointer-events:none;z-index:2}
-.arco svg{position:absolute;left:0;bottom:0;width:100%;height:auto;transform-origin:50% 96%;animation:mece 9s ease-in-out infinite alternate}
-@keyframes mece{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
-.sello{position:absolute;right:clamp(-14px,-2vw,-8px);bottom:18px;width:clamp(78px,10vw,102px);aspect-ratio:1;border-radius:50%;background:var(--rosa);color:var(--verde);display:grid;place-content:center;text-align:center;font-size:.5rem;letter-spacing:.1em;text-transform:uppercase;font-weight:600;line-height:1.55;z-index:3;box-shadow:0 0 0 6px var(--crema)}
-.sello b{display:block;font-family:var(--serif);font-size:1.25rem;letter-spacing:0;text-transform:none;font-weight:600;line-height:1}
-.portada .sub{max-width:44ch;margin:clamp(18px,2.6vw,26px) auto 0;font-size:.95rem;color:var(--tenue);line-height:1.65}
-.acciones{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:22px}
-.meta{display:flex;flex-wrap:wrap;gap:4px 22px;justify-content:center;margin-top:18px;font-size:.72rem;letter-spacing:.08em;color:var(--tenue)}
-.meta b{font-weight:600;color:var(--verde)}
-/* banda */
-.banda{border-top:1px solid var(--linea);border-bottom:1px solid var(--linea)}
-.banda .in{max-width:1280px;margin:0 auto;padding:13px var(--pad);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 0;font-size:.62rem;letter-spacing:.22em;text-transform:uppercase;font-weight:500;color:var(--tenue)}
-.banda span{display:inline-flex;align-items:center;gap:16px;padding:0 16px}
-.banda span::after{content:"✦";color:var(--rosa);font-size:.8em}
-.banda span:last-child::after{content:""}
-/* arreglos */
-.arreglos{background:var(--verde);color:var(--crema);padding:clamp(50px,7vw,92px) 0}
-.arreglos .in{max-width:1180px;margin:0 auto;padding:0 var(--pad);position:relative}
-.marco{border:1px solid rgba(249,243,233,.28);padding:clamp(24px,4vw,52px)}
-.marco::before{content:"";position:absolute;inset:clamp(10px,1.4vw,16px);border:1px solid rgba(249,243,233,.12);pointer-events:none}
-.arreglos .cabecera{text-align:center;max-width:52ch;margin:0 auto clamp(26px,4vw,42px)}
-.arreglos .ojo{color:rgba(249,243,233,.55)}
-.arreglos h2{margin:8px 0 10px}
-.arreglos h2 em{color:var(--rosa)}
-.arreglos .cabecera p{font-size:.88rem;color:rgba(249,243,233,.7)}
-.ramos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(22px,4vw,54px)}
-.grupo h3{font-family:var(--sans);font-size:.6rem;letter-spacing:.28em;text-transform:uppercase;font-weight:600;color:var(--crema);border-bottom:1px solid rgba(228,164,186,.6);padding-bottom:9px;display:flex;justify-content:space-between;align-items:baseline}
-.grupo h3 i{font-family:var(--serif);font-size:1rem;letter-spacing:0;text-transform:none;color:rgba(249,243,233,.5);font-style:italic}
-.grupo ul{list-style:none;margin:0;padding:0}
-.grupo li{padding:13px 0;border-bottom:1px solid rgba(249,243,233,.14)}
-.grupo .fila{display:flex;justify-content:space-between;align-items:baseline;gap:14px}
-.grupo .nom{font-family:var(--serif);font-size:1.2rem;line-height:1.2}
-.grupo .pre{font-size:.76rem;font-weight:500;color:var(--rosa);white-space:nowrap;letter-spacing:.04em}
-.grupo .des{font-size:.74rem;line-height:1.5;color:rgba(249,243,233,.58);margin-top:3px;max-width:30ch}
-.arreglos .pie{display:flex;flex-wrap:wrap;gap:14px 26px;justify-content:center;align-items:center;margin-top:clamp(26px,4vw,42px);text-align:center}
-.arreglos .pie p{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:rgba(249,243,233,.72)}
-.arreglos .btn{border-color:var(--rosa);background:var(--rosa);color:var(--verde)}
-.arreglos .btn:hover{background:var(--crema);border-color:var(--crema);color:var(--verde)}
-/* como funciona */
-.como{padding:clamp(48px,7vw,88px) 0}
-.como .in{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
-.como .cab{display:grid;grid-template-columns:1fr 1fr;gap:16px 40px;align-items:end;padding-bottom:26px;border-bottom:1px solid var(--linea)}
-.como .cab p{font-size:.84rem;color:var(--tenue);max-width:40ch;justify-self:end;line-height:1.65}
-.pasos{display:grid;grid-template-columns:repeat(4,1fr);gap:clamp(18px,3vw,34px);margin-top:28px;counter-reset:paso}
-.paso{position:relative;padding-top:20px;border-top:2px solid var(--verde)}
-.paso::before{counter-increment:paso;content:"0" counter(paso);font-family:var(--serif);font-size:1.9rem;color:var(--rosa);line-height:1;display:block;margin-bottom:8px}
-.paso h3{font-family:var(--serif);font-size:1.18rem;line-height:1.2;margin-bottom:6px}
-.paso p{font-size:.78rem;line-height:1.55;color:var(--tenue)}
+.hero{max-width:var(--wrap);margin:0 auto;padding:clamp(26px,4vw,54px) var(--pad) clamp(34px,5vw,62px);display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:clamp(26px,5vw,62px);align-items:center}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-size:.66rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.eyebrow i{width:7px;height:7px;border-radius:50%;background:var(--rose);flex:none}
+.hero h1{font-size:clamp(2.55rem,1.2rem + 4.1vw,4.75rem);line-height:.94;letter-spacing:-.035em;margin:16px 0 0;max-width:13ch;font-weight:500;text-wrap:balance}
+.hero h1 em{color:var(--rose)}
+.lead{margin-top:18px;max-width:42ch;font-size:clamp(.95rem,.9rem + .2vw,1.06rem);line-height:1.62;color:var(--ink-2)}
+.corte{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;align-items:center;margin-top:24px;max-width:430px;padding:13px 18px;background:var(--paper-2);border:1px dashed var(--line-2);border-left:3px solid var(--rose)}
+.corte-l{font-size:.62rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-2)}
+.corte-t{font-family:var(--serif);font-size:1.5rem;line-height:1.05;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.corte-s{grid-row:1/3;grid-column:2;font-size:.76rem;line-height:1.45;color:var(--ink-2);align-self:center}
+.corte.cerrado .corte-t{color:var(--rose);font-size:1.22rem}
+.acciones{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.meta{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:18px;font-size:.76rem;color:var(--ink-2)}
+.meta b{font-weight:600;color:var(--ink)}
+.meta span{display:inline-flex;align-items:center;gap:7px}
+.meta span+span::before{content:"";width:3px;height:3px;border-radius:50%;background:var(--ink-3);margin-right:11px}
+
+.hero-card{margin:0;position:relative;border:1px solid var(--line-2);background:var(--paper-2);padding:9px;box-shadow:0 30px 60px -42px rgba(22,40,29,.5)}
+.hero-card-in{position:relative;overflow:hidden;background:linear-gradient(168deg,#F8EFDE,#F1E2C8)}
+.hero-art{display:block;width:100%;height:auto;transition:transform .8s var(--ease)}
+.recibo-list li[hidden]{display:none}
+.item-go{text-decoration:none}
+.sello{position:absolute;top:14px;right:12px;width:clamp(74px,9vw,92px);aspect-ratio:1;border-radius:50%;background:var(--rose);color:#fff;display:grid;place-content:center;text-align:center;font-size:.5rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.5;transform:rotate(-9deg);box-shadow:0 0 0 3px rgba(251,246,237,.55)}
+.sello b{display:block;font-family:var(--serif);font-size:1.05rem;font-weight:600;letter-spacing:0;text-transform:none;line-height:1;margin:2px 0}
+.hero-card figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:10px 14px;flex-wrap:wrap;padding:11px 4px 3px;margin-top:8px;border-top:1px solid var(--line-2)}
+.cap-n{font-family:var(--serif);font-size:1rem;line-height:1.2}
+.cap-n small{display:block;font-family:var(--sans);font-size:.6rem;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.cap-p{font-family:var(--serif);font-size:1.1rem;font-variant-numeric:tabular-nums}
+.cap-link{font-size:.68rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;text-decoration:none;color:var(--rose);border-bottom:1px solid currentColor;padding-bottom:2px}
+
+/* marquesina */
+.marquesina{overflow:hidden;border-block:1px solid var(--line);background:var(--paper-2)}
+.mq{display:flex;width:max-content;animation:mq 52s linear infinite}
+.mq:hover{animation-play-state:paused}
+.mq span{display:inline-flex;align-items:center;gap:16px;padding:12px 18px;font-size:.68rem;font-weight:600;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-2);white-space:nowrap}
+.mq svg{width:9px;height:9px;flex:none;color:var(--rose)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* sección: cabeceras */
+.sec{padding:clamp(54px,7vw,96px) 0}
+.sec-head{max-width:760px}
+.num{display:flex;align-items:center;gap:14px;font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-2)}
+.num::after{content:"";flex:1;height:1px;background:var(--line)}
+.num b{font-weight:600;color:var(--rose)}
+h2.sec-t{font-size:clamp(2rem,1.2rem + 3.1vw,3.7rem);line-height:1;letter-spacing:-.035em;margin:18px 0 0;max-width:19ch}
+h2.sec-t em{color:var(--rose)}
+.sec-sub{margin-top:14px;max-width:52ch;font-size:.95rem;line-height:1.62;color:var(--ink-2)}
+
+/* constructor */
+.builder{background:var(--deep);color:var(--paper);padding:clamp(54px,7vw,96px) 0}
+.builder .num{color:var(--on-deep-2)}
+.builder .num::after{background:rgba(251,246,237,.16)}
+.builder .num b{color:var(--rose-3)}
+.builder h2 em{color:var(--rose-3)}
+.builder .sec-sub{color:var(--on-deep)}
+.b-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(22px,4vw,52px);margin-top:clamp(26px,4vw,44px);align-items:start}
+.stage-card{background:linear-gradient(175deg,#FFFDF7,#F7EEDD);border:1px solid rgba(22,40,29,.14);padding:clamp(10px,1.4vw,18px);position:relative}
+.stage-card::before{content:"";position:absolute;inset:6px;border:1px solid rgba(22,40,29,.08);pointer-events:none}
+.bouquet{display:block;width:100%;height:auto;position:relative}
+.stage-tag{position:absolute;left:clamp(10px,1.4vw,18px);top:clamp(10px,1.4vw,18px);font-size:.58rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);z-index:2}
+.stage-note{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:12px;font-size:.72rem;color:var(--on-deep-2)}
+.stage-note b{color:var(--paper);font-weight:600}
+.bloom{opacity:0;transition:opacity .35s ease}
+.bloom.on{opacity:1}
+.bloom-in{transform:scale(.55);transition:transform .55s var(--ease)}
+.bloom.on .bloom-in{transform:scale(1)}
+.bloom.pop .bloom-in{animation:pop .55s var(--ease)}
+@keyframes pop{0%{transform:scale(.35) rotate(-14deg)}62%{transform:scale(1.07)}100%{transform:scale(1)}}
+.stems{stroke:#2E5A3C;stroke-width:3.4;fill:none;stroke-linecap:round}
+
+.pick{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pick-btn{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:11px 12px 12px;background:rgba(251,246,237,.045);border:1px solid rgba(251,246,237,.18);border-radius:2px;cursor:pointer;text-align:left;transition:background .2s,border-color .2s,transform .16s var(--ease)}
+.pick-btn:hover{background:rgba(251,246,237,.1);border-color:rgba(251,246,237,.42)}
+.pick-btn:active{transform:scale(.98)}
+.pick-btn:focus-visible{outline-color:var(--rose-3)}
+.pick-d{width:11px;height:11px;border-radius:50%;background:var(--c,#AE2C50);box-shadow:0 0 0 1px rgba(0,0,0,.25) inset;margin-bottom:5px}
+.pick-n{font-size:.8rem;font-weight:500;line-height:1.2;color:var(--paper)}
+.pick-p{font-size:.7rem;color:var(--on-deep-2);font-variant-numeric:tabular-nums}
+.pick-q{position:absolute;top:8px;right:8px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:var(--rose);color:#fff;font-size:.66rem;font-weight:600;display:none;place-items:center;font-variant-numeric:tabular-nums}
+.pick-q.on{display:grid}
+.pick-btn[disabled]{opacity:.4;cursor:not-allowed}
+
+.dedi{display:block;margin-top:14px}
+.dedi span{display:block;font-size:.62rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--on-deep-2);margin-bottom:6px}
+.dedi input{width:100%;min-height:46px;padding:0 13px;border-radius:2px;border:1px solid rgba(251,246,237,.22);background:rgba(251,246,237,.06);color:var(--paper);font:400 .88rem var(--sans)}
+.dedi input::placeholder{color:rgba(251,246,237,.38)}
+.dedi input:focus{outline:none;border-color:var(--rose-3);background:rgba(251,246,237,.1)}
+.dedi input:focus-visible{outline:2px solid var(--rose-3);outline-offset:2px}
+
+.recibo{position:relative;margin-top:16px;background:#FFFCF4;color:var(--ink);padding:16px 16px 20px;box-shadow:0 22px 44px -30px rgba(0,0,0,.65)}
+.recibo::after{content:"";position:absolute;left:0;right:0;bottom:-7px;height:8px;background:linear-gradient(-45deg,#FFFCF4 7px,transparent 0) 0 0/14px 14px repeat-x,linear-gradient(45deg,#FFFCF4 7px,transparent 0) 0 0/14px 14px repeat-x}
+.recibo-top{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding-bottom:9px;border-bottom:1px dashed rgba(22,40,29,.28)}
+.recibo-top b{font-family:var(--serif);font-size:1rem;font-weight:600;letter-spacing:-.01em}
+.recibo-top span{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.recibo-list{list-style:none;margin:0;padding:0}
+.recibo-list li{display:grid;grid-template-columns:1fr auto auto;align-items:center;gap:4px 12px;padding:8px 0;border-bottom:1px dashed rgba(22,40,29,.16)}
+.r-n{font-size:.82rem;line-height:1.25}
+.r-q{display:flex;align-items:center;gap:2px}
+.r-q b{min-width:18px;text-align:center;font-size:.78rem;font-variant-numeric:tabular-nums}
+.r-b{width:30px;height:30px;border:1px solid rgba(22,40,29,.22);background:transparent;border-radius:2px;cursor:pointer;font-size:.95rem;line-height:1;display:grid;place-items:center;color:var(--ink);transition:background .18s,color .18s}
+.r-b:hover{background:var(--ink);color:var(--paper)}
+.r-p{font-size:.78rem;font-variant-numeric:tabular-nums;min-width:64px;text-align:right;color:var(--ink-2)}
+.recibo-vacio{padding:12px 0;font-size:.78rem;color:var(--ink-3);line-height:1.5}
+.recibo-base{display:flex;justify-content:space-between;gap:10px;padding:10px 0 0;font-size:.76rem;color:var(--ink-2)}
+.recibo-total{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin-top:9px;padding-top:9px;border-top:2px solid var(--ink)}
+.recibo-total span{font-size:.66rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase}
+.recibo-total b{font-family:var(--serif);font-size:1.45rem;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:-.02em}
+.recibo-nota{margin-top:7px;font-size:.7rem;color:rgba(22,40,29,.74);line-height:1.45}
+.b-acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:18px;align-items:center}
+.b-acts .btn{flex:1 1 200px}
+.btn-limpiar{background:none;border:0;color:var(--on-deep-2);font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;padding:10px 4px;text-decoration:underline;text-underline-offset:4px}
+.btn-limpiar:hover{color:var(--paper)}
+
+/* carta */
+.carta-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,44px);margin-top:clamp(26px,4vw,44px)}
+.grupo h3{display:flex;align-items:baseline;justify-content:space-between;gap:10px;font-family:var(--sans);font-size:.64rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;color:var(--ink);padding-bottom:10px;border-bottom:2px solid var(--ink)}
+.grupo h3 i{font-family:var(--serif);font-size:.95rem;font-style:italic;letter-spacing:0;text-transform:none;color:var(--ink-3)}
+.item{display:grid;grid-template-columns:1fr auto;gap:2px 12px;padding:14px 10px;border-bottom:1px solid var(--line);text-decoration:none;position:relative;transition:background .2s,box-shadow .2s}
+.item:hover{background:var(--paper-2);box-shadow:inset 3px 0 0 var(--rose)}
+.item-n{font-family:var(--serif);font-size:1.14rem;line-height:1.25;letter-spacing:-.01em}
+.item-p{font-size:.84rem;font-variant-numeric:tabular-nums;color:var(--ink);white-space:nowrap;align-self:center}
+.item-d{grid-column:1/-1;font-size:.76rem;line-height:1.5;color:var(--ink-2);max-width:32ch}
+.item-go{grid-column:1/-1;margin-top:5px;font-size:.62rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--rose);opacity:.55;transition:opacity .2s,transform .3s var(--ease);display:inline-flex;gap:6px;align-items:center}
+.item:hover .item-go{opacity:1;transform:translateX(3px)}
+.badge{display:inline-block;margin-left:7px;padding:2px 6px;border-radius:2px;background:var(--rose-3);color:#6E1B34;font-family:var(--sans);font-size:.55rem;font-weight:600;letter-spacing:.1em;text-transform:uppercase;vertical-align:middle;white-space:nowrap}
+.carta-pie{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;justify-content:space-between;margin-top:26px;padding-top:18px;border-top:1px solid var(--line);font-size:.8rem;color:var(--ink-2)}
+
+/* entrega */
+.entrega{background:var(--paper-2);border-block:1px solid var(--line);padding:clamp(26px,3.4vw,40px) 0}
+.entrega-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.ent{display:flex;gap:13px;align-items:flex-start}
+.ent svg{width:22px;height:22px;flex:none;color:var(--rose);margin-top:2px}
+.ent b{display:block;font-family:var(--serif);font-size:1.02rem;font-weight:600;letter-spacing:-.01em;margin-bottom:2px}
+.ent p{font-size:.78rem;line-height:1.5;color:var(--ink-2)}
+
 /* fechas */
-.fechas{background:#F3EBDE;border-top:1px solid var(--linea);border-bottom:1px solid var(--linea);padding:clamp(46px,6vw,80px) 0}
-.fechas .in{max-width:1280px;margin:0 auto;padding:0 var(--pad);display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(24px,4vw,60px);align-items:center}
-.fechas h2 em{font-style:italic}
-.fechas .nota{font-size:.86rem;color:var(--tenue);max-width:34ch;margin-top:10px;line-height:1.65}
-.fechas .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.cita{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--linea)}
-.cita .fecha{flex:none;width:62px;height:62px;border-radius:50%;background:var(--rosa);display:grid;place-content:center;text-align:center;font-size:.5rem;font-weight:600;letter-spacing:.14em;text-transform:uppercase;line-height:1.4;color:var(--verde)}
-.cita .fecha b{display:block;font-family:var(--serif);font-size:1.25rem;letter-spacing:0;line-height:1;font-weight:600}
-.cita h3{font-family:var(--serif);font-size:1.1rem;line-height:1.2;margin-bottom:3px}
-.cita p{font-size:.74rem;line-height:1.5;color:var(--tenue)}
-.fechas .btn{margin-top:20px}
+.fechas-grid{display:grid;grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr);gap:clamp(26px,4vw,60px);margin-top:clamp(26px,4vw,44px);align-items:start}
+.ocasiones{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ocasion{display:flex;flex-direction:column;gap:2px;padding:15px 14px;border:1px solid var(--line-2);border-radius:2px;text-decoration:none;background:transparent;transition:background .2s,border-color .2s,transform .2s var(--ease)}
+.ocasion:hover{background:var(--paper-2);border-color:var(--ink);transform:translateY(-2px)}
+.ocasion-d{font-size:.6rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--rose)}
+.ocasion-n{font-family:var(--serif);font-size:1.14rem;line-height:1.15;letter-spacing:-.02em}
+.ocasion-f{font-size:.74rem;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.ocasion-f b{color:var(--ink);font-weight:600}
+.recordar{margin-top:20px;padding:18px;border:1px dashed var(--line-2);background:rgba(244,234,216,.5)}
+.recordar label{display:block;font-size:.8rem;line-height:1.5;color:var(--ink-2);margin-bottom:9px;max-width:36ch}
+.recordar label b{color:var(--ink);font-weight:600}
+.fila-fecha{display:flex;flex-wrap:wrap;gap:8px}
+.fila-fecha input{flex:1 1 190px;min-height:50px;padding:0 12px;border:1px solid var(--line-2);border-radius:2px;background:#fff;color:var(--ink);font:500 .9rem var(--sans)}
+.fila-fecha input:focus{outline:none;border-color:var(--ink)}
+.res{margin-top:11px;font-size:.82rem;line-height:1.5;color:var(--ink-2);min-height:1.5em}
+.res b{color:var(--ink);font-weight:600}
+.res a{color:var(--rose);font-weight:600}
+.res.err{color:var(--rose)}
+
 /* historia */
-.historia{background:var(--rosa);padding:clamp(50px,7vw,94px) 0;text-align:center}
-.historia .in{max-width:1000px;margin:0 auto;padding:0 var(--pad)}
-.historia .ojo{color:rgba(23,62,43,.65)}
-.historia blockquote{font-size:clamp(1.7rem,4vw,3.1rem);line-height:1.1;margin:12px auto 0;max-width:26ch}
-.historia blockquote em{font-style:italic}
-.historia .firma{margin-top:14px;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;color:rgba(23,62,43,.7)}
-.historia .datos{display:grid;grid-template-columns:repeat(3,1fr);max-width:720px;margin:clamp(30px,4vw,44px) auto 0;border-top:1px solid rgba(23,62,43,.35);padding-top:18px;gap:14px}
-.historia .datos b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,3vw,2.3rem);font-weight:500;line-height:1}
-.historia .datos span{font-size:.62rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(23,62,43,.7)}
+.historia{background:var(--rose);color:#fff;padding:clamp(54px,7vw,96px) 0;position:relative;overflow:hidden}
+.historia::before{content:"";position:absolute;right:-90px;top:-90px;width:340px;height:340px;border-radius:50%;border:1px solid rgba(255,255,255,.22);pointer-events:none}
+.historia .num{color:rgba(255,255,255,.72)}
+.historia .num::after{background:rgba(255,255,255,.3)}
+.historia .num b{color:#fff}
+.historia .in{position:relative;max-width:980px}
+.historia blockquote{font-size:clamp(1.6rem,1rem + 2.6vw,3rem);line-height:1.1;letter-spacing:-.03em;margin-top:20px;max-width:24ch}
+.historia blockquote em{font-variation-settings:"SOFT" 50,"WONK" 1}
+.firma{margin-top:14px;font-size:.7rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+.hist-p{margin-top:18px;max-width:46ch;font-size:.9rem;line-height:1.6;color:rgba(255,255,255,.86)}
+.datos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;max-width:660px;margin-top:clamp(28px,4vw,42px);padding-top:18px;border-top:1px solid rgba(255,255,255,.34)}
+.datos b{display:block;font-family:var(--serif);font-size:clamp(1.5rem,1rem + 1.6vw,2.2rem);font-weight:500;line-height:1;letter-spacing:-.02em}
+.datos span{font-size:.62rem;letter-spacing:.14em;text-transform:uppercase;color:rgba(255,255,255,.78)}
+
 /* visita */
-.visita{padding:clamp(50px,7vw,92px) 0}
-.visita .in{max-width:1280px;margin:0 auto;padding:0 var(--pad)}
-.visita .cabecera{text-align:center;max-width:50ch;margin:0 auto clamp(26px,4vw,38px)}
-.visita .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);max-width:960px;margin:0 auto}
+.visita-grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(26px,5vw,70px);max-width:1000px;margin-top:clamp(26px,4vw,44px)}
 .horario{list-style:none;margin:0;padding:0}
-.horario li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--linea);font-size:.88rem}
+.horario li{display:flex;justify-content:space-between;gap:14px;padding:13px 0;border-bottom:1px solid var(--line);font-size:.88rem}
 .horario b{font-weight:600}
-.horario span{font-variant-numeric:tabular-nums;color:var(--tenue)}
-.estado{display:inline-flex;align-items:center;gap:8px;font-size:.62rem;letter-spacing:.16em;text-transform:uppercase;border:1px solid var(--linea);padding:7px 12px;margin-top:16px}
-.estado i{width:6px;height:6px;border-radius:50%;background:var(--verde)}
-.donde .dire{font-family:var(--serif);font-size:clamp(1.3rem,2.4vw,1.8rem);line-height:1.3;margin-bottom:16px}
-.donde .dire small{display:block;font-family:var(--sans);font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--tenue);margin-bottom:8px}
-.donde .nota{font-size:.78rem;line-height:1.6;color:var(--tenue);margin-top:16px;max-width:34ch}
-.donde .btn{margin-top:4px}
+.horario span{color:var(--ink-2);font-variant-numeric:tabular-nums}
+.estado{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:7px 12px;border:1px solid var(--line-2);border-radius:999px;font-size:.64rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase}
+.estado i{width:6px;height:6px;border-radius:50%;background:var(--leaf);flex:none}
+.estado[data-off="1"] i{background:var(--rose)}
+.donde .dire{font-family:var(--serif);font-size:clamp(1.25rem,1rem + .8vw,1.6rem);line-height:1.3;letter-spacing:-.02em}
+.donde .dire small{display:block;font-family:var(--sans);font-size:.6rem;font-weight:600;letter-spacing:.18em;text-transform:uppercase;color:var(--ink-3);margin-bottom:6px}
+.donde .btn{margin-top:16px}
+.donde .nota{font-size:.78rem;line-height:1.55;color:var(--ink-2);margin-top:14px;max-width:34ch}
+.pagos{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.pagos span{font-size:.64rem;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-2);padding:4px 8px;border:1px solid var(--line);border-radius:2px}
+
 /* final */
-.final{background:var(--verde);color:var(--crema);text-align:center;padding:clamp(56px,8vw,100px) 0}
-.final .in{max-width:900px;margin:0 auto;padding:0 var(--pad)}
-.final h2{font-size:clamp(2.2rem,5.6vw,4.3rem);max-width:18ch;margin:0 auto}
-.final h2 em{color:var(--rosa)}
-.final p{margin:16px auto 26px;max-width:40ch;color:rgba(249,243,233,.75);font-size:.9rem}
-.final .btn{background:var(--rosa);border-color:var(--rosa);color:var(--verde)}
-.final .btn:hover{background:var(--crema);border-color:var(--crema);color:var(--verde)}
-.pie{border-top:1px solid var(--linea);font-size:.7rem;color:var(--tenue);letter-spacing:.02em}
-.pie .in{max-width:1280px;margin:0 auto;padding:22px var(--pad);display:flex;flex-wrap:wrap;gap:8px 24px;justify-content:space-between;align-items:center}
-.pie a{color:var(--verde);text-decoration:underline;text-underline-offset:3px}
-/* movimiento */
-html.js [data-rev]{opacity:0;transform:translateY(14px);transition:opacity .7s ease,transform .7s ease}
-html.js [data-rev].vis{opacity:1;transform:none}
+.final{background:var(--deep);color:var(--paper);text-align:center;padding:clamp(58px,8vw,104px) 0;position:relative;overflow:hidden}
+.final::before{content:"";position:absolute;left:50%;top:-140px;width:520px;height:520px;transform:translateX(-50%);border-radius:50%;background:radial-gradient(circle,rgba(174,44,80,.28),transparent 66%);pointer-events:none}
+.final .in{position:relative;max-width:760px;margin:0 auto}
+.final h2{font-size:clamp(2.1rem,1.2rem + 4vw,4rem);line-height:1;letter-spacing:-.035em;max-width:16ch;margin:0 auto}
+.final h2 em{color:var(--rose-3)}
+.final p{margin:16px auto 26px;max-width:42ch;font-size:.94rem;line-height:1.6;color:var(--on-deep)}
+.final .btn-rose:hover{background:var(--paper);border-color:var(--paper);color:var(--deep)}
+.final .nota{font-size:.72rem;color:var(--on-deep-2);margin-top:16px}
+
+/* pie */
+.pie{background:var(--paper-2);border-top:1px solid var(--line);padding:26px 0 calc(26px + env(safe-area-inset-bottom));font-size:.74rem;color:var(--ink-2)}
+.pie .in{max-width:var(--wrap);margin:0 auto;padding:0 var(--pad);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}
+.pie a{color:var(--ink);text-decoration:underline;text-underline-offset:3px}
+.pie .marca-pie{display:flex;align-items:center;gap:8px}
+.pie .marca-pie svg{width:18px;height:18px}
+
+/* revelado */
+.js [data-rev]{opacity:0;transform:translateY(16px);transition:opacity .8s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 1s)}
+.js [data-rev].in{opacity:1;transform:none}
+
+@media (max-width:1000px){
+  .nav-desk{display:none}
+  .burger{display:grid}
+  .hero{grid-template-columns:1fr;gap:30px}
+  .hero-card{max-width:520px;margin-inline:auto;width:100%}
+  .b-grid{grid-template-columns:1fr}
+  .stage-card{max-width:520px;margin-inline:auto;width:100%}
+  .carta-grid{grid-template-columns:1fr;gap:0}
+  .grupo{margin-bottom:26px}
+  .entrega-grid{grid-template-columns:1fr;gap:18px}
+  .fechas-grid{grid-template-columns:1fr}
+  .visita-grid{grid-template-columns:1fr}
+}
+@media (max-width:620px){
+  .aviso .in{font-size:11.5px;padding:7px 16px}
+  .aviso .links{gap:8px 12px}
+  .marca small{display:none}
+  .marca b{font-size:1.18rem}
+  .marca svg{width:22px;height:22px}
+  .head-acts .btn{padding:0 12px;font-size:.64rem;letter-spacing:.08em}
+  .head-in{gap:10px;padding-inline:16px}
+  .hero h1{max-width:12ch}
+  .acciones .btn{flex:1 1 100%}
+  .corte{grid-template-columns:1fr;gap:6px;max-width:none}
+  .corte-s{grid-row:auto;grid-column:1}
+  .pick{grid-template-columns:1fr 1fr}
+  .recibo{padding:14px 13px 18px}
+  .r-p{min-width:58px}
+  .r-b{width:36px;height:36px;font-size:1.05rem}
+  .ocasiones{grid-template-columns:1fr}
+  .datos{grid-template-columns:1fr;gap:14px;max-width:280px}
+  .b-acts .btn{flex:1 1 100%}
+  .item{padding:13px 8px}
+  .sec{padding:46px 0}
+}
 @media (prefers-reduced-motion:reduce){
   html{scroll-behavior:auto}
   *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  html.js [data-rev]{opacity:1;transform:none}
-  .arco svg{animation:none}
-}
-@media (max-width:960px){
-  .head nav{display:none}
-  .arreglos .ramos{grid-template-columns:1fr;gap:0}
-  .grupo{margin-bottom:24px}
-  .como .cab{grid-template-columns:1fr}
-  .como .cab p{justify-self:start}
-  .pasos{grid-template-columns:1fr 1fr}
-  .fechas .in{grid-template-columns:1fr}
-  .visita .rejilla{grid-template-columns:1fr}
-  .lateral{display:none}
-  .portada h1{font-size:clamp(2.9rem,12.4vw,5rem)}
-  .marco{padding:20px}
-}
-@media (max-width:520px){
-  .aviso .in{padding:8px 16px;font-size:11px}
-  .aviso .links{gap:12px}
-  .head .in{padding:12px 16px}
-  .head .btn{padding:9px 12px}
-  .marca b{font-size:1.3rem}
-  .marca small{display:none}
-  .portada{padding-left:16px;padding-right:16px}
-  .acciones .btn{width:100%;justify-content:center}
-  .arco{width:min(78vw,300px)}
-  .sello{width:84px;font-size:.44rem;letter-spacing:.06em}
-  .sello b{font-size:1.05rem}
-  .pasos{grid-template-columns:1fr;gap:22px}
-  .fechas .grid{grid-template-columns:1fr}
-  .historia .datos{grid-template-columns:1fr;gap:18px;text-align:left;max-width:280px}
-  .arreglos .in,.como .in,.fechas .in,.visita .in,.final .in{padding-left:16px;padding-right:16px}
-  .marco::before{inset:6px}
+  .js [data-rev]{opacity:1;transform:none}
+  .mq{animation:none}
 }
 </style>
 </head>
 <body>
-
 <div class="aviso">
   <div class="in">
     <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
@@ -210,194 +352,446 @@ html.js [data-rev].vis{opacity:1;transform:none}
   </div>
 </div>
 
-<header class="head">
-  <div class="in">
-    <a class="marca" href="#inicio"><span class="flor" aria-hidden="true">✿</span><span><b>Flor de Mayo</b><small>Floristería · Laureles, Medellín</small></span></a>
+<svg width="0" height="0" style="position:absolute;overflow:hidden" aria-hidden="true" focusable="false"><defs>
+  <g id="f-rosa">
+    <circle r="45" fill="var(--c2,#8E2044)"/>
+    <g fill="var(--c1,#B02E55)">
+      <path d="M0-8C-14-12-20-26-14-38-6-46 6-46 14-38 20-26 14-12 0-8Z"/>
+      <path d="M0-8C-14-12-20-26-14-38-6-46 6-46 14-38 20-26 14-12 0-8Z" transform="rotate(60)"/>
+      <path d="M0-8C-14-12-20-26-14-38-6-46 6-46 14-38 20-26 14-12 0-8Z" transform="rotate(120)"/>
+      <path d="M0-8C-14-12-20-26-14-38-6-46 6-46 14-38 20-26 14-12 0-8Z" transform="rotate(180)"/>
+      <path d="M0-8C-14-12-20-26-14-38-6-46 6-46 14-38 20-26 14-12 0-8Z" transform="rotate(240)"/>
+      <path d="M0-8C-14-12-20-26-14-38-6-46 6-46 14-38 20-26 14-12 0-8Z" transform="rotate(300)"/>
+    </g>
+    <g fill="var(--c3,#F0CBD8)" opacity=".55">
+      <path d="M0-6C-9-9-13-18-9-25-4-30 4-30 9-25 13-18 9-9 0-6Z" transform="rotate(30)"/>
+      <path d="M0-6C-9-9-13-18-9-25-4-30 4-30 9-25 13-18 9-9 0-6Z" transform="rotate(90)"/>
+      <path d="M0-6C-9-9-13-18-9-25-4-30 4-30 9-25 13-18 9-9 0-6Z" transform="rotate(150)"/>
+      <path d="M0-6C-9-9-13-18-9-25-4-30 4-30 9-25 13-18 9-9 0-6Z" transform="rotate(210)"/>
+      <path d="M0-6C-9-9-13-18-9-25-4-30 4-30 9-25 13-18 9-9 0-6Z" transform="rotate(270)"/>
+      <path d="M0-6C-9-9-13-18-9-25-4-30 4-30 9-25 13-18 9-9 0-6Z" transform="rotate(330)"/>
+    </g>
+    <circle r="7" fill="var(--c2,#8E2044)"/>
+  </g>
+  <g id="f-girasol">
+    <g fill="var(--c1,#E9A62E)">
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(22.5)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(45)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(67.5)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(90)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(112.5)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(135)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(157.5)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(180)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(202.5)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(225)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(247.5)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(270)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(292.5)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(315)"/>
+      <path d="M0-13C5-21 7-36 0-47-7-36-5-21 0-13Z" transform="rotate(337.5)"/>
+    </g>
+    <circle r="18" fill="var(--c2,#4A3320)"/>
+    <g fill="var(--c3,#C79A5C)">
+      <circle cy="-11" r="2.4"/><circle cx="7.8" cy="-7.8" r="2.4"/><circle cx="11" r="2.4"/><circle cx="7.8" cy="7.8" r="2.4"/>
+      <circle cy="11" r="2.4"/><circle cx="-7.8" cy="7.8" r="2.4"/><circle cx="-11" r="2.4"/><circle cx="-7.8" cy="-7.8" r="2.4"/>
+      <circle cy="-4" r="1.8"/><circle cx="3.5" cy="2" r="1.8"/><circle cx="-3.5" cy="2" r="1.8"/>
+    </g>
+  </g>
+  <g id="f-hortensia">
+    <g fill="var(--c1,#9DB4D8)">
+      <circle cy="-27" r="15"/><circle cx="23" cy="-13.5" r="15"/><circle cx="23" cy="13.5" r="15"/>
+      <circle cy="27" r="15"/><circle cx="-23" cy="13.5" r="15"/><circle cx="-23" cy="-13.5" r="15"/>
+      <circle r="16"/>
+    </g>
+    <g fill="var(--c2,#CBDCF0)">
+      <circle cy="-27" r="4.2"/><circle cx="23" cy="-13.5" r="4.2"/><circle cx="23" cy="13.5" r="4.2"/>
+      <circle cy="27" r="4.2"/><circle cx="-23" cy="13.5" r="4.2"/><circle cx="-23" cy="-13.5" r="4.2"/>
+      <circle r="4.6"/>
+    </g>
+  </g>
+  <g id="f-tulipan">
+    <path d="M0-46C15-40 25-24 25-6 25 5 15 11 0 11-15 11-25 5-25-6-25-24-15-40 0-46Z" fill="var(--c1,#D9553F)"/>
+    <path d="M-13-37C-18-21-16-4-8 7" fill="none" stroke="var(--c2,#A83A2A)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M13-37C18-21 16-4 8 7" fill="none" stroke="var(--c2,#A83A2A)" stroke-width="2.6" stroke-linecap="round"/>
+    <path d="M0-44V8" stroke="var(--c2,#A83A2A)" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <g id="f-lisianthus">
+    <circle r="40" fill="var(--c2,#E3B9C9)"/>
+    <g fill="var(--c1,#F8E9EF)">
+      <path d="M0-10C-10-20-12-34 0-42 12-34 10-20 0-10Z"/>
+      <path d="M0-10C-10-20-12-34 0-42 12-34 10-20 0-10Z" transform="rotate(72)"/>
+      <path d="M0-10C-10-20-12-34 0-42 12-34 10-20 0-10Z" transform="rotate(144)"/>
+      <path d="M0-10C-10-20-12-34 0-42 12-34 10-20 0-10Z" transform="rotate(216)"/>
+      <path d="M0-10C-10-20-12-34 0-42 12-34 10-20 0-10Z" transform="rotate(288)"/>
+    </g>
+    <circle r="9" fill="var(--c3,#C98AA3)"/>
+  </g>
+  <g id="f-eucalipto">
+    <path d="M0 46V-44" fill="none" stroke="var(--c2,#3E6B4A)" stroke-width="3.2" stroke-linecap="round"/>
+    <g fill="var(--c1,#8FA98C)">
+      <ellipse cx="-10" cy="-32" rx="11" ry="7.4" transform="rotate(-22 -10 -32)"/>
+      <ellipse cx="10" cy="-22" rx="11" ry="7.4" transform="rotate(22 10 -22)"/>
+      <ellipse cx="-10" cy="-8" rx="11" ry="7.4" transform="rotate(-22 -10 -8)"/>
+      <ellipse cx="10" cy="6" rx="11" ry="7.4" transform="rotate(22 10 6)"/>
+      <ellipse cx="-10" cy="20" rx="11" ry="7.4" transform="rotate(-22 -10 20)"/>
+      <ellipse cx="10" cy="34" rx="11" ry="7.4" transform="rotate(22 10 34)"/>
+      <ellipse cy="-43" rx="6" ry="9"/>
+    </g>
+  </g>
+</defs></svg>
+
+<header class="head" id="head">
+  <div class="head-in">
+    <a class="marca" href="#inicio" aria-label="Flor de Mayo, inicio">
+      <svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" fill="#AE2C50"/><g fill="#F0CBD8"><circle cy="-13" r="9"/><circle cx="11" cy="7" r="9"/><circle cx="-11" cy="7" r="9"/></g><circle r="6" fill="#16281D"/></svg>
+      <span><b>Flor de Mayo</b><small>Floristería · Laureles</small></span>
+    </a>
     <nav aria-label="Principal">
-      <ul>
-        <li><a href="#arreglos">Arreglos</a></li>
+      <ul class="nav-desk">
+        <li><a href="#ramo">Arma tu ramo</a></li>
+        <li><a href="#arreglos">La carta</a></li>
         <li><a href="#fechas">Fechas</a></li>
         <li><a href="#visita">Visita</a></li>
       </ul>
     </nav>
-    <a class="btn lleno" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir flores</a>
+    <div class="head-acts">
+      <a class="btn btn-ink btn-sm" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20un%20ramo%20para%20hoy.">Pedir flores</a>
+      <button class="burger" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
+    </div>
+    <span class="prog" aria-hidden="true"></span>
   </div>
 </header>
 
+<div class="menu" id="menu" aria-hidden="true">
+  <div class="menu-top">
+    <span class="eyebrow"><i aria-hidden="true"></i>Flor de Mayo</span>
+    <button class="btn btn-sm btn-cerrar" type="button" aria-label="Cerrar menú">Cerrar</button>
+  </div>
+  <nav aria-label="Menú">
+    <a href="#ramo">Arma tu ramo<span>01</span></a>
+    <a href="#arreglos">La carta<span>02</span></a>
+    <a href="#fechas">Fechas<span>03</span></a>
+    <a href="#visita">Visita<span>05</span></a>
+  </nav>
+  <a class="btn btn-ink" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20un%20ramo%20para%20hoy.">Pedir por WhatsApp</a>
+  <p class="pie-nota">Laureles, Medellín · Lunes a sábado de 8:00 a. m. a 7:00 p. m.<br>Domingos de 9:00 a. m. a 2:00 p. m.</p>
+</div>
+
 <main id="inicio">
-  <section class="portada" aria-labelledby="titulo">
-    <span class="lateral izq" aria-hidden="true">Est. 2009 · Medellín</span>
-    <span class="lateral der" aria-hidden="true">Flores frescas cada mañana</span>
-    <p class="ojo" data-rev>Floristería · Laureles</p>
-    <h1 id="titulo" data-rev>Flor de <em>Mayo</em></h1>
-    <p class="lema" data-rev>Flores del día, <em>entregadas</em> en tu barrio.</p>
-
-    <div class="arco" data-rev>
-      <svg viewBox="0 0 420 470" role="img" aria-label="Ramo de rosas y follaje atado con una cinta">
-        <g transform="translate(210 452) scale(1.1) translate(-210 -452)">
-        <g fill="none" stroke="#F9F3E9" stroke-width="2.2" stroke-linecap="round" opacity=".9">
-          <path d="M210 448C204 360 178 300 146 246"/>
-          <path d="M210 448C208 352 200 288 196 216"/>
-          <path d="M212 448C220 358 246 292 278 244"/>
-          <path d="M214 448C232 380 282 330 326 300"/>
-        </g>
-        <g fill="#F9F3E9" opacity=".95">
-          <path d="M171 336c-24-10-44 2-48 22 22 4 40-6 48-22Z"/>
-          <path d="M249 340c22-12 44-2 50 18-22 6-42-2-50-18Z"/>
-          <path d="M190 296c-20-2-32 12-30 30 18-2 30-12 30-30Z"/>
-          <path d="M236 282c18-6 32 4 32 22-18 0-30-8-32-22Z"/>
-          <path d="M290 336c18 2 28 16 24 32-16-2-26-14-24-32Z"/>
-        </g>
-        <g fill="#E4A4BA">
-          <circle cx="140" cy="212" r="52"/>
-          <circle cx="228" cy="158" r="58"/>
-          <circle cx="308" cy="228" r="46"/>
-          <circle cx="196" cy="256" r="34" opacity=".92"/>
-        </g>
-        <g fill="none" stroke="#173E2B" stroke-width="2" stroke-linecap="round" opacity=".8">
-          <path d="M116 200c10-16 28-20 44-12 14 8 16 26 4 36-12 10-30 6-34-6-2-8 4-14 12-14 6 0 10 4 10 10"/>
-          <path d="M204 140c14-18 40-16 52 2 10 16-4 34-22 32-12-2-18-12-14-22 4-8 14-10 20-6"/>
-          <path d="M290 220c8-14 24-16 34-6 8 8 6 22-6 26-8 2-16-4-14-12 2-6 8-8 12-6"/>
-        </g>
-        <g fill="#F9F3E9" opacity=".9">
-          <circle cx="140" cy="208" r="4"/><circle cx="232" cy="152" r="4.5"/><circle cx="310" cy="226" r="3.6"/>
-        </g>
-        <g>
-          <path d="M236 398c-18-8-34 2-36 18 14 4 28-4 36-18Z" fill="#F9F3E9"/>
-          <path d="M236 398c18-8 34 2 36 18-14 4-28-4-36-18Z" fill="#F9F3E9"/>
-          <circle cx="236" cy="404" r="7" fill="#E4A4BA" stroke="#173E2B" stroke-width="1.6"/>
-          <path d="M226 414c-6 16-2 26 6 34M246 414c6 16 2 26-6 34" fill="none" stroke="#E4A4BA" stroke-width="3" stroke-linecap="round"/>
-        </g>
-        <g fill="#F9F3E9" opacity=".55">
-          <circle cx="112" cy="150" r="2"/><circle cx="330" cy="160" r="2.5"/><circle cx="96" cy="270" r="2"/><circle cx="346" cy="292" r="2.4"/>
-        </g>
-        </g>
-      </svg>
-      <span class="sello">Entrega<b>Hoy</b>antes de las 2</span>
+  <section class="hero" aria-labelledby="t-hero">
+    <div>
+      <p class="eyebrow" data-rev><i aria-hidden="true"></i>Floristería · Laureles, Medellín</p>
+      <h1 id="t-hero" data-rev style="--d:.05s">Flores cortadas<br><em>esta mañana</em>.</h1>
+      <p class="lead" data-rev style="--d:.1s">Ramos armados a mano, arreglos en caja y plantas de interior. Subimos a Santa Elena dos veces por semana y entregamos en todo Medellín el mismo día.</p>
+      <div class="corte" id="corte" data-rev style="--d:.15s">
+        <span class="corte-l">Pedidos para hoy</span>
+        <b class="corte-t" id="corte-t">Calculando…</b>
+        <span class="corte-s" id="corte-s">Cortamos a las 2:00 p. m.</span>
+      </div>
+      <div class="acciones" data-rev style="--d:.2s">
+        <a class="btn btn-ink" href="#ramo">Armar mi ramo <span class="ar" aria-hidden="true">→</span></a>
+        <a class="btn" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20un%20ramo%20para%20hoy.">Pedir por WhatsApp</a>
+      </div>
+      <p class="meta" data-rev style="--d:.25s"><span><b>★ 5,0</b> · reseñas de ejemplo</span><span>Domicilio <b>$8.000</b></span><span>Tarjeta escrita a mano</span></p>
     </div>
-
-    <p class="sub" data-rev>Ramos de temporada, arreglos en caja y flores para eventos. Pide antes de las 2:00 p. m. y llega hoy mismo.</p>
-    <div class="acciones" data-rev>
-      <a class="btn lleno" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir por WhatsApp</a>
-      <a class="btn" href="#arreglos">Ver arreglos</a>
-    </div>
-    <p class="meta" data-rev><span><b>★ 5,0</b> · 134 reseñas</span><span><b>Entrega hoy</b> · antes de las 2 p. m.</span></p>
+    <figure class="hero-card" data-rev style="--d:.1s">
+      <div class="hero-card-in">
+        <svg class="hero-art" viewBox="0 0 520 620" role="img" aria-label="Girasoles y rosas con eucalipto, cortados esta mañana">
+          <circle cx="258" cy="244" r="208" fill="#EFDCB6"/>
+          <circle cx="258" cy="244" r="208" fill="none" stroke="rgba(22,40,29,.12)"/>
+          <g fill="none" stroke="#2E5A3C" stroke-width="5" stroke-linecap="round" opacity=".9">
+            <path d="M258 244c-4 120-18 212-34 342"/>
+            <path d="M150 470c-10-70-4-122 8-162"/>
+            <path d="M392 486c12-80 4-142-10-188"/>
+          </g>
+          <g fill="#2E5A3C" opacity=".9">
+            <path d="M232 430c-30-8-56 6-62 30 28 8 54-4 62-30Z"/>
+            <path d="M286 470c30-6 54 10 58 34-28 6-52-8-58-34Z"/>
+          </g>
+          <use href="#f-eucalipto" transform="translate(120 366) rotate(-18) scale(2.9)" style="--c1:#93AD90;--c2:#3E6B4A"/>
+          <use href="#f-eucalipto" transform="translate(412 392) rotate(20) scale(2.5)" style="--c1:#93AD90;--c2:#3E6B4A"/>
+          <use href="#f-girasol" transform="translate(258 244) scale(4.02)" style="--c1:#E9A62E;--c2:#4A3320;--c3:#C79A5C"/>
+          <use href="#f-rosa" transform="translate(146 462) rotate(-12) scale(1.62)" style="--c1:#B02E55;--c2:#8E2044;--c3:#F0CBD8"/>
+          <use href="#f-rosa" transform="translate(396 480) rotate(14) scale(1.34)" style="--c1:#C9557A;--c2:#9E2549;--c3:#F7DCE5"/>
+          <g fill="#16281D" opacity=".16"><circle cx="78" cy="142" r="3"/><circle cx="452" cy="120" r="2.4"/><circle cx="466" cy="330" r="2.6"/><circle cx="64" cy="330" r="2.2"/></g>
+        </svg>
+        <span class="sello" aria-hidden="true">Cortadas<b>hoy</b>6 a. m.</span>
+      </div>
+      <figcaption>
+        <span class="cap-n"><small>Ramo de la semana</small>Girasoles y rosas</span>
+        <span class="cap-p">$70.000</span>
+        <a class="cap-link" href="#arreglos">Ver la carta</a>
+      </figcaption>
+    </figure>
   </section>
 
-  <div class="banda" aria-hidden="true">
-    <div class="in">
-      <span>Rosas</span><span>Girasoles</span><span>Ramos de temporada</span><span>Arreglos en caja</span><span>Plantas</span><span>Flores para eventos</span>
+  <div class="marquesina" aria-hidden="true">
+    <div class="mq">
+      <span>Rosas de Santa Elena<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Girasoles de La Ceja<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Hortensias<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Tulipanes<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Lisianthus<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Eucalipto<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Astromelias<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Claveles<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Rosas de Santa Elena<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Girasoles de La Ceja<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Hortensias<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Tulipanes<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Lisianthus<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Eucalipto<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Astromelias<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
+      <span>Claveles<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="4" fill="currentColor"/></svg></span>
     </div>
   </div>
-
-  <section class="arreglos" id="arreglos" aria-labelledby="t-arreglos">
-    <div class="in">
-      <div class="marco">
-        <div class="cabecera" data-rev>
-          <p class="ojo">Arreglos</p>
-          <h2 id="t-arreglos">Para decir <em>lo que sientes</em></h2>
-          <p>Cada arreglo lleva tarjeta escrita a mano. Domicilio en Medellín.</p>
-        </div>
-        <div class="ramos">
-          <div class="grupo" data-rev>
-            <h3>Ramos <i>01</i></h3>
-            <ul>
-              <li><div class="fila"><span class="nom">Ramo del día</span><span class="pre">$65.000</span></div><p class="des">Flores de temporada en papel kraft</p></li>
-              <li><div class="fila"><span class="nom">Docena de rosas</span><span class="pre">$95.000</span></div><p class="des">Rosas rojas de exportación</p></li>
-              <li><div class="fila"><span class="nom">Girasoles</span><span class="pre">$70.000</span></div><p class="des">Seis girasoles con follaje</p></li>
-            </ul>
-          </div>
-          <div class="grupo" data-rev>
-            <h3>Arreglos <i>02</i></h3>
-            <ul>
-              <li><div class="fila"><span class="nom">Arreglo en caja</span><span class="pre">$120.000</span></div><p class="des">Rosas y hortensias en caja de lino</p></li>
-              <li><div class="fila"><span class="nom">Centro de mesa</span><span class="pre">$110.000</span></div><p class="des">Para cenas y celebraciones</p></li>
-              <li><div class="fila"><span class="nom">Condolencias</span><span class="pre">$180.000</span></div><p class="des">Corona o arreglo de pie</p></li>
-            </ul>
-          </div>
-          <div class="grupo" data-rev>
-            <h3>Plantas <i>03</i></h3>
-            <ul>
-              <li><div class="fila"><span class="nom">Suculenta en maceta</span><span class="pre">$35.000</span></div><p class="des">Barro cocido, fácil de cuidar</p></li>
-              <li><div class="fila"><span class="nom">Orquídea</span><span class="pre">$85.000</span></div><p class="des">Phalaenopsis en vasija</p></li>
-              <li><div class="fila"><span class="nom">Monstera</span><span class="pre">$95.000</span></div><p class="des">Planta grande para interior</p></li>
-            </ul>
-          </div>
-        </div>
-        <div class="pie" data-rev>
-          <p>Cuéntanos la ocasión y armamos el arreglo contigo.</p>
-          <a class="btn" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir por WhatsApp</a>
-        </div>
+  <section class="builder" id="ramo" aria-labelledby="t-ramo">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="num" data-rev><span><b>01</b> — Armar ramo</span></p>
+        <h2 class="sec-t" id="t-ramo" data-rev style="--d:.05s">Arma tu ramo, <em>tallo por tallo</em>.</h2>
+        <p class="sec-sub" data-rev style="--d:.1s">Elige las flores, escríbele algo a quien va dirigido y te lo mandamos armado. El precio se actualiza solo y la tarjeta va escrita a mano.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="como" aria-labelledby="t-como">
-    <div class="in">
-      <div class="cab" data-rev>
+      <div class="b-grid">
         <div>
-          <p class="ojo" style="margin-bottom:10px">Cómo funciona</p>
-          <h2 id="t-como">De la plaza <em>a tu puerta</em></h2>
+          <div class="stage-card" data-rev>
+            <span class="stage-tag">Así va tu ramo</span>
+            <svg class="bouquet" viewBox="0 0 480 560" role="img" aria-labelledby="bq-t bq-d">
+              <title id="bq-t">Tu ramo</title>
+              <desc id="bq-d">Ramo de flores envuelto en papel kraft. Cambia según las flores que elijas.</desc>
+              <ellipse cx="240" cy="528" rx="118" ry="13" fill="rgba(22,40,29,.09)"/>
+              <g>
+                <path d="M162 404h156l-40 148H202Z" fill="#D9BE93"/>
+                <path d="M240 404h78l-40 148h-38Z" fill="#CDB083"/>
+                <path d="M240 404h78l-6 22h-72Z" fill="#C2A276" opacity=".7"/>
+              </g>
+              <path class="stems" d="M240 204C240 300 240 360 240 420M158 232C158 320 200 380 217 420M322 232C322 320 280 380 263 420M204 148C204 280 222 360 230 420M278 148C278 280 258 360 250 420M108 292C108 360 175 390 203 420M372 292C372 360 305 390 277 420"/>
+              <path d="M158 396h164v24H158Z" fill="#C9AC80"/>
+              <path d="M158 396h164v4H158Z" fill="#B4936A"/>
+              <g>
+                <rect x="174" y="452" width="132" height="16" fill="#AE2C50"/>
+                <path d="M240 460c-14-10-34-12-40 0 6 12 26 10 40 0Z" fill="#AE2C50"/>
+                <path d="M240 460c14-10 34-12 40 0-6 12-26 10-40 0Z" fill="#AE2C50"/>
+                <circle cx="240" cy="460" r="7" fill="#8E2044"/>
+              </g>
+              <g class="bloom on" data-slot="0" transform="translate(240 178) rotate(0) scale(1)"><g class="bloom-in"><use href="#f-rosa" style="--c1:#B02E55;--c2:#8E2044;--c3:#F0CBD8"/></g></g>
+              <g class="bloom on" data-slot="1" transform="translate(158 206) rotate(-14) scale(.96)"><g class="bloom-in"><use href="#f-rosa" style="--c1:#B02E55;--c2:#8E2044;--c3:#F0CBD8"/></g></g>
+              <g class="bloom on" data-slot="2" transform="translate(322 206) rotate(14) scale(.96)"><g class="bloom-in"><use href="#f-rosa" style="--c1:#B02E55;--c2:#8E2044;--c3:#F0CBD8"/></g></g>
+              <g class="bloom on" data-slot="3" transform="translate(204 122) rotate(-7) scale(.9)"><g class="bloom-in"><use href="#f-girasol" style="--c1:#E9A62E;--c2:#4A3320;--c3:#C79A5C"/></g></g>
+              <g class="bloom on" data-slot="4" transform="translate(278 122) rotate(7) scale(.9)"><g class="bloom-in"><use href="#f-girasol" style="--c1:#E9A62E;--c2:#4A3320;--c3:#C79A5C"/></g></g>
+              <g class="bloom on" data-slot="5" transform="translate(108 266) rotate(-22) scale(.86)"><g class="bloom-in"><use href="#f-lisianthus" style="--c1:#F8E9EF;--c2:#E3B9C9;--c3:#C98AA3"/></g></g>
+              <g class="bloom on" data-slot="6" transform="translate(372 266) rotate(22) scale(.86)"><g class="bloom-in"><use href="#f-eucalipto" style="--c1:#8FA98C;--c2:#3E6B4A;--c3:#8FA98C"/></g></g>
+              <g class="bloom" data-slot="7"><g class="bloom-in"><use href="#f-rosa"/></g></g>
+              <g class="bloom" data-slot="8"><g class="bloom-in"><use href="#f-rosa"/></g></g>
+              <g class="bloom" data-slot="9"><g class="bloom-in"><use href="#f-rosa"/></g></g>
+              <g class="bloom" data-slot="10"><g class="bloom-in"><use href="#f-rosa"/></g></g>
+              <g class="bloom" data-slot="11"><g class="bloom-in"><use href="#f-rosa"/></g></g>
+              <g class="bloom" data-slot="12"><g class="bloom-in"><use href="#f-rosa"/></g></g>
+              <g class="bloom" data-slot="13"><g class="bloom-in"><use href="#f-rosa"/></g></g>
+            </svg>
+          </div>
+          <p class="stage-note"><span><b id="n-tallos">7</b> tallos en el ramo</span><span>Papel kraft, cinta y tarjeta incluidos</span></p>
         </div>
-        <p>Pedimos las flores cada mañana en la plaza. Tú eliges el arreglo y nosotros nos encargamos del resto.</p>
-      </div>
-      <div class="pasos">
-        <div class="paso" data-rev><h3>Elige el arreglo</h3><p>Ramos, arreglos en caja o plantas. Si no sabes cuál, te ayudamos.</p></div>
-        <div class="paso" data-rev><h3>Cuéntanos para quién</h3><p>Escribimos tu mensaje a mano en una tarjeta antes de que salga.</p></div>
-        <div class="paso" data-rev><h3>Te mandamos la foto</h3><p>Antes del envío te mostramos el arreglo por WhatsApp.</p></div>
-        <div class="paso" data-rev><h3>Llega hoy mismo</h3><p>Pide antes de las 2:00 p. m. y entregamos en Medellín.</p></div>
+        <div>
+          <div class="pick" role="group" aria-label="Agregar flores al ramo">
+            <button class="pick-btn" type="button" data-f="rosa" style="--c:#B02E55"><span class="pick-d" aria-hidden="true"></span><span class="pick-n">Rosa roja</span><span class="pick-p">$6.000 c/u</span><span class="pick-q" data-q>0</span></button>
+            <button class="pick-btn" type="button" data-f="girasol" style="--c:#E9A62E"><span class="pick-d" aria-hidden="true"></span><span class="pick-n">Girasol</span><span class="pick-p">$5.000 c/u</span><span class="pick-q" data-q>0</span></button>
+            <button class="pick-btn" type="button" data-f="lisianthus" style="--c:#E3B9C9"><span class="pick-d" aria-hidden="true"></span><span class="pick-n">Lisianthus</span><span class="pick-p">$4.500 c/u</span><span class="pick-q" data-q>0</span></button>
+            <button class="pick-btn" type="button" data-f="eucalipto" style="--c:#8FA98C"><span class="pick-d" aria-hidden="true"></span><span class="pick-n">Eucalipto</span><span class="pick-p">$3.000 c/u</span><span class="pick-q" data-q>0</span></button>
+            <button class="pick-btn" type="button" data-f="hortensia" style="--c:#9DB4D8"><span class="pick-d" aria-hidden="true"></span><span class="pick-n">Hortensia</span><span class="pick-p">$9.000 c/u</span><span class="pick-q" data-q>0</span></button>
+            <button class="pick-btn" type="button" data-f="tulipan" style="--c:#D9553F"><span class="pick-d" aria-hidden="true"></span><span class="pick-n">Tulipán</span><span class="pick-p">$5.500 c/u</span><span class="pick-q" data-q>0</span></button>
+          </div>
+          <label class="dedi"><span>Dedicatoria (opcional)</span><input type="text" id="dedi" maxlength="70" placeholder="Para mi mamá, con todo el amor."></label>
+          <div class="recibo">
+            <div class="recibo-top"><b>Tu ramo</b><span id="recibo-n">7 tallos</span></div>
+            <ul class="recibo-list" id="recibo-list">
+              <li data-f="rosa"><span class="r-n">Rosa roja</span><span class="r-q"><b>3</b></span><span class="r-p">$18.000</span></li>
+              <li data-f="girasol"><span class="r-n">Girasol</span><span class="r-q"><b>2</b></span><span class="r-p">$10.000</span></li>
+              <li data-f="lisianthus"><span class="r-n">Lisianthus</span><span class="r-q"><b>1</b></span><span class="r-p">$4.500</span></li>
+              <li data-f="eucalipto"><span class="r-n">Eucalipto</span><span class="r-q"><b>1</b></span><span class="r-p">$3.000</span></li>
+            </ul>
+            <div class="recibo-base"><span>Papel kraft, cinta y tarjeta</span><span>$8.000</span></div>
+            <div class="recibo-total"><span>Total</span><b id="total" aria-live="polite">$43.500</b></div>
+            <p class="recibo-nota">Domicilio $8.000 en Medellín. Mínimo 3 tallos. El valor final se confirma por WhatsApp.</p>
+          </div>
+          <div class="b-acts">
+            <a class="btn btn-rose" id="pedir-ramo" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20un%20ramo%20armado.">Pedir este ramo <span class="ar" aria-hidden="true">→</span></a>
+            <button class="btn-limpiar" type="button" id="limpiar">Empezar de nuevo</button>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="fechas" id="fechas" aria-labelledby="t-fechas">
-    <div class="in">
-      <div class="intro" data-rev>
-        <p class="ojo" style="margin-bottom:10px">Fechas que no se olvidan</p>
-        <h2 id="t-fechas">Te las recordamos <em>por WhatsApp</em></h2>
-        <p class="nota">Dinos la fecha y una semana antes te escribimos para que no te coja la tarde.</p>
-        <a class="btn lleno" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20que%20me%20recuerden%20una%20fecha.">Recordarme mis fechas</a>
+  <section class="sec" id="arreglos" aria-labelledby="t-carta">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="num" data-rev><span><b>02</b> — La carta</span></p>
+        <h2 class="sec-t" id="t-carta" data-rev style="--d:.05s">Lo que sale hoy <em>del taller</em>.</h2>
+        <p class="sec-sub" data-rev style="--d:.1s">Precios fijos, sin sorpresas. Toca cualquiera para pedirlo por WhatsApp y te confirmamos la hora de entrega.</p>
       </div>
-      <div class="grid" data-rev>
-        <div class="cita"><span class="fecha"><b>14</b>feb</span><div><h3>San Valentín</h3><p>Reserva desde el 1 de febrero.</p></div></div>
-        <div class="cita"><span class="fecha"><b>05</b>mayo</span><div><h3>Día de la madre</h3><p>El ramo más pedido del año.</p></div></div>
-        <div class="cita"><span class="fecha"><b>09</b>sept</span><div><h3>Amor y amistad</h3><p>Arreglos con chocolates.</p></div></div>
-        <div class="cita"><span class="fecha"><b>∞</b>siempre</span><div><h3>Cumpleaños</h3><p>Tarjeta escrita a mano incluida.</p></div></div>
+      <div class="carta-grid">
+        <div class="grupo" data-rev>
+          <h3>Ramos <i>01</i></h3>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20el%20Ramo%20del%20d%C3%ADa%20(%2465.000).">
+            <span class="item-n">Ramo del día</span><span class="item-p">$65.000</span>
+            <span class="item-d">Lo que llegó fresco esa mañana, en papel kraft.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20la%20Docena%20de%20rosas%20(%2495.000).">
+            <span class="item-n">Docena de rosas<span class="badge">El más pedido</span></span><span class="item-p">$95.000</span>
+            <span class="item-d">Rosas rojas de tallo largo, cortadas en Santa Elena.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20el%20ramo%20de%20Girasoles%20(%2470.000).">
+            <span class="item-n">Girasoles</span><span class="item-p">$70.000</span>
+            <span class="item-d">Seis girasoles de La Ceja con eucalipto.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20el%20ramo%20de%20Tulipanes%20(%2485.000).">
+            <span class="item-n">Tulipanes</span><span class="item-p">$85.000</span>
+            <span class="item-d">Diez tulipanes importados, en tonos surtidos.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <div class="grupo" data-rev style="--d:.08s">
+          <h3>Arreglos <i>02</i></h3>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20la%20Caja%20de%20rosas%20y%20hortensias%20(%24120.000).">
+            <span class="item-n">Caja de rosas y hortensias</span><span class="item-p">$120.000</span>
+            <span class="item-d">En caja de lino, con tarjeta escrita a mano.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20un%20Centro%20de%20mesa%20(%24110.000).">
+            <span class="item-n">Centro de mesa</span><span class="item-p">$110.000</span>
+            <span class="item-d">Para cenas y celebraciones. Base de cerámica incluida.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20necesito%20una%20Corona%20de%20condolencias%20(%24180.000).">
+            <span class="item-n">Corona de condolencias</span><span class="item-p">$180.000</span>
+            <span class="item-d">Armada el mismo día, con cinta con el nombre.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+        <div class="grupo" data-rev style="--d:.16s">
+          <h3>Plantas <i>03</i></h3>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20una%20Suculenta%20en%20barro%20(%2435.000).">
+            <span class="item-n">Suculenta en barro</span><span class="item-p">$35.000</span>
+            <span class="item-d">Maceta de barro cocido. Casi no pide agua.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20una%20Orqu%C3%ADdea%20(%2485.000).">
+            <span class="item-n">Orquídea</span><span class="item-p">$85.000</span>
+            <span class="item-d">Phalaenopsis en vasija, con guía de cuidado.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+          <a class="item" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20una%20Monstera%20(%2495.000).">
+            <span class="item-n">Monstera</span><span class="item-p">$95.000</span>
+            <span class="item-d">Planta grande de interior, de unos 90 cm.</span>
+            <span class="item-go">Pedir <span aria-hidden="true">→</span></span>
+          </a>
+        </div>
+      </div>
+      <div class="carta-pie" data-rev>
+        <p>¿No sabes cuál elegir? Cuéntanos la ocasión y te proponemos tres opciones con foto.</p>
+        <a class="btn btn-sm" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20no%20s%C3%A9%20qu%C3%A9%20ramo%20elegir.%20%C2%BFCu%C3%A1l%20me%20recomiendas%3F">Que me recomienden</a>
+      </div>
+    </div>
+  </section>
+
+  <section class="entrega" aria-label="Cómo entregamos">
+    <div class="wrap">
+      <div class="entrega-grid">
+        <div class="ent" data-rev>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg>
+          <div><b>Entrega el mismo día</b><p>Pide antes de las 2:00 p. m. y llega hoy. Los domingos cortamos a las 12:00 m.</p></div>
+        </div>
+        <div class="ent" data-rev style="--d:.07s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 7h11v10H3zM14 10h4l3 3v4h-7z"/><circle cx="7" cy="18" r="1.6"/><circle cx="17" cy="18" r="1.6"/></svg>
+          <div><b>Domicilio $8.000</b><p>Laureles, Belén, Estadio, El Poblado y Envigado. Fuera de esas zonas te cotizamos.</p></div>
+        </div>
+        <div class="ent" data-rev style="--d:.14s">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h18v12H3z"/><path d="M3 10h18M7 14h4"/></svg>
+          <div><b>Tarjeta escrita a mano</b><p>Nos dices qué quieres decir y lo escribimos con letra de verdad. Va sin costo.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="fechas" aria-labelledby="t-fechas">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="num" data-rev><span><b>03</b> — Fechas</span></p>
+        <h2 class="sec-t" id="t-fechas" data-rev style="--d:.05s">Que no se te pase <em>la fecha</em>.</h2>
+        <p class="sec-sub" data-rev style="--d:.1s">Las flores suben de precio la semana antes y se acaban. Dinos la fecha y te escribimos con tiempo para apartar.</p>
+      </div>
+      <div class="fechas-grid">
+        <div data-rev>
+          <div class="recordar">
+            <label for="fecha">Dime una fecha y te la recuerdo <b>una semana antes</b>, por WhatsApp.</label>
+            <div class="fila-fecha">
+              <input type="date" id="fecha" name="fecha">
+            </div>
+            <p class="res" id="res" aria-live="polite">Elige el día y te digo cuándo te escribo.</p>
+          </div>
+          <p class="sec-sub" style="margin-top:16px;font-size:.82rem">También puedes pedirnos que guardemos las fechas de tu familia: cumpleaños, aniversarios, graduaciones.</p>
+        </div>
+        <div class="ocasiones" data-rev style="--d:.08s">
+          <a class="ocasion" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20que%20me%20recuerden%20San%20Valent%C3%ADn.">
+            <span class="ocasion-d">14 de febrero</span><span class="ocasion-n">San Valentín</span><span class="ocasion-f" data-oc="valentin">—</span>
+          </a>
+          <a class="ocasion" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20que%20me%20recuerden%20el%20D%C3%ADa%20de%20la%20Madre.">
+            <span class="ocasion-d">Segundo domingo de mayo</span><span class="ocasion-n">Día de la Madre</span><span class="ocasion-f" data-oc="madre">—</span>
+          </a>
+          <a class="ocasion" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20que%20me%20recuerden%20el%20D%C3%ADa%20del%20Padre.">
+            <span class="ocasion-d">Tercer domingo de junio</span><span class="ocasion-n">Día del Padre</span><span class="ocasion-f" data-oc="padre">—</span>
+          </a>
+          <a class="ocasion" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20que%20me%20recuerden%20Amor%20y%20Amistad.">
+            <span class="ocasion-d">Tercer sábado de septiembre</span><span class="ocasion-n">Amor y Amistad</span><span class="ocasion-f" data-oc="amistad">—</span>
+          </a>
+        </div>
       </div>
     </div>
   </section>
 
   <section class="historia" aria-labelledby="t-historia">
-    <div class="in">
-      <p class="ojo" data-rev>Nuestra historia</p>
-      <blockquote id="t-historia" data-rev>“Cada ramo empieza con una pregunta: <em>¿para quién es?</em>”</blockquote>
-      <p class="firma" data-rev>— Mayo Restrepo, florista</p>
-      <div class="datos" data-rev>
-        <div><b>2009</b><span>primer ramo</span></div>
-        <div><b>30+</b><span>flores de temporada</span></div>
-        <div><b>Hoy</b><span>entrega en Medellín</span></div>
+    <div class="wrap">
+      <div class="in">
+        <p class="num" data-rev><span><b>04</b> — El taller</span></p>
+        <blockquote id="t-historia" data-rev style="--d:.05s">“Cada ramo empieza con una pregunta: <em>¿para quién es?</em>”</blockquote>
+        <p class="firma" data-rev style="--d:.1s">— Mayo Restrepo, florista</p>
+        <p class="hist-p" data-rev style="--d:.15s">Abrimos en 2009 con un puesto en la plaza y un solo balde de rosas. Hoy subimos dos veces por semana a Santa Elena, compramos por tallo y armamos cada ramo en el mostrador, delante de quien lo pide.</p>
+        <div class="datos" data-rev style="--d:.2s">
+          <div><b>2009</b><span>primer ramo</span></div>
+          <div><b>30+</b><span>variedades por semana</span></div>
+          <div><b>2 h</b><span>de Laureles a tu puerta</span></div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section class="visita" id="visita" aria-labelledby="t-visita">
-    <div class="in">
-      <div class="cabecera" data-rev>
-        <p class="ojo" style="margin-bottom:10px">Horario y ubicación</p>
-        <h2 id="t-visita">Ven a <em>elegir</em> tus flores</h2>
+  <section class="sec" id="visita" aria-labelledby="t-visita">
+    <div class="wrap">
+      <div class="sec-head">
+        <p class="num" data-rev><span><b>05</b> — Visita</span></p>
+        <h2 class="sec-t" id="t-visita" data-rev style="--d:.05s">Ven a <em>elegir</em> en persona.</h2>
+        <p class="sec-sub" data-rev style="--d:.1s">En el mostrador ves las flores que hay ese día y armamos lo que necesites. También despachamos a domicilio.</p>
       </div>
-      <div class="rejilla">
+      <div class="visita-grid">
         <div data-rev>
           <ul class="horario">
             <li><b>Lunes a sábado</b><span>8:00 a. m. – 7:00 p. m.</span></li>
-            <li><b>Domingos</b><span>9:00 a. m. – 2:00 p. m.</span></li>
+            <li><b>Domingos y festivos</b><span>9:00 a. m. – 2:00 p. m.</span></li>
           </ul>
-          <p class="estado" id="estado"><i aria-hidden="true"></i><span>Consultando horario…</span></p>
+          <p class="estado" id="estado" data-off="0"><i aria-hidden="true"></i><span>Consultando horario…</span></p>
+          <p class="nota" style="font-size:.78rem;color:var(--ink-2);margin-top:14px;max-width:36ch">Los pedidos para el mismo día se cierran dos horas antes de cerrar: si vienes sobre el final, llama y confirmamos.</p>
         </div>
-        <div class="donde" data-rev>
-          <p class="dire"><small>Flor de Mayo · Laureles</small>Circular 4 # 70-25<br>Medellín</p>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Circular%204%20%2370-25%20Laureles%20Medellin" target="_blank" rel="noopener">Cómo llegar</a>
-          <p class="nota">También entregamos en toda Medellín. Pide antes de las 2:00 p. m. para recibirlo hoy.</p>
+        <div class="donde" data-rev style="--d:.08s">
+          <p class="dire"><small>Flor de Mayo · Laureles</small>Circular 4 # 70-25<br>Medellín, Antioquia</p>
+          <a class="btn btn-sm" href="https://www.google.com/maps/search/?api=1&amp;query=Circular%204%20%2370-25%20Laureles%20Medellin" target="_blank" rel="noopener">Cómo llegar <span class="ar" aria-hidden="true">→</span></a>
+          <p class="nota">A dos cuadras de la estación Floresta. Parqueadero en la misma cuadra y pago con tarjeta, Nequi o Daviplata.</p>
+          <div class="pagos" aria-label="Medios de pago"><span>Tarjeta</span><span>Nequi</span><span>Daviplata</span><span>Efectivo</span></div>
         </div>
       </div>
     </div>
@@ -406,44 +800,302 @@ html.js [data-rev].vis{opacity:1;transform:none}
   <section class="final" aria-labelledby="t-final">
     <div class="in">
       <h2 id="t-final" data-rev>¿Para quién <em>es el ramo</em>?</h2>
-      <p data-rev>Cuéntanos la ocasión y te ayudamos a elegir. Te mandamos una foto antes de que salga.</p>
-      <a class="btn" data-rev href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20un%20ramo%20de%20rosas%20para%20entregar%20hoy%20a%20las%204%3A00%20p.%20m.%20en%20Laureles.">Pedir por WhatsApp</a>
+      <p data-rev style="--d:.05s">Cuéntanos la ocasión y te ayudamos a elegir. Te mandamos la foto del arreglo antes de que salga del taller.</p>
+      <a class="btn btn-rose" data-rev style="--d:.1s" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20un%20ramo%20para%20hoy.">Pedir por WhatsApp <span class="ar" aria-hidden="true">→</span></a>
+      <p class="nota" data-rev style="--d:.15s">Respondemos en menos de 10 minutos en horario de tienda.</p>
     </div>
   </section>
 </main>
 
 <footer class="pie">
   <div class="in">
-    <span>Flor de Mayo · Circular 4 # 70-25 · Laureles, Medellín</span>
+    <span class="marca-pie">
+      <svg viewBox="-30 -30 60 60" aria-hidden="true"><circle r="26" fill="#AE2C50"/><g fill="#F0CBD8"><circle cy="-13" r="9"/><circle cx="11" cy="7" r="9"/><circle cx="-11" cy="7" r="9"/></g><circle r="6" fill="#16281D"/></svg>
+      Flor de Mayo · Circular 4 # 70-25 · Laureles, Medellín
+    </span>
     <span>Negocio ficticio. Ejemplo ilustrativo hecho por <a href="/portafolio/">PairX</a>.</span>
   </div>
 </footer>
-
 <script>
-document.documentElement.classList.add('js');
 (function(){
-  var sched=["09:00-14:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00","08:00-19:00"];
-  function abierto(){
-    var d=new Date(Date.now()-5*3600*1000), min=d.getUTCHours()*60+d.getUTCMinutes();
-    var r=sched[d.getUTCDay()].split('-'), a=r[0].split(':'), b=r[1].split(':');
-    return min>=(+a[0]*60+ +a[1]) && min<(+b[0]*60+ +b[1]);
-  }
-  function pinta(){
-    var e=document.getElementById('estado'); if(!e) return;
-    var ok=abierto();
-    e.lastElementChild.textContent=ok?'Abierto ahora · te esperamos':'Cerrado ahora · abre a las 8:00 a. m.';
-    e.firstElementChild.style.background=ok?'#173E2B':'#E4A4BA';
-  }
-  pinta(); setInterval(pinta,60000);
+  'use strict';
+  var doc=document.documentElement;
+  doc.classList.add('js');
+  var $=function(s,r){return (r||document).querySelector(s)};
+  var $$=function(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))};
+  var reduce=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-  var nodos=[].slice.call(document.querySelectorAll('[data-rev]'));
-  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
-    nodos.forEach(function(n){n.classList.add('vis')}); return;
+  /* ---------- fechas de Colombia (UTC-5) ---------- */
+  var OFFSET=-5*3600*1000;
+  var DIAS=['domingo','lunes','martes','miércoles','jueves','viernes','sábado'];
+  var MESES=['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'];
+  var MESES_L=['enero','febrero','marzo','abril','mayo','junio','julio','agosto','septiembre','octubre','noviembre','diciembre'];
+  var HOR=[[9*60,14*60],[8*60,19*60],[8*60,19*60],[8*60,19*60],[8*60,19*60],[8*60,19*60],[8*60,19*60]];
+  var CORTE=[12*60,14*60,14*60,14*60,14*60,14*60,14*60];
+  function bp(){var d=new Date(Date.now()+OFFSET);return {y:d.getUTCFullYear(),mo:d.getUTCMonth(),d:d.getUTCDate(),h:d.getUTCHours(),mi:d.getUTCMinutes(),wd:d.getUTCDay()};}
+  function h12(min){var h=Math.floor(min/60),m=min%60,s=h>=12?'p. m.':'a. m.';h=h%12||12;return h+':'+(m<10?'0':'')+m+' '+s;}
+  function cop(n){return '$'+Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,'.');}
+
+  function pintarCorte(){
+    var p=bp(),now=p.h*60+p.mi,c=CORTE[p.wd],box=$('#corte'),t=$('#corte-t'),s=$('#corte-s');
+    if(!t)return;
+    if(now<c){
+      var r=c-now,hh=Math.floor(r/60),mm=r%60;
+      box.classList.remove('cerrado');
+      t.textContent=hh>0?(hh+' h '+(mm<10?'0':'')+mm+' min'):(mm+' min');
+      s.textContent='Cortamos hoy a las '+h12(c)+'. Después de esa hora entregamos mañana.';
+    }else{
+      var nw=(p.wd+1)%7;
+      box.classList.add('cerrado');
+      t.textContent='Cerrado por hoy';
+      s.textContent='Abrimos '+(nw===0?'el domingo':'mañana')+' a las '+h12(HOR[nw][0])+' y entregamos el mismo día.';
+    }
   }
-  var obs=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
-  },{threshold:.1,rootMargin:'0px 0px -6% 0px'});
-  nodos.forEach(function(n){obs.observe(n)});
+  function pintarEstado(){
+    var p=bp(),now=p.h*60+p.mi,h=HOR[p.wd],el=$('#estado');
+    if(!el)return;
+    var abierto=now>=h[0]&&now<h[1],txt;
+    if(abierto){txt='Abierto ahora · cerramos a las '+h12(h[1]);}
+    else if(now<h[0]){txt='Cerrado · abrimos hoy a las '+h12(h[0]);}
+    else{var nw=(p.wd+1)%7;txt='Cerrado · abrimos '+(nw===0?'el domingo':'mañana')+' a las '+h12(HOR[nw][0]);}
+    el.setAttribute('data-off',abierto?'0':'1');
+    el.lastElementChild.textContent=txt;
+  }
+  pintarCorte();pintarEstado();
+  setInterval(function(){pintarCorte();pintarEstado();},30000);
+
+  /* ---------- armador de ramo ---------- */
+  var FLORES=[
+    {id:'rosa',n:'Rosa roja',p:6000,sym:'#f-rosa',c:['#B02E55','#8E2044','#F0CBD8']},
+    {id:'girasol',n:'Girasol',p:5000,sym:'#f-girasol',c:['#E9A62E','#4A3320','#C79A5C']},
+    {id:'lisianthus',n:'Lisianthus',p:4500,sym:'#f-lisianthus',c:['#F8E9EF','#E3B9C9','#C98AA3']},
+    {id:'eucalipto',n:'Eucalipto',p:3000,sym:'#f-eucalipto',c:['#8FA98C','#3E6B4A','#8FA98C']},
+    {id:'hortensia',n:'Hortensia',p:9000,sym:'#f-hortensia',c:['#9DB4D8','#CBDCF0','#CBDCF0']},
+    {id:'tulipan',n:'Tulipán',p:5500,sym:'#f-tulipan',c:['#D9553F','#A83A2A','#F0C0B4']}
+  ];
+  var SLOTS=[[240,178,0,1],[158,206,-14,.96],[322,206,14,.96],[204,122,-7,.9],[278,122,7,.9],[108,266,-22,.86],[372,266,22,.86],[240,260,2,.94],[176,298,-10,.82],[304,298,10,.82],[240,86,-3,.78],[88,338,-26,.74],[392,338,26,.74],[240,350,0,.8]];
+  var BASE=8000,MAX=14,MIN=3;
+  var sel={rosa:3,girasol:2,lisianthus:1,eucalipto:1,hortensia:0,tulipan:0};
+  var bq=$('.bouquet'),pool=bq?$$('.bloom',bq):[],stems=$('.stems',bq||document);
+  var lista=$('#recibo-list'),totalEl=$('#total'),pedir=$('#pedir-ramo'),dedi=$('#dedi'),filas={},pickBtns={};
+
+  if(lista){
+    lista.innerHTML='';
+    FLORES.forEach(function(f){
+      var li=document.createElement('li');
+      li.setAttribute('data-f',f.id);
+      li.innerHTML='<span class="r-n">'+f.n+'</span><span class="r-q"><button type="button" class="r-b" data-op="-1" aria-label="Quitar tallo de '+f.n+'">−</button><b data-q>0</b><button type="button" class="r-b" data-op="1" aria-label="Agregar tallo de '+f.n+'">+</button></span><span class="r-p" data-p>$0</span>';
+      lista.appendChild(li);
+      filas[f.id]={li:li,q:li.querySelector('[data-q]'),p:li.querySelector('[data-p]')};
+    });
+    $$('.pick-btn').forEach(function(b){pickBtns[b.getAttribute('data-f')]=b;});
+
+    lista.addEventListener('click',function(e){
+      var b=e.target.closest('button[data-op]');
+      if(!b)return;
+      var id=b.closest('li').getAttribute('data-f');
+      setQty(id,sel[id]+parseInt(b.getAttribute('data-op'),10),b);
+    });
+    $$('.pick-btn').forEach(function(b){
+      b.addEventListener('click',function(){setQty(b.getAttribute('data-f'),sel[b.getAttribute('data-f')]+1);});
+    });
+    if(dedi)dedi.addEventListener('input',function(){pintaRecibo();});
+    var limpiar=$('#limpiar');
+    if(limpiar)limpiar.addEventListener('click',function(){
+      FLORES.forEach(function(f){sel[f.id]=0;});
+      if(dedi)dedi.value='';
+      pintaRamo();pintaRecibo();
+      var primero=pickBtns.rosa;if(primero)primero.focus();
+    });
+  }
+
+  function totalTallos(){var t=0;for(var k in sel)t+=sel[k];return t;}
+  function setQty(id,v,from){
+    var otros=totalTallos()-sel[id];
+    v=Math.max(0,Math.min(v,MAX-otros));
+    if(v===sel[id])return;
+    sel[id]=v;
+    pintaRamo();pintaRecibo();
+    if(from&&sel[id]===0&&from.closest('li')&&pickBtns[id])pickBtns[id].focus();
+  }
+
+  function pintaRamo(){
+    if(!bq)return;
+    var list=[];
+    FLORES.forEach(function(f){for(var i=0;i<sel[f.id];i++)list.push(f);});
+    var n=Math.min(list.length,SLOTS.length),d='';
+    for(var i=0;i<n;i++){
+      var s=SLOTS[i],x=s[0],y=s[1]+26,mx=240+(x-240)*0.28,my=420;
+      d+='M'+x+' '+y+'C'+x+' '+(y+90)+' '+mx+' '+(my-80)+' '+mx+' '+my;
+    }
+    if(stems)stems.setAttribute('d',d);
+    pool.forEach(function(g,i){
+      var f=list[i],use=g.querySelector('use');
+      if(!f){g.classList.remove('on','pop');return;}
+      if(use.getAttribute('href')!==f.sym){
+        use.setAttribute('href',f.sym);
+        use.style.setProperty('--c1',f.c[0]);
+        use.style.setProperty('--c2',f.c[1]);
+        use.style.setProperty('--c3',f.c[2]);
+        g.classList.remove('pop');
+        void g.getBoundingClientRect();
+        g.classList.add('pop');
+      }
+      var sl=SLOTS[i];
+      g.setAttribute('transform','translate('+sl[0]+' '+sl[1]+') rotate('+sl[2]+') scale('+sl[3]+')');
+      g.classList.add('on');
+    });
+  }
+
+  function pintaRecibo(){
+    if(!lista)return;
+    var suma=BASE,k=0;
+    FLORES.forEach(function(f){
+      var q=sel[f.id],row=filas[f.id];
+      row.q.textContent=q;
+      row.p.textContent=cop(f.p*q);
+      if(q>0){row.li.removeAttribute('hidden');suma+=f.p*q;k+=q;}
+      else{row.li.setAttribute('hidden','');}
+    });
+    var vacio=lista.querySelector('.recibo-vacio');
+    if(k===0&&!vacio){
+      vacio=document.createElement('li');
+      vacio.className='recibo-vacio';
+      vacio.textContent='Tu ramo está vacío. Toca una flor para empezar.';
+      lista.appendChild(vacio);
+    }else if(k>0&&vacio){vacio.parentNode.removeChild(vacio);}
+
+    if(totalEl&&totalEl.textContent!==cop(suma))totalEl.textContent=cop(suma);
+    var nt=document.getElementById('n-tallos');if(nt)nt.textContent=k;
+    var rn=document.getElementById('recibo-n');
+    if(rn)rn.textContent=k+(k===1?' tallo':' tallos')+(k>=MAX?' · tope':'');
+
+    FLORES.forEach(function(f){
+      var b=pickBtns[f.id];if(!b)return;
+      var q=b.querySelector('[data-q]');
+      q.textContent=sel[f.id];
+      q.classList.toggle('on',sel[f.id]>0);
+      b.setAttribute('aria-label','Agregar '+f.n+' a '+cop(f.p)+' cada uno. Llevas '+sel[f.id]+' en el ramo.');
+    });
+
+    var partes=[];
+    FLORES.forEach(function(f){if(sel[f.id]>0)partes.push(sel[f.id]+' × '+f.n);});
+    var msg;
+    if(pedir){
+      if(k<MIN){
+        msg='Hola Flor de Mayo, quiero armar un ramo y necesito ayuda para elegir las flores.';
+        pedir.textContent='Pedir por WhatsApp';
+      }else{
+        msg='Hola Flor de Mayo, quiero este ramo: '+partes.join(', ')+'. Total '+cop(suma)+'.';
+        var dd=dedi?dedi.value.trim():'';
+        if(dd)msg+=' Dedicatoria: "'+dd+'".';
+        msg+=' Lo quiero para hoy en Medellín.';
+        pedir.textContent='Pedir este ramo';
+      }
+      pedir.setAttribute('href','https://wa.me/573106995632?text='+encodeURIComponent(msg));
+      var ar=document.createElement('span');
+      ar.className='ar';ar.setAttribute('aria-hidden','true');ar.textContent='→';
+      pedir.appendChild(document.createTextNode(' '));pedir.appendChild(ar);
+    }
+  }
+  pintaRamo();pintaRecibo();
+
+  /* ---------- ocasiones y recordatorio ---------- */
+  var HOY=(function(){var p=bp();return Date.UTC(p.y,p.mo,p.d);})();
+  var DAY=86400000;
+  function fixedDate(mo,day){
+    var y=bp().y,t=Date.UTC(y,mo-1,day);
+    if(t<HOY)t=Date.UTC(y+1,mo-1,day);
+    return t;
+  }
+  function nthDate(mo,wd,n){
+    var y=bp().y;
+    for(var k=0;k<2;k++){
+      var first=new Date(Date.UTC(y+k,mo-1,1)),off=(wd-first.getUTCDay()+7)%7,t=Date.UTC(y+k,mo-1,1+off+(n-1)*7);
+      if(t>=HOY)return t;
+    }
+    return HOY;
+  }
+  function fmtCorto(t){var d=new Date(t);return DIAS[d.getUTCDay()].slice(0,3)+' '+d.getUTCDate()+' '+MESES[d.getUTCMonth()];}
+  var ocas={valentin:fixedDate(2,14),madre:nthDate(5,0,2),padre:nthDate(6,0,3),amistad:nthDate(9,6,3)};
+  Object.keys(ocas).forEach(function(k){
+    var el=document.querySelector('[data-oc="'+k+'"]');
+    if(!el)return;
+    var n=Math.round((ocas[k]-HOY)/DAY);
+    el.innerHTML='<b>'+fmtCorto(ocas[k])+'</b> · '+(n===0?'es hoy':(n===1?'es mañana':'faltan '+n+' días'));
+  });
+
+  var fecha=$('#fecha'),res=$('#res');
+  if(fecha&&res){
+    fecha.min=new Date(HOY).toISOString().slice(0,10);
+    fecha.addEventListener('input',function(){
+      res.classList.remove('err');
+      if(!fecha.value){res.textContent='Elige el día y te digo cuándo te escribo.';return;}
+      var t=Date.parse(fecha.value+'T12:00:00Z');
+      if(isNaN(t)||t<HOY){res.classList.add('err');res.textContent='Esa fecha ya pasó. Elige una de hoy en adelante.';return;}
+      var ev=new Date(t),evTxt=ev.getUTCDate()+' de '+MESES_L[ev.getUTCMonth()];
+      var msg='Hola Flor de Mayo, quiero que me recuerden el '+evTxt+'.';
+      var link='<a href="https://wa.me/573106995632?text='+encodeURIComponent(msg)+'">Guardar en WhatsApp →</a>';
+      if(t-HOY<7*DAY){
+        res.innerHTML='Es en menos de una semana. '+link;
+        return;
+      }
+      var rem=new Date(t-7*DAY);
+      res.innerHTML='Te escribimos el <b>'+DIAS[rem.getUTCDay()]+' '+rem.getUTCDate()+' de '+MESES_L[rem.getUTCMonth()]+'</b> para que alcances a pedir. '+link;
+    });
+  }
+
+  /* ---------- cabecera, menú y revelado ---------- */
+  var head=$('#head'),prog=$('.prog');
+  function alScroll(){
+    var y=window.pageYOffset||doc.scrollTop;
+    if(head)head.classList.toggle('scrolled',y>8);
+    if(prog){
+      var max=doc.scrollHeight-window.innerHeight;
+      prog.style.setProperty('--p',max>0?Math.min(1,y/max):0);
+    }
+  }
+  window.addEventListener('scroll',alScroll,{passive:true});
+  alScroll();
+
+  var burger=$('.burger'),menu=$('#menu'),cerrar=$('.btn-cerrar');
+  function setMenu(open,noFocus){
+    if(!menu||!burger)return;
+    menu.classList.toggle('open',open);
+    menu.setAttribute('aria-hidden',open?'false':'true');
+    burger.setAttribute('aria-expanded',open?'true':'false');
+    burger.setAttribute('aria-label',open?'Cerrar menú':'Abrir menú');
+    doc.style.overflow=open?'hidden':'';
+    if(open){var a=menu.querySelector('a');if(a)setTimeout(function(){a.focus();},60);}
+    else if(!noFocus){burger.focus();}
+  }
+  if(burger)burger.addEventListener('click',function(){setMenu(burger.getAttribute('aria-expanded')!=='true');});
+  if(cerrar)cerrar.addEventListener('click',function(){setMenu(false);});
+  if(menu)$$('a',menu).forEach(function(a){a.addEventListener('click',function(){setMenu(false,true);});});
+  document.addEventListener('keydown',function(e){
+    if(e.key==='Escape'&&menu&&menu.classList.contains('open'))setMenu(false);
+  });
+
+  var nodos=$$('[data-rev]');
+  if(reduce||!('IntersectionObserver' in window)){
+    nodos.forEach(function(n){n.classList.add('in');});
+  }else{
+    var io=new IntersectionObserver(function(es){
+      es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target);}});
+    },{threshold:.12,rootMargin:'0px 0px -5% 0px'});
+    nodos.forEach(function(n){io.observe(n);});
+  }
+
+  if(!reduce&&matchMedia('(hover:hover) and (pointer:fine)').matches){
+    var art=$('.hero-art'),caja=$('.hero-card-in');
+    if(art&&caja){
+      caja.addEventListener('pointermove',function(e){
+        var r=caja.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;
+        art.style.transform='translate('+(x*-9).toFixed(1)+'px,'+(y*-7).toFixed(1)+'px) scale(1.025)';
+      });
+      caja.addEventListener('pointerleave',function(){art.style.transform='';});
+    }
+  }
 })();
 </script>
 </body>

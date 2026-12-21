@@ -140,7 +140,7 @@ window.PAIRX_WORKS = [
   "slug": "papeleria",
   "cat": "Comercio",
   "niche": "Papelería",
-  "name": "Papelería Trazo",
+  "name": "Papelería Borrador",
   "barrio": "Cedritos",
   "city": "Bogotá",
   "layout": "playful",
