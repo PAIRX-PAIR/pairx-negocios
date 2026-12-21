@@ -242,7 +242,20 @@ window.PAIRX_WORKS = [
   "sub": "Elige tu sabor, arma una caja de 6, 12 o 18 y programa la entrega. Vista previa del pedido completa, sin cobrar nada.",
   "colors": ["#f7bdcb", "#3a1e1e", "#d55575"],
   "art": "bolsa"
+ },
+ {
+  "slug": "zapateria",
+  "cat": "Comercio",
+  "niche": "Zapatería deportiva",
+  "name": "Zancada",
+  "barrio": "Cabecera",
+  "city": "Bucaramanga",
+  "layout": "poster",
+  "tagline": "Elige el color y corre.",
+  "sub": "Doce colores que cambian toda la página, elige tu talla y pide por WhatsApp.",
+  "colors": ["#ec8961", "#2a1a14", "#fce4d4"],
+  "art": "bolsa"
  }
 ];
 /* Las mejores primero */
-(function(){var TOP=["gimnasio","arquitectura","tienda-fit","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
+(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
