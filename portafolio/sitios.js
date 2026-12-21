@@ -90,12 +90,8 @@ window.PAIRX_WORKS = [
   "city": "Bello",
   "layout": "industrial",
   "tagline": "Todo para arreglarlo tú mismo.",
-  "sub": "Tornillería, herramienta, pintura y eléctricos. Si no sabes qué necesitas, manda una foto por WhatsApp y te decimos.",
-  "colors": [
-   "#f4f2ee",
-   "#f26a1b",
-   "#22252a"
-  ],
+  "sub": "Una casa que se termina de construir con el scroll, y tu lista de materiales lista para WhatsApp.",
+  "colors": ["#1d1712", "#EDE3D8", "#A8522D"],
   "art": "martillo"
  },
  {

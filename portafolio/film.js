@@ -71,7 +71,7 @@
       var id = want(c, Math.round((sm - c) * (frames[c].length - 1)));
       if (id !== null && String(id) !== last) {
         var b = cache.get(id), k = Math.max(cv.width / b.width, cv.height / b.height);
-        cx.drawImage(b, (cv.width - b.width * k) / 2, (cv.height - b.height * k) / 2, b.width * k, b.height * k);
+        cx.drawImage(b, (cv.width - b.width * k) * (+story.dataset.ax || 0.5), (cv.height - b.height * k) / 2, b.width * k, b.height * k);
         last = String(id); cv.style.opacity = 1;
       }
     }

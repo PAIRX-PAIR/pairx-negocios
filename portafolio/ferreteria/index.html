@@ -2,620 +2,125 @@
 <html lang="es">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ferretería La Tuerca — Bello, Antioquia · Ejemplo PairX</title>
-<meta name="description" content="Tornillería, herramienta, pintura, eléctricos y plomería en Bello Centro. Arma tu lista, mira los precios y mándanos una foto por WhatsApp para saber qué pieza necesitas. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>La Tuerca — Ferretería en Bello, Antioquia · Ejemplo PairX</title>
+<meta name="description" content="Mira una casa terminarse al bajar y arma tu lista de materiales para pedirla por WhatsApp. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#F2EEE5">
+<meta name="theme-color" content="#EDE3D8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%231d1712'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Georgia' text-anchor='middle' fill='%23EDE3D8'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Anton&family=IBM+Plex+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="ferreteria.css">
-<script>document.documentElement.classList.add('js')</script>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300..800&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:#EDE3D8;--ink:#1d1712;--card:#F7F1E9;--acc:#A8522D;--accink:#ffffff;--line:color-mix(in srgb,var(--ink) 16%,transparent);--mute:color-mix(in srgb,var(--ink) 76%,var(--bg));--nb:36px;--r:6px;--d:'Inter Tight',system-ui,sans-serif;--t:'Inter Tight',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--t);background:var(--bg);color:var(--ink);overflow-x:clip;line-height:1.5}
+a,button,input{font:inherit;color:inherit;background:none;border:0;text-decoration:none}a,button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);line-height:1.02;font-weight:700;letter-spacing:-.035em;}
+.notice{position:fixed;inset:0 0 auto;height:var(--nb);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:#F8F7F4;color:#1d1b19;font:500 12px/1.2 system-ui,sans-serif}
+.notice div{display:flex;gap:14px;white-space:nowrap}.notice a{color:#2e48d6;font-weight:700}
+nav{position:fixed;left:12px;right:12px;top:calc(var(--nb) + 10px);z-index:15;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 20px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);border-radius:var(--r)}
+.logo{font:700 1.3rem var(--d);font-weight:700;letter-spacing:-.035em;white-space:nowrap}.links{display:flex;gap:22px;align-items:center;font-weight:600;font-size:.92rem}
+.cart,.cta{background:var(--acc);color:var(--accink);border-radius:var(--r);font-weight:700;padding:11px 20px;display:inline-block}
+.cart{padding:9px 16px;white-space:nowrap}
+.ghost{display:inline-block;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent);border-radius:var(--r);font-weight:600;padding:10px 18px}
+#story{position:relative;height:600vh}
+.stage{position:sticky;top:var(--nb);height:calc(100vh - var(--nb));height:calc(100svh - var(--nb));overflow:hidden;background:var(--bg)}
+.stage>img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage canvas{opacity:0;transition:opacity .4s}
+.ch{position:absolute;left:4vw;bottom:44px;width:min(440px,92vw);padding:24px;background:color-mix(in srgb,var(--card) 93%,transparent);border-radius:calc(min(var(--r),18px));box-shadow:0 18px 50px rgba(0,0,0,.18);opacity:0;visibility:hidden}
+.ch.r{left:auto;right:4vw}.ch.c{left:calc(50% - min(220px,46vw));text-align:center}
+.ch small{display:block;font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;color:var(--mute)}
+.ch h1,.ch h2{font-size:clamp(2rem,3.4vw,3.1rem)}.ch p{margin-top:10px;color:var(--mute)}.ch .bt{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.ch.c .bt{justify-content:center}
+.hint{position:absolute;right:20px;bottom:14px;padding:6px 14px;border-radius:99px;background:var(--card);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px}.bar i{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+section.wrap{max-width:1100px;margin:0 auto;padding:84px 5vw 0}
+section>h2{font-size:clamp(2.1rem,4.4vw,3.6rem);margin-bottom:10px}.sub{color:var(--mute);margin-bottom:26px;max-width:60ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tabs button{border:1px solid var(--line);border-radius:var(--r);padding:8px 16px;font-weight:600;font-size:.9rem}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.p{display:flex;flex-direction:column;gap:4px;background:var(--card);border-radius:6px;padding:20px;border-top:3px solid var(--acc)}
+.p b.n{font:700 1.3rem/1.15 var(--d)}.p small{color:var(--mute)}.p .f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px}
+.p .add{border:1.5px solid var(--ink);border-radius:var(--r);padding:6px 14px;font-weight:700;font-size:.9rem}.p .add.on{background:var(--ink);color:var(--bg)}
+.quote{font:500 clamp(1.6rem,3.2vw,2.5rem)/1.25 var(--d);max-width:24ch}.who{margin-top:14px;color:var(--mute)}
+.facts{display:flex;gap:44px;flex-wrap:wrap;margin-top:34px}.facts b{display:block;font:700 2.4rem var(--d)}.facts span{color:var(--mute);font-size:.9rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:calc(min(var(--r),18px));padding:22px}.info h3{font-size:1.4rem;margin-bottom:8px}.info p{color:var(--mute)}
+.final{margin-top:90px;padding:70px 5vw;text-align:center;background:var(--ink);color:var(--bg)}.final h2{font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:22px}
+footer{text-align:center;padding:26px 5vw 40px;font-size:.85rem;color:var(--mute)}
+dialog{margin:auto;width:min(92vw,440px);max-height:88vh;border:0;border-radius:18px;padding:24px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .x{float:right;font-size:1.6rem}dialog h2{font-size:1.8rem;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}.row button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line)}
+dialog input{display:block;width:100%;margin:6px 0 10px;padding:11px;border:1px solid var(--line);border-radius:10px}
+.wa{display:block;text-align:center;background:#1f6e3f;color:#fff;font-weight:700;border-radius:99px;padding:13px;margin-top:8px}
+[hidden]{display:none!important}
+@media (max-width:760px){.links a{display:none}.ch,.ch.r,.ch.c{left:12px;right:12px;width:auto;bottom:20px;padding:18px}.ch h1,.ch h2{font-size:1.9rem}.ch p{font-size:.95rem}.hint{display:none}.notice{font-size:11px;padding:0 10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+.stage>img{object-position:72% 50%}@media (max-width:760px){.stage canvas{object-position:70% 50%}}
+</style>
 </head>
 <body>
-
-<a class="skip" href="#inicio">Saltar al contenido</a>
-
 <div class="notice">
-  <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
-  <div>
-    <a href="/portafolio/">← Portafolio</a>
-    <a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Ferreter%C3%ADa%20La%20Tuerca" target="_blank" rel="noopener">Quiero una página así</a>
+  <span>Ejemplo de PairX · negocio ficticio</span>
+  <div><a href="/portafolio/">← Portafolio</a><a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20La%20Tuerca" target="_blank" rel="noopener">Quiero una así</a></div>
+</div>
+<nav><a class="logo" href="#story">La Tuerca</a><div class="links"><a href="#catalogo">Productos</a><a href="#info">Visítanos</a><button class="cart" id="openCart">Mi lista (<span id="n">0</span>)</button></div></nav>
+
+<div id="story" data-clips="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261211_103652_486a9bb0-be56-46eb-802b-06dc5a156977.mp4" data-largo="420" data-ax="0.72">
+  <div class="stage">
+    <img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261211_091429_cd32b187-b886-487e-a3bd-445c4f4c09cf.png&amp;w=1920&amp;q=85" alt="Boceto de una casa en obra gris sobre un acantilado">
+    <canvas aria-hidden="true"></canvas>
+    <div class="ch " data-a="0" data-b="0.13"><small>Ferretería de barrio · Bello</small><h1>De la obra gris a la casa lista.</h1><p>Todo lo que necesitas está en el mostrador. Baja y mira cómo queda.</p><div class='bt'><a class="cta" href="#catalogo">Armar mi lista</a></div></div>
+    <div class="ch " data-a="0.24" data-b="0.37"><small>Primero la estructura</small><h2>Chazos, tornillos y herramienta.</h2><p>Te decimos cuál va con tu pared antes de que perfores.</p></div>
+    <div class="ch " data-a="0.47" data-b="0.57"><small>Después el color</small><h2>Vinilo en más de 40 colores.</h2><p>Con rodillo, lija y cinta para que no tengas que volver.</p></div>
+    <div class="ch r" data-a="0.72" data-b="1"><small>Y si te falta el taladro</small><h2>Te lo prestamos 24 horas.</h2><p>Con compras desde $150.000, según disponibilidad.</p><div class='bt'><a class="cta" href="#catalogo">Ver productos</a></div></div>
+    <span class="hint">Desliza</span><span class="bar"><i></i></span>
   </div>
 </div>
 
-<header class="site-head">
-  <div class="wrap head-in">
-    <a class="brand" href="#inicio" aria-label="Ferretería La Tuerca — inicio">
-      <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
-        <path d="M22 2.5 39 12.2v19.6L22 41.5 5 31.8V12.2z" fill="#F2611A" stroke="#1C1E22" stroke-width="2.6" stroke-linejoin="round"/>
-        <circle cx="22" cy="22" r="9.2" fill="#F6F1E6" stroke="#1C1E22" stroke-width="2.6"/>
-        <circle cx="22" cy="22" r="4.2" fill="#1C1E22"/>
-      </svg>
-      <span>
-        <b>LA TUERCA</b>
-        <small>FERRETERÍA · BELLO · DESDE 1991</small>
-      </span>
-    </a>
-    <nav class="primary" aria-label="Principal">
-      <a href="#asesor">Asesor</a>
-      <a href="#catalogo">Catálogo</a>
-      <a href="#prestamo">Préstamo</a>
-      <a href="#visitanos">Visítanos</a>
-    </nav>
-    <a class="btn btn-orange head-cta" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20tengo%20una%20pregunta." target="_blank" rel="noopener">
-      <span class="cta-long">Preguntar por WhatsApp</span>
-      <span class="cta-short">Preguntar</span>
-    </a>
-  </div>
-</header>
+<section class="wrap" id="catalogo">
+  <h2>Pasa por el mostrador</h2><p class="sub">Agrega lo que necesitas y te confirmamos por WhatsApp que esté. Si no sabes cuál pieza es, mándanos la foto.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
 
-<main id="contenido">
+<section class="wrap" id="info">
+  <h2>Pasa por el local</h2><p class="sub" id="open"></p>
+  <div class="info"><div><h3>Horario</h3><p>Lunes a viernes 7:00 a. m. – 6:30 p. m.<br>Sábados 7:00 a. m. – 4:00 p. m.<br>Domingos y festivos 8:00 a. m. – 12:00 m.</p></div><div><h3>Dirección</h3><p>Carrera 50 # 44-31<br>Bello Centro, Antioquia</p></div><div><h3>Préstamo de herramienta</h3><p>Taladro percutor, pulidora o escalera por 24 horas, gratis con compras desde $150.000. Se devuelve en el mostrador.</p></div></div>
+</section>
+<div class="final"><h2>Manda la foto de la pieza y te decimos si está.</h2><a class="cta" href="https://wa.me/573106995632?text=Hola%20La%20Tuerca%2C%20quiero%20pedir%3A" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+<footer>La Tuerca · Bello Centro, Antioquia. Negocio ficticio; ejemplo ilustrativo hecho por PairX.</footer>
 
-  <!-- ============ HERO ============ -->
-  <section class="hero" id="inicio" aria-label="Ferretería La Tuerca en Bello">
-    <div class="wrap hero-grid">
-      <div class="hero-copy">
-        <p class="kicker">
-          <span class="live" id="live"><i class="dot" aria-hidden="true"></i><span id="liveText">Consultando horario…</span></span>
-          <span aria-hidden="true">/</span>
-          <span>Bello Centro, Antioquia</span>
-        </p>
-        <h1>
-          <span>Todo para</span>
-          <span><em>arreglarlo<svg class="squig" viewBox="0 0 300 16" preserveAspectRatio="none" aria-hidden="true"><path d="M5 10c20-9 40 9 60 0s40-9 60 0 40 9 60 0 40-9 60 0 36 7 50-2" fill="none" stroke="#F2611A" stroke-width="6" stroke-linecap="round"/></svg></em></span>
-          <span>tú mismo.</span>
-        </h1>
-        <p class="lead">Tornillería, herramienta, pintura, eléctricos y plomería en Bello Centro. Si no sabes qué llevar, cuéntanos qué vas a arreglar — o mándanos una foto de la pieza y te decimos qué es.</p>
-        <div class="hero-cta">
-          <a class="btn btn-orange" href="#asesor">Arma tu lista <span aria-hidden="true">↓</span></a>
-          <a class="btn btn-ghost" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20les%20mando%20una%20foto%20de%20la%20pieza%20que%20necesito." target="_blank" rel="noopener">Mandar foto por WhatsApp</a>
-        </div>
-        <dl class="hero-stats">
-          <div>
-            <dt>+3.000</dt>
-            <dd>referencias en mostrador</dd>
-          </div>
-          <div>
-            <dt>2 h</dt>
-            <dd>domicilio en Bello y el norte</dd>
-          </div>
-          <div>
-            <dt>24 h</dt>
-            <dd>préstamo de herramienta</dd>
-          </div>
-        </dl>
-      </div>
+<dialog id="cartd"><button class="x" id="x" aria-label="Cerrar">×</button><h2>Tu lista</h2><div id="items"></div>
+<label>Dirección o recogida<input id="addr" maxlength="120"></label><p id="total"></p><a class="wa" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a></dialog>
 
-      <div class="hero-art">
-        <div class="board" role="group" aria-label="Tablero de herramientas: toca una para agregarla a tu lista">
-          <div class="board-top">
-            <span>TABLERO 01</span>
-            <b>TOCA PARA AGREGAR</b>
-          </div>
-          <div class="board-face" id="boardFace">
+<script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js"></script>
+<script src="../film.js"></script>
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},P=[["Martillo de uña 16 oz", "Herramienta", 32000, "Mango de fibra, uña curva"], ["Juego de destornilladores", "Herramienta", 28000, "6 piezas, punta imantada"], ["Taladro percutor 650 W", "Herramienta", 189000, "Con maletín, velocidad variable"], ["Llave española 10″", "Herramienta", 26000, "Boca y corona, cromo vanadio"], ["Cinta métrica 5 m", "Herramienta", 12000, "Freno y gancho metálico"], ["Tornillo drywall 1″", "Tornillería", 9500, "Caja x 100, punta broca"], ["Chazos 8 mm", "Tornillería", 4000, "Bolsa x 50, plástico reforzado"], ["Tuercas y arandelas", "Tornillería", 12000, "Libra surtida, 1/4 a 3/8″"], ["Tornillo 5 mm × 2″", "Tornillería", 7500, "Caja x 10, cabeza hexagonal"], ["Vinilo tipo 1", "Pintura", 68000, "Galón, más de 40 colores"], ["Rodillo + bandeja 9″", "Pintura", 22000, "Antigoteo, felpa 3/8″"], ["Esmalte anticorrosivo", "Pintura", 31000, "Cuarto de galón, secado rápido"], ["Lija de agua x 3", "Pintura", 5500, "Grano 150, para pared"], ["Cinta de enmascarar 24 mm", "Pintura", 6000, "Rollo x 25 m"]],cat="Todo",cart={};
+var money=function(n){return"$"+n.toLocaleString("es-CO")};
+["Todo", "Herramienta", "Tornillería", "Pintura"].forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cat);b.onclick=function(){cat=c;[].forEach.call($("tabs").children,function(x){x.setAttribute("aria-pressed",x===b)});list()};$("tabs").appendChild(b)});
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function add(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];list();order()}
+function list(){
+  var g=$("grid");g.textContent="";
+  P.forEach(function(p,i){if(cat!=="Todo"&&p[1]!==cat)return;var a=el("article","p"),f=el("div","f"),b=el("button","add"+(cart[i]?" on":""),cart[i]?"Agregado · "+cart[i]:"Agregar");b.onclick=function(){add(i,1)};f.append(el("b","",money(p[2])),b);a.append(el("b","n",p[0]),el("small","",p[3]),f);g.appendChild(a)});
+}
+function order(){
+  var box=$("items"),n=0,sum=0,lines=[];box.textContent="";
+  P.forEach(function(p,i){var k=cart[i];if(!k)return;n+=k;sum+=k*p[2];lines.push("· "+k+" x "+p[0]+" ("+money(p[2])+")");var r=el("div","row"),s=el("span"),less=el("button","","−"),more=el("button","","+");less.setAttribute("aria-label","Quitar uno");more.setAttribute("aria-label","Agregar uno");less.onclick=function(){add(i,-1)};more.onclick=function(){add(i,1)};s.append(less," "+k+" ",more);r.append(el("span","",p[0]),s);box.appendChild(r)});
+  if(!n)box.appendChild(el("p","","Todavía no has agregado nada."));
+  $("n").textContent=n;$("total").textContent=n?"Total: "+money(sum):"";$("send").hidden=!n;
+  $("send").href="https://wa.me/573106995632?text="+encodeURIComponent("Hola La Tuerca, quiero pedir:"+"\n"+lines.join("\n")+"\nTotal: "+money(sum)+"\n"+"Dirección o recogida"+": "+($("addr").value.trim()||"por confirmar"));
+}
+$("addr").oninput=order;$("openCart").onclick=function(){$("cartd").showModal()};$("x").onclick=function(){$("cartd").close()};$("cartd").onclick=function(e){if(e.target===$("cartd"))$("cartd").close()};
+(function(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Bogota"})),h=d.getHours()+d.getMinutes()/60,H={"0": [8, 12], "1": [7, 18.5], "2": [7, 18.5], "3": [7, 18.5], "4": [7, 18.5], "5": [7, 18.5], "6": [7, 16]}[d.getDay()];$("open").textContent=H&&h>=H[0]&&h<H[1]?"● Abierto ahora":"○ Cerrado ahora · puedes dejar tu pedido"})();
+list();order();
 
-            <button class="tool t-hammer" type="button" data-id="h1" aria-label="Agregar martillo de uña 16 onzas a mi lista">
-              <span class="art">
-                <svg viewBox="0 0 200 250" aria-hidden="true">
-                  <rect x="26" y="26" width="24" height="54" rx="5" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <path d="M84 74h32v28H84z" fill="#1C1E22"/>
-                  <rect x="86" y="84" width="28" height="152" rx="13" fill="#F6F1E6" stroke="#1C1E22" stroke-width="5"/>
-                  <path d="M96 122h9M96 140h9M96 158h9M96 176h9" stroke="#1C1E22" stroke-width="4" stroke-linecap="round" opacity=".35"/>
-                  <path d="M86 216h28v8a13 13 0 0 1-13 13h-2a13 13 0 0 1-13-13z" fill="#1C1E22"/>
-                  <path d="M140 36c28 0 44 14 44 38 0 14-8 26-22 34l-10-16c9-5 14-11 14-19 0-9-8-14-22-14h-4z" fill="#1C1E22" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <rect x="44" y="28" width="118" height="50" rx="7" fill="#1C1E22"/>
-                  <path d="M56 39h94" stroke="#F6F1E6" stroke-width="4" stroke-linecap="round" opacity=".22"/>
-                </svg>
-              </span>
-              <span class="tag">$32.000</span>
-            </button>
-            <span class="peg" style="--ox:50%;--oy:6.5%" aria-hidden="true"></span>
-
-            <button class="tool t-screw" type="button" data-id="h2" aria-label="Agregar juego de destornilladores a mi lista">
-              <span class="art">
-                <svg viewBox="0 0 150 260" aria-hidden="true">
-                  <rect x="56" y="130" width="38" height="16" rx="4" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <rect x="68" y="146" width="14" height="80" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5"/>
-                  <path d="M68 226h14l5 22H63z" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <path d="M42 34q33-16 66 0l6 78q2 16-14 18H50q-16-2-14-18z" fill="#1C1E22" stroke="#1C1E22" stroke-width="6" stroke-linejoin="round"/>
-                  <path d="M55 56v56M69 52v62M83 52v62M97 58v54" stroke="#F6F1E6" stroke-width="5" stroke-linecap="round" opacity=".28"/>
-                </svg>
-              </span>
-              <span class="tag">$28.000</span>
-            </button>
-            <span class="peg" style="--ox:50%;--oy:5.5%" aria-hidden="true"></span>
-
-            <button class="tool t-wrench" type="button" data-id="h4" aria-label="Agregar llave española de 10 pulgadas a mi lista">
-              <span class="art">
-                <svg viewBox="0 0 180 280" aria-hidden="true">
-                  <path d="M77 112h26l-3 108H80z" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <circle cx="90" cy="238" r="24" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5"/>
-                  <circle cx="90" cy="238" r="10" fill="#F2611A" stroke="#1C1E22" stroke-width="5"/>
-                  <text x="90" y="176" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="15" fill="#1C1E22">10″</text>
-                  <path d="M107 32A42 42 0 1 1 73 32L82 64h16z" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="tag">$26.000</span>
-            </button>
-            <span class="peg" style="--ox:50%;--oy:13.5%" aria-hidden="true"></span>
-
-            <button class="tool t-roller" type="button" data-id="p2" aria-label="Agregar rodillo con bandeja 9 pulgadas a mi lista">
-              <span class="art">
-                <svg viewBox="0 0 250 270" aria-hidden="true">
-                  <circle cx="184" cy="61" r="12" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5"/>
-                  <rect x="22" y="34" width="160" height="54" rx="22" fill="#F6F1E6" stroke="#1C1E22" stroke-width="5"/>
-                  <path d="M46 44v34M68 44v34M90 44v34M112 44v34M134 44v34M154 44v34" stroke="#1C1E22" stroke-width="4" stroke-linecap="round" opacity=".22"/>
-                  <path d="M196 61h14q14 0 14 14v56q0 14-14 14h-78" fill="none" stroke="#1C1E22" stroke-width="8" stroke-linecap="round"/>
-                  <rect x="120" y="140" width="28" height="108" rx="13" fill="#1C1E22"/>
-                  <path d="M129 160h10M129 176h10M129 192h10M129 208h10" stroke="#F6F1E6" stroke-width="4" stroke-linecap="round" opacity=".35"/>
-                </svg>
-              </span>
-              <span class="tag">$22.000</span>
-            </button>
-            <span class="peg" style="--ox:50%;--oy:5.5%" aria-hidden="true"></span>
-
-            <button class="tool t-drill" type="button" data-id="h3" aria-label="Agregar taladro percutor de 650 vatios a mi lista">
-              <span class="art">
-                <svg viewBox="0 0 300 220" aria-hidden="true">
-                  <path d="M134 176c-4 18-18 24-38 22-14-2-24 4-28 12" fill="none" stroke="#1C1E22" stroke-width="6" stroke-linecap="round"/>
-                  <path d="M110 88 98 160q-2 16 14 16h32q16 0 18-16l-8-72z" fill="#1C1E22" stroke="#1C1E22" stroke-width="6" stroke-linejoin="round"/>
-                  <path d="M118 114h18v22h-18z" fill="#F6F1E6" stroke="#1C1E22" stroke-width="4" stroke-linejoin="round"/>
-                  <rect x="34" y="30" width="176" height="66" rx="22" fill="#1C1E22"/>
-                  <path d="M54 48h44M54 60h44M54 72h44" stroke="#F6F1E6" stroke-width="5" stroke-linecap="round" opacity=".3"/>
-                  <text x="176" y="70" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="17" fill="#F6F1E6">650W</text>
-                  <rect x="152" y="14" width="34" height="18" rx="5" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <rect x="204" y="40" width="18" height="46" rx="4" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <path d="M222 44h20l10 9v24l-10 9h-20z" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <rect x="252" y="57" width="26" height="16" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5"/>
-                  <path d="M278 57l16 8-16 8z" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="tag">$189.000</span>
-            </button>
-            <span class="peg" style="--ox:40%;--oy:6.5%" aria-hidden="true"></span>
-
-            <button class="tool t-tape" type="button" data-id="h5" aria-label="Agregar cinta métrica de 5 metros a mi lista">
-              <span class="art">
-                <svg viewBox="0 0 240 190" aria-hidden="true">
-                  <rect x="8" y="92" width="88" height="30" fill="#F6F1E6" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <path d="M22 92v12M34 92v8M46 92v12M58 92v8M70 92v12M82 92v8" stroke="#1C1E22" stroke-width="4"/>
-                  <rect x="2" y="82" width="12" height="46" rx="2" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <rect x="88" y="32" width="140" height="140" rx="34" fill="#1C1E22"/>
-                  <rect x="140" y="18" width="40" height="24" rx="8" fill="#D9D4C8" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                  <circle cx="160" cy="102" r="44" fill="#F6F1E6" stroke="#1C1E22" stroke-width="5"/>
-                  <path d="M160 64v8M160 132v8M122 102h8M190 102h8M133 75l6 6M181 123l6 6M187 75l-6 6M139 123l-6 6" stroke="#1C1E22" stroke-width="4" stroke-linecap="round"/>
-                  <circle cx="160" cy="102" r="15" fill="#F2611A" stroke="#1C1E22" stroke-width="5"/>
-                  <rect x="204" y="62" width="16" height="30" rx="6" fill="#F6F1E6" stroke="#1C1E22" stroke-width="5" stroke-linejoin="round"/>
-                </svg>
-              </span>
-              <span class="tag">$12.000</span>
-            </button>
-            <span class="peg" style="--ox:66.5%;--oy:6.5%" aria-hidden="true"></span>
-
-          </div>
-          <div class="board-foot">
-            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l9 5.2v10.6L12 21l-9-5.2V8.2z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="12" r="3.4" fill="currentColor"/></svg>
-            <p id="boardHint" aria-live="polite">Toca una herramienta para agregarla a tu lista.</p>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div class="ticker" aria-hidden="true">
-      <div class="ticker-track">
-        <div class="ticker-grp">
-          <span>Tornillería</span><i></i><span>Herramienta</span><i></i><span>Pintura</span><i></i><span>Eléctricos</span><i></i><span>Plomería</span><i></i><span>Corte de vidrio</span><i></i><span>Corte de madera</span><i></i><span>Llaves</span><i></i><span>Domicilio en 2 horas</span><i></i>
-        </div>
-        <div class="ticker-grp">
-          <span>Tornillería</span><i></i><span>Herramienta</span><i></i><span>Pintura</span><i></i><span>Eléctricos</span><i></i><span>Plomería</span><i></i><span>Corte de vidrio</span><i></i><span>Corte de madera</span><i></i><span>Llaves</span><i></i><span>Domicilio en 2 horas</span><i></i>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 02 ASESOR ============ -->
-  <section class="sec" id="asesor" aria-labelledby="asesorTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv">
-          <p class="sec-kicker"><span class="n">02</span> Asesor de proyecto</p>
-          <h2 class="sec-title" id="asesorTitle">Dinos qué vas a <em>arreglar</em>. Te decimos qué llevar.</h2>
-        </div>
-        <p class="sec-note rv" style="--d:.08s">Elige el proyecto que tienes pendiente. Te armamos la lista con cantidades y precios de referencia; quita lo que ya tengas y mándala por WhatsApp.</p>
-      </div>
-
-      <div class="advisor">
-        <div class="ptabs rv" role="tablist" aria-label="Tipo de proyecto" aria-orientation="vertical">
-          <button class="ptab" type="button" role="tab" id="ptab-0" aria-controls="ticket" aria-selected="true" tabindex="0" data-proj="0">
-            <span class="n">01</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9h18"/><path d="M5 9v9l7-7"/><path d="M15 9v4"/></svg></span>
-            <span class="tt"><b>Colgar un mueble o repisa</b><small>Muro, drywall o concreto</small></span>
-            <span class="arr" aria-hidden="true">→</span>
-          </button>
-          <button class="ptab" type="button" role="tab" id="ptab-1" aria-controls="ticket" aria-selected="false" tabindex="-1" data-proj="1">
-            <span class="n">02</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h9a4 4 0 0 1 4 4v2"/><path d="M4 6v6M2.5 6h3"/><path d="M19 19c0 1.2-.9 2-1.9 2s-1.9-.8-1.9-2 1.9-3.2 1.9-3.2 1.9 2 1.9 3.2z"/></svg></span>
-            <span class="tt"><b>Arreglar la llave del lavamanos</b><small>Gotea o no cierra bien</small></span>
-            <span class="arr" aria-hidden="true">→</span>
-          </button>
-          <button class="ptab" type="button" role="tab" id="ptab-2" aria-controls="ticket" aria-selected="false" tabindex="-1" data-proj="2">
-            <span class="n">03</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="13" height="5" rx="1.5"/><path d="M17 6.5h2.5A1.5 1.5 0 0 1 21 8v3a1.5 1.5 0 0 1-1.5 1.5H12V16"/><rect x="10.2" y="16" width="3.6" height="5.5" rx="1.5"/></svg></span>
-            <span class="tt"><b>Pintar una habitación</b><small>Paredes secas y listas</small></span>
-            <span class="arr" aria-hidden="true">→</span>
-          </button>
-          <button class="ptab" type="button" role="tab" id="ptab-3" aria-controls="ticket" aria-selected="false" tabindex="-1" data-proj="3">
-            <span class="n">04</span>
-            <span class="ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M9 9v3.5M15 9v3.5M9 16h6"/></svg></span>
-            <span class="tt"><b>Cambiar un tomacorriente</b><small>Sin corriente y con calma</small></span>
-            <span class="arr" aria-hidden="true">→</span>
-          </button>
-        </div>
-
-        <div class="ticket-wrap rv" style="--d:.1s">
-          <div class="ticket" id="ticket" role="tabpanel" aria-labelledby="ptab-0" tabindex="0">
-            <div class="ticket-top">
-              <span>LA TUERCA · LISTA DE MATERIALES</span>
-              <b id="tkNo">N.º 0042</b>
-            </div>
-            <div class="ticket-body">
-              <p class="tk-label">Proyecto</p>
-              <h3 id="tkTitle">Colgar un mueble o repisa</h3>
-              <p class="tk-desc" id="tkDesc">Para colgar un mueble liviano o una repisa en pared.</p>
-              <div class="tk-lines" id="tkLines"></div>
-              <p class="tk-tip"><b>Consejo de mostrador</b><span id="tkTip">Si el muro es concreto o ladrillo, usa chazo del 8 y tornillo de 2″. Si es drywall, tornillo de drywall y busca la viga.</span></p>
-              <div class="tk-total">
-                <div class="tk-total-l">
-                  <span>Total estimado</span>
-                  <span id="tkCount">2 materiales</span>
-                </div>
-                <output class="tk-total-v" id="tkTotal">$11.500</output>
-              </div>
-              <div class="tk-actions">
-                <button class="btn btn-orange" id="tkAdd" type="button">Agregar a mi lista</button>
-                <a class="btn btn-ghost" id="tkWa" href="https://wa.me/573106995632" target="_blank" rel="noopener">Preguntar por WhatsApp</a>
-              </div>
-              <p class="tk-fine">Precios de referencia. Sujetos a existencia y cambios sin aviso.</p>
-            </div>
-          </div>
-          <svg class="ticket-edge" viewBox="0 0 560 12" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H560V4l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8 l-10 8-10-8Z" fill="#FBF8F2"/></svg>
-        </div>
-      </div>
-
-      <noscript>
-        <p class="ns">Activa JavaScript para armar tu lista con el asesor y ver el catálogo con precios. También puedes escribirnos directo por <a class="text-link" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20necesito%20una%20lista%20de%20materiales." target="_blank" rel="noopener">WhatsApp</a> y te ayudamos.</p>
-      </noscript>
-    </div>
-  </section>
-
-  <!-- ============ 03 CATÁLOGO ============ -->
-  <section class="sec sec-alt" id="catalogo" aria-labelledby="catalogoTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv">
-          <p class="sec-kicker"><span class="n">03</span> Catálogo</p>
-          <h2 class="sec-title" id="catalogoTitle">Lo que más se <em>lleva</em>.</h2>
-        </div>
-        <p class="sec-note rv" style="--d:.08s">Una muestra de lo que hay en mostrador. Agrega lo que necesites y se suma a la misma lista del asesor.</p>
-      </div>
-      <div class="cat-tabs rv" id="catTabs" role="tablist" aria-label="Categorías de productos"></div>
-      <div class="cat-panels" id="catPanels"></div>
-      <p class="cat-fine rv">También en mostrador: cerrajería, corte de vidrio a la medida y corte de tableros de madera hasta 2,44 m. Precios especiales para maestros de obra y contratistas. <a class="text-link" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20busco%20un%20producto%20que%20no%20veo%20en%20la%20p%C3%A1gina." target="_blank" rel="noopener">¿No encuentras algo? Pregúntanos →</a></p>
-    </div>
-  </section>
-
-  <!-- ============ 04 PRÉSTAMO ============ -->
-  <section class="band-dark" id="prestamo" aria-labelledby="prestamoTitle">
-    <div class="wrap loan">
-      <div class="rv">
-        <p class="sec-kicker"><span class="n">04</span> Préstamo de herramienta</p>
-        <h2 class="sec-title" id="prestamoTitle">Compra desde $150.000 y llévate el taladro <em>prestado</em>.</h2>
-        <p class="lead-d">Con compras desde $150.000 te prestamos taladro percutor, pulidora o escalera por 24 horas, sin costo. Lo devuelves al día siguiente en el mostrador.</p>
-        <div class="loan-cta">
-          <a class="btn btn-orange" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20quiero%20preguntar%20por%20el%20pr%C3%A9stamo%20de%20herramienta." target="_blank" rel="noopener">Preguntar disponibilidad</a>
-        </div>
-        <p class="loan-fine">Sujeto a disponibilidad. Aplica para compras en mostrador y domicilio.</p>
-      </div>
-
-      <div class="voucher rv" style="--d:.1s" aria-label="Vale de préstamo número 024: 24 horas gratis con compras desde $150.000 en taladro percutor, pulidora o escalera de 6 pasos">
-        <div class="voucher-top">
-          <span>Vale de préstamo</span>
-          <span>N.º 024</span>
-        </div>
-        <h3>Herramienta en casa</h3>
-        <p class="voucher-big" aria-hidden="true">24<small>horas</small></p>
-        <p class="voucher-sub">Gratis con compras desde $150.000</p>
-        <ul>
-          <li><span>01</span> Taladro percutor</li>
-          <li><span>02</span> Pulidora</li>
-          <li><span>03</span> Escalera de 6 pasos</li>
-        </ul>
-        <div class="voucher-foot">
-          <span>Ferretería La Tuerca</span>
-          <span>Bello · 1991</span>
-        </div>
-        <svg class="stamp" viewBox="0 0 100 100" aria-hidden="true">
-          <circle cx="50" cy="50" r="46" fill="#F6F1E6" stroke="#1C1E22" stroke-width="3"/>
-          <circle cx="50" cy="50" r="38" fill="none" stroke="#1C1E22" stroke-width="1.6" stroke-dasharray="3 4"/>
-          <text x="50" y="48" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="19" letter-spacing="1" fill="#1C1E22">GRATIS</text>
-          <text x="50" y="64" text-anchor="middle" font-family="'IBM Plex Mono', monospace" font-weight="600" font-size="9" letter-spacing="1.4" fill="#B33C06">24 HORAS</text>
-        </svg>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 05 RESEÑAS ============ -->
-  <section class="sec" id="resenas" aria-labelledby="resenasTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv">
-          <p class="sec-kicker"><span class="n">05</span> Reseñas de mostrador</p>
-          <h2 class="sec-title" id="resenasTitle">Arreglos que <em>salieron bien</em>.</h2>
-        </div>
-        <p class="sec-note rv" style="--d:.08s">Lo que más nos gusta oír: que la pieza era la correcta y que el arreglo quedó. Casos de ejemplo.</p>
-      </div>
-      <div class="reviews">
-        <figure class="review rv">
-          <blockquote><p>Mandé una foto de la llave del baño y me dijeron exactamente qué empaque era. Fui, lo compré y quedó.</p></blockquote>
-          <figcaption>
-            <span class="av" aria-hidden="true">MJ</span>
-            <span><b>Marta J.</b><small>Bello Centro</small></span>
-          </figcaption>
-        </figure>
-        <figure class="review rv" style="--d:.1s">
-          <blockquote><p>Me explicaron cómo cambiar el toma sin quemar nada. Seguí los pasos y funcionó a la primera.</p></blockquote>
-          <figcaption>
-            <span class="av" aria-hidden="true">RH</span>
-            <span><b>Ricardo H.</b><small>Maestro de obra</small></span>
-          </figcaption>
-        </figure>
-        <figure class="review rv" style="--d:.2s">
-          <blockquote><p>Pedí material para la obra a las 9 y a las 11 ya estaba allá. Llegó antes de lo que dijeron.</p></blockquote>
-          <figcaption>
-            <span class="av" aria-hidden="true">CP</span>
-            <span><b>Contratista Pérez</b><small>Obra en Niquía</small></span>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 06 VISÍTANOS ============ -->
-  <section class="sec sec-alt" id="visitanos" aria-labelledby="visitanosTitle">
-    <div class="wrap">
-      <div class="sec-head">
-        <div class="rv">
-          <p class="sec-kicker"><span class="n">06</span> Visítanos</p>
-          <h2 class="sec-title" id="visitanosTitle">Pasa por el <em>mostrador</em>.</h2>
-        </div>
-        <p class="sec-note rv" style="--d:.08s">Te atendemos en Bello Centro. Si no puedes venir, te lo llevamos.</p>
-      </div>
-
-      <div class="visit">
-        <div class="rv">
-          <p class="addr">Carrera 50<br># 44-31</p>
-          <p class="addr-sub">Bello Centro · Bello, Antioquia</p>
-
-          <div class="hours" aria-label="Horario de atención">
-            <div class="hrow" data-days="1-5"><span>Lunes a viernes</span><b>7:00 a. m. – 6:30 p. m.</b></div>
-            <div class="hrow" data-days="6"><span>Sábados</span><b>7:00 a. m. – 4:00 p. m.</b></div>
-            <div class="hrow" data-days="0"><span>Domingos y festivos</span><b>8:00 a. m. – 12:00 m.</b></div>
-          </div>
-
-          <p class="ship">Domicilio en Bello y el norte de Medellín en menos de 2 horas. Venta por mayor para maestros de obra y contratistas.</p>
-          <p class="pay"><b>Pagos:</b> Efectivo · Nequi · Daviplata · Tarjeta</p>
-          <a class="btn btn-orange" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20quiero%20preguntar%20por%20un%20domicilio." target="_blank" rel="noopener">Preguntar por domicilio</a>
-        </div>
-
-        <figure class="map-frame rv" style="--d:.1s">
-          <svg viewBox="0 0 600 430" role="img" aria-label="Mapa ilustrativo: Ferretería La Tuerca en Carrera 50 con Calle 44, Bello Centro, frente al Parque Santander y cerca del río Medellín">
-            <rect width="600" height="430" fill="#E3DDD0"/>
-
-            <!-- río Medellín -->
-            <path d="M566 -14C540 86 566 180 538 286 522 348 528 396 548 446" fill="none" stroke="#B7C9D1" stroke-width="58"/>
-            <path d="M566 -14C540 86 566 180 538 286 522 348 528 396 548 446" fill="none" stroke="#DCE7EB" stroke-width="4" stroke-dasharray="18 16" opacity=".8"/>
-            <text x="551" y="196" transform="rotate(82 551 196)" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="500" font-size="10.5" letter-spacing="2.4" fill="#44606D">RÍO MEDELLÍN</text>
-
-            <!-- parque -->
-            <rect x="94" y="88" width="118" height="76" rx="14" fill="#C7D1B4" stroke="#A8B593" stroke-width="2"/>
-            <text x="153" y="121" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="9.5" letter-spacing="1.4" fill="#4B5A3A">PARQUE</text>
-            <text x="153" y="135" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="9.5" letter-spacing="1.4" fill="#4B5A3A">SANTANDER</text>
-
-            <!-- calles menores -->
-            <g fill="none" stroke="#F8F4EC" stroke-width="10" stroke-linecap="round">
-              <path d="M80 0V430M224 0V430M408 0V430M468 0V430"/>
-              <path d="M224 70H600M0 176H600M0 326H600M0 394H600"/>
-            </g>
-            <g fill="none" stroke="#D6CFC0" stroke-width="1.5" stroke-dasharray="3 6">
-              <path d="M80 0V430M224 0V430M408 0V430M468 0V430"/>
-            </g>
-
-            <!-- vías principales -->
-            <rect x="287" y="0" width="26" height="430" fill="#FAF6EE"/>
-            <path d="M300 0V430" stroke="#1C1E22" stroke-width="2.2" stroke-dasharray="14 11" opacity=".32"/>
-            <rect x="0" y="231" width="600" height="22" fill="#FAF6EE"/>
-            <path d="M0 242H600" stroke="#1C1E22" stroke-width="2.2" stroke-dasharray="14 11" opacity=".32"/>
-
-            <!-- rótulos -->
-            <text x="330" y="56" font-family="Anton, Impact, sans-serif" font-size="25" letter-spacing="2.5" fill="#1C1E22" opacity=".22">BELLO CENTRO</text>
-            <text x="300" y="140" transform="rotate(90 300 140)" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="10.5" letter-spacing="1.6" fill="#57534C">CRA. 50</text>
-            <text x="428" y="246" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="10.5" letter-spacing="1.6" fill="#57534C">CLL. 44</text>
-
-            <!-- brújula -->
-            <g transform="translate(44 42)">
-              <circle r="22" fill="#FBF8F2" stroke="#1C1E22" stroke-width="2.5"/>
-              <path d="M0 -13 6 4 0 0 -6 4z" fill="#F2611A" stroke="#1C1E22" stroke-width="2" stroke-linejoin="round"/>
-              <text x="0" y="16" text-anchor="middle" font-family="'IBM Plex Mono',monospace" font-weight="600" font-size="9" fill="#1C1E22">N</text>
-            </g>
-
-            <!-- escala -->
-            <g transform="translate(30 406)">
-              <rect width="84" height="7" fill="#1C1E22"/>
-              <rect width="42" height="7" fill="#FBF8F2" stroke="#1C1E22" stroke-width="1.6"/>
-              <text x="0" y="-6" font-family="'IBM Plex Mono',monospace" font-weight="500" font-size="9" fill="#57534C">0</text>
-              <text x="84" y="-6" text-anchor="end" font-family="'IBM Plex Mono',monospace" font-weight="500" font-size="9" fill="#57534C">200 m</text>
-            </g>
-
-            <!-- pin -->
-            <circle class="pin-halo" cx="300" cy="240" r="18" fill="#F2611A" opacity=".35"/>
-            <path d="M300 210c-15 0-27 12-27 27 0 20 27 47 27 47s27-27 27-47c0-15-12-27-27-27z" fill="#F2611A" stroke="#1C1E22" stroke-width="3.5" stroke-linejoin="round"/>
-            <circle cx="300" cy="237" r="9.5" fill="#F6F1E6" stroke="#1C1E22" stroke-width="3"/>
-            <path d="M300 284v20q0 6 6 6h28" fill="none" stroke="#1C1E22" stroke-width="2.5" stroke-linecap="round"/>
-
-            <!-- etiqueta -->
-            <rect x="338" y="302" width="170" height="48" rx="6" fill="#1C1E22"/>
-            <rect x="334" y="298" width="170" height="48" rx="6" fill="#FBF8F2" stroke="#1C1E22" stroke-width="2.5"/>
-            <text x="348" y="320" font-family="Anton, Impact, sans-serif" font-size="18" letter-spacing=".6" fill="#1C1E22">LA TUERCA</text>
-            <text x="348" y="336" font-family="'IBM Plex Mono',monospace" font-weight="500" font-size="10.5" letter-spacing=".3" fill="#57534C">CRA. 50 # 44-31</text>
-          </svg>
-          <figcaption class="map-cap">
-            <span>Mapa ilustrativo · Bello Centro</span>
-            <a class="text-link" href="https://www.google.com/maps/search/?api=1&amp;query=Carrera+50+%2344-31%2C+Bello%2C+Antioquia" target="_blank" rel="noopener">Abrir en Google Maps ↗</a>
-          </figcaption>
-        </figure>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ 07 PREGUNTAS ============ -->
-  <section class="sec" id="preguntas" aria-labelledby="preguntasTitle">
-    <div class="wrap faq-grid">
-      <div class="rv">
-        <p class="sec-kicker"><span class="n">07</span> Preguntas frecuentes</p>
-        <h2 class="sec-title" id="preguntasTitle">Lo que todos <em>preguntan</em>.</h2>
-        <p class="sec-note" style="margin-top:18px">¿Te quedó otra duda? <a class="text-link" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20tengo%20una%20duda." target="_blank" rel="noopener">Escríbenos por WhatsApp →</a></p>
-      </div>
-      <div class="faq-list rv" style="--d:.08s">
-        <details>
-          <summary>¿Hacen domicilios?<span class="plus" aria-hidden="true"></span></summary>
-          <p class="faq-a">Sí. Llevamos a Bello y al norte de Medellín en menos de 2 horas. El valor depende del barrio; lo confirmamos por WhatsApp con tu dirección.</p>
-        </details>
-        <details>
-          <summary>No sé cómo se llama la pieza que necesito.<span class="plus" aria-hidden="true"></span></summary>
-          <p class="faq-a">Mándanos una foto por WhatsApp con algo que dé escala (una moneda, una regla o tu mano al lado). Te decimos cómo se llama, si la tenemos y cuánto cuesta. Si no, la conseguimos.</p>
-        </details>
-        <details>
-          <summary>¿Cortan vidrio y madera?<span class="plus" aria-hidden="true"></span></summary>
-          <p class="faq-a">Sí. Cortamos vidrio a la medida y tableros de madera hasta 2,44 m. Tráenos las medidas; si es vidrio, mejor si traes la pieza o la plantilla.</p>
-        </details>
-        <details>
-          <summary>¿Atienden a maestros de obra y contratistas?<span class="plus" aria-hidden="true"></span></summary>
-          <p class="faq-a">Claro. Tenemos precios especiales por volumen. Mándanos la lista de materiales por WhatsApp y te cotizamos.</p>
-        </details>
-        <details>
-          <summary>¿Cómo funciona el préstamo de herramienta?<span class="plus" aria-hidden="true"></span></summary>
-          <p class="faq-a">Con compras desde $150.000 te prestamos taladro percutor, pulidora o escalera por 24 horas, sin costo y según disponibilidad. Lo devuelves al día siguiente en el mostrador.</p>
-        </details>
-      </div>
-    </div>
-  </section>
-
-  <!-- ============ CTA FINAL ============ -->
-  <section class="band-orange cta-final" aria-labelledby="ctaTitle">
-    <div class="wrap">
-      <svg class="cta-hex" viewBox="0 0 200 200" aria-hidden="true">
-        <path d="M100 8l80 46v92l-80 46-80-46V54z" fill="none" stroke="currentColor" stroke-width="5"/>
-        <circle cx="100" cy="100" r="48" fill="none" stroke="currentColor" stroke-width="5"/>
-        <circle cx="100" cy="100" r="20" fill="currentColor"/>
-      </svg>
-      <div class="rv">
-        <p class="sec-kicker">¿No sabes qué pieza es?</p>
-        <h2 class="sec-title" id="ctaTitle">Mándanos la foto. Te decimos qué es.</h2>
-        <p class="cta-p">Te decimos qué es, si la tenemos y cuánto cuesta. Si no, la conseguimos.</p>
-        <div class="hero-cta">
-          <a class="btn btn-ink" href="https://wa.me/573106995632?text=Hola%20Ferreter%C3%ADa%20La%20Tuerca%2C%20les%20mando%20una%20foto%20de%20la%20pieza%20que%20necesito." target="_blank" rel="noopener">Mandar foto por WhatsApp</a>
-          <a class="btn btn-ghost" href="#asesor">Armar mi lista</a>
-        </div>
-        <p class="cta-fine">Lunes a sábado desde las 7:00 a. m. · Bello Centro</p>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<footer class="site-foot">
-  <div class="wrap foot-grid">
-    <div>
-      <a class="brand foot-brand" href="#inicio" aria-label="Ferretería La Tuerca — inicio">
-        <svg class="logo" viewBox="0 0 44 44" aria-hidden="true">
-          <path d="M22 2.5 39 12.2v19.6L22 41.5 5 31.8V12.2z" fill="#F2611A" stroke="#F6F1E6" stroke-width="2.6" stroke-linejoin="round"/>
-          <circle cx="22" cy="22" r="9.2" fill="#F6F1E6" stroke="#1C1E22" stroke-width="2.6"/>
-          <circle cx="22" cy="22" r="4.2" fill="#1C1E22"/>
-        </svg>
-        <span><b>LA TUERCA</b><small>FERRETERÍA · BELLO · DESDE 1991</small></span>
-      </a>
-      <p class="foot-about">Tornillería, herramienta, pintura, eléctricos y plomería. En Bello desde 1991. Si no la tenemos, la conseguimos.</p>
-    </div>
-    <div>
-      <h3>Visítanos</h3>
-      <p>Carrera 50 # 44-31<br>Bello Centro, Antioquia</p>
-      <p>Lun–Vie 7:00 a. m. – 6:30 p. m.<br>Sáb 7:00 a. m. – 4:00 p. m.<br>Dom y festivos 8:00 a. m. – 12:00 m.</p>
-    </div>
-    <div>
-      <h3>Enlaces</h3>
-      <ul class="foot-links">
-        <li><a href="#asesor">Asesor de proyecto</a></li>
-        <li><a href="#catalogo">Catálogo</a></li>
-        <li><a href="#prestamo">Préstamo de herramienta</a></li>
-        <li><a href="#visitanos">Cómo llegar</a></li>
-        <li><a href="/portafolio/">Portafolio PairX</a></li>
-      </ul>
-    </div>
-  </div>
-  <div class="wrap foot-bar">
-    <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio.</span>
-    <a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Ferreter%C3%ADa%20La%20Tuerca" target="_blank" rel="noopener">Quiero una página así →</a>
-  </div>
-  <div class="foot-mark" aria-hidden="true">LA TUERCA</div>
-</footer>
-
-<!-- ============ LISTA / CARRITO ============ -->
-<button class="fab" id="fab" type="button" aria-haspopup="dialog" aria-controls="cart" aria-expanded="false" aria-label="Abrir mi lista de materiales">
-  <span class="fab-k">Mi lista</span>
-  <span class="fab-n" id="fabCount">0</span>
-  <strong class="fab-t" id="fabTotal">$0</strong>
-</button>
-
-<div class="cart-backdrop" id="cartBackdrop" aria-hidden="true"></div>
-
-<aside class="cart" id="cart" role="dialog" aria-modal="true" aria-labelledby="cartTitle" aria-describedby="cartNote">
-  <div class="cart-head">
-    <div>
-      <p class="cart-kicker">Ferretería La Tuerca</p>
-      <h2 id="cartTitle">Mi lista</h2>
-    </div>
-    <button class="cart-close" id="cartClose" type="button" aria-label="Cerrar mi lista">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"/></svg>
-    </button>
-  </div>
-
-  <div class="cart-body" id="cartLines"></div>
-
-  <div class="cart-empty" id="cartEmpty">
-    <svg viewBox="0 0 80 80" aria-hidden="true">
-      <path d="M40 8l27.7 16v32L40 72 12.3 56V24z" fill="none" stroke="currentColor" stroke-width="3" stroke-linejoin="round"/>
-      <circle cx="40" cy="40" r="14" fill="none" stroke="currentColor" stroke-width="3"/>
-      <circle cx="40" cy="40" r="6" fill="currentColor"/>
-    </svg>
-    <p><b>Tu lista está vacía.</b><br>Toca una herramienta del tablero, arma una lista con el asesor o agrega algo del catálogo.</p>
-    <button class="btn btn-orange" id="cartEmptyGo" type="button">Ir al asesor</button>
-  </div>
-
-  <div class="cart-foot" id="cartFoot">
-    <div class="cart-total">
-      <span>Total de tu lista</span>
-      <output id="cartTotal">$0</output>
-    </div>
-    <a class="btn btn-orange cart-wa" id="cartWa" href="https://wa.me/573106995632" target="_blank" rel="noopener">Enviar lista por WhatsApp</a>
-    <button class="cart-clear" id="cartClear" type="button">Vaciar lista</button>
-    <p class="cart-fine" id="cartNote">Precios de referencia en pesos colombianos. Sujetos a existencia y cambios sin aviso. Te confirmamos todo por WhatsApp.</p>
-  </div>
-</aside>
-
-<div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true"></div>
-
-<script src="ferreteria.js" defer></script>
+})();
+</script>
 </body>
 </html>
