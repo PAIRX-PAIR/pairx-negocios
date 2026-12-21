@@ -71,17 +71,17 @@ window.PAIRX_WORKS = [
  {
   "slug": "restaurante",
   "cat": "Comida",
-  "niche": "Restaurante",
+  "niche": "Hamburguesas smash",
   "name": "El Fogón",
   "barrio": "Galerías",
   "city": "Bogotá",
   "layout": "board",
-  "tagline": "Hamburguesas al carbón, hasta medianoche.",
-  "sub": "Carne molida en casa, pan brioche y papas cortadas a mano. Arma tu pedido en la carta y llega a WhatsApp listo para enviar.",
+  "tagline": "Hamburguesas aplastadas, armadas capa por capa.",
+  "sub": "Carne fresca sellada en la plancha, pan brioche y salsa de la casa. Arma tu pedido en la carta y llega a WhatsApp listo para enviar.",
   "colors": [
-   "#1a110c",
-   "#f0592a",
-   "#fbeee0"
+   "#110e09",
+   "#e3b23c",
+   "#f6eedc"
   ],
   "art": "burger"
  },
