@@ -414,22 +414,7 @@ ${PEOPLE.map((p, i) => `<button class="opt" type="button" role="radio" aria-chec
     if (now - lastStep >= 1100) { lastStep = now; step(dir); }
     else if (!queued) { queued = dir; setTimeout(() => { const q = queued; queued = 0; lastStep = performance.now(); step(q); }, 1100 - (now - lastStep)); }
   }
-  addEventListener('wheel', e => {
-    if (dr.open || e.ctrlKey || e.target.closest('dialog')) return;
-    const stacked = matchMedia('(max-width:819px),(max-aspect-ratio:1/1)').matches;
-    if (stacked && document.documentElement.scrollHeight - innerHeight > 60) return;
-    e.preventDefault();
-    const m = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? innerHeight : 1;
-    let d = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX; const dir = d > 0 ? 1 : -1; d = Math.abs(d) * m;
-    const now = performance.now();
-    if (now - lastEv > 180) { run = []; armed = true; }
-    lastEv = now;
-    if (d < .97 * lastD) armed = true; lastD = d;
-    const prev4 = run.slice(-4), avg = prev4.length ? prev4.reduce((s, v) => s + v, 0) / prev4.length : 0;
-    run.push(d);
-    if (armed && (run.length === 1 || d > 1.35 * avg + 2)) { request(dir); armed = false; }
-    else if (run.length >= 3 && d >= .98 * avg && d >= 8 && now - lastStep >= 1100) request(dir);
-  }, { passive: false });
+
 
   /* ---------- inicio ---------- */
   document.documentElement.style.setProperty('--bg', F[0].bg);
@@ -440,4 +425,12 @@ ${PEOPLE.map((p, i) => `<button class="opt" type="button" role="radio" aria-chec
   [1, 2, 3, 4].forEach(i => ensureSplit(i, false));
   fixWin();
   window.__fit = { get box() { return box; }, F };
+  const grid = $('#mgrid');
+  F.forEach((f, i) => {
+    const c = document.createElement('article'); c.className = 'm-card'; c.style.background = f.bg;
+    c.innerHTML = `<h3>${esc(f.n)}</h3><small>${money(f.p)} · ${f.g} g de proteína · ${esc(f.coat)}</small><p>${esc(f.d)}</p><p><small><b>Ingredientes:</b> ${esc(f.ing)}<br><b>Contiene:</b> ${esc(f.has.join(', '))}. <b>Puede contener:</b> ${esc(f.may.join(', '))}.</small></p><div class="m-fila"><button type="button" class="m-bt pri">Ver este sabor</button></div>`;
+    $('button', c).onclick = () => { setFlavour(i, 1); scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }); };
+    grid.appendChild(c);
+  });
+  $('#mcaja').onclick = () => { scrollTo({ top: 0 }); $('#mybox').click(); };
 })();

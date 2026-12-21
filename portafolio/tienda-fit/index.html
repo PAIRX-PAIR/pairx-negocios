@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es-CO">
+<html lang="es-CO" class="libre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -11,6 +11,8 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anton&amp;family=Caveat:wght@500&amp;family=Titan+One&amp;display=block" rel="stylesheet">
 <link rel="stylesheet" href="fit.css">
+<link rel="stylesheet" href="../mas.css">
+<style>:root{--m-bg:#FFF3E9;--m-ink:#3a1e1e;--m-card:#fff;--m-acc:#3a1e1e;--m-acci:#fff}</style>
 </head>
 <body data-f="0">
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
@@ -46,6 +48,11 @@
     <button class="rnd" type="button" data-act="next" aria-label="Sabor siguiente"><svg class="i"><use href="#i-arrow"/></svg></button>
   </div>
 </main>
+<section class="mas" aria-label="Todos los sabores">
+  <h2>Los cinco sabores</h2><p class="m-sub">Arma tu caja de 6, 12 o 18 y programa la entrega. Es una vista de ejemplo: no se cobra nada.</p>
+  <div class="m-grid" id="mgrid"></div>
+  <button type="button" class="m-bt pri" id="mcaja">Ver mi caja</button>
+</section>
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 <dialog class="dr" id="dr" aria-labelledby="drT"></dialog>
 <script src="assets.js"></script>
