@@ -6,59 +6,69 @@
 <title>Botica Clara — Droguería con domicilio en Palmira · Ejemplo PairX</title>
 <meta name="description" content="Droguería de barrio: arma tu pedido y recíbelo en casa. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#06201f">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2306201f'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%237dffd0'/%3E%3C/svg%3E">
+<meta name="theme-color" content="#FAF9F6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232B2622'/%3E%3Cpath d='M13 6h6v7h7v6h-7v7h-6v-7H6v-6h7z' fill='%23ffffff'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500&amp;family=Manrope:wght@400..700&amp;display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
 <style>
-:root{--bg:#06201f;--tx:#effbf6;--mint:#7dffd0;--coral:#ff8a70;--card:#0d302e;--line:rgba(239,251,246,.16);--mute:rgba(239,251,246,.7);--nb:36px}
+:root{--bg:#FAF9F6;--tx:#2B2622;--mint:#2B2622;--coral:#B8925A;--card:#fff;--line:rgba(43,38,34,.14);--mute:#5a524b;--nb:36px}
 *{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{font-family:Manrope,system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:clip}
+body{font-family:'Inter Tight',system-ui,sans-serif;background:var(--bg);color:var(--tx);overflow-x:clip}
 a,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
 :focus-visible{outline:2px solid var(--mint);outline-offset:3px}
-h1,h2,h3{font-family:Fraunces,serif;font-weight:500;line-height:1.02}
+h1,h2,h3{font-family:'Inter Tight',system-ui,sans-serif;font-weight:400;line-height:1.04;letter-spacing:-.03em}
 .notice{position:fixed;inset:0 0 auto;height:var(--nb);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:#F8F7F4;color:#1d1b19;font:500 12px/1.2 system-ui,sans-serif}
 .notice div{display:flex;gap:14px;white-space:nowrap}.notice a{color:#2e48d6;font-weight:700}
 nav{position:fixed;left:0;right:0;top:var(--nb);z-index:15;display:flex;justify-content:space-between;align-items:center;padding:14px 5vw;transition:background .3s}
-nav.solid{background:rgba(6,32,31,.92);backdrop-filter:blur(10px)}
-.logo{font:500 1.5rem Fraunces,serif}.links{display:flex;gap:22px;align-items:center;font-size:.92rem;font-weight:600}
-.cart{background:var(--mint);color:#06201f;border-radius:99px;padding:9px 16px;font-weight:700}
-#story{height:340vh;position:relative}
-.stage{position:sticky;top:var(--nb);height:calc(100vh - var(--nb));overflow:hidden;background:radial-gradient(60% 55% at 62% 50%,#135a53,transparent 70%),var(--bg)}
-canvas{position:absolute;inset:0;width:100%;height:100%}
-.ch{position:absolute;left:5vw;top:50%;translate:0 -50%;width:min(430px,88vw);opacity:0;pointer-events:none}
-.ch h1,.ch h2{font-size:clamp(2.4rem,5.4vw,5rem)}.ch p{margin-top:16px;color:var(--mute);line-height:1.6;font-size:1.05rem}
-.ch .cta{margin-top:22px}
-.cta{display:inline-block;background:var(--mint);color:#06201f;font-weight:700;padding:13px 24px;border-radius:99px}
-.ghost{display:inline-block;border:1px solid var(--line);padding:12px 22px;border-radius:99px;font-weight:600;margin-left:8px}
-.hint{position:absolute;left:50%;bottom:18px;translate:-50% 0;font-size:.75rem;letter-spacing:.2em;text-transform:uppercase;color:var(--mute)}
+nav.solid{background:rgba(250,249,246,.94);backdrop-filter:blur(10px)}
+.logo{font:400 1rem 'Inter Tight',sans-serif;letter-spacing:.3em;text-transform:uppercase}.links{display:flex;gap:22px;align-items:center;font-size:.92rem;font-weight:600}
+.cart{background:#2B2622;color:#fff;border-radius:99px;padding:9px 16px;font-weight:700}
+#story{height:700vh;position:relative}
+.stage{position:sticky;top:var(--nb);height:calc(100vh - var(--nb));height:calc(100svh - var(--nb));overflow:hidden;background:#E6E2DD}
+.stage>img,canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+canvas{opacity:0;transition:opacity .4s}
+.ch{position:absolute;left:50%;translate:-50% 0;top:84px;width:min(760px,92vw);text-align:center;opacity:0;visibility:hidden;isolation:isolate}
+.ch.low{top:auto;bottom:40px}
+.ch h1,.ch h2{font-size:clamp(2rem,3.6vw,3.4rem)}.ch h2 span{display:block;font-weight:300}
+.ch small{display:block;font-weight:600;letter-spacing:.3em;font-size:.72rem;text-transform:uppercase;margin-bottom:14px}
+.ch p{margin-top:10px;font-size:1.05rem;line-height:1.45}
+.ch .cta{margin-top:16px}
+.haze::before{content:"";position:absolute;z-index:-1;inset:-60px -40px;background:radial-gradient(closest-side,rgba(236,205,187,.92),rgba(236,205,187,.6) 55%,rgba(236,205,187,0))}
+.cta{display:inline-block;background:#2B2622;color:#fff;font-weight:500;padding:12px 26px;border-radius:99px}
+.ghost{display:inline-block;border:1px solid #2B2622;background:rgba(255,255,255,.55);padding:11px 22px;border-radius:99px;font-weight:500;margin-left:10px}
+.hint{position:absolute;right:28px;bottom:22px;font-size:.66rem;letter-spacing:.2em;text-transform:uppercase}
+.own{display:flex;gap:40px;align-items:center;flex-wrap:wrap;margin-bottom:70px}
+.own .shot{flex:1 1 280px;aspect-ratio:326/372;max-width:380px;border-radius:14px;background:#E3DFDA url("https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261208_115638_b8a8604f-1e8e-4fd0-8b71-5528cf5c26b5.png&w=2048&q=85") 50% 47%/306.8% auto}
+.own dl{flex:1 1 300px}.own h2{margin:6px 0 12px}.own h2 b{font-weight:400;color:#B8925A}
+.own .row{font-size:.82rem;border-color:var(--line)}.own .row span:first-child{font-weight:600;letter-spacing:.14em}
+.own .cta{margin-top:18px}
 section.wrap{max-width:1100px;margin:0 auto;padding:80px 5vw}
 section h2{font-size:clamp(2rem,4vw,3.2rem);margin-bottom:8px}.sub{color:var(--mute);margin-bottom:28px;line-height:1.6}
 .tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}.tabs button,.search{border:1px solid var(--line);border-radius:99px;padding:9px 16px;font-weight:600;font-size:.9rem}
-.tabs button[aria-pressed=true]{background:var(--tx);color:#06201f;border-color:var(--tx)}
+.tabs button[aria-pressed=true]{background:var(--tx);color:#fff;border-color:var(--tx)}
 .search{background:none;color:var(--tx);min-width:220px;font-weight:500}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px}
 .p{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:6px}
-.p .ico{width:100%;height:104px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#17544e,#0a2826)}
+.p .ico{width:100%;height:104px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(140deg,#efece7,#e3dfda)}
 .p small{color:var(--mute)}.p .r{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
 .p .add{border:1px solid var(--mint);color:var(--mint);border-radius:99px;padding:7px 14px;font-weight:700}
-.p .add.on{background:var(--mint);color:#06201f}
+.p .add.on{background:#2B2622;color:#fff}
 .info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
 .info div{border:1px solid var(--line);border-radius:18px;padding:22px}.info h3{margin-bottom:8px;font-size:1.3rem}.info p{color:var(--mute);line-height:1.6}
-#open{color:var(--mint);font-weight:700}
+#open{color:#1f7a45;font-weight:700}
 footer{text-align:center;padding:30px 5vw 90px;color:var(--mute);font-size:.85rem;border-top:1px solid var(--line)}
-dialog{margin:auto;width:min(92vw,440px);max-height:88vh;border:0;border-radius:22px;padding:24px;background:#f4fbf8;color:#06201f}
+dialog{margin:auto;width:min(92vw,440px);max-height:88vh;border:0;border-radius:22px;padding:24px;background:#FAF9F6;color:#06201f}
 dialog::backdrop{background:rgba(2,14,13,.65);backdrop-filter:blur(6px)}
 dialog .x{float:right;font-size:1.6rem}dialog h2{font-size:1.7rem;margin-bottom:10px}
-.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #d5e8e1;gap:8px;font-size:.93rem}
-.row button{width:28px;height:28px;border-radius:50%;border:1px solid #9cc6b9}
-dialog input{display:block;width:100%;margin:6px 0 10px;padding:11px;border:1px solid #bcd8cf;border-radius:10px;font:inherit}
+.row{display:flex;justify-content:space-between;align-items:center;padding:9px 0;border-bottom:1px solid #e6e2dd;gap:8px;font-size:.93rem}
+.row button{width:28px;height:28px;border-radius:50%;border:1px solid #cfc9c1}
+dialog input{display:block;width:100%;margin:6px 0 10px;padding:11px;border:1px solid #cfc9c1;border-radius:10px;font:inherit}
 .wa{display:block;text-align:center;background:#1f7a45;color:#fff;font-weight:700;border-radius:99px;padding:13px;margin-top:8px}
 @media (max-width:760px){
  .links a{display:none}.logo{font-size:1.2rem}
- .ch{top:auto;bottom:56px;translate:0 0}.ch h1,.ch h2{font-size:2.3rem}.ghost{margin:8px 0 0}
+ .ch{top:80px}.ch.low{bottom:28px}.ch h1,.ch h2{font-size:2.1rem}.ghost{margin:8px 0 0}
  .hint{display:none}.notice{font-size:11px;padding:0 10px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -69,19 +79,32 @@ dialog input{display:block;width:100%;margin:6px 0 10px;padding:11px;border:1px 
   <span>Ejemplo de PairX · negocio ficticio</span>
   <div><a href="/portafolio/">← Portafolio</a><a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Botica%20Clara" target="_blank" rel="noopener">Quiero una así</a></div>
 </div>
-<nav id="nav"><a class="logo" href="#story">Botica Clara</a><div class="links"><a href="#catalogo">Productos</a><a href="#info">Domicilios</a><button class="cart" id="openCart">Pedido (<span id="n">0</span>)</button></div></nav>
+<nav id="nav"><a class="logo" href="#story">Botica Clara</a><div class="links"><a href="#linea">La crema</a><a href="#catalogo">Productos</a><a href="#info">Domicilios</a><button class="cart" id="openCart">Pedido (<span id="n">0</span>)</button></div></nav>
 
 <div id="story">
   <div class="stage">
+    <img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261208_115638_b8a8604f-1e8e-4fd0-8b71-5528cf5c26b5.png&amp;w=1920&amp;q=85" alt="Tubo de crema de manos con jazmín sobre crema perlada">
     <canvas id="c" aria-hidden="true"></canvas>
-    <div class="ch"><h1>Tu droguería, sin salir de casa.</h1><p>Pides desde el celular, te confirmamos por WhatsApp y llega a tu puerta en Palmira.</p><a class="cta" href="#catalogo">Armar pedido</a></div>
-    <div class="ch"><h2>Lo que necesitas, adentro.</h2><p>Cuidado personal, bebé, primeros auxilios y vitaminas, con el precio a la vista.</p></div>
-    <div class="ch"><h2>¿Tienes fórmula médica?</h2><p>Mándanos la foto por WhatsApp. El regente la revisa y te dice si está y cuánto vale, antes de enviarte nada.</p><a class="cta" id="formula" target="_blank" rel="noopener" href="https://wa.me/573106995632?text=Hola%20Botica%20Clara%2C%20quiero%20enviar%20una%20f%C3%B3rmula%20m%C3%A9dica.">Enviar fórmula</a></div>
-    <div class="ch"><h2>Domicilio en menos de una hora.</h2><p>Dentro del casco urbano y en horario de atención.</p><a class="cta" href="#catalogo">Ver productos</a><a class="ghost" href="#info">Horarios</a></div>
-    <span class="hint">Desliza para abrir</span>
+    <div class="ch" data-a="-1" data-b="1.1"><small>Crema de manos con jazmín · 75 ml</small><h1>Tu droguería, sin salir de casa.</h1></div>
+    <div class="ch low" data-a="-1" data-b="1.1"><a class="cta" href="#catalogo">Armar pedido</a><a class="ghost" href="#linea">Ver la crema · $24.900</a></div>
+    <div class="ch low" data-a="1.35" data-b="3.15"><small>Marca Lumé</small><h2>Jazmín blanco,<span>en un tubo.</span></h2></div>
+    <div class="ch haze low" data-a="4.95" data-b="6"><small>El problema</small><h2>Manos secas<span>y tirantes.</span></h2></div>
+    <div class="ch haze" data-a="6.45" data-b="7.95"><small>Cómo se usa</small><h2>Una gota pequeña.<span>Frota hasta que entre.</span></h2></div>
+    <div class="ch haze" data-a="8.35" data-b="99"><small>Domicilio en Palmira</small><h2>Piel suave.<span>Y te llega a la puerta.</span></h2><a class="cta" href="#linea">Pedir la crema</a><a class="ghost" target="_blank" rel="noopener" href="https://wa.me/573106995632?text=Hola%20Botica%20Clara%2C%20quiero%20enviar%20una%20f%C3%B3rmula%20m%C3%A9dica.">Enviar fórmula médica</a></div>
+    <span class="hint">Desliza</span>
   </div>
 </div>
 
+<section class="wrap" id="linea">
+  <div class="own">
+    <div class="shot" role="img" aria-label="Tubo de crema de manos Lumé con jazmín"></div>
+    <dl><small>Marca Lumé</small><h2>Lumé <b>Crema</b></h2><p class="sub">Para manos y muñecas resecas. Textura ligera.</p>
+      <div class="row"><span>INGREDIENTES</span><span>Jazmín y karité</span></div>
+      <div class="row"><span>USO</span><span>Manos, muñecas y cuerpo</span></div>
+      <div class="row"><span>PRESENTACIÓN</span><span>Tubo de 75 ml · $24.900</span></div>
+      <button class="cta" id="addCream">Agregar al pedido</button></dl>
+  </div>
+</section>
 <section class="wrap" id="catalogo">
   <h2>Productos de venta libre</h2><p class="sub">Toca “Agregar” y manda el pedido. Los medicamentos con fórmula se piden con la foto de la receta.</p>
   <div class="tabs" id="tabs"><input class="search" id="search" type="search" placeholder="Buscar producto" aria-label="Buscar producto"></div>
@@ -100,19 +123,20 @@ dialog input{display:block;width:100%;margin:6px 0 10px;padding:11px;border:1px 
 <dialog id="cartd"><button class="x" id="x" aria-label="Cerrar">×</button><h2>Tu pedido</h2><div id="items"></div>
 <label>Dirección de entrega<input id="addr" autocomplete="street-address" maxlength="120"></label><p id="total"></p><a class="wa" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a></dialog>
 
+<script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js"></script>
 <script>
 (function(){
 "use strict";
 var $=function(i){return document.getElementById(i)},q=function(s){return[].slice.call(document.querySelectorAll(s))};
 var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
-var P=[["Protector solar FPS 50","Cuidado personal",42900,"sol"],["Crema hidratante 400 ml","Cuidado personal",23500,"gota"],["Jabón antibacterial x3","Cuidado personal",9800,"gota"],["Pañales etapa 3 x30","Bebé",38900,"bebe"],["Pañitos húmedos x100","Bebé",11500,"bebe"],["Crema antipañalitis","Bebé",18700,"gota"],["Alcohol antiséptico 700 ml","Primeros auxilios",8400,"cruz"],["Curitas x30","Primeros auxilios",6900,"cruz"],["Gasa estéril x10","Primeros auxilios",7500,"cruz"],["Termómetro digital","Primeros auxilios",19900,"cruz"],["Vitamina C masticable","Vitaminas",21900,"sol"],["Suero oral 500 ml","Vitaminas",5200,"gota"]];
+var P=[["Protector solar FPS 50","Cuidado personal",42900,"sol"],["Crema hidratante 400 ml","Cuidado personal",23500,"gota"],["Jabón antibacterial x3","Cuidado personal",9800,"gota"],["Pañales etapa 3 x30","Bebé",38900,"bebe"],["Pañitos húmedos x100","Bebé",11500,"bebe"],["Crema antipañalitis","Bebé",18700,"gota"],["Alcohol antiséptico 700 ml","Primeros auxilios",8400,"cruz"],["Curitas x30","Primeros auxilios",6900,"cruz"],["Gasa estéril x10","Primeros auxilios",7500,"cruz"],["Termómetro digital","Primeros auxilios",19900,"cruz"],["Vitamina C masticable","Vitaminas",21900,"sol"],["Suero oral 500 ml","Vitaminas",5200,"gota"],["Crema de manos Lumé 75 ml","Cuidado personal",24900,"gota"]];
 var ICO={sol:'<circle cx="24" cy="24" r="9"/><path d="M24 4v7M24 37v7M4 24h7M37 24h7M10 10l5 5M33 33l5 5M38 10l-5 5M15 33l-5 5"/>',gota:'<path d="M24 6c8 10 12 16 12 23a12 12 0 1 1-24 0c0-7 4-13 12-23z"/>',bebe:'<circle cx="24" cy="24" r="17"/><path d="M17 21h1M30 21h1M17 30q7 6 14 0M24 7q6 2 2 6"/>',cruz:'<path d="M19 7h10v12h12v10H29v12H19V29H7V19h12z"/>'};
 var money=function(n){return"$"+n.toLocaleString("es-CO")},cat="Todo",cart={};
 ["Todo","Cuidado personal","Bebé","Primeros auxilios","Vitaminas"].forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cat);b.onclick=function(){cat=c;q("#tabs button").forEach(function(x){x.setAttribute("aria-pressed",x===b)});list()};$("tabs").insertBefore(b,$("search"))});
 var norm=function(s){return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"")};
 function list(){
   var g=$("grid"),s=norm($("search").value),n=0;g.textContent="";
-  P.forEach(function(p,i){if(cat!=="Todo"&&p[1]!==cat)return;if(s&&norm(p[0]).indexOf(s)<0)return;n++;var a=document.createElement("article");a.className="p";a.innerHTML='<div class="ico"><svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#7dffd0" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[p[3]]+'</svg></div><b>'+p[0]+'</b><small>'+p[1]+'</small><div class="r"><b>'+money(p[2])+'</b><button class="add">Agregar</button></div>';var b=a.querySelector(".add");if(cart[i]){b.classList.add("on");b.textContent="En pedido · "+cart[i]}b.onclick=function(){cart[i]=(cart[i]||0)+1;list();order()};g.appendChild(a)});
+  P.forEach(function(p,i){if(cat!=="Todo"&&p[1]!==cat)return;if(s&&norm(p[0]).indexOf(s)<0)return;n++;var a=document.createElement("article");a.className="p";a.innerHTML='<div class="ico"><svg width="52" height="52" viewBox="0 0 48 48" fill="none" stroke="#2B2622" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+ICO[p[3]]+'</svg></div><b>'+p[0]+'</b><small>'+p[1]+'</small><div class="r"><b>'+money(p[2])+'</b><button class="add">Agregar</button></div>';var b=a.querySelector(".add");if(cart[i]){b.classList.add("on");b.textContent="En pedido · "+cart[i]}b.onclick=function(){cart[i]=(cart[i]||0)+1;list();order()};g.appendChild(a)});
   $("none").hidden=!!n;
 }
 $("search").oninput=list;
@@ -125,42 +149,42 @@ function order(){
   $("send").hidden=!n;$("send").href="https://wa.me/573106995632?text="+encodeURIComponent("Hola Botica Clara, quiero pedir:\n"+lines.join("\n")+"\nTotal: "+money(sub+ship)+"\nDirección: "+(addr||"por confirmar"));
 }
 $("addr").oninput=order;
+$("addCream").onclick=function(){var i=P.length-1;cart[i]=(cart[i]||0)+1;list();order();$("addCream").textContent="En tu pedido · "+cart[i]};
 $("openCart").onclick=function(){$("cartd").showModal()};$("x").onclick=function(){$("cartd").close()};$("cartd").onclick=function(e){if(e.target===$("cartd"))$("cartd").close()};
 (function(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Bogota"})),h=d.getHours(),sun=d.getDay()===0,on=sun?h>=8&&h<18:h>=7&&h<21;$("open").textContent=on?"● Abierto ahora":"○ Cerrado ahora · puedes dejar tu pedido"})();
 list();order();
 
-/* cápsula en 3D dibujada en canvas: se abre y suelta las partículas al bajar */
-var cv=$("c"),x=cv.getContext("2d"),W,H,dpr,story=$("story"),chs=q(".ch"),sm=0;
-var dots=[];for(var i=0;i<130;i++){var a=Math.random()*Math.PI*2,r=Math.pow(Math.random(),.6);dots.push({a:a,r:r,z:Math.random(),s:2+Math.random()*7,c:["#7dffd0","#effbf6","#ff8a70","#ffd36e"][i%4],o:Math.random()*6.28})}
-function size(){dpr=Math.min(2,devicePixelRatio||1);W=cv.clientWidth;H=cv.clientHeight;cv.width=W*dpr;cv.height=H*dpr;x.setTransform(dpr,0,0,dpr,0,0)}
-function half(dir,c1,c2,R,L){
-  x.save();x.beginPath();x.moveTo(0,-R);x.lineTo(dir*L,-R);x.arc(dir*L,0,R,-Math.PI/2,Math.PI/2,dir<0);x.lineTo(0,R);x.closePath();
-  var g=x.createLinearGradient(0,-R,0,R);g.addColorStop(0,c2);g.addColorStop(.28,c1);g.addColorStop(.75,c1);g.addColorStop(1,"#03100f");
-  x.fillStyle=g;x.shadowColor="rgba(0,0,0,.5)";x.shadowBlur=40;x.shadowOffsetY=20;x.fill();x.shadowColor="transparent";x.clip();
-  x.fillStyle="rgba(255,255,255,.35)";x.fillRect(dir<0?-L-R*.5:R*.1,-R*.72,L+R*.4,R*.13);
-  x.restore();
-  x.save();x.beginPath();x.ellipse(0,0,R*.2,R,0,0,Math.PI*2);x.fillStyle="#04211f";x.fill();x.lineWidth=R*.06;x.strokeStyle=c2;x.stroke();x.restore();
+/* video que sigue el scroll: se descarga y se convierte en cuadros */
+var cv=$("c"),x=cv.getContext("2d"),story=$("story"),chs=q(".ch"),frames=null,cache=new Map(),loading=new Set(),sm=null,last=-1,W,H,nb=36;
+var URL_V="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261209_073855_a6c40a19-14e8-498f-b726-bef52661e64b.mp4",small=Math.min(innerWidth,innerHeight)<700;
+var clamp=function(v,a,b){return Math.max(a,Math.min(b,v))},ease=function(v){return 1-Math.pow(1-clamp(v,0,1),3)};
+function size(){var d=Math.min(2,devicePixelRatio||1);W=cv.width=Math.round(cv.clientWidth*d);H=cv.height=Math.round(cv.clientHeight*d);last=-1}
+function demux(buf){return new Promise(function(ok,fail){var file=MP4Box.createFile();file.onError=fail;file.onReady=function(info){var track=info.videoTracks[0],desc,samples=[];file.getTrackById(track.id).mdia.minf.stbl.stsd.entries.some(function(e){var b=e.avcC||e.hvcC;if(!b)return false;var st=new DataStream(undefined,0,DataStream.BIG_ENDIAN);b.write(st);desc=new Uint8Array(st.buffer,8);return true});file.onSamples=function(i,u,l){samples.push.apply(samples,l);if(samples.length>=track.nb_samples)ok({track:track,samples:samples,desc:desc})};file.setExtractionOptions(track.id,null,{nbSamples:1e6});file.start()};buf.fileStart=0;file.appendBuffer(buf);file.flush()})}
+async function boot(){
+  if(typeof VideoDecoder==="undefined"||typeof MP4Box==="undefined"||reduce)return; /* sin soporte: queda la foto y los textos */
+  var res=await fetch(URL_V,{mode:"cors"});if(!res.ok)return;
+  var d=await demux(await res.arrayBuffer()),w=small?1280:1600,h=small?720:900,big=new OffscreenCanvas(w,h),bx=big.getContext("2d"),out=[];
+  var dec=new VideoDecoder({output:function(f){bx.drawImage(f,0,0,w,h);var ts=f.timestamp;f.close();out.push({ts:ts,blob:big.convertToBlob({type:"image/jpeg",quality:.86})})},error:function(){}});
+  dec.configure({codec:d.track.codec,codedWidth:d.track.video.width,codedHeight:d.track.video.height,description:d.desc});
+  d.samples.forEach(function(s){dec.decode(new EncodedVideoChunk({type:s.is_sync?"key":"delta",timestamp:Math.round(s.cts*1e6/s.timescale),data:s.data}))});
+  await dec.flush();dec.close();out.sort(function(a,b){return a.ts-b.ts});frames=await Promise.all(out.map(function(f){return f.blob}));last=-1;
 }
-var ease=function(t){t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+function frame(i){
+  for(var k=Math.max(0,i-4);k<=Math.min(frames.length-1,i+12);k++)(function(k){if(cache.has(k)||loading.has(k))return;loading.add(k);createImageBitmap(frames[k]).then(function(b){loading.delete(k);cache.set(k,b);while(cache.size>48){var old=cache.keys().next().value;cache.get(old).close();cache.delete(old)}})})(k);
+  for(var n=0;n<40;n++){if(cache.has(i-n))return i-n;if(cache.has(i+n))return i+n}return -1;
+}
+var prev=0;
 function draw(now){
-  var p=Math.max(0,Math.min(1,-story.getBoundingClientRect().top/(story.offsetHeight-innerHeight)+0));
-  sm=reduce?p:sm+(p-sm)*.1;
-  var mob=W<760,cx=mob?W*.5:W*.66,cy=mob?H*.3:H*.52,R=Math.min(W*(mob?.13:.085),H*.15),L=R*1.35,t=reduce?0:now/1000;
-  var open=ease((sm-.12)/.3),close=ease((sm-.82)/.16),o=open*(1-close),rot=-.55+sm*1.6+Math.sin(t*.8)*.05;
-  x.clearRect(0,0,W,H);
-  dots.forEach(function(d){var spread=o*(R*1.2+d.r*R*3.4),a=d.a+t*.08*(d.z+.3);var px=cx+Math.cos(a)*spread*(mob?.8:1),py=cy+Math.sin(a)*spread*.7+Math.sin(t+d.o)*6;x.globalAlpha=o*(.35+d.z*.65);x.fillStyle=d.c;x.beginPath();x.arc(px,py,d.s*(.5+d.z),0,7);x.fill()});
-  x.globalAlpha=1;
-  var gap=o*R*2.1;
-  x.save();x.translate(cx,cy+Math.sin(t*1.3)*7);x.rotate(rot);
-  x.save();x.translate(-gap,-o*R*.3);x.rotate(-o*.28);half(-1,"#eafff7","#ffffff",R,L);x.restore();
-  x.save();x.translate(gap,o*R*.3);x.rotate(o*.28);half(1,"#ff8a70","#ffc0b0",R,L);x.restore();
-  x.restore();
-  [[-1,.2],[.24,.44],[.5,.72],[.78,2]].forEach(function(w,i){var v=ease((sm-w[0])/.06)*(1-ease((sm-w[1])/.06));var c=chs[i];c.style.opacity=v;c.style.pointerEvents=v>.6?"auto":"none";c.style.visibility=v>.01?"visible":"hidden";c.style.transform="translateY("+(1-v)*24+"px)"});
-  document.querySelector(".hint").style.opacity=1-sm*8;
-  $("nav").classList.toggle("solid",scrollY>story.offsetHeight-innerHeight-10);
+  var dt=Math.min(.05,(now-prev)/1000||.016);prev=now;
+  var p=clamp(-(story.getBoundingClientRect().top-nb)/(story.offsetHeight-innerHeight+nb),0,1),tt=.12+9.88*clamp((p-.015)/.97,0,1);
+  sm=reduce||sm===null?tt:sm+(tt-sm)*(1-Math.exp(-dt*5.5));if(Math.abs(tt-sm)<.002)sm=tt;
+  if(frames){var i=frame(Math.round(clamp(sm*25,0,frames.length-1)));if(i>=0&&i!==last){var b=cache.get(i),k=Math.max(W/b.width,H/b.height);x.drawImage(b,(W-b.width*k)/2,(H-b.height*k)/2,b.width*k,b.height*k);last=i;cv.style.opacity=1}}
+  chs.forEach(function(c){var a=+c.dataset.a,z=+c.dataset.b,v=Math.min(a<0?1:ease((sm-a)/.45),1-ease((sm-z)/.35));c.style.opacity=v;c.style.visibility=v>.01?"visible":"hidden";c.style.transform="translateY("+(1-v)*16+"px)"});
+  document.querySelector(".hint").style.opacity=1-p*12;
+  $("nav").classList.toggle("solid",story.getBoundingClientRect().bottom<innerHeight*.4||sm>3.4&&sm<4.9);
   requestAnimationFrame(draw);
 }
-addEventListener("resize",size);size();requestAnimationFrame(draw);
+addEventListener("resize",size);size();requestAnimationFrame(draw);boot().catch(function(){});
 })();
 </script>
 </body>

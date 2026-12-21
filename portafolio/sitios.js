@@ -304,8 +304,8 @@ window.PAIRX_WORKS = [
   "city": "Palmira",
   "layout": "editorial",
   "tagline": "Tu droguería, sin salir de casa.",
-  "sub": "Una cápsula que se abre al bajar, catálogo con buscador y pedido a domicilio por WhatsApp.",
-  "colors": ["#06201f", "#7dffd0", "#ff8a70"],
+  "sub": "Una crema que cobra vida al bajar, catálogo con buscador y pedido a domicilio por WhatsApp.",
+  "colors": ["#2B2622", "#E6E2DD", "#B8925A"],
   "art": "bolsa"
  }
 ];
