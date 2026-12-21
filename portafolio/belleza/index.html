@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Meli — Belleza con miel en Pereira · Ejemplo PairX</title>
+<meta name="description" content="Miel cruda para piel y cabello. Elige la variedad y pide por WhatsApp. Ejemplo ilustrativo de página web hecho por PairX; marca ficticia.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F2E8D8">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2 28 9v14l-12 7-12-7V9z' fill='%23E89A1C'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&amp;family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+:root{--bg:rgb(242,232,216);--tx:#3B2412;--accent:#E89A1C;--nb:36px;font-size:min(1vw,1.778vh)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{height:100%;overflow:hidden}
+body{font-family:Poppins,system-ui,sans-serif;background:var(--bg);color:var(--tx)}
+a,button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-decoration:none}
+:focus-visible{outline:2px solid var(--tx);outline-offset:3px}
+canvas{position:fixed;left:0;top:var(--nb)}
+.notice{position:fixed;inset:0 0 auto;height:var(--nb);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:#fff;color:#1d1b19;font:500 12px/1.2 system-ui,sans-serif}
+.notice div{display:flex;gap:14px;white-space:nowrap}.notice a{color:#2e48d6;font-weight:700}
+nav{position:fixed;top:var(--nb);left:0;right:0;height:8rem;padding:0 5.2rem;display:flex;align-items:center;justify-content:space-between;z-index:5}
+.logo{font:500 4.1rem/1 "Cormorant Garamond",serif}
+.links{display:flex;gap:3.5rem;align-items:center;font-size:1.22rem}
+.links button{background:linear-gradient(currentColor,currentColor) 0 100%/0 1px no-repeat;padding-bottom:.3rem;transition:background-size .3s}.links button:hover,.links button.on{background-size:100% 1px}
+.bag{position:relative}.bag svg{width:1.9rem;height:1.9rem;display:block}.bag b{position:absolute;top:-.5rem;right:-.6rem;min-width:1.3rem;height:1.3rem;border-radius:99px;background:#5A3214;color:#FBF2E2;font-size:.8rem;display:grid;place-items:center}
+.copy{position:fixed;left:57.8vw;top:calc(46% + var(--nb)/2);translate:0 -50%;width:30rem;z-index:4}
+.line{overflow:hidden}.line>*{display:block;transition:translate .5s cubic-bezier(.4,0,.2,1)}
+.copy.out .line>*{translate:0 -110%}.copy.in .line>*{translate:0 110%;transition:none}
+#eye{font-size:1.36rem;font-weight:500;letter-spacing:.17em;text-transform:uppercase}
+h1{font:500 9.4rem/.9 "Cormorant Garamond",serif;letter-spacing:-.025em;animation:up 1.1s cubic-bezier(.16,1,.3,1) backwards}
+@keyframes up{from{translate:0 100%}}
+#sub{font-size:1.5rem;font-weight:600;letter-spacing:.2em;text-transform:uppercase;margin-top:.6rem}
+#par{font-size:1.24rem;line-height:1.52;color:#6B5646;margin-top:1rem}
+.buy{display:flex;align-items:center;gap:1.4rem;margin-top:1.6rem;flex-wrap:wrap}
+.pill{background:#5A3214;color:#FBF2E2;font-size:1.36rem;padding:1.05rem 2.7rem;border-radius:99px;transition:translate .25s,box-shadow .25s}
+.pill:hover{translate:0 -.15rem;box-shadow:0 .8rem 1.6rem rgba(90,50,20,.3)}
+#price{font-size:1.5rem;font-weight:600}
+.dashes{position:fixed;left:50%;translate:-50% 0;bottom:3.4rem;display:flex;gap:1rem;z-index:5}
+.dashes button{width:4.2rem;height:1.6rem;position:relative}
+.dashes button::before{content:"";position:absolute;left:0;right:0;top:50%;height:.22rem;background:var(--tx);opacity:.22;translate:0 -50%;transition:height .2s,opacity .3s}
+.dashes button:hover::before{height:.45rem}.dashes button[aria-pressed=true]::before{opacity:1}
+.dashes span{position:absolute;bottom:100%;left:50%;translate:-50% 0;font-size:.95rem;white-space:nowrap;opacity:0;transition:opacity .2s}.dashes button:hover span,.dashes button:focus-visible span{opacity:1}
+.chat{position:fixed;right:3rem;bottom:2.6rem;width:5.2rem;height:5.2rem;border-radius:50%;background:#3B2412;display:grid;place-items:center;z-index:5;transition:scale .4s cubic-bezier(.34,1.56,.64,1)}
+.chat:hover{scale:1.08}.chat svg{width:45%;fill:none;stroke:#FBF2E2;stroke-width:1.8}.chat i{position:absolute;top:.9rem;right:.9rem;width:1rem;height:1rem;border-radius:50%;background:var(--accent);transition:background .5s}
+dialog{margin:auto;width:min(92vw,430px);max-height:88vh;border:0;border-radius:22px;padding:24px;background:#fbf5ea;color:#3B2412;font-size:15px}
+dialog::backdrop{background:rgba(59,36,18,.45);backdrop-filter:blur(5px)}
+dialog h2{font:500 2rem "Cormorant Garamond",serif;margin-bottom:10px}
+dialog p{margin:8px 0}dialog .x{float:right;font-size:24px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid #e6d9c4}
+.row button{font-size:18px;width:30px;height:30px;border-radius:50%;border:1px solid #c9b591}
+.wa{display:block;margin-top:16px;text-align:center;padding:14px;border-radius:99px;background:#1f7a45;color:#fff;font-weight:600}
+@media (max-aspect-ratio:11/10){
+ :root{font-size:min(2.7vw,1.55vh)}
+ nav{padding:0 2.6rem}.links button:not(.bag){display:none}
+ .copy{left:2.6rem;right:2.6rem;width:auto;top:auto;bottom:10rem;translate:none;text-shadow:0 0 12px var(--bg)}
+ h1{font-size:7.6rem}
+ .chat{right:1.6rem;bottom:1.6rem;width:4.4rem;height:4.4rem}
+ .dashes{bottom:2.4rem}
+ .notice{font-size:11px;padding:0 10px}.notice div{gap:10px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<div class="notice">
+  <span>Ejemplo de PairX · marca ficticia</span>
+  <div><a href="/portafolio/">← Portafolio</a><a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20Meli" target="_blank" rel="noopener">Quiero una así</a></div>
+</div>
+<canvas id="c" aria-hidden="true"></canvas>
+<nav>
+  <span class="logo">Meli</span>
+  <div class="links">
+    <button class="on" data-open="about">Nuestra miel</button>
+    <button data-open="use">Cómo usarla</button>
+    <button data-open="bagd">Mi pedido</button>
+    <button class="bag" data-open="bagd" aria-label="Mi bolsa"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M5 8h14l-1 13H6zM9 8V6a3 3 0 0 1 6 0v2"/></svg><b id="count">0</b></button>
+  </div>
+</nav>
+<main class="copy" id="copy">
+  <div class="line"><p id="eye">Miel cruda de flores</p></div>
+  <div style="overflow:hidden"><h1>Miel</h1></div>
+  <div class="line"><p id="sub">Belleza sin afán</p></div>
+  <div class="line" style="transition-delay:70ms"><p id="par">Miel pura de flores silvestres del Eje Cafetero. Para mascarillas que hidratan la piel y dan brillo al cabello, o para tu taza de la mañana.</p></div>
+  <div class="buy"><button class="pill" id="add">Agregar a la bolsa</button><span id="price">$38.000</span></div>
+</main>
+<div class="dashes" id="dashes"></div>
+<button class="chat" data-open="bagd" aria-label="Pedir por WhatsApp"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg><i></i></button>
+
+<dialog id="about"><button class="x" data-close aria-label="Cerrar">×</button><h2>Nuestra miel</h2><p>La cosechan apicultores de fincas de Risaralda. No se calienta ni se mezcla, por eso puede cristalizar: es normal.</p><p>Frascos de 350 g con tapa de madera.</p></dialog>
+<dialog id="use"><button class="x" data-close aria-label="Cerrar">×</button><h2>Cómo usarla</h2><p><b>Rostro:</b> una cucharadita sobre la piel limpia y húmeda, 10 minutos y enjuaga con agua tibia.</p><p><b>Cabello:</b> dos cucharadas con un poco de aceite, de medios a puntas, 20 minutos y lava.</p><p><b>Labios:</b> una capa fina antes de dormir.</p><p>Haz primero una prueba en el brazo. No la uses si eres alérgico al polen o a la miel, ni se la des a menores de un año.</p></dialog>
+<dialog id="bagd"><button class="x" data-close aria-label="Cerrar">×</button><h2>Tu pedido</h2><div id="items"></div><p id="total"></p><a class="wa" id="send" target="_blank" rel="noopener">Pedir por WhatsApp</a></dialog>
+
+<script>
+(function(){
+"use strict";
+var $=function(i){return document.getElementById(i)},q=function(s){return[].slice.call(document.querySelectorAll(s))};
+var reduce=matchMedia("(prefers-reduced-motion: reduce)").matches;
+var V=[
+{n:"Flores silvestres",price:38000,g:1,m:[1,1,1],d:0,a:"#E89A1C",t:["Miel cruda de flores","Belleza sin afán","Miel pura de flores silvestres del Eje Cafetero. Para mascarillas que hidratan la piel y dan brillo al cabello, o para tu taza de la mañana."]},
+{n:"Acacia",price:44000,g:.62,m:[1.1,1.16,1.32],d:.12,a:"#F0CD64",t:["Miel cruda de acacia","Suave como la mañana","Clara y delicada, tarda en cristalizar. Ideal para el rostro y las pieles sensibles, con un dulzor floral muy limpio."]},
+{n:"Bosque oscuro",price:46000,g:1.5,m:[.62,.4,.3],d:0,a:"#703610",t:["Miel cruda de bosque","Profunda y maltosa","Oscura e intensa, con notas de panela y grano tostado. Para exfoliantes con azúcar, o con pan caliente y queso."]}];
+var cur=0,bag={};
+var cv=$("c"),gl=cv.getContext("webgl"),vid=document.createElement("video");
+vid.crossOrigin="anonymous";vid.muted=true;vid.playsInline=true;vid.preload="auto";
+vid.src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261207_063151_ca6033b8-8ca9-453f-af87-b8cfc22aab3a.mp4";
+var U={},val=[1,1,1,1,0],ready=false;
+if(gl){
+  var sh=function(t,s){var o=gl.createShader(t);gl.shaderSource(o,s);gl.compileShader(o);return o},pr=gl.createProgram();
+  gl.attachShader(pr,sh(gl.VERTEX_SHADER,"attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}"));
+  gl.attachShader(pr,sh(gl.FRAGMENT_SHADER,"precision highp float;uniform sampler2D t;uniform vec2 res;uniform vec4 rect;uniform float g,d;uniform vec3 mul,bg;void main(){vec2 px=vec2(gl_FragCoord.x,res.y-gl_FragCoord.y);vec2 uv=(px-rect.xy)/rect.zw;vec3 c=texture2D(t,clamp(uv,vec2(.001),vec2(.999))).rgb;float mx=max(c.r,max(c.g,c.b)),mn=min(c.r,min(c.g,c.b));float s=(mx-mn)/max(mx,.001);float k=smoothstep(.2,.52,s)*smoothstep(0.,.12,c.r-c.b);vec3 h=pow(c,vec3(g))*mul;h=mix(h,vec3(dot(h,vec3(.3,.6,.1))),d);c=mix(c,h,k);if(uv.y>1.)c=mix(c,bg,clamp((uv.y-1.)/.22,0.,1.));gl_FragColor=vec4(c,1.);}"));
+  gl.linkProgram(pr);gl.useProgram(pr);
+  gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),gl.STATIC_DRAW);
+  var loc=gl.getAttribLocation(pr,"p");gl.enableVertexAttribArray(loc);gl.vertexAttribPointer(loc,2,gl.FLOAT,false,0,0);
+  gl.bindTexture(gl.TEXTURE_2D,gl.createTexture());
+  [[gl.TEXTURE_WRAP_S,gl.CLAMP_TO_EDGE],[gl.TEXTURE_WRAP_T,gl.CLAMP_TO_EDGE],[gl.TEXTURE_MIN_FILTER,gl.LINEAR]].forEach(function(a){gl.texParameteri(gl.TEXTURE_2D,a[0],a[1])});
+  ["res","rect","g","d","mul","bg"].forEach(function(n){U[n]=gl.getUniformLocation(pr,n)});
+}
+function size(){var dpr=Math.min(2,devicePixelRatio||1),w=innerWidth,h=innerHeight-36;cv.width=w*dpr;cv.height=h*dpr;cv.style.width=w+"px";cv.style.height=h+"px";ready=false}
+var bg=[242/255,232/255,216/255],sampled=false,last=-1,prev=performance.now();
+function upload(){
+  if(vid.readyState<2)return false;
+  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGB,gl.RGB,gl.UNSIGNED_BYTE,vid);
+  if(!sampled){var c=document.createElement("canvas"),x=c.getContext("2d");c.width=100;c.height=100;x.drawImage(vid,0,0,100,100);try{var p=x.getImageData(93,30,1,1).data;bg=[p[0]/255,p[1]/255,p[2]/255];document.documentElement.style.setProperty("--bg","rgb("+p[0]+","+p[1]+","+p[2]+")")}catch(e){}sampled=true}
+  return true;
+}
+function frame(now){
+  var dt=Math.min(.05,(now-prev)/1000);prev=now;
+  var t=V[cur],tg=[t.g,t.m[0],t.m[1],t.m[2],t.d],moving=false;
+  val=val.map(function(v,i){var n=v+(tg[i]-v)*(reduce?1:Math.min(1,dt*3.2));if(Math.abs(n-v)>.0005)moving=true;return n});
+  if(gl&&(vid.currentTime!==last||moving||!ready)&&upload()){
+    var W=cv.width,H=cv.height,vw=vid.videoWidth,vh=vid.videoHeight,portrait=W/(H+36)<1.1,s,x,y;
+    if(portrait){s=Math.max(W/vw*1.3,H*.5/vh);x=W/2-vw*s/2;y=H*.08}else{s=Math.min(W/vw,1.12*H/vh);x=W*.275-vw*s/2;y=(H-vh*s)/2}
+    gl.viewport(0,0,W,H);gl.uniform2f(U.res,W,H);gl.uniform4f(U.rect,x,y,vw*s,vh*s);gl.uniform1f(U.g,val[0]);gl.uniform3f(U.mul,val[1],val[2],val[3]);gl.uniform1f(U.d,val[4]);gl.uniform3f(U.bg,bg[0],bg[1],bg[2]);gl.drawArrays(gl.TRIANGLES,0,3);
+    last=vid.currentTime;ready=true;
+  }
+  requestAnimationFrame(frame);
+}
+addEventListener("resize",size);size();requestAnimationFrame(frame);
+vid.addEventListener("canplaythrough",function(){if(reduce){vid.currentTime=vid.duration-.05}else vid.play().catch(function(){})},{once:true});
+vid.addEventListener("seeked",function(){ready=false});vid.load();
+
+function money(n){return"$"+n.toLocaleString("es-CO")}
+function choose(i){
+  if(i===cur)return;cur=i;var v=V[i],c=$("copy");
+  q("#dashes button").forEach(function(b,k){b.setAttribute("aria-pressed",k===i)});
+  document.documentElement.style.setProperty("--accent",v.a);
+  c.classList.add("out");
+  setTimeout(function(){$("eye").textContent=v.t[0];$("sub").textContent=v.t[1];$("par").textContent=v.t[2];$("price").textContent=money(v.price);c.classList.remove("out");c.classList.add("in");void c.offsetWidth;c.classList.remove("in")},reduce?0:500);
+}
+V.forEach(function(v,i){var b=document.createElement("button");b.setAttribute("aria-pressed",i===0);b.setAttribute("aria-label",v.n);b.innerHTML="<span>"+v.n+"</span>";b.onclick=function(){choose(i)};$("dashes").appendChild(b)});
+addEventListener("keydown",function(e){if(document.querySelector("dialog[open]"))return;if(e.key==="ArrowRight")choose((cur+1)%3);if(e.key==="ArrowLeft")choose((cur+2)%3)});
+function render(){
+  var box=$("items"),n=0,total=0,lines=[];box.textContent="";
+  V.forEach(function(v,i){var k=bag[i]||0;if(!k)return;n+=k;total+=k*v.price;lines.push("· "+k+" x Miel "+v.n+" ("+money(v.price)+")");var r=document.createElement("div");r.className="row";r.innerHTML="<span>"+v.n+" · 350 g</span><span><button data-d='-1' aria-label='Quitar uno'>−</button> <b>"+k+"</b> <button data-d='1' aria-label='Agregar uno'>+</button></span>";[].forEach.call(r.querySelectorAll("button"),function(b){b.onclick=function(){bag[i]=Math.max(0,bag[i]+ +b.dataset.d);render()}});box.appendChild(r)});
+  if(!n)box.innerHTML="<p>Tu bolsa está vacía. Elige una miel y toca “Agregar a la bolsa”.</p>";
+  $("count").textContent=n;$("total").innerHTML=n?"<b>Total: "+money(total)+"</b> · envío en Pereira y Dosquebradas":"";
+  $("send").hidden=!n;$("send").href="https://wa.me/573106995632?text="+encodeURIComponent("Hola Meli, quiero pedir:\n"+lines.join("\n")+"\nTotal: "+money(total));
+}
+$("add").onclick=function(){bag[cur]=(bag[cur]||0)+1;render();if(!reduce)$("count").animate([{scale:1},{scale:1.5},{scale:1}],420)};
+q("[data-open]").forEach(function(b){b.onclick=function(){$(b.dataset.open).showModal()}});
+q("dialog").forEach(function(d){d.addEventListener("click",function(e){if(e.target===d||e.target.hasAttribute("data-close"))d.close()})});
+render();
+})();
+</script>
+</body>
+</html>

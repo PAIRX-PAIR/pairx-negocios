@@ -281,7 +281,20 @@ window.PAIRX_WORKS = [
   "sub": "Baja y la cámara entra al hotel, sube 48 pisos y termina de noche. Reserva por WhatsApp.",
   "colors": ["#1d2f57", "#b9acd8", "#e8e7ee"],
   "art": "plano"
+ },
+ {
+  "slug": "belleza",
+  "cat": "Comercio",
+  "niche": "Belleza con miel",
+  "name": "Meli",
+  "barrio": "Pinares",
+  "city": "Pereira",
+  "layout": "editorial",
+  "tagline": "Belleza sin afán.",
+  "sub": "La miel cae, se vuelve frasco y cambia de color según la variedad. Pide por WhatsApp.",
+  "colors": ["#f2e8d8", "#3b2412", "#e89a1c"],
+  "art": "bolsa"
  }
 ];
 /* Las mejores primero */
-(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","hotel","marca","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
+(function(){var TOP=["gimnasio","arquitectura","tienda-fit","zapateria","hotel","belleza","marca","restaurante","barberia","ropa"],W=window.PAIRX_WORKS;W.sort(function(a,b){var i=TOP.indexOf(a.slug),j=TOP.indexOf(b.slug);i=i<0?99:i;j=j<0?99:j;return i-j;});})();
