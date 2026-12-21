@@ -220,7 +220,7 @@
 
   function layout() {
     VW = innerWidth; VH = innerHeight;
-    WALK = 1.2 * VH; HOLD = .35 * VH; PRINT = .75 * VH;
+    WALK = .8 * VH; HOLD = .15 * VH; PRINT = .5 * VH;
     const root = document.documentElement.style;
     root.setProperty('--vh', VH + 'px');
     root.setProperty('--nh', notice.offsetHeight + 'px');

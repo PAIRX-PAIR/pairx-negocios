@@ -167,7 +167,7 @@
     dpr = Math.min(devicePixelRatio || 1, 1.75);
     cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr);
     u = mobile ? 1 : Math.min(W / 1440, H / 810);
-    story.style.height = (H * (mobile ? 4.4 : 5.6)) + 'px';
+    story.style.height = (H * (mobile ? 2.4 : 2.6)) + 'px';
     if (!mobile) plateR = { w: 1440 * u, h: 810 * u, x: W / 2 - 720 * u, y: H / 2 - 405 * u };
     else {
       const w = 1.04 * W, h = w * 9 / 16, top = ($('#s3t').getBoundingClientRect().bottom || 220) + 24, bot = H - 70;

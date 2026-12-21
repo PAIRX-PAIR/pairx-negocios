@@ -41,7 +41,7 @@ h1,h2,h3,h4{font-family:"Montserrat",system-ui,sans-serif;font-weight:800;text-t
 }
 
 /* ---------- recorrido ---------- */
-.reel{position:relative;height:340vh}
+.reel{position:relative;height:240vh}
 .pin{position:sticky;top:0;height:100vh;height:100dvh;overflow:hidden;background:var(--stage)}
 .stage{position:absolute;inset:0;overflow:hidden;background:var(--stage)}
 #plate,#film{position:absolute;left:50%;top:50%;width:calc(var(--s)*1600);height:calc(var(--s)*900);transform:translate(-50%,-50%)}

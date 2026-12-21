@@ -9,7 +9,7 @@
   var chs = [].slice.call(story.querySelectorAll(".ch")), hint = story.querySelector(".hint"), bar = story.querySelector(".bar i");
   var reduce = matchMedia("(prefers-reduced-motion: reduce)").matches, small = Math.min(innerWidth, innerHeight) < 700;
   var frames = [], cache = new Map(), loading = new Set(), last = "", sm = null, prev = 0, started = {}, booted = false;
-  story.style.height = (+story.dataset.largo || 110) * N + 100 + "vh";
+  story.style.height = Math.min(260, (+story.dataset.largo || 110) * N + 100) + "vh";
 
   function clamp(v, a, b) { return Math.max(a, Math.min(b, v)); }
   function ease(v) { return 1 - Math.pow(1 - clamp(v, 0, 1), 3); }
