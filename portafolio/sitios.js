@@ -229,5 +229,18 @@ window.PAIRX_WORKS = [
   "sub": "Casas y espacios comerciales diseñados desde una hoja en blanco. Agenda una primera reunión por WhatsApp.",
   "colors": ["#ffffff", "#171717", "#737373"],
   "art": "plano"
+ },
+ {
+  "slug": "tienda-fit",
+  "cat": "Comercio",
+  "niche": "Tienda de barras de proteína",
+  "name": "Nibbo!",
+  "barrio": "El Poblado",
+  "city": "Medellín",
+  "layout": "editorial",
+  "tagline": "Arma tu caja de barras.",
+  "sub": "Elige tu sabor, arma una caja de 6, 12 o 18 y programa la entrega. Vista previa del pedido completa, sin cobrar nada.",
+  "colors": ["#f7bdcb", "#3a1e1e", "#d55575"],
+  "art": "bolsa"
  }
 ];
