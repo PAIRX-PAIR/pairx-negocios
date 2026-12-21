@@ -97,13 +97,13 @@ window.PAIRX_WORKS = [
  {
   "slug": "peluqueria",
   "cat": "Belleza",
-  "niche": "Peluquería",
+  "niche": "Pestañas",
   "name": "Estudio Lila",
   "barrio": "El Poblado",
   "city": "Medellín",
   "layout": "editorial",
-  "tagline": "Tu cabello, con tiempo y buena mano.",
-  "sub": "Cortes, color, keratina y manicure en un salón tranquilo. Reserva tu hora y te recibimos con café.",
+  "tagline": "Tu mirada, sin rímel.",
+  "sub": "Extensiones y lifting de pestañas con cita en un estudio tranquilo.",
   "colors": [
    "#f6f0ea",
    "#7a3b5e",
