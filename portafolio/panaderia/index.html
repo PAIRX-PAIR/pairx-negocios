@@ -3,415 +3,124 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>La Espiga — Panadería en Chapinero · Ejemplo de PairX</title>
-<meta name="description" content="Pan de masa madre, almojábanas y pan de bono recién salidos del horno en Chapinero, Bogotá. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
+<title>La Espiga — Panadería de barrio en Chapinero, Bogotá · Ejemplo PairX</title>
+<meta name="description" content="Recorre la panadería desde la puerta hasta el horno y aparta tu pan por WhatsApp. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
 <meta name="robots" content="noindex">
-<meta name="theme-color" content="#57372A">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2357372A'/%3E%3Ctext x='16' y='23' font-family='Georgia,serif' font-size='18' text-anchor='middle' fill='%23F3CBC3'%3EE%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#F4E9CF">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%232A1C12'/%3E%3Ctext x='16' y='22' font-size='17' font-family='Georgia' text-anchor='middle' fill='%23F4E9CF'%3EL%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,500;0,9..144,600;1,9..144,500;1,9..144,600&family=Archivo:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..900&amp;family=Figtree:wght@400..700&amp;display=swap" rel="stylesheet">
 <style>
-:root{
-  --marron:#57372A; --rosa:#F3CBC3; --cielo:#9CCFEA;
-  --marron-hondo:#452a1f; --rosa-suave:rgba(243,203,195,.14);
-  --display:'Fraunces',Georgia,serif; --texto:'Archivo',system-ui,sans-serif;
-  --pad:clamp(20px,5vw,80px);
-}
-*{box-sizing:border-box}
+:root{--bg:#F4E9CF;--ink:#2A1C12;--card:#FBF4E2;--acc:#5A3418;--accink:#FBF4E2;--line:color-mix(in srgb,var(--ink) 16%,transparent);--mute:color-mix(in srgb,var(--ink) 76%,var(--bg));--nb:36px;--r:99px;--d:Archivo,system-ui,sans-serif;--t:Figtree,system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
 html{scroll-behavior:smooth}
-body{
-  margin:0;background:var(--marron);color:var(--rosa);
-  font-family:var(--texto);font-size:16px;line-height:1.6;
-  -webkit-font-smoothing:antialiased;overflow-x:hidden;
-}
-img,svg{max-width:100%}
-a{color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:600;line-height:.95;letter-spacing:-.03em;margin:0}
-h2{font-size:clamp(2.1rem,5.4vw,4.2rem)}
-h2 em,h1 em{font-style:italic;font-weight:500}
-p{margin:0}
-/* franja legal */
-.strip{background:var(--cielo);color:var(--marron);font-size:12.5px;font-weight:600}
-.strip .in{max-width:1280px;margin:0 auto;padding:8px var(--pad);display:flex;gap:10px 22px;align-items:center;justify-content:space-between;flex-wrap:wrap}
-.strip a{text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:1px}
-.strip a:hover{opacity:.7}
-.strip .links{display:flex;gap:18px;flex-wrap:wrap;align-items:center}
-.strip .pairx-cta{background:var(--marron);color:var(--rosa);border:0;border-radius:999px;padding:6px 14px;font:inherit;font-size:12.5px;text-decoration:none;display:inline-block}
-.strip .pairx-cta:hover{background:var(--marron-hondo);opacity:1}
-/* encabezado */
-header{position:relative;z-index:5}
-.nav{max-width:1280px;margin:0 auto;padding:18px var(--pad);display:flex;align-items:center;gap:24px;justify-content:space-between}
-.marca{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:var(--display);font-size:1.45rem;letter-spacing:-.02em}
-.marca span{width:34px;height:34px;border-radius:50%;border:1.5px solid var(--cielo);display:grid;place-items:center;font-size:1rem;color:var(--cielo)}
-.nav ul{display:flex;gap:26px;list-style:none;margin:0;padding:0;font-size:.9rem;font-weight:500}
-.nav ul a{text-decoration:none;opacity:.8}
-.nav ul a:hover{opacity:1;border-bottom:1px solid var(--cielo)}
-.btn{display:inline-flex;align-items:center;gap:9px;text-decoration:none;font-weight:600;font-size:.95rem;border-radius:999px;padding:13px 22px;border:1.5px solid transparent;transition:transform .2s ease,background .2s ease,color .2s ease}
-.btn:hover{transform:translateY(-2px)}
-.btn-cielo{background:var(--cielo);color:var(--marron)}
-.btn-cielo:hover{background:var(--rosa)}
-.btn-linea{border-color:rgba(243,203,195,.55);color:var(--rosa)}
-.btn-linea:hover{background:var(--rosa);color:var(--marron)}
-.nav .btn{padding:10px 18px;font-size:.85rem}
-/* portada */
-.hero{max-width:1280px;margin:0 auto;padding:12px var(--pad) clamp(40px,6vw,70px);display:grid;grid-template-columns:1.02fr .98fr;gap:clamp(16px,3vw,48px);align-items:center;min-height:min(86vh,820px)}
-.kicker{display:flex;align-items:center;gap:10px;font-size:.8rem;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--cielo)}
-.kicker::before{content:"";width:34px;height:1px;background:var(--cielo)}
-h1{font-size:clamp(2.7rem,7.4vw,6.4rem);margin:18px 0 0}
-h1 .salto{display:block}
-h1 em{color:var(--cielo)}
-.hero .sub{max-width:46ch;margin:22px 0 28px;font-size:clamp(1rem,1.15vw,1.1rem);color:var(--rosa);opacity:.88}
-.acciones{display:flex;flex-wrap:wrap;gap:12px}
-.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:28px;font-size:.82rem;color:rgba(243,203,195,.72)}
-.meta b{color:var(--rosa);font-weight:600}
-/* objeto protagonista */
-.pan{position:relative;display:flex;justify-content:center}
-.pan svg{width:min(100%,560px);height:auto;overflow:visible}
-.pan .sello{position:absolute;right:2%;top:2%;width:clamp(88px,11vw,124px);animation:gira 26s linear infinite}
-@keyframes gira{to{transform:rotate(360deg)}}
-.vapor path{animation:vapor 4.5s ease-in-out infinite;transform-origin:center}
-.vapor path:nth-child(2){animation-delay:1.1s}
-.vapor path:nth-child(3){animation-delay:2.2s}
-@keyframes vapor{0%,100%{opacity:.15;transform:translateY(6px)}50%{opacity:.75;transform:translateY(-8px)}}
-/* cinta */
-.cinta{background:var(--rosa);color:var(--marron);overflow:hidden;padding:13px 0;border-top:1px solid var(--marron);border-bottom:1px solid var(--marron)}
-.cinta .via{display:flex;width:max-content;gap:0;animation:corre 34s linear infinite}
-.cinta span{display:inline-flex;align-items:center;white-space:nowrap;font-family:var(--display);font-size:1.05rem;padding:0 22px}
-.cinta span::after{content:"✦";font-size:.7em;margin-left:22px;opacity:.6}
-@keyframes corre{to{transform:translateX(-50%)}}
-/* secciones */
-section{position:relative}
-.envoltura{max-width:1280px;margin:0 auto;padding:clamp(48px,7vw,96px) var(--pad)}
-.ojo{font-size:.76rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase;display:block;margin-bottom:14px}
-.entrada{max-width:58ch;margin-top:16px;font-size:1rem;opacity:.85}
-/* carta */
-.carta{background:var(--rosa);color:var(--marron)}
-.carta .ojo{color:var(--marron);opacity:.7}
-.carta h2 em{color:var(--marron)}
-.cartas{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(24px,4vw,54px);margin-top:clamp(32px,4vw,52px)}
-.grupo h3{font-family:var(--texto);font-size:.76rem;font-weight:700;letter-spacing:.18em;text-transform:uppercase;border-bottom:1.5px solid var(--marron);padding-bottom:9px;margin-bottom:4px;line-height:1.4}
-.grupo ul{list-style:none;margin:0;padding:0}
-.grupo li{padding:15px 0;border-bottom:1px solid rgba(87,55,42,.22)}
-.grupo .fila{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
-.grupo .nom{font-family:var(--display);font-size:1.18rem;font-weight:600;letter-spacing:-.01em;line-height:1.2}
-.grupo .pre{font-family:var(--display);font-size:1.02rem;font-variant-numeric:tabular-nums;white-space:nowrap}
-.grupo .des{font-size:.85rem;line-height:1.45;margin-top:4px;opacity:.72;max-width:30ch}
-.nota-precio{margin-top:26px;font-size:.8rem;opacity:.65}
-/* promo */
-.promo{background:var(--cielo);color:var(--marron)}
-.promo .caja{display:grid;grid-template-columns:1.25fr .75fr;gap:clamp(20px,4vw,60px);align-items:center}
-.promo h2{font-size:clamp(2rem,4.6vw,3.6rem)}
-.promo .etiqueta{display:inline-block;background:var(--marron);color:var(--rosa);font-size:.72rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;padding:6px 12px;border-radius:999px;margin-bottom:16px}
-.promo p{max-width:44ch;margin:14px 0 22px}
-.promo .btn{background:var(--marron);color:var(--rosa)}
-.promo .btn:hover{background:var(--marron-hondo)}
-.taza{justify-self:center;width:min(100%,300px)}
-/* historia */
-.historia .duo{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,70px);align-items:start}
-blockquote{margin:0;font-family:var(--display);font-size:clamp(1.6rem,3.4vw,2.7rem);line-height:1.12;letter-spacing:-.02em}
-blockquote em{color:var(--cielo);font-style:italic}
-.firma{margin-top:18px;font-size:.86rem;color:rgba(243,203,195,.7)}
-.datos{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:clamp(34px,5vw,56px);border-top:1px solid rgba(243,203,195,.28);padding-top:26px}
-.datos b{display:block;font-family:var(--display);font-size:clamp(1.8rem,3.4vw,2.7rem);color:var(--cielo);font-weight:600;line-height:1}
-.datos span{font-size:.8rem;opacity:.75}
-.tarjeta-nota{border:1px solid rgba(243,203,195,.3);border-radius:22px;padding:26px;background:var(--rosa-suave)}
-.tarjeta-nota p{font-size:.94rem;line-height:1.65;opacity:.9}
-.tarjeta-nota .quien{display:flex;align-items:center;gap:12px;margin-top:18px;font-size:.85rem}
-.tarjeta-nota .quien i{width:38px;height:38px;border-radius:50%;background:var(--rosa);color:var(--marron);display:grid;place-items:center;font-family:var(--display);font-style:normal;font-size:1rem}
-/* visita */
-.visita{background:var(--rosa);color:var(--marron)}
-.visita .ojo{opacity:.7}
-.visita .rejilla{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,5vw,70px);margin-top:clamp(30px,4vw,48px)}
-.horario{list-style:none;margin:0;padding:0}
-.horario li{display:flex;justify-content:space-between;gap:16px;padding:15px 0;border-bottom:1px solid rgba(87,55,42,.25);font-size:.96rem}
-.horario .dia{font-weight:600}
-.horario .hora{text-align:right;font-variant-numeric:tabular-nums;opacity:.8}
-.donde{font-family:var(--display);font-size:clamp(1.35rem,2.4vw,1.9rem);line-height:1.25;letter-spacing:-.01em}
-.donde small{display:block;font-family:var(--texto);font-size:.82rem;letter-spacing:.14em;text-transform:uppercase;opacity:.65;margin-bottom:8px}
-.visita .btn{background:var(--marron);color:var(--rosa);margin-top:20px}
-.visita .btn:hover{background:var(--marron-hondo)}
-.estado{display:inline-flex;align-items:center;gap:8px;font-size:.78rem;font-weight:600;margin-top:16px;background:rgba(87,55,42,.1);padding:7px 13px;border-radius:999px}
-.estado i{width:7px;height:7px;border-radius:50%;background:var(--marron)}
-/* final */
-.final{text-align:center}
-.final h2{font-size:clamp(2.3rem,6.4vw,5rem);max-width:16ch;margin:0 auto}
-.final h2 em{color:var(--cielo)}
-.final p{max-width:42ch;margin:20px auto 28px;opacity:.85}
-.pie{border-top:1px solid rgba(243,203,195,.22);font-size:.78rem;color:rgba(243,203,195,.6)}
-.pie .in{max-width:1280px;margin:0 auto;padding:26px var(--pad);display:flex;flex-wrap:wrap;gap:10px 26px;justify-content:space-between;align-items:center}
-.pie a{color:var(--rosa);text-decoration:underline;text-underline-offset:3px}
-.pie .marca{font-size:1rem}
-/* revelado */
-html.js [data-rev]{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
-html.js [data-rev].vis{opacity:1;transform:none}
-@media (prefers-reduced-motion:reduce){
-  html{scroll-behavior:auto}
-  *,*::before,*::after{animation-duration:.001ms!important;animation-iteration-count:1!important;transition-duration:.001ms!important}
-  html.js [data-rev]{opacity:1;transform:none}
-  .cinta .via{animation:none}
-}
-@media (max-width:900px){
-  .hero{grid-template-columns:1fr;min-height:auto;padding-top:8px}
-  .pan{order:-1;margin-bottom:-6px}
-  .pan svg{width:min(78vw,360px)}
-  .pan .sello{right:6%;top:-4%}
-  .nav ul{display:none}
-  .cartas{grid-template-columns:1fr;gap:8px}
-  .grupo{margin-bottom:18px}
-  .promo .caja{grid-template-columns:1fr}
-  .taza{display:none}
-  .historia .duo,.visita .rejilla{grid-template-columns:1fr}
-  .datos{grid-template-columns:1fr 1fr 1fr;gap:10px}
-  h1{font-size:clamp(2.55rem,12vw,4rem)}
-  .strip .in{font-size:11.5px}
-}
-@media (max-width:430px){
-  .strip .in{padding:8px 16px;gap:6px;font-size:11px}
-  .strip .links{gap:12px}
-  .nav{padding:14px 16px}
-  .hero{padding-left:16px;padding-right:16px}
-  .envoltura{padding-left:16px;padding-right:16px}
-  .meta{gap:6px 18px}
-  .acciones .btn{flex:1 1 100%;justify-content:center}
-}
+body{font-family:var(--t);background:var(--bg);color:var(--ink);overflow-x:clip;line-height:1.5}
+a,button,input{font:inherit;color:inherit;background:none;border:0;text-decoration:none}a,button{cursor:pointer}
+:focus-visible{outline:2px solid var(--acc);outline-offset:3px}
+h1,h2,h3{font-family:var(--d);line-height:1.02;font-weight:900;font-stretch:66%;text-transform:uppercase;}
+.notice{position:fixed;inset:0 0 auto;height:var(--nb);z-index:20;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 16px;background:#F8F7F4;color:#1d1b19;font:500 12px/1.2 system-ui,sans-serif}
+.notice div{display:flex;gap:14px;white-space:nowrap}.notice a{color:#2e48d6;font-weight:700}
+nav{position:fixed;left:12px;right:12px;top:calc(var(--nb) + 10px);z-index:15;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:8px 8px 8px 20px;background:color-mix(in srgb,var(--card) 90%,transparent);backdrop-filter:blur(12px);border-radius:var(--r)}
+.logo{font:700 1.3rem var(--d);font-weight:900;font-stretch:66%;text-transform:uppercase;white-space:nowrap}.links{display:flex;gap:22px;align-items:center;font-weight:600;font-size:.92rem}
+.cart,.cta{background:var(--acc);color:var(--accink);border-radius:var(--r);font-weight:700;padding:11px 20px;display:inline-block}
+.cart{padding:9px 16px;white-space:nowrap}
+.ghost{display:inline-block;border:1px solid var(--line);background:color-mix(in srgb,var(--card) 85%,transparent);border-radius:var(--r);font-weight:600;padding:10px 18px}
+#story{position:relative;height:600vh}
+.stage{position:sticky;top:var(--nb);height:calc(100vh - var(--nb));height:calc(100svh - var(--nb));overflow:hidden;background:var(--bg)}
+.stage>img,.stage canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}.stage canvas{opacity:0;transition:opacity .4s}
+.ch{position:absolute;left:4vw;bottom:44px;width:min(440px,92vw);padding:24px;background:color-mix(in srgb,var(--card) 93%,transparent);border-radius:calc(min(var(--r),18px));box-shadow:0 18px 50px rgba(0,0,0,.18);opacity:0;visibility:hidden}
+.ch.r{left:auto;right:4vw}.ch.c{left:calc(50% - min(220px,46vw));text-align:center}
+.ch small{display:block;font-weight:700;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;margin-bottom:10px;color:var(--mute)}
+.ch h1,.ch h2{font-size:clamp(2rem,3.4vw,3.1rem)}.ch p{margin-top:10px;color:var(--mute)}.ch .bt{margin-top:16px;display:flex;gap:8px;flex-wrap:wrap}.ch.c .bt{justify-content:center}
+.hint{position:absolute;right:20px;bottom:14px;padding:6px 14px;border-radius:99px;background:var(--card);font-size:.7rem;letter-spacing:.18em;text-transform:uppercase}
+.bar{position:absolute;left:0;right:0;bottom:0;height:4px}.bar i{display:block;height:100%;background:var(--acc);transform-origin:left;transform:scaleX(0)}
+section.wrap{max-width:1100px;margin:0 auto;padding:84px 5vw 0}
+section>h2{font-size:clamp(2.1rem,4.4vw,3.6rem);margin-bottom:10px}.sub{color:var(--mute);margin-bottom:26px;max-width:60ch}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:22px}.tabs button{border:1px solid var(--line);border-radius:var(--r);padding:8px 16px;font-weight:600;font-size:.9rem}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.grid{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+.p{display:flex;flex-direction:column;gap:4px;border-bottom:2px dotted var(--line);padding:18px 0}
+.p b.n{font:700 1.3rem/1.15 var(--d)}.p small{color:var(--mute)}.p .f{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-top:auto;padding-top:14px}
+.p .add{border:1.5px solid var(--ink);border-radius:var(--r);padding:6px 14px;font-weight:700;font-size:.9rem}.p .add.on{background:var(--ink);color:var(--bg)}
+.quote{font:500 clamp(1.6rem,3.2vw,2.5rem)/1.25 var(--d);max-width:24ch}.who{margin-top:14px;color:var(--mute)}
+.facts{display:flex;gap:44px;flex-wrap:wrap;margin-top:34px}.facts b{display:block;font:700 2.4rem var(--d)}.facts span{color:var(--mute);font-size:.9rem}
+.info{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px}
+.info div{background:var(--card);border:1px solid var(--line);border-radius:calc(min(var(--r),18px));padding:22px}.info h3{font-size:1.4rem;margin-bottom:8px}.info p{color:var(--mute)}
+.final{margin-top:90px;padding:70px 5vw;text-align:center;background:var(--ink);color:var(--bg)}.final h2{font-size:clamp(2rem,4.4vw,3.4rem);margin-bottom:22px}
+footer{text-align:center;padding:26px 5vw 40px;font-size:.85rem;color:var(--mute)}
+dialog{margin:auto;width:min(92vw,440px);max-height:88vh;border:0;border-radius:18px;padding:24px;background:var(--card);color:var(--ink)}dialog::backdrop{background:rgba(0,0,0,.6)}
+dialog .x{float:right;font-size:1.6rem}dialog h2{font-size:1.8rem;margin-bottom:10px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--line);font-size:.93rem}.row button{width:30px;height:30px;border-radius:50%;border:1px solid var(--line)}
+dialog input{display:block;width:100%;margin:6px 0 10px;padding:11px;border:1px solid var(--line);border-radius:10px}
+.wa{display:block;text-align:center;background:#1f6e3f;color:#fff;font-weight:700;border-radius:99px;padding:13px;margin-top:8px}
+[hidden]{display:none!important}
+@media (max-width:760px){.links a{display:none}.ch,.ch.r,.ch.c{left:12px;right:12px;width:auto;bottom:20px;padding:18px}.ch h1,.ch h2{font-size:1.9rem}.ch p{font-size:.95rem}.hint{display:none}.notice{font-size:11px;padding:0 10px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
 </style>
 </head>
 <body>
+<div class="notice">
+  <span>Ejemplo de PairX · negocio ficticio</span>
+  <div><a href="/portafolio/">← Portafolio</a><a href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20La%20Espiga" target="_blank" rel="noopener">Quiero una así</a></div>
+</div>
+<nav><a class="logo" href="#story">La Espiga</a><div class="links"><a href="#catalogo">El pan</a><a href="#info">Visítanos</a><button class="cart" id="openCart">Mi canasta (<span id="n">0</span>)</button></div></nav>
 
-<div class="strip">
-  <div class="in">
-    <span>Ejemplo ilustrativo hecho por PairX · negocio ficticio</span>
-    <span class="links">
-      <a href="/portafolio/">← Ver portafolio</a>
-      <a class="pairx-cta" href="https://wa.me/573106995632?text=Hola%2C%20quiero%20una%20p%C3%A1gina%20como%20la%20de%20La%20Espiga">Quiero una página así</a>
-    </span>
+<div id="story" data-clips="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261217_031609_37f8b042-8f7f-47a4-8910-2cb437b73051.mp4 https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261217_031610_58d3d019-9a98-4d31-a0f2-c49a6b5a98f5.mp4 https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20261217_031608_4b17baf4-650e-41eb-b370-d53671c3f7f5.mp4" data-largo="130">
+  <div class="stage">
+    <img src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261217_031417_0d417cbb-8ec3-401e-9088-6fdc73ed9cb8.png&amp;w=1920&amp;q=85" alt="Mostrador de la panadería con pan recién horneado">
+    <canvas aria-hidden="true"></canvas>
+    <div class="ch " data-a="0" data-b="0.25"><small>Panadería de barrio · desde 1987</small><h1>Pan de masa madre, cada mañana.</h1><p>Pan de bono cada hora y croissant de 27 capas. Baja y recorre la panadería.</p><div class='bt'><a class="cta" href="#catalogo">Ver el pan de hoy</a></div></div>
+    <div class="ch r" data-a="0.8" data-b="1.2"><small>La mesa de la ventana</small><h2>Café y almojábana, $4.500.</h2><p>De lunes a viernes, de 6:00 a 9:00 a. m.</p></div>
+    <div class="ch " data-a="1.8" data-b="2.2"><small>El amasijo</small><h2>24 horas de fermentación.</h2><p>La masa madre no se apura. Por eso la corteza cruje.</p></div>
+    <div class="ch c" data-a="2.75" data-b="3"><small>El horno</small><h2>Sale a las 6:00. ¿Te guardamos?</h2><div class='bt'><a class="cta" href="#catalogo">Apartar mi pan</a></div></div>
+    <span class="hint">Desliza</span><span class="bar"><i></i></span>
   </div>
 </div>
 
-<header>
-  <nav class="nav" aria-label="Principal">
-    <a class="marca" href="#inicio"><span aria-hidden="true">E</span>La Espiga</a>
-    <ul>
-      <li><a href="#pan">El pan de hoy</a></li>
-      <li><a href="#casa">La casa</a></li>
-      <li><a href="#horario">Horario</a></li>
-    </ul>
-    <a class="btn btn-cielo" href="https://wa.me/573106995632?text=Hola%20La%20Espiga%2C%20%C2%BFme%20apartan%206%20almoj%C3%A1banas%20para%20las%204%3A00%20p.%20m.%3F">Apartar pan</a>
-  </nav>
-</header>
+<section class="wrap" id="catalogo">
+  <h2>Recién salido del horno</h2><p class="sub">Agrega lo que quieras y lo apartamos para que lo recojas caliente.</p>
+  <div class="tabs" id="tabs"></div>
+  <div class="grid" id="grid"></div>
+</section>
+<section class="wrap" id="casa"><p class="quote">“Mi papá abrió el horno en 1987. Seguimos usando la misma masa madre.”</p><p class="who">Rosa Pineda, segunda generación. Se levanta a las 3:30 para que a las 6 ya huela a pan en toda la cuadra.</p>
+<div class="facts"><div><b>1987</b><span>abrimos el horno</span></div><div><b>24 h</b><span>de fermentación</span></div><div><b>2</b><span>horneadas diarias</span></div></div></section>
+<section class="wrap" id="info">
+  <h2>Pasa por pan caliente</h2><p class="sub" id="open"></p>
+  <div class="info"><div><h3>Horario</h3><p>Lunes a sábado 6:00 a. m. – 8:00 p. m.<br>Domingos y festivos 7:00 a. m. – 1:00 p. m.</p></div><div><h3>Dirección</h3><p>Calle 54 # 13-20<br>Chapinero, Bogotá</p></div><div><h3>Pedidos</h3><p>Apartas por WhatsApp y pagas al recoger. En esta página no se cobra nada.</p></div></div>
+</section>
+<div class="final"><h2>El pan sale a las 6:00. ¿Te guardamos?</h2><a class="cta" href="https://wa.me/573106995632?text=Hola%20La%20Espiga%2C%20quiero%20apartar%3A" target="_blank" rel="noopener">Escribir por WhatsApp</a></div>
+<footer>La Espiga · Chapinero, Bogotá. Negocio ficticio; ejemplo ilustrativo hecho por PairX.</footer>
 
-<main id="inicio">
-  <section class="hero" aria-labelledby="titulo">
-    <div data-rev>
-      <p class="kicker">Panadería de barrio · desde 1987</p>
-      <h1 id="titulo">Pan de <em>masa</em><br>madre, horneado<br>cada mañana.</h1>
-      <p class="sub">Almojábanas, pan de bono y pan de la casa recién salidos del horno. Pide por WhatsApp y te lo apartamos.</p>
-      <div class="acciones">
-        <a class="btn btn-linea" href="#pan">Ver el pan de hoy</a>
-        <a class="btn btn-cielo" href="https://wa.me/573106995632?text=Hola%20La%20Espiga%2C%20%C2%BFme%20apartan%206%20almoj%C3%A1banas%20para%20las%204%3A00%20p.%20m.%3F">Apartar por WhatsApp</a>
-      </div>
-      <p class="meta"><span><b>★ 4,9</b> · 212 reseñas</span><span><b>6:00 a. m.</b> · primera horneada</span><span id="estado-hero"></span></p>
-    </div>
+<dialog id="cartd"><button class="x" id="x" aria-label="Cerrar">×</button><h2>Tu canasta</h2><div id="items"></div>
+<label>Hora de recogida<input id="addr" maxlength="120"></label><p id="total"></p><a class="wa" id="send" target="_blank" rel="noopener">Enviar por WhatsApp</a></dialog>
 
-    <div class="pan" aria-hidden="false">
-      <svg viewBox="0 0 560 520" role="img" aria-label="Hogaza de pan de masa madre con cortes en la corteza y espigas de trigo">
-        <ellipse cx="292" cy="432" rx="212" ry="30" fill="#43281d"/>
-        <ellipse cx="292" cy="414" rx="196" ry="26" fill="#4c2f23"/>
-        <path d="M118 392c-16-24-10-58 4-84 22-54 70-94 148-104 88-11 164 32 182 94 10 32 8 64-4 88-16 26-98 38-174 36-84-2-140-12-156-30Z" fill="#F3CBC3"/>
-        <path d="M118 392c-16-24-10-58 4-84 22-54 70-94 148-104 14-2 28-2 41 0-96 16-142 66-154 128-6 30 4 54 24 72-26-2-52-6-63-12Z" fill="#E3B3AA" opacity=".6"/>
-        <g fill="none" stroke="#57372A" stroke-width="8.5" stroke-linecap="round">
-          <path d="M204 278c42 4 74 18 96 38"/>
-          <path d="M268 254c40 8 70 24 88 44"/>
-          <path d="M332 250c32 12 54 28 68 46" opacity=".85"/>
-        </g>
-        <path d="M170 316c26-38 68-58 112-60" fill="none" stroke="#F7DBD4" stroke-width="5" stroke-linecap="round" opacity=".55"/>
-        <g fill="none" stroke="#57372A" stroke-width="4" stroke-linecap="round" opacity=".5">
-          <path d="M128 384c52 10 122 14 190 12 62-2 112-8 140-16"/>
-          <path d="M128 400c58 8 124 10 186 8 54-2 98-6 128-12" opacity=".8"/>
-        </g>
-        <g fill="#57372A" opacity=".22">
-          <circle cx="222" cy="346" r="2.4"/><circle cx="386" cy="316" r="1.9"/>
-          <circle cx="418" cy="358" r="2.2"/><circle cx="298" cy="382" r="1.7"/>
-          <circle cx="252" cy="304" r="1.6"/>
-        </g>
-        <g class="vapor" fill="none" stroke="#9CCFEA" stroke-width="6" stroke-linecap="round">
-          <path d="M244 168c-16-20 14-34 0-54"/>
-          <path d="M300 156c-16-20 14-34 0-54"/>
-          <path d="M356 168c-16-20 14-34 0-54"/>
-        </g>
-      </svg>
-      <svg class="sello" viewBox="0 0 120 120" aria-hidden="true">
-        <defs><path id="orbita" d="M60,60 m-44,0 a44,44 0 1,1 88,0 a44,44 0 1,1 -88,0"/></defs>
-        <circle cx="60" cy="60" r="58" fill="none" stroke="#9CCFEA" stroke-width="1.5"/>
-        <circle cx="60" cy="60" r="53" fill="#57372A" stroke="#9CCFEA" stroke-width="1"/>
-        <text font-family="Archivo,sans-serif" font-size="11" font-weight="700" letter-spacing="3" fill="#9CCFEA">
-          <textPath href="#orbita" startOffset="2%">HORNEADO HOY ·</textPath>
-        </text>
-        <text x="60" y="70" text-anchor="middle" font-family="Georgia,serif" font-size="26" font-style="italic" fill="#F3CBC3">pan</text>
-      </svg>
-    </div>
-  </section>
-
-  <div class="cinta" aria-hidden="true">
-    <div class="via">
-      <span>Pan de bono</span><span>Almojábanas</span><span>Masa madre</span><span>Tortas por encargo</span><span>Pan aliñado</span><span>Roscones</span><span>Café de origen</span>
-      <span>Pan de bono</span><span>Almojábanas</span><span>Masa madre</span><span>Tortas por encargo</span><span>Pan aliñado</span><span>Roscones</span><span>Café de origen</span>
-    </div>
-  </div>
-
-  <section class="carta" id="pan" aria-labelledby="t-pan">
-    <div class="envoltura">
-      <div data-rev>
-        <span class="ojo">El pan de hoy</span>
-        <h2 id="t-pan">Recién salido <em>del horno</em></h2>
-        <p class="entrada">Precios por unidad. Los encargos se piden con un día de anticipación.</p>
-      </div>
-      <div class="cartas">
-        <div class="grupo" data-rev>
-          <h3>Panes</h3>
-          <ul>
-            <li><div class="fila"><span class="nom">Pan de bono</span><span class="pre">$1.500</span></div><p class="des">Queso costeño, sale cada hora</p></li>
-            <li><div class="fila"><span class="nom">Almojábana</span><span class="pre">$2.000</span></div><p class="des">Suave por dentro, dorada por fuera</p></li>
-            <li><div class="fila"><span class="nom">Pan de masa madre</span><span class="pre">$9.500</span></div><p class="des">Fermentado 24 horas, corteza crujiente</p></li>
-            <li><div class="fila"><span class="nom">Croissant de mantequilla</span><span class="pre">$4.800</span></div><p class="des">Hojaldre de 27 capas</p></li>
-          </ul>
-        </div>
-        <div class="grupo" data-rev>
-          <h3>Dulces</h3>
-          <ul>
-            <li><div class="fila"><span class="nom">Roscón de arequipe</span><span class="pre">$3.500</span></div><p class="des">Con azúcar de colores, como el de antes</p></li>
-            <li><div class="fila"><span class="nom">Torta de naranja</span><span class="pre">$4.200</span></div><p class="des">Porción o entera por encargo</p></li>
-            <li><div class="fila"><span class="nom">Concha de vainilla</span><span class="pre">$2.500</span></div><p class="des">Receta de la abuela</p></li>
-          </ul>
-        </div>
-        <div class="grupo" data-rev>
-          <h3>Encargos</h3>
-          <ul>
-            <li><div class="fila"><span class="nom">Torta de cumpleaños</span><span class="pre">$85.000</span></div><p class="des">20 porciones, decoración a tu gusto</p></li>
-            <li><div class="fila"><span class="nom">Bandeja de pasabocas</span><span class="pre">$70.000</span></div><p class="des">50 unidades surtidas</p></li>
-            <li><div class="fila"><span class="nom">Pan para eventos</span><span class="pre">$24.000</span></div><p class="des">Por docena, con domicilio</p></li>
-          </ul>
-        </div>
-      </div>
-      <p class="nota-precio">Aparta tu pedido por WhatsApp y te guardamos el pan hasta que pases.</p>
-    </div>
-  </section>
-
-  <section class="promo" aria-labelledby="t-promo">
-    <div class="envoltura caja">
-      <div data-rev>
-        <span class="etiqueta">Solo en la mañana</span>
-        <h2 id="t-promo">Café + almojábana <em>$4.500</em></h2>
-        <p>De lunes a viernes, de 6:00 a 9:00 a. m. Para llevar o para tomárselo aquí con calma.</p>
-        <a class="btn" href="https://wa.me/573106995632?text=Hola%20La%20Espiga%2C%20quiero%20apartar%20el%20combo%20de%20la%20ma%C3%B1ana.">Apartar el mío</a>
-      </div>
-      <svg class="taza" viewBox="0 0 240 210" role="img" aria-label="Taza de café humeante con una almojábana">
-        <ellipse cx="118" cy="190" rx="86" ry="12" fill="#452a1f" opacity=".25"/>
-        <path d="M48 78h120v56c0 34-26 54-60 54s-60-20-60-54Z" fill="#F3CBC3" stroke="#57372A" stroke-width="4"/>
-        <path d="M168 92h14c16 0 26 10 26 24s-10 24-26 24h-14" fill="none" stroke="#57372A" stroke-width="4"/>
-        <ellipse cx="108" cy="78" rx="60" ry="13" fill="#57372A"/>
-        <ellipse cx="108" cy="78" rx="50" ry="8" fill="#452a1f"/>
-        <g fill="none" stroke="#57372A" stroke-width="3.5" stroke-linecap="round" opacity=".55">
-          <path d="M94 54c-8-12 8-18 0-30"/><path d="M118 50c-8-12 8-18 0-30"/><path d="M142 54c-8-12 8-18 0-30"/>
-        </g>
-        <circle cx="190" cy="156" r="34" fill="#57372A"/>
-        <circle cx="190" cy="156" r="22" fill="#F3CBC3"/>
-        <circle cx="182" cy="150" r="4" fill="#57372A"/><circle cx="198" cy="158" r="3" fill="#57372A"/>
-      </svg>
-    </div>
-  </section>
-
-  <section class="historia" id="casa" aria-labelledby="t-casa">
-    <div class="envoltura">
-      <div class="duo">
-        <div data-rev>
-          <span class="ojo">Nuestra historia</span>
-          <blockquote id="t-casa">“Mi papá abrió el horno en 1987. Seguimos usando <em>la misma masa madre</em>.”</blockquote>
-          <p class="firma">— Rosa Pineda, segunda generación</p>
-          <div class="datos">
-            <div><b>1987</b><span>abrimos el horno</span></div>
-            <div><b>24 h</b><span>de fermentación</span></div>
-            <div><b>2</b><span>horneadas diarias</span></div>
-          </div>
-        </div>
-        <div class="tarjeta-nota" data-rev>
-          <p>“Me levanto a las 3:30 a. m. para que a las 6 ya huela a pan en toda la cuadra. Si un día algo no le gusta, dígamelo: aquí se hornea para los vecinos.”</p>
-          <p class="quien"><i aria-hidden="true">R</i><span><strong>Rosa Pineda</strong><br>Segunda generación en el horno</span></p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="visita" id="horario" aria-labelledby="t-visita">
-    <div class="envoltura">
-      <div data-rev>
-        <span class="ojo">Horario y ubicación</span>
-        <h2 id="t-visita">Pasa por <em>pan caliente</em></h2>
-      </div>
-      <div class="rejilla">
-        <div data-rev>
-          <ul class="horario">
-            <li><span class="dia">Lunes a sábado</span><span class="hora">6:00 a. m. – 8:00 p. m.</span></li>
-            <li><span class="dia">Domingos y festivos</span><span class="hora">7:00 a. m. – 1:00 p. m.</span></li>
-          </ul>
-          <p class="estado" id="estado-visita"><i aria-hidden="true"></i><span>Consultando horario…</span></p>
-        </div>
-        <div data-rev>
-          <p class="donde"><small>La Espiga · Chapinero</small>Calle 54 # 13-20<br>Bogotá</p>
-          <a class="btn" href="https://www.google.com/maps/search/?api=1&amp;query=Calle%2054%20%2313-20%20Chapinero%20Bogota" target="_blank" rel="noopener">Cómo llegar</a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="final" aria-labelledby="t-final">
-    <div class="envoltura">
-      <h2 id="t-final" data-rev>El pan sale a las <em>6:00</em>. ¿Te guardamos?</h2>
-      <p data-rev>Escríbenos y te apartamos lo que quieras para que lo recojas caliente.</p>
-      <a class="btn btn-cielo" data-rev href="https://wa.me/573106995632?text=Hola%20La%20Espiga%2C%20%C2%BFme%20apartan%206%20almoj%C3%A1banas%20para%20las%204%3A00%20p.%20m.%3F">Apartar por WhatsApp</a>
-    </div>
-  </section>
-</main>
-
-<footer class="pie">
-  <div class="in">
-    <span class="marca">La Espiga · Chapinero, Bogotá</span>
-    <span>Negocio ficticio. Ejemplo ilustrativo hecho por <a href="/portafolio/">PairX</a>.</span>
-  </div>
-</footer>
-
+<script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js"></script>
+<script src="../film.js"></script>
 <script>
-document.documentElement.classList.add('js');
 (function(){
-  // Horario real de la panadería (hora de Bogotá, UTC-5)
-  var sched=["07:00-13:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00","06:00-20:00"];
-  function ahora(){
-    var d=new Date(Date.now()-5*3600*1000);
-    var dia=d.getUTCDay(), min=d.getUTCHours()*60+d.getUTCMinutes(), r=sched[dia].split('-');
-    var a=r[0].split(':'), b=r[1].split(':');
-    return {dia:dia,min:min,abre:+a[0]*60+ +a[1],cierra:+b[0]*60+ +b[1]};
-  }
-  function texto(abierto){
-    return abierto ? 'Abierto ahora · horneando' : 'Cerrado ahora · abre a las 6:00 a. m.';
-  }
-  function pinta(){
-    var s=ahora(), abierto=s.min>=s.abre&&s.min<s.cierra;
-    var hero=document.getElementById('estado-hero'), vis=document.getElementById('estado-visita');
-    if(hero) hero.innerHTML='<b>●</b> '+texto(abierto);
-    if(vis){ vis.firstElementChild.style.background=abierto?'#57372A':'#a86b4f'; vis.lastElementChild.textContent=texto(abierto); }
-  }
-  pinta(); setInterval(pinta,60000);
+"use strict";
+var $=function(i){return document.getElementById(i)},P=[["Pan de bono", "De la casa", 1500, "Queso costeño, sale cada hora"], ["Almojábana", "De la casa", 2000, "Suave por dentro, dorada por fuera"], ["Pan de masa madre", "De la casa", 9500, "Fermentado 24 horas, corteza crujiente"], ["Croissant de mantequilla", "De la casa", 4800, "Hojaldre de 27 capas"], ["Roscón de arequipe", "Dulces", 3500, "Con azúcar de colores, como el de antes"], ["Torta de naranja", "Dulces", 4200, "Porción, o entera por encargo"], ["Concha de vainilla", "Dulces", 2500, "Receta de la abuela"], ["Torta de cumpleaños", "Por encargo", 85000, "20 porciones, decoración a tu gusto"], ["Bandeja de pasabocas", "Por encargo", 70000, "50 unidades surtidas"], ["Pan para eventos", "Por encargo", 24000, "Por docena, con domicilio"]],cat="Todo",cart={};
+var money=function(n){return"$"+n.toLocaleString("es-CO")};
+["Todo", "De la casa", "Dulces", "Por encargo"].forEach(function(c){var b=document.createElement("button");b.textContent=c;b.setAttribute("aria-pressed",c===cat);b.onclick=function(){cat=c;[].forEach.call($("tabs").children,function(x){x.setAttribute("aria-pressed",x===b)});list()};$("tabs").appendChild(b)});
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!==undefined)e.textContent=txt;return e}
+function add(i,d){cart[i]=(cart[i]||0)+d;if(cart[i]<=0)delete cart[i];list();order()}
+function list(){
+  var g=$("grid");g.textContent="";
+  P.forEach(function(p,i){if(cat!=="Todo"&&p[1]!==cat)return;var a=el("article","p"),f=el("div","f"),b=el("button","add"+(cart[i]?" on":""),cart[i]?"Agregado · "+cart[i]:"Agregar");b.onclick=function(){add(i,1)};f.append(el("b","",money(p[2])),b);a.append(el("b","n",p[0]),el("small","",p[3]),f);g.appendChild(a)});
+}
+function order(){
+  var box=$("items"),n=0,sum=0,lines=[];box.textContent="";
+  P.forEach(function(p,i){var k=cart[i];if(!k)return;n+=k;sum+=k*p[2];lines.push("· "+k+" x "+p[0]+" ("+money(p[2])+")");var r=el("div","row"),s=el("span"),less=el("button","","−"),more=el("button","","+");less.setAttribute("aria-label","Quitar uno");more.setAttribute("aria-label","Agregar uno");less.onclick=function(){add(i,-1)};more.onclick=function(){add(i,1)};s.append(less," "+k+" ",more);r.append(el("span","",p[0]),s);box.appendChild(r)});
+  if(!n)box.appendChild(el("p","","Todavía no has agregado nada."));
+  $("n").textContent=n;$("total").textContent=n?"Total: "+money(sum):"";$("send").hidden=!n;
+  $("send").href="https://wa.me/573106995632?text="+encodeURIComponent("Hola La Espiga, quiero apartar:"+"\n"+lines.join("\n")+"\nTotal: "+money(sum)+"\n"+"Hora de recogida"+": "+($("addr").value.trim()||"por confirmar"));
+}
+$("addr").oninput=order;$("openCart").onclick=function(){$("cartd").showModal()};$("x").onclick=function(){$("cartd").close()};$("cartd").onclick=function(e){if(e.target===$("cartd"))$("cartd").close()};
+(function(){var d=new Date(new Date().toLocaleString("en-US",{timeZone:"America/Bogota"})),h=d.getHours()+d.getMinutes()/60,H={"0": [7, 13], "1": [6, 20], "2": [6, 20], "3": [6, 20], "4": [6, 20], "5": [6, 20], "6": [6, 20]}[d.getDay()];$("open").textContent=H&&h>=H[0]&&h<H[1]?"● Abierto ahora":"○ Cerrado ahora · puedes dejar tu pedido"})();
+list();order();
 
-  // Revelado suave al hacer scroll
-  var nodos=[].slice.call(document.querySelectorAll('[data-rev]'));
-  if(!('IntersectionObserver' in window) || matchMedia('(prefers-reduced-motion: reduce)').matches){
-    nodos.forEach(function(n){n.classList.add('vis')}); return;
-  }
-  var obs=new IntersectionObserver(function(es){
-    es.forEach(function(e){ if(e.isIntersecting){ e.target.classList.add('vis'); obs.unobserve(e.target); } });
-  },{threshold:.12,rootMargin:'0px 0px -8% 0px'});
-  nodos.forEach(function(n){obs.observe(n)});
 })();
 </script>
 </body>

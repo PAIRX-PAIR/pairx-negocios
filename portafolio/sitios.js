@@ -9,12 +9,8 @@ window.PAIRX_WORKS = [
   "city": "Bogotá",
   "layout": "split",
   "tagline": "Pan de masa madre, horneado cada mañana.",
-  "sub": "Almojábanas, pan de bono y pan de la casa recién salidos del horno. Pide por WhatsApp y te lo apartamos.",
-  "colors": [
-   "#f7efe2",
-   "#a8551a",
-   "#2e1d12"
-  ],
+  "sub": "Recorres la panadería con el scroll, del mostrador al horno, y apartas tu pan por WhatsApp.",
+  "colors": ["#5A3418", "#F4E9CF", "#F1D58A"],
   "art": "pan"
  },
  {
