@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="es">
+<html lang="es" class="libre">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -107,6 +107,8 @@ dialog h2{font-size:1.5rem}dialog small{display:block;color:var(--mute);margin:1
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
+<link rel="stylesheet" href="../mas.css">
+<style>:root{--m-bg:#0d0d0f;--m-ink:#f4f4f2;--m-card:#19191d;--m-acc:#c6ff3a;--m-acci:#111}.mas{margin-top:340svh;z-index:70}</style>
 </head>
 <body data-s="0">
 <div class="notice">
@@ -124,7 +126,7 @@ dialog h2{font-size:1.5rem}dialog small{display:block;color:var(--mute);margin:1
   <div class="abs wm" aria-hidden="true"><span>NOVA LENTE</span><span>NOVA LENTE</span><span>NOVA LENTE</span><span>NOVA LENTE</span></div>
   <div class="abs plinth" aria-hidden="true"><img alt="" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_020140_5b58d755-d5de-46b6-b66e-ab16bb461339.png&amp;w=1920&amp;q=85"></div>
   <div class="abs glasses" id="gl"><canvas id="cv" width="960" height="540" role="img" aria-label="Gafas de sol girando"></canvas></div>
-  <div class="abs hint mono" id="hint">● pasa el mouse para girar · desliza para ver más</div>
+  <div class="abs hint mono" id="hint">● pasa el mouse para girar · baja para ver más</div>
 
   <div class="abs detail"><img alt="Detalle del lente y el marco" src="https://images.higgs.ai/?default=1&amp;output=webp&amp;url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20261118_014903_73b0f091-ad2d-4039-8a7a-03a8397b45d0.png&amp;w=1600&amp;q=85"></div>
   <div class="abs copy">
@@ -165,6 +167,11 @@ dialog h2{font-size:1.5rem}dialog small{display:block;color:var(--mute);margin:1
   <small>Envíos a todo Colombia. No se cobra nada en esta página.</small>
 </dialog>
 
+<section class="mas" aria-label="Antes de apartarlas">
+  <h2>Antes de apartarlas</h2><p class="m-sub">Todo lo que trae el par, en un solo lugar.</p>
+  <div class="m-grid"><div class="m-card"><h3>Lente fotocromático</h3><p>Se adapta solo a la luz. Protección UV400.</p></div><div class="m-card"><h3>Marco cromo líquido</h3><p>Liviano y flexible, con brillo tornasol.</p></div><div class="m-card"><h3>Patillas con agarre</h3><p>Caucho suave que no resbala con el sudor.</p></div><div class="m-card"><h3>24 g</h3><p>Ajuste envolvente.</p></div></div>
+  <button type="button" class="m-bt pri" id="mapartar">Apartar · $189.000</button>
+</section>
 <script>
 (function(){
 "use strict";
@@ -188,13 +195,11 @@ function go(n){
 }
 mark();
 var acc=0,wt=0;
-addEventListener("wheel",function(e){if($("buy").open||e.ctrlKey)return;e.preventDefault();clearTimeout(wt);wt=setTimeout(function(){acc=0},180);if(Date.now()<lock){acc=0;return}acc+=e.deltaY;if(Math.abs(acc)>40){go(cur+Math.sign(acc));acc=0}},{passive:false});
-addEventListener("keydown",function(e){if($("buy").open||e.ctrlKey||e.metaKey)return;if(["ArrowDown","PageDown"].indexOf(e.key)>-1||(e.key===" "&&e.target===document.body)){e.preventDefault();go(cur+1)}else if(["ArrowUp","PageUp"].indexOf(e.key)>-1){e.preventDefault();go(cur-1)}});
 var ty=0,tx=0;
 addEventListener("touchstart",function(e){ty=e.touches[0].clientY;tx=e.touches[0].clientX},{passive:true});
-addEventListener("touchend",function(e){if($("buy").open)return;var dy=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX,d=Math.abs(dy)>Math.abs(dx)?dy:dx;if(Math.abs(d)>40)go(cur+Math.sign(d))});
-q("[data-go]").forEach(function(b){b.onclick=function(){go(+b.dataset.go)}});
-$("nextb").onclick=function(){go(cur===3?0:cur+1)};
+addEventListener("touchend",function(e){if($("buy").open)return;var dy=ty-e.changedTouches[0].clientY,dx=tx-e.changedTouches[0].clientX,d=Math.abs(dy)>Math.abs(dx)?dy:dx;});
+q("[data-go]").forEach(function(b){b.onclick=function(){irA(+b.dataset.go)}});
+$("nextb").onclick=function(){irA(cur===3?0:cur+1)};
 q(".hot").forEach(function(h){h.onclick=function(){var o=h.classList.contains("open");q(".hot").forEach(function(x){x.classList.remove("open")});if(!o)h.classList.add("open")}});
 
 /* color del lente y pedido */
@@ -229,8 +234,13 @@ if(gl){
 }
 var box=$("gl");
 box.addEventListener("pointerenter",function(){V.playbackRate=2.6;$("hint").textContent="● girando · 2,6×"});
-box.addEventListener("pointerleave",function(){V.playbackRate=1;$("hint").textContent="● pasa el mouse para girar · desliza para ver más"});
+box.addEventListener("pointerleave",function(){V.playbackRate=1;$("hint").textContent="● pasa el mouse para girar · baja para ver más"});
 if(matchMedia("(pointer:fine)").matches&&!reduce)addEventListener("pointermove",function(e){var x=e.clientX/innerWidth*2-1,y=e.clientY/innerHeight*2-1;cvEl.style.transform="translate("+(-26*x)+"px,"+(-16*y)+"px) rotate("+(2*x)+"deg)"});
+var paso=function(){return innerHeight*.85},espera=0;
+function irA(n){scrollTo({top:n*paso(),behavior:reduce?"auto":"smooth"})}
+function seguir(){clearTimeout(espera);var n=Math.min(3,Math.max(0,Math.round(scrollY/paso())));if(n===cur||$("buy").open)return;if(Date.now()<lock){espera=setTimeout(seguir,lock-Date.now()+30);return}go(n)}
+addEventListener("scroll",seguir,{passive:true});
+$("mapartar").onclick=function(){$("buy").showModal()};
 })();
 </script>
 </body>
