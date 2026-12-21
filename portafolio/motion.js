@@ -66,7 +66,7 @@
     var m = Math.min(W, H), i;
     flor(W * 0.2, H * 0.24, m * 0.22, lim(p * 1.3 - 0.2), "#7d1f3d", "#f0a9bd", 1);
     flor(W * 0.82, H * 0.76, m * 0.26, lim(p * 1.3 - 0.3), "#b9700f", "#f8d67a", 2);
-    flor(W * 0.55, H * 0.48, m * 0.42, 0.18 + p * 0.82, C2, C1, 0);
+    flor(W * 0.55, H * 0.48, m * 0.42, 0.38 + p * 0.62, C2, C1, 0);
     for (i = 0; i < 26; i++) {
       var caida = (az(i) + p * (0.6 + az(i + 9))) % 1;
       x.save(); x.translate(az(i + 3) * W + Math.sin(caida * 9 + i) * 24, caida * H); x.rotate(caida * 7 + i);
