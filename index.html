@@ -824,6 +824,29 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .servs-note b{color:var(--fg)}
 @media (max-width:900px){.servs-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.servs-grid{grid-template-columns:1fr}}
+/* comprar y módulo app */
+.buy,.appmod{padding-block:clamp(56px,9vw,120px)}
+.appmod .apps{margin-top:0}
+.buy-box{max-width:760px;margin-top:28px;padding:clamp(16px,3vw,32px);border-radius:24px;background:#fff;color:#14161f;box-shadow:0 20px 60px rgba(20,22,31,.12)}
+.buy-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:16px;background:#eef0f6}
+.buy-tabs button{min-height:52px;border:0;border-radius:12px;background:none;color:inherit;font:700 1.05rem var(--display);cursor:pointer}
+.buy-tabs button[aria-pressed=true]{background:#14161f;color:#fff}
+.buy fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}.buy [hidden]{display:none!important}
+.buy legend,.buy-nom{font-weight:700;margin-bottom:10px}
+.buy-ops{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
+.buy-ops label{display:grid;gap:2px;padding:14px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px #d9dce6;cursor:pointer}
+.buy-ops input,.buy-chips input{position:absolute;opacity:0;pointer-events:none}
+.buy-ops label:has(:checked){box-shadow:inset 0 0 0 2px #3b47d6;background:#eef0ff}
+.buy-ops label:has(:focus-visible),.buy-chips label:has(:focus-visible){outline:2px solid #3b47d6;outline-offset:2px}
+.buy-ops span{font-size:.85rem;color:#565b6e}
+.buy-chips{display:flex;flex-wrap:wrap;gap:8px}
+.buy-chips span{display:block;padding:11px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px #d9dce6;cursor:pointer;font-size:.92rem}
+.buy-chips input:checked+span{background:#14161f;color:#fff;box-shadow:none}
+.buy-mas{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.buy-mas input{width:20px;height:20px;flex:none}
+.buy-nom{display:grid;gap:6px;margin-top:20px}.buy-nom input{background:#fff;color:#14161f;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #d9dce6;font:400 16px inherit}
+.buy-total{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 14px}.buy-total p{display:grid}.buy-total span{font-size:.82rem;color:#565b6e}.buy-total b{font:700 1.9rem/1.1 var(--display);letter-spacing:-.03em}
+.buy #buySend{width:100%;justify-content:center}
+.buy-nota{font-size:.82rem;color:#565b6e;margin-top:12px}.buy-nota a{color:inherit;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="v3.css?v=3">
 </head>
@@ -836,11 +859,12 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
     <a class="brand" href="#top" aria-label="PairX, inicio"><i aria-hidden="true"></i>PairX</a>
     <nav class="nav-links" aria-label="Principal">
       <a href="#portafolio">Portafolio</a>
+      <a href="#comprar">Comprar</a>
       <a href="#cotiza">Planes</a>
       <a href="#incluye">Qué incluye</a>
       <a href="#proceso">Cómo trabajamos</a>
       <a href="#servicios">Servicios</a>
-      <a href="#apps">Apps</a>
+      <a href="#app">Apps</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
     <div style="display:flex;gap:6px;align-items:center">
@@ -897,6 +921,32 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 <div class="band" role="img" aria-label="Hacemos páginas para panaderías, barberías, talleres, floristerías, restaurantes, ferreterías, peluquerías, veterinarias, papelerías, tiendas de barrio, consultorios, gimnasios, tiendas de ropa y emprendimientos">
   <div class="band-track" id="band" aria-hidden="true"></div>
 </div>
+
+<!-- ======================= COMPRAR EN 3 TOQUES ======================= -->
+<section class="buy s-paper" id="comprar" aria-labelledby="buy-title">
+  <div class="wrap">
+    <p class="eyebrow">Comprar</p>
+    <h2 class="h2" id="buy-title">Pide la tuya en <em>tres toques</em>.</h2>
+    <div class="buy-box">
+      <div class="buy-tabs" role="group" aria-label="Qué quieres"><button type="button" data-tipo="web" aria-pressed="true">Página web</button><button type="button" data-tipo="app" aria-pressed="false">App</button></div>
+      <form id="buyForm">
+        <fieldset data-para="web"><legend>Elige tu página</legend><div class="buy-ops" id="buyPlans"></div></fieldset>
+        <fieldset data-para="app" hidden><legend>¿Para quién es?</legend><div class="buy-ops">
+          <label><input type="radio" name="app" value="negocio" checked><b>Un negocio</b><span>Desde $1.200.000</span></label>
+          <label><input type="radio" name="app" value="franquicia"><b>Franquicia o varios</b><span>Desde $3.000.000 · más extensa</span></label>
+        </div></fieldset>
+        <fieldset data-para="app" hidden><legend>¿Qué debe hacer?</legend><div class="buy-chips">
+          <label><input type="checkbox" name="hace" value="Pedidos y caja"><span>Pedidos y caja</span></label><label><input type="checkbox" name="hace" value="Inventario"><span>Inventario</span></label><label><input type="checkbox" name="hace" value="Citas y turnos"><span>Citas y turnos</span></label><label><input type="checkbox" name="hace" value="Órdenes de trabajo"><span>Órdenes de trabajo</span></label><label><input type="checkbox" name="hace" value="Clientes y cobros"><span>Clientes y cobros</span></label>
+        </div>
+        <label class="buy-mas"><input type="checkbox" id="buyCombo"> <span>Sumar página web Local al <b>50%</b></span></label></fieldset>
+        <label class="buy-nom">Nombre de tu negocio (opcional)<input type="text" id="buyNombre" maxlength="60" autocomplete="organization"></label>
+        <div class="buy-total" aria-live="polite"><p><span>Pago único desde</span><b id="buyUnico"></b></p><p><span>Cada mes desde</span><b id="buyMes"></b></p></div>
+        <a class="btn btn-wa" id="buySend" href="#" target="_blank" rel="noopener"><span class="btn-in">Pedir por WhatsApp <span class="arw">→</span></span></a>
+        <p class="buy-nota">No pagas nada aquí: te confirmamos el precio antes de empezar. <a href="#cotiza">Ver todo lo que incluye y sumar extras</a></p>
+      </form>
+    </div>
+  </div>
+</section>
 
 <!-- ======================= PORTAFOLIO ======================= -->
 <section class="folio s-ultra" id="portafolio" aria-labelledby="folio-title">
@@ -1025,6 +1075,40 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         </table>
       </div>
     </details>
+  </div>
+</section>
+
+<!-- ======================= MÓDULO APP ======================= -->
+<section class="appmod s-dark" id="app" aria-label="Apps a la medida">
+  <div class="wrap">
+    <div class="apps" data-reveal>
+      <div class="apps-tx">
+        <p class="eyebrow">También hacemos apps</p>
+        <h3>No solo páginas: <em>apps</em> para tu negocio.</h3>
+        <p class="lead">Apps que se instalan en el celular o el computador para llevar el día a día de tu negocio. Las diseñamos a tu medida, con tu marca, y te enseñamos a usarlas.</p>
+        <ul class="apps-tags"><li>Pedidos y caja</li><li>Inventario</li><li>Citas y turnos</li><li>Órdenes de trabajo</li><li>Clientes y cobros</li></ul>
+        <div class="apps-price"><p><span><strong>Para tu negocio</strong></span><b>Desde $1.200.000</b><span>pago único · un solo negocio</span></p><p><span><strong>Franquicia o varios negocios</strong></span><b>Desde $3.000.000</b><span>pago único · más extensa y personalizada</span></p><p><b>Desde $59.000</b><span>al mes · servidor, copias y soporte</span></p></div>
+        <p class="apps-inc">Incluye diseño con tu marca, instalación en tus celulares y computadores, capacitación para tu equipo y un mes de ajustes.</p>
+        <details class="med"><summary class="medida-tit">Dos que ya funcionan todos los días<span class="pm" aria-hidden="true"></span></summary>
+        <ul class="medida">
+          <li><b>SMI Taller · mecanizado industrial</b><span>Órdenes del ingreso al despacho, cotizador con utilidad, planos y fotos por orden, operarios que entran con QR y nómina con prestaciones.</span></li>
+          <li><b>Studio Bamboo · estudio de arquitectura</b><span>Obras con presupuesto y control de compras, cotizaciones con firma, QR en cada obra y grupos con chat. Su versión para cualquier estudio es <a href="#apps">Trazo</a>.</span></li>
+        </ul></details>
+        <a class="apps-combo" href="#cotiza" data-combo><b>Combo:</b> con tu app, la página Vitrina o Local va al <b>50%</b>. Ármalo en el cotizador →</a>
+        <div class="apps-ctas"><a class="btn btn-primary magnet" href="#comprar" data-comprar="app"><span class="btn-in">Armar mi app <span class="arw">→</span></span></a>
+          <button type="button" class="apps-play" id="appsPlay" aria-haspopup="dialog"><span class="pl" aria-hidden="true"><img src="media/apps/faena.jpg" alt="" width="54" height="96" loading="lazy"><i></i></span><span><b>¿Quieres ver una app real?</b>Mira Faena en video · 20 s</span></button>
+          <a class="btn btn-light magnet" href="#contacto" data-pick="medida"><span class="btn-in">Cuéntanos qué app necesitas <span class="arw">→</span></span></a>
+        </div>
+      </div>
+      <div>
+        <ul class="apps-row" aria-label="Ejemplos de apps (ilustrativos)">
+          <li class="aph"><div class="s"><p class="t">Pedidos de hoy</p><div class="k"><span><b>18</b>pedidos</span><span><b>$412k</b>en caja</span></div><div class="r"><span>Mesa 4 · 2 pizzas</span><i>Listo</i></div><div class="r"><span>Domicilio · Calle 5</span><i>En camino</i></div><div class="r"><span>Mesa 1 · 3 bebidas</span><i>Nuevo</i></div><div class="btn-m">+ Nuevo pedido</div></div></li>
+          <li class="aph"><div class="s"><p class="t">Inventario</p><div class="r"><span>Harina</span><span class="ok"></span></div><div class="bar"><i style="width:72%"></i></div><div class="r"><span>Queso mozzarella</span><span class="ok warn"></span></div><div class="bar"><i style="width:28%"></i></div><div class="r"><span>Tomate</span><span class="ok"></span></div><div class="bar"><i style="width:60%"></i></div><div class="btn-m">Pedir al proveedor</div></div></li>
+          <li class="aph"><div class="s"><p class="t">Citas · martes</p><div class="r"><span>9:00 · Corte</span><i>Ana</i></div><div class="r"><span>10:30 · Barba</span><i>Luis</i></div><div class="r"><span>12:00 · Libre</span><span class="ok"></span></div><div class="r"><span>3:00 · Color</span><i>Ana</i></div><div class="btn-m">Agendar</div></div></li>
+        </ul>
+        <span class="apps-note">Ejemplos ilustrativos · cada app se hace a la medida</span>
+      </div>
+    </div>
   </div>
 </section>
 
@@ -1169,34 +1253,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       </li>
     </ul>
     <p class="suite-note" data-reveal>El pago es mensual o anual (el anual paga 10 meses). Para activar tu plan nos escribes por WhatsApp.</p>
-    <div class="apps" data-reveal>
-      <div class="apps-tx">
-        <p class="eyebrow">También hacemos apps</p>
-        <h3>No solo páginas: <em>apps</em> para tu negocio.</h3>
-        <p class="lead">Apps que se instalan en el celular o el computador para llevar el día a día de tu negocio. Las diseñamos a tu medida, con tu marca, y te enseñamos a usarlas.</p>
-        <ul class="apps-tags"><li>Pedidos y caja</li><li>Inventario</li><li>Citas y turnos</li><li>Órdenes de trabajo</li><li>Clientes y cobros</li></ul>
-        <div class="apps-price"><p><span><strong>Para tu negocio</strong></span><b>Desde $1.200.000</b><span>pago único · un solo negocio</span></p><p><span><strong>Franquicia o varios negocios</strong></span><b>Desde $3.000.000</b><span>pago único · más extensa y personalizada</span></p><p><b>Desde $59.000</b><span>al mes · servidor, copias y soporte</span></p></div>
-        <p class="apps-inc">Incluye diseño con tu marca, instalación en tus celulares y computadores, capacitación para tu equipo y un mes de ajustes.</p>
-        <details class="med"><summary class="medida-tit">Dos que ya funcionan todos los días<span class="pm" aria-hidden="true"></span></summary>
-        <ul class="medida">
-          <li><b>SMI Taller · mecanizado industrial</b><span>Órdenes del ingreso al despacho, cotizador con utilidad, planos y fotos por orden, operarios que entran con QR y nómina con prestaciones.</span></li>
-          <li><b>Studio Bamboo · estudio de arquitectura</b><span>Obras con presupuesto y control de compras, cotizaciones con firma, QR en cada obra y grupos con chat. Su versión para cualquier estudio es <a href="#apps">Trazo</a>.</span></li>
-        </ul></details>
-        <a class="apps-combo" href="#cotiza" data-combo><b>Combo:</b> con tu app, la página Vitrina o Local va al <b>50%</b>. Ármalo en el cotizador →</a>
-        <div class="apps-ctas">
-          <button type="button" class="apps-play" id="appsPlay" aria-haspopup="dialog"><span class="pl" aria-hidden="true"><img src="media/apps/faena.jpg" alt="" width="54" height="96" loading="lazy"><i></i></span><span><b>¿Quieres ver una app real?</b>Mira Faena en video · 20 s</span></button>
-          <a class="btn btn-light magnet" href="#contacto" data-pick="medida"><span class="btn-in">Cuéntanos qué app necesitas <span class="arw">→</span></span></a>
-        </div>
-      </div>
-      <div>
-        <ul class="apps-row" aria-label="Ejemplos de apps (ilustrativos)">
-          <li class="aph"><div class="s"><p class="t">Pedidos de hoy</p><div class="k"><span><b>18</b>pedidos</span><span><b>$412k</b>en caja</span></div><div class="r"><span>Mesa 4 · 2 pizzas</span><i>Listo</i></div><div class="r"><span>Domicilio · Calle 5</span><i>En camino</i></div><div class="r"><span>Mesa 1 · 3 bebidas</span><i>Nuevo</i></div><div class="btn-m">+ Nuevo pedido</div></div></li>
-          <li class="aph"><div class="s"><p class="t">Inventario</p><div class="r"><span>Harina</span><span class="ok"></span></div><div class="bar"><i style="width:72%"></i></div><div class="r"><span>Queso mozzarella</span><span class="ok warn"></span></div><div class="bar"><i style="width:28%"></i></div><div class="r"><span>Tomate</span><span class="ok"></span></div><div class="bar"><i style="width:60%"></i></div><div class="btn-m">Pedir al proveedor</div></div></li>
-          <li class="aph"><div class="s"><p class="t">Citas · martes</p><div class="r"><span>9:00 · Corte</span><i>Ana</i></div><div class="r"><span>10:30 · Barba</span><i>Luis</i></div><div class="r"><span>12:00 · Libre</span><span class="ok"></span></div><div class="r"><span>3:00 · Color</span><i>Ana</i></div><div class="btn-m">Agendar</div></div></li>
-        </ul>
-        <span class="apps-note">Ejemplos ilustrativos · cada app se hace a la medida</span>
-      </div>
-    </div>
+    
   </div>
 </section>
 
@@ -1282,11 +1339,12 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 
 <div class="stick-bar" id="stick" aria-label="Accesos rápidos">
   <a class="tab" href="#portafolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg>Ejemplos</a>
-  <a class="tab" href="#cotiza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7zM8 8h.01"/></svg>Planes</a>
+  <a class="tab" href="#comprar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7zM8 8h.01"/></svg>Comprar</a>
   <a class="tab" href="#preguntas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 113.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Dudas</a>
   <a class="tab wa" href="https://wa.me/573106995632?text=Hola%20PairX%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20precios%20y%20tiempos%3F" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
 </div>
 
+<script src="comprar.js" defer></script>
 <script src="analytics.js" defer></script>
 <script src="halftone.js?v=4" defer></script>
 <script src="portafolio/sitios.js?v=20"></script>
@@ -1328,6 +1386,8 @@ const CONFIG = {
     { id: "correo", price: 5000, per: "mes",  name: "Correos con tu dominio",        hint: "hola@tunegocio.co", monthly: true }
   ]
 };
+
+window.PAIRX_CONFIG = CONFIG; // lo usa comprar.js
 
 const cop = n => "$" + n.toLocaleString("es-CO");
 const addonPrice = a => (a.from ? "Desde " : "") + cop(a.price) + (a.per ? "/" + a.per : "");

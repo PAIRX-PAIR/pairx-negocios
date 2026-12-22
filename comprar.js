@@ -1,0 +1,47 @@
+/* Compra rápida: elegir, ver el precio y pedir por WhatsApp */
+(function () {
+  var caja = document.getElementById("buyForm");
+  if (!caja) return;
+  var $ = function (s) { return document.querySelector(s); };
+  var CONFIG = window.PAIRX_CONFIG, planes = CONFIG.plans, tipo = "web";
+  var APP = { negocio: { n: "app para un negocio", p: 1200000 }, franquicia: { n: "app para franquicia o varios negocios", p: 3000000 } };
+  var MES_APP = 59000;
+  var plata = function (n) { return "$" + n.toLocaleString("es-CO"); };
+  $("#buyPlans").innerHTML = Object.keys(planes).map(function (id) {
+    var p = planes[id];
+    return '<label><input type="radio" name="plan" value="' + id + '"' + (id === "local" ? " checked" : "") + "><b>" + p.name + "</b><span>" + plata(p.price) + " · " + plata(p.mant) + "/mes</span></label>";
+  }).join("");
+  function pintar() {
+    var unico, mes, lineas, nombre = $("#buyNombre").value.trim();
+    if (tipo === "web") {
+      var p = planes[caja.elements.plan.value];
+      unico = p.price; mes = p.mant;
+      lineas = ["Hola PairX, quiero una página web.", "Plan: " + p.name];
+    } else {
+      var a = APP[caja.elements.app.value];
+      var hace = [].filter.call(caja.querySelectorAll("[name=hace]"), function (c) { return c.checked; }).map(function (c) { return c.value; });
+      var combo = $("#buyCombo").checked;
+      unico = a.p + (combo ? Math.round(planes.local.price / 2) : 0);
+      mes = MES_APP + (combo ? planes.local.mant : 0);
+      lineas = ["Hola PairX, quiero una " + a.n + "."];
+      if (hace.length) lineas.push("Que haga: " + hace.join(", "));
+      if (combo) lineas.push("Con página web Local al 50%.");
+    }
+    if (nombre) lineas.push("Mi negocio: " + nombre);
+    lineas.push("Vi: desde " + plata(unico) + " de pago único y " + plata(mes) + " al mes.");
+    $("#buyUnico").textContent = plata(unico);
+    $("#buyMes").textContent = plata(mes);
+    $("#buySend").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n"));
+  }
+  function elegir(t) {
+    tipo = t;
+    document.querySelectorAll(".buy [data-tipo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tipo === t)); });
+    document.querySelectorAll(".buy fieldset[data-para]").forEach(function (e) { e.hidden = e.dataset.para !== t; });
+    pintar();
+  }
+  document.querySelectorAll(".buy [data-tipo]").forEach(function (b) { b.addEventListener("click", function () { elegir(b.dataset.tipo); }); });
+  document.querySelectorAll("[data-comprar]").forEach(function (a) { a.addEventListener("click", function () { elegir(a.dataset.comprar); }); });
+  caja.addEventListener("input", pintar);
+  caja.addEventListener("submit", function (e) { e.preventDefault(); $("#buySend").click(); });
+  pintar();
+})();
