@@ -20,11 +20,12 @@
     } else {
       var a = APP[caja.elements.app.value];
       var hace = [].filter.call(caja.querySelectorAll("[name=hace]"), function (c) { return c.checked; }).map(function (c) { return c.value; });
-      var combo = $("#buyCombo").checked;
-      unico = a.p + (combo ? Math.round(planes.local.price / 2) : 0);
+      var combo = $("#buyCombo").checked, sigo = $("#buySigo").checked;
+      unico = (sigo ? Math.round(a.p * 0.85) : a.p) + (combo ? Math.round(planes.local.price / 2) : 0);
       mes = MES_APP + (combo ? planes.local.mant : 0);
       lineas = ["Hola PairX, quiero una " + a.n + "."];
       if (hace.length) lineas.push("Que haga: " + hace.join(", "));
+      if (sigo) lineas.push("Los sigo en redes: 15% menos en la app.");
       if (combo) lineas.push("Con página web Local al 50%.");
     }
     if (nombre) lineas.push("Mi negocio: " + nombre);

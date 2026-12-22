@@ -842,6 +842,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .buy-chips{display:flex;flex-wrap:wrap;gap:8px}
 .buy-chips span{display:block;padding:11px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px #d9dce6;cursor:pointer;font-size:.92rem}
 .buy-chips input:checked+span{background:#14161f;color:#fff;box-shadow:none}
+.buy-red{display:inline-block;margin:6px 0 0 30px;font-size:.88rem;font-weight:700;color:#3b47d6}
 .buy-mas{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.buy-mas input{width:20px;height:20px;flex:none}
 .buy-nom{display:grid;gap:6px;margin-top:20px}.buy-nom input{background:#fff;color:#14161f;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #d9dce6;font:400 16px inherit}
 .buy-total{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 14px}.buy-total p{display:grid}.buy-total span{font-size:.82rem;color:#565b6e}.buy-total b{font:700 1.9rem/1.1 var(--display);letter-spacing:-.03em}
@@ -938,6 +939,8 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         <fieldset data-para="app" hidden><legend>¿Qué debe hacer?</legend><div class="buy-chips">
           <label><input type="checkbox" name="hace" value="Pedidos y caja"><span>Pedidos y caja</span></label><label><input type="checkbox" name="hace" value="Inventario"><span>Inventario</span></label><label><input type="checkbox" name="hace" value="Citas y turnos"><span>Citas y turnos</span></label><label><input type="checkbox" name="hace" value="Órdenes de trabajo"><span>Órdenes de trabajo</span></label><label><input type="checkbox" name="hace" value="Clientes y cobros"><span>Clientes y cobros</span></label>
         </div>
+        <label class="buy-mas"><input type="checkbox" id="buySigo"> <span>Ya sigo a PairX en redes: <b>15% menos</b> en la app</span></label>
+        <a class="buy-red" href="https://www.tiktok.com/@pairx00" target="_blank" rel="noopener">Seguirnos en TikTok @pairx00 →</a>
         <label class="buy-mas"><input type="checkbox" id="buyCombo"> <span>Sumar página web Local al <b>50%</b></span></label></fieldset>
         <label class="buy-nom">Nombre de tu negocio (opcional)<input type="text" id="buyNombre" maxlength="60" autocomplete="organization"></label>
         <div class="buy-total" aria-live="polite"><p><span>Pago único desde</span><b id="buyUnico"></b></p><p><span>Cada mes desde</span><b id="buyMes"></b></p></div>
@@ -1088,6 +1091,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         <p class="lead">Apps que se instalan en el celular o el computador para llevar el día a día de tu negocio. Las diseñamos a tu medida, con tu marca, y te enseñamos a usarlas.</p>
         <ul class="apps-tags"><li>Pedidos y caja</li><li>Inventario</li><li>Citas y turnos</li><li>Órdenes de trabajo</li><li>Clientes y cobros</li></ul>
         <div class="apps-price"><p><span><strong>Para tu negocio</strong></span><b>Desde $1.200.000</b><span>pago único · un solo negocio</span></p><p><span><strong>Franquicia o varios negocios</strong></span><b>Desde $3.000.000</b><span>pago único · más extensa y personalizada</span></p><p><b>Desde $59.000</b><span>al mes · servidor, copias y soporte</span></p></div>
+        <p class="apps-inc"><b>Síguenos en redes y tu app tiene 15% menos</b> en el pago único.</p>
         <p class="apps-inc">Incluye diseño con tu marca, instalación en tus celulares y computadores, capacitación para tu equipo y un mes de ajustes.</p>
         <details class="med"><summary class="medida-tit">Dos que ya funcionan todos los días<span class="pm" aria-hidden="true"></span></summary>
         <ul class="medida">
