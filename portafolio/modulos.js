@@ -1,20 +1,21 @@
 /* PairX: la demo se usa por módulos, sin scroll. Cada sección es una pantalla y lo que no cabe va por páginas. */
 (function () {
-  function escenas() {
-    var max = function () { return document.documentElement.scrollHeight - innerHeight; };
-    if (max() < innerHeight * 0.5) return;
+  function escenas(enPortada) {
+    var max = function () { return Math.max(0, document.documentElement.scrollHeight - innerHeight); };
+    if (max() < innerHeight * 0.35) return null;
     var n = Math.max(2, Math.min(5, Math.round(max() / innerHeight) + 1)), i = 0;
+    var activa = function () { return !enPortada || enPortada(); };
     var css = document.createElement("style");
-    css.textContent = "html,body{overflow:hidden!important;overscroll-behavior:none}" +
-      ".mx-pasos{position:fixed;z-index:60;right:6px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:99px;background:rgba(20,20,20,.62);color:#fff;backdrop-filter:blur(8px)}" +
+    css.textContent = "html{overflow:hidden!important;overscroll-behavior:none}body{overflow:visible!important}" +
+      ".mx-pasos[hidden]{display:none}.mx-pasos{position:fixed;z-index:60;right:6px;top:50%;translate:0 -50%;display:flex;flex-direction:column;align-items:center;gap:2px;padding:4px;border-radius:99px;background:rgba(20,20,20,.62);color:#fff;backdrop-filter:blur(8px)}" +
       ".mx-pasos button{font:700 18px system-ui;width:30px;height:30px;border:0;background:none;color:inherit;cursor:pointer;border-radius:50%}.mx-pasos i{font:700 11px system-ui;font-style:normal}";
     document.head.appendChild(css);
-    var nav = document.createElement("nav");
+    var nav = document.createElement("div");
     nav.className = "mx-pasos";
-    nav.setAttribute("aria-label", "Escenas");
+    nav.setAttribute("role", "group"); nav.setAttribute("aria-label", "Escenas"); nav.style.cssText = "left:auto;width:auto;height:auto;margin:0";
     nav.innerHTML = '<button type="button" data-d="-1" aria-label="Escena anterior">↑</button><i></i><button type="button" data-d="1" aria-label="Escena siguiente">↓</button>';
     document.body.append(nav);
-    function ir(k) { i = Math.max(0, Math.min(n - 1, k)); nav.querySelector("i").textContent = (i + 1) + "/" + n; window.scrollTo({ top: max() * i / (n - 1), behavior: "smooth" }); }
+    function ir(k) { if (!activa()) return; i = Math.max(0, Math.min(n - 1, k)); nav.querySelector("i").textContent = (i + 1) + "/" + n; window.scrollTo({ top: max() * i / (n - 1), behavior: "smooth" }); }
     nav.onclick = function (e) { var b = e.target.closest("[data-d]"); if (b) ir(i + +b.dataset.d); };
     var y = null;
     addEventListener("touchstart", function (e) { y = e.target.closest("dialog,button,input,select,a,nav") ? null : e.touches[0].clientY; }, { passive: true });
@@ -24,6 +25,7 @@
     addEventListener("keydown", function (e) { if (e.key === "ArrowDown" || e.key === "PageDown") ir(i + 1); if (e.key === "ArrowUp" || e.key === "PageUp") ir(i - 1); });
     ir(0);
     window.PairxEscenas = { total: n, ir: ir };
+    return { ver: function (si) { nav.hidden = !si; if (si) ir(0); } };
   }
   function arrancar() {
     var B = document.body;
@@ -34,20 +36,20 @@
     /* las cintas decorativas no son una pantalla */
     bloques = bloques.filter(function (b, i) { var cinta = i && b.offsetHeight < 120 && !b.querySelector("h2,h3,form,a"); if (cinta) b.style.display = "none"; return !cinta; });
     var demo = (location.pathname.match(/portafolio\/([^\/]+)/) || [])[1];
-    if (bloques.length < 2 || /^(belleza|hotel|marca|tienda-fit|zapateria)$/.test(demo)) { escenas(); return; }
+    var mas = document.querySelector("body > section.mas"), principal = document.querySelector("body > main");
+    if (mas && principal && bloques.filter(function (b) { return b !== mas && b.tagName !== "FOOTER"; }).length < 2) bloques = [principal, mas];
+    if (bloques.length < 2) { escenas(); return; }
 
     var css = document.createElement("style");
     css.textContent =
-      "html,body{overflow:hidden!important;height:100%!important;scroll-behavior:auto!important}" +
-      ".mx-b{position:fixed!important;left:0!important;right:0!important;top:var(--mx-top)!important;bottom:var(--mx-dock)!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding-top:10px!important;padding-bottom:52px!important;overflow:hidden!important;z-index:5;transform:none!important}" +
-      ".mx-b.mx-hero{padding:0!important}.mx-b.mx-hero>*{max-height:100%}" +
-      ".mx-b [data-mx-sticky]{position:relative!important;top:0!important;height:100%!important;min-height:0!important}" +
+      "html{overflow:hidden!important;overscroll-behavior:none}body{overflow:visible!important}" +
+      ".mx-b{position:fixed!important;left:0!important;right:0!important;top:var(--mx-top)!important;bottom:var(--mx-dock)!important;height:auto!important;min-height:0!important;max-height:none!important;margin:0!important;padding-top:10px!important;padding-bottom:52px!important;overflow:hidden!important;z-index:30;transform:none!important}" +
       ".mx-off,.mx-b.mx-oculto{display:none!important}" +
       ".mx-b.mx-activo{animation:mx-in .3s ease}@keyframes mx-in{from{opacity:0;translate:20px 0}}" +
       ".mx-b.mx-activo .reveal,.mx-b.mx-activo [data-reveal]{opacity:1!important;transform:none!important}" +
       ".mx-dock{position:fixed;left:0;right:0;bottom:0;height:var(--mx-dock);z-index:40;display:flex;justify-content:center;gap:4px;padding:6px 8px;box-sizing:border-box;background:var(--mx-bg);color:var(--mx-fg);border-top:1px solid color-mix(in srgb,var(--mx-fg) 18%,transparent)}" +
       ".mx-dock button,.mx-sub button,.mx-pag button{font:inherit;cursor:pointer;color:inherit;background:none;border:0}" +
-      ".mx-dock button{flex:1;max-width:150px;min-width:0;border-radius:14px;font-size:12px;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
+      ".mx-dock button{flex:1;max-width:150px;min-width:0;border-radius:14px;padding:0 1px;margin:0;width:auto;min-height:0;letter-spacing:0;text-transform:none;font-size:11px!important;font-weight:700;line-height:1.2;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}" +
       ".mx-dock button[aria-selected=true],.mx-sub button[aria-selected=true]{background:var(--mx-fg);color:var(--mx-bg)}" +
       ".mx-sub,.mx-pag{position:fixed;z-index:41;left:50%;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;background:var(--mx-bg);color:var(--mx-fg);box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:nowrap;max-width:96vw}" +
       ".mx-sub{top:calc(var(--mx-top) + 4px)}.mx-sub button{border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;max-width:30vw;overflow:hidden;text-overflow:ellipsis}" +
@@ -69,10 +71,13 @@
     var resto = bloques.slice(1), grupos = [[bloques[0]]], huecos = Math.min(4, resto.length);
     for (var g = 0; g < huecos; g++) grupos.push(resto.slice(Math.round(g * resto.length / huecos), Math.round((g + 1) * resto.length / huecos)));
 
-    var sub = document.createElement("div"), pag = document.createElement("div"), dock = document.createElement("nav");
+    var sub = document.createElement("div"), pag = document.createElement("div"), dock = document.createElement("div");
     sub.className = "mx-sub"; pag.className = "mx-pag"; dock.className = "mx-dock";
     pag.innerHTML = '<button type="button" data-d="-1" aria-label="Anterior">‹</button><span></span><button type="button" data-d="1" aria-label="Siguiente">›</button>';
     var propios = {
+      panaderia: ["Inicio", "Panadería", "Visítanos"],
+      "tienda-fit": ["Inicio", "Más sabores"], zapateria: ["Inicio", "Catálogo"], belleza: ["Inicio", "Más mieles"], marca: ["Inicio", "Más gafas"],
+      ropa: ["Inicio", "Colección", "Tienda", "Visítanos", "Más"],
       arquitectura: ["Inicio", "Obras", "Índice", "Proceso", "Contacto"],
       barberia: ["Inicio", "Historia", "Precios", "Turno", "Horario"],
       consultorio: ["Inicio", "Servicios", "Primera cita", "Visítanos", "Agendar"],
@@ -93,16 +98,15 @@
     raiz.setProperty("--mx-bg", fondo); raiz.setProperty("--mx-fg", tinta); raiz.setProperty("--mx-dock", "56px");
 
     function medirTop() {
-      var h = document.querySelector("body > header"), t = 0;
+      var h = document.querySelector("body > header") || document.querySelector("body > .notice"), t = 0;
       if (h) { var cs = getComputedStyle(h), r = h.getBoundingClientRect(); if (r.top < 80 && r.height < 130 && cs.display !== "none") t = Math.max(0, r.bottom); }
       raiz.setProperty("--mx-top", t + "px");
     }
-    bloques.forEach(function (b) {
+    var portada = bloques[0], recorrido = null;
+    bloques.slice(1).forEach(function (b) {
       b.classList.add("mx-b", "mx-oculto");
-      if (/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(b).backgroundColor)) b.style.backgroundColor = getComputedStyle(B).backgroundColor.indexOf("rgba(0, 0, 0, 0)") < 0 ? getComputedStyle(B).backgroundColor : "#fff";
-      [].forEach.call(b.querySelectorAll("*"), function (e) { if (getComputedStyle(e).position === "sticky") e.setAttribute("data-mx-sticky", ""); });
+      if (/rgba\(0, 0, 0, 0\)|transparent/.test(getComputedStyle(b).backgroundColor)) b.style.backgroundColor = fondo;
     });
-    bloques[0].classList.add("mx-hero");
 
     /* páginas */
     var INDIVISIBLE = /^(ARTICLE|FIGURE|BUTTON|A|SVG|CANVAS|VIDEO|PICTURE|IMG|TABLE|LABEL|P|H1|H2|H3|H4|SELECT|SCRIPT|STYLE|DETAILS|DIALOG)$/i;
@@ -115,7 +119,15 @@
         else salida.push(c);
       });
     }
-    function cabe(b) { return b.scrollHeight <= b.clientHeight + 2; }
+    /* cabe si ningún texto o control queda por debajo del borde (los adornos no cuentan) */
+    function cabe(b) {
+      if (b.scrollHeight <= b.clientHeight + 2) return true;
+      var lim = b.getBoundingClientRect().bottom - 2;
+      return [].every.call(b.querySelectorAll("h1,h2,h3,h4,p,a,button,input,select,textarea,li,label,td,dt,dd,figure,img"), function (e) {
+        var r = e.getBoundingClientRect();
+        return !r.height || r.bottom <= lim || /absolute|fixed/.test(getComputedStyle(e).position) || e.closest("[aria-hidden=true]");
+      });
+    }
     function limpiar(b) {
       [].forEach.call(b.querySelectorAll(".mx-off"), function (e) { e.classList.remove("mx-off"); });
       [].forEach.call(b.querySelectorAll("[data-mx-zoom]"), function (e) { e.style.zoom = ""; e.removeAttribute("data-mx-zoom"); });
@@ -129,7 +141,7 @@
     }
     function repartir(b) {
       limpiar(b); paginas = []; hojas = []; actual = 0;
-      if (b.classList.contains("mx-hero") || cabe(b)) { ver(b, 0); return; }
+      if (b === portada || cabe(b)) { ver(b, 0); return; }
       partir(b, b.clientHeight - 60, hojas, 0);
       hojas.forEach(function (h) { h.classList.add("mx-off"); });
       var p = [];
@@ -146,7 +158,7 @@
       paginas.forEach(function (p, i) { p.forEach(function (x) { x.classList.toggle("mx-off", i !== actual); }); });
       if (paginas.length) contenedoresVacios(b);
       /* una pieza sola que no cabe se encoge */
-      if (!b.classList.contains("mx-hero") && !cabe(b)) {
+      if (b !== portada && !cabe(b)) {
         var p = paginas.length ? paginas[actual] : [].slice.call(b.children);
         p.forEach(function (x) { x.style.zoom = ""; });
         var z = 1;
@@ -161,13 +173,15 @@
     function activo() { return grupos[gi][bi]; }
     function mostrar(g, i) {
       gi = g; bi = i || 0;
-      bloques.forEach(function (b) { b.classList.add("mx-oculto"); b.classList.remove("mx-activo", "mx-consub"); });
+      bloques.slice(1).forEach(function (b) { b.classList.add("mx-oculto"); b.classList.remove("mx-activo", "mx-consub"); });
       var b = activo();
-      b.classList.remove("mx-oculto"); b.classList.add("mx-activo");
+      if (b !== portada) { b.classList.remove("mx-oculto"); b.classList.add("mx-activo"); }
       sub.hidden = grupos[gi].length < 2;
       if (!sub.hidden) { b.classList.add("mx-consub"); sub.innerHTML = grupos[gi].map(function (x, k) { return '<button type="button" data-b="' + k + '" aria-selected="' + (k === bi) + '">' + nombre(x) + "</button>"; }).join(""); }
       [].forEach.call(dock.children, function (d, k) { d.setAttribute("aria-selected", k === gi); });
-      window.scrollTo(0, 0);
+      window.scrollTo({ top: 0, behavior: "instant" });
+      if (b !== portada) medirTop();
+      if (recorrido) recorrido.ver(b === portada);
       requestAnimationFrame(function () { repartir(b); dispatchEvent(new Event("scroll")); });
       setTimeout(function () { if (activo() === b) repartir(b); }, 450); /* imágenes y contenido tardío */
     }
@@ -186,7 +200,7 @@
     sub.onclick = function (e) { var x = e.target.closest("[data-b]"); if (x) mostrar(gi, +x.dataset.b); };
     pag.onclick = function (e) { var x = e.target.closest("[data-d]"); if (x) ver(activo(), actual + +x.dataset.d); };
     var x0 = null, y0 = 0;
-    addEventListener("touchstart", function (e) { x0 = e.target.closest(".mx-b:not(.mx-hero)") && !e.target.closest("input,select,textarea,canvas") ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
+    addEventListener("touchstart", function (e) { x0 = e.target.closest(".mx-b") && !e.target.closest("input,select,textarea,canvas") ? e.touches[0].clientX : null; y0 = e.touches[0].clientY; }, { passive: true });
     addEventListener("touchend", function (e) { if (x0 === null) return; var dx = e.changedTouches[0].clientX - x0; if (Math.abs(dx) > 60 && Math.abs(dx) > Math.abs(e.changedTouches[0].clientY - y0)) ver(activo(), actual + (dx < 0 ? 1 : -1)); x0 = null; }, { passive: true });
     /* enlaces y botones de la demo que bajaban a una sección */
     document.addEventListener("click", function (e) {
@@ -202,6 +216,7 @@
     addEventListener("resize", function () { clearTimeout(tm); tm = setTimeout(function () { medirTop(); repartir(activo()); }, 150); });
     medirTop();
     mostrar(0, 0);
+    recorrido = escenas(function () { return activo() === portada; });
     window.PairxModulos = { mostrar: mostrar, grupos: grupos };
   }
   if (document.readyState === "complete") arrancar(); else addEventListener("load", arrancar);
