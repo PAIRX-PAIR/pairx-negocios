@@ -827,27 +827,27 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 /* comprar y módulo app */
 .buy,.appmod{padding-block:clamp(56px,9vw,120px)}
 .appmod .apps{margin-top:0}
-.buy-box{max-width:760px;margin-top:28px;padding:clamp(16px,3vw,32px);border-radius:24px;background:#fff;color:#14161f;box-shadow:0 20px 60px rgba(20,22,31,.12)}
-.buy-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:16px;background:#eef0f6}
-.buy-tabs button{min-height:52px;border:0;border-radius:12px;background:none;color:inherit;font:700 1.05rem var(--display);cursor:pointer}
-.buy-tabs button[aria-pressed=true]{background:#14161f;color:#fff}
+.buy-box{max-width:760px;margin-top:28px;padding:clamp(16px,3vw,32px);border-radius:var(--r);background:var(--glass);color:#07240f;box-shadow:var(--glass-sh);color-scheme:light}
+.buy-tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:6px;border-radius:99px;background:rgba(64,95,250,.09)}
+.buy-tabs button{min-height:52px;border:0;border-radius:99px;background:none;color:inherit;font:700 1.05rem var(--display);cursor:pointer}
+.buy-tabs button[aria-pressed=true]{background:linear-gradient(180deg,#5b77ff,#3451ef);color:#fff;box-shadow:inset 0 1px 1px rgba(255,255,255,.75),0 10px 20px -10px rgba(64,95,250,.75)}
 .buy fieldset{border:0;padding:0;margin:20px 0 0;min-width:0}.buy [hidden]{display:none!important}
 .buy legend,.buy-nom{font-weight:700;margin-bottom:10px}
 .buy-ops{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}
-.buy-ops label{display:grid;gap:2px;padding:14px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px #d9dce6;cursor:pointer}
+.buy-ops label{display:grid;gap:2px;padding:14px 16px;border-radius:14px;box-shadow:inset 0 0 0 1px var(--ln-2);cursor:pointer}
 .buy-ops input,.buy-chips input{position:absolute;opacity:0;pointer-events:none}
-.buy-ops label:has(:checked){box-shadow:inset 0 0 0 2px #3b47d6;background:#eef0ff}
-.buy-ops label:has(:focus-visible),.buy-chips label:has(:focus-visible){outline:2px solid #3b47d6;outline-offset:2px}
-.buy-ops span{font-size:.85rem;color:#565b6e}
+.buy-ops label:has(:checked){box-shadow:inset 0 0 0 2px var(--acc);background:rgba(64,95,250,.1)}
+.buy-ops label:has(:focus-visible),.buy-chips label:has(:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
+.buy-ops span{font-size:.85rem;color:var(--muted)}
 .buy-chips{display:flex;flex-wrap:wrap;gap:8px}
-.buy-chips span{display:block;padding:11px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px #d9dce6;cursor:pointer;font-size:.92rem}
-.buy-chips input:checked+span{background:#14161f;color:#fff;box-shadow:none}
-.buy-red{display:inline-block;margin:6px 0 0 30px;font-size:.88rem;font-weight:700;color:#3b47d6}
-.buy-mas{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.buy-mas input{width:20px;height:20px;flex:none}
-.buy-nom{display:grid;gap:6px;margin-top:20px}.buy-nom input{background:#fff;color:#14161f;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid #d9dce6;font:400 16px inherit}
-.buy-total{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 14px}.buy-total p{display:grid}.buy-total span{font-size:.82rem;color:#565b6e}.buy-total b{font:700 1.9rem/1.1 var(--display);letter-spacing:-.03em}
+.buy-chips span{display:block;padding:11px 14px;border-radius:99px;box-shadow:inset 0 0 0 1px var(--ln-2);cursor:pointer;font-size:.92rem}
+.buy-chips input:checked+span{background:var(--acc);color:#fff;box-shadow:none}
+.buy-red{display:inline-block;margin:6px 0 0 30px;font-size:.88rem;font-weight:700;color:var(--acc)}
+.buy-mas{display:flex;gap:10px;align-items:center;margin-top:14px;cursor:pointer}.buy-mas input{width:20px;height:20px;flex:none;accent-color:var(--acc)}
+.buy-nom{display:grid;gap:6px;margin-top:20px}.buy-nom input{background:rgba(255,255,255,.7);color:#07240f;min-height:48px;padding:0 14px;border-radius:12px;border:1px solid var(--ln-2);font:400 16px inherit}
+.buy-total{display:flex;flex-wrap:wrap;gap:12px 36px;margin:22px 0 14px}.buy-total p{display:grid}.buy-total span{font-size:.82rem;color:var(--muted)}.buy-total b{font:700 1.9rem/1.1 var(--display);letter-spacing:-.03em}
 .buy #buySend{width:100%;justify-content:center}
-.buy-nota{font-size:.82rem;color:#565b6e;margin-top:12px}.buy-nota a{color:inherit;text-decoration:underline}
+.buy-nota{font-size:.82rem;color:var(--muted);margin-top:12px}.buy-nota a{color:inherit;text-decoration:underline}
 </style>
 <link rel="stylesheet" href="v3.css?v=3">
 </head>
