@@ -9,7 +9,7 @@ window.PAIRX_WORKS = [
   "city": "Bogotá",
   "layout": "split",
   "tagline": "Pan de masa madre, horneado cada mañana.",
-  "sub": "Recorres la panadería con el scroll, del mostrador al horno, y apartas tu pan por WhatsApp.",
+  "sub": "Recorres la panadería del mostrador al horno y apartas tu pan por WhatsApp.",
   "colors": ["#5A3418", "#F4E9CF", "#F1D58A"],
   "art": "pan"
  },
@@ -22,7 +22,7 @@ window.PAIRX_WORKS = [
   "city": "Bogotá",
   "layout": "poster",
   "tagline": "Entra caminando hasta la silla.",
-  "sub": "Recorre la barbería al deslizar, mira los precios y reserva tu turno por WhatsApp.",
+  "sub": "Recorre la barbería por pasos, mira los precios y reserva tu turno por WhatsApp.",
   "colors": [
    "#0f141e",
    "#b8893a",
@@ -90,7 +90,7 @@ window.PAIRX_WORKS = [
   "city": "Bello",
   "layout": "industrial",
   "tagline": "Todo para arreglarlo tú mismo.",
-  "sub": "Una casa que se termina de construir con el scroll, y tu lista de materiales lista para WhatsApp.",
+  "sub": "Una casa que se termina de construir paso a paso, y tu lista de materiales lista para WhatsApp.",
   "colors": ["#1d1712", "#EDE3D8", "#A8522D"],
   "art": "martillo"
  },
@@ -270,7 +270,7 @@ window.PAIRX_WORKS = [
   "city": "Manizales",
   "layout": "editorial",
   "tagline": "Vive sobre los pinos.",
-  "sub": "Baja y la cámara entra al hotel, sube 48 pisos y termina de noche. Reserva por WhatsApp.",
+  "sub": "La cámara entra al hotel, sube 48 pisos y termina de noche. Reserva por WhatsApp.",
   "colors": ["#1d2f57", "#b9acd8", "#e8e7ee"],
   "art": "plano"
  },
@@ -296,7 +296,7 @@ window.PAIRX_WORKS = [
   "city": "Palmira",
   "layout": "editorial",
   "tagline": "Tu droguería, sin salir de casa.",
-  "sub": "Una crema que cobra vida al bajar, catálogo con buscador y pedido a domicilio por WhatsApp.",
+  "sub": "Una crema que cobra vida paso a paso, catálogo con buscador y pedido a domicilio por WhatsApp.",
   "colors": ["#2B2622", "#E6E2DD", "#B8925A"],
   "art": "bolsa"
  }
