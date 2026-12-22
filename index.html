@@ -824,64 +824,8 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .servs-note b{color:var(--fg)}
 @media (max-width:900px){.servs-grid{grid-template-columns:1fr 1fr}}
 @media (max-width:600px){.servs-grid{grid-template-columns:1fr}}
-/* Portada: palabra gigante tras el portátil y profundidad con el cursor */
-.hero{--mx:0;--my:0}
-.scene{isolation:isolate}
-.giant{position:absolute;left:50%;top:11%;z-index:-1;display:flex;white-space:nowrap;font:800 120px/.9 var(--display);letter-spacing:-.05em;color:#405ffa;text-shadow:0 18px 50px rgba(7,36,15,.15);pointer-events:none;translate:calc(-50% + var(--mx)*-34px) calc(var(--my)*-20px)}
-.giant i{font-style:normal;display:inline-block;animation:giant-in .9s cubic-bezier(.16,1,.3,1) both;animation-delay:calc(var(--i)*38ms)}
-@keyframes giant-in{from{opacity:0;translate:0 .55em;rotate:8deg;filter:blur(10px)}}
-.scene .lapgroup{translate:calc(var(--mx)*22px) calc(var(--my)*14px + 10%);scale:1.08}
-.mtn{translate:calc(var(--mx)*-12px) calc(var(--my)*-8px)}
-.giant,.scene .lapgroup,.mtn{transition:translate .5s cubic-bezier(.22,1,.36,1)}
-@media (prefers-reduced-motion:reduce){.hero{--mx:0!important;--my:0!important}.giant i{animation:none}}
-
-/* ===== Tema neutro: marfil, arena, terracota y verde oliva ===== */
-:root{--lime:#405ffa;--violet:#3b3664;--card:#e8fdf4;--edge:#9fd6bd;--r:28px;--radius-md:18px;--radius-sm:12px;--radius-xs:8px}
-body{background:#d9fced;color:#07240f}
-/* Todos los módulos iguales: mismo fondo, mismo aire, mismo titular y la misma raya */
-main>section:not(.hero),.foot{--bg:#d9fced;--bg-2:var(--card);--bg-3:#bfebd6;--fg:#07240f;--muted:#3b3664;--ln:var(--edge);--ln-2:#7fbba2;--acc:#2e48d6;--ring:#d9fced;background:#d9fced;color:#07240f}
-main>section:not(.hero){padding-block:clamp(72px,9vw,128px);border-top:1px solid var(--edge)}
-main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,255,.82);--ln:rgba(255,255,255,.22);--ln-2:rgba(255,255,255,.55);--acc:#fff;--ring:#3b3664;background:#3b3664;color:#fff}
-.h2{font-size:clamp(2.4rem,1.2rem + 4.4vw,5.6rem)!important;font-weight:800;text-transform:uppercase;letter-spacing:-.035em;line-height:.94}
-.hero h1 em,.h2 em{font:inherit!important;color:var(--lime)!important}
-.eyebrow{padding:9px 14px;border-radius:999px;background:var(--lime);color:#fff!important;font-weight:600}
-.eyebrow::before{display:none}
-.pcard,.step,.apps,.quote-box{border-radius:var(--r)}
-.step{padding:28px;background:var(--card);box-shadow:inset 0 0 0 1px var(--edge)}
-/* Botones */
-.btn{border-radius:999px}
-.btn-primary,.nav .btn{background:var(--lime)!important;color:#fff!important}
-.btn-primary:hover,.nav .btn:hover{background:#2e48d6!important}
-/* Portada */
-.hero{background:radial-gradient(120% 90% at 72% 40%,#d9fced 0%,#e8fdf4 55%,#9fd6bd 100%)!important;color:#07240f}
-.hero h1{text-transform:uppercase;font-weight:800;line-height:.9;font-size:min(10.5vh,calc(1rem + 4.6vw),5.8rem)!important}
-.hero h1 em{color:var(--lime)}
-@media (max-width:900px){.hero h1{font-size:11.4vw!important}}
-.hero .eyebrow{color:#fff!important}
-.hero-meta span::before,.hero .chip[aria-pressed="true"]{color:#fff}
-.hero-meta span::before{color:var(--lime)}
-.hero .chip[aria-pressed="true"]{background:var(--lime)}
-.hero .btn-ghost{box-shadow:inset 0 0 0 1.5px #07240f;color:#07240f}
-.mtn{filter:none;mix-blend-mode:multiply;opacity:.8}
-.giant{color:var(--lime);text-shadow:0 24px 60px rgba(7,36,15,.18)}
-/* Franja terracota */
-.band{background:var(--lime);color:#fff;border:0;padding:24px 0;rotate:-1.2deg;scale:1.03;position:relative;z-index:2;text-transform:uppercase}
-.band-track span::after{background:var(--violet)}
-.nav-links a:hover{color:var(--lime)}
-.btn-light{background:#fff!important;color:#3b3664!important}
-.btn-light .btn-in,.btn-light .arw{color:#3b3664!important}
-.suite-lema{color:color-mix(in srgb,var(--app-2) 38%,#07240f)!important}
-.suite-story-k{color:color-mix(in srgb,var(--app) 40%,#07240f)!important}
-.tbl thead th{color:#07240f}.tbl td.n{color:#3b3664}.slip .slip-note{color:#3b3664}
-.slip b{color:#2e48d6}
-.folio .num{color:rgba(255,255,255,.88)!important}
-.folio .h2 em,.s-ultra .h2 em{color:#6fe3ec!important}
-.s-ultra .eyebrow{background:#6fe3ec;color:#07240f!important}
-.nav-in,.sheet,.stick-bar{box-shadow:inset 0 0 0 1px #9fd6bd,0 12px 28px -14px rgba(7,36,15,.3)!important}
-.brand{color:#07240f}
-.nav-links a{color:#3b3664}
-.menu-btn span,.menu-btn span::before,.menu-btn span::after{background:#07240f}
 </style>
+<link rel="stylesheet" href="v3.css?v=3">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -891,11 +835,11 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
   <div class="nav-in">
     <a class="brand" href="#top" aria-label="PairX, inicio"><i aria-hidden="true"></i>PairX</a>
     <nav class="nav-links" aria-label="Principal">
-      <a href="#incluye">Qué incluye</a>
-      <a href="#servicios">Servicios</a>
-      <a href="#proceso">Cómo trabajamos</a>
-      <a href="#cotiza">Planes</a>
       <a href="#portafolio">Portafolio</a>
+      <a href="#cotiza">Planes</a>
+      <a href="#incluye">Qué incluye</a>
+      <a href="#proceso">Cómo trabajamos</a>
+      <a href="#servicios">Servicios</a>
       <a href="#apps">Apps</a>
       <a href="#preguntas">Preguntas</a>
     </nav>
@@ -905,41 +849,41 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
     </div>
   </div>
   <div class="sheet" id="sheet">
+    <a href="#portafolio">Portafolio <span>→</span></a>
+    <a href="#cotiza">Planes <span>→</span></a>
     <a href="#incluye">Qué incluye <span>→</span></a>
     <a href="#proceso">Cómo trabajamos <span>→</span></a>
-    <a href="#cotiza">Planes <span>→</span></a>
-    <a href="#portafolio">Portafolio <span>→</span></a>
+    <a href="#servicios">Servicios <span>→</span></a>
     <a href="#apps">Apps <span>→</span></a>
     <a href="#preguntas">Preguntas <span>→</span></a>
     <a href="#contacto">Pedir mi página <span>→</span></a>
   </div>
 </header>
 
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <main id="main">
 <!-- ======================= HERO ======================= -->
 <section class="hero" id="top" aria-labelledby="hero-title">
-  <img class="mtn top" src="media/hero/mountain-top.webp" alt="" aria-hidden="true" width="1800" height="900" decoding="async">
-  <img class="mtn bot" src="media/hero/mountain-bot.webp" alt="" aria-hidden="true" width="1800" height="900" decoding="async">
   <div class="wrap">
     <div class="hero-grid">
       <div class="hero-copy">
-        <p class="eyebrow" data-reveal>PairX · Páginas web para negocios y emprendedores</p>
+        <p class="eyebrow" data-reveal>Páginas web para negocios</p>
         <h1 id="hero-title" data-split>La tecnología de tu negocio empieza <span class="nw"><em>aquí</em>.</span></h1>
-        <p class="lead" data-reveal style="--i:2">Hacemos la página de tu negocio con tus productos, tu horario y un botón directo a tu WhatsApp. Tú nos cuentas; nosotros nos encargamos de lo técnico.</p>
+        <p class="lead" data-reveal style="--i:2">Hacemos la página de tu negocio con tus productos, tu horario y un botón directo a tu WhatsApp. Tú nos cuentas; nosotros hacemos lo técnico.</p>
         <div class="hero-ctas" data-reveal style="--i:3">
-          <a class="btn btn-primary magnet" href="#cotiza"><span class="btn-in">Cotizar mi página <span class="arw">→</span></span></a>
+          <a class="btn btn-primary magnet" href="https://wa.me/573106995632?text=Hola%20PairX%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20precios%20y%20tiempos%3F" target="_blank" rel="noopener"><span class="btn-in"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Pedir por WhatsApp</span></a>
           <a class="btn btn-ghost" href="portafolio/"><span class="btn-in">Ver ejemplos por giro</span></a>
         </div>
         <div class="hero-meta"><span>Desde $229.000</span><span>Hecha desde cero</span><span>Lista para celular</span></div>
       </div>
       <div class="hero-right">
-      <div class="scene" id="stage" data-reveal style="--i:2" role="img" aria-label="Laptop con la página web de un negocio de ejemplo, sobre un fondo de montañas de cristal">
+      <div class="scene" id="stage" data-reveal style="--i:2" role="img" aria-label="Laptop con la página web de un negocio de ejemplo, junto a un cubo de cristal">
         <div class="lapgroup">
           <div class="lapscreen" id="lapscreen"><img id="lapimg" class="on" src="media/hero/panaderia.webp" alt="" width="1024" height="640" decoding="async"><img id="lapimg2" src="" alt="" width="1024" height="640" decoding="async"></div>
           <img class="layer" src="media/hero/laptop.webp" alt="" width="1280" height="1024" fetchpriority="high" decoding="async">
         </div>
       </div>
-        <div class="picker" data-reveal style="--i:4">
+        <div class="picker dock" data-reveal style="--i:4">
           <p class="picker-label" id="picker-label">Mira cómo se vería tu negocio <b aria-live="polite" id="picked"></b></p>
           <div class="chips" role="group" aria-labelledby="picker-label" id="chips"></div>
           <a class="see-full" id="seeFull" href="portafolio/panaderia/">Ver la página completa de La Espiga →</a>
@@ -953,6 +897,25 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
 <div class="band" role="img" aria-label="Hacemos páginas para panaderías, barberías, talleres, floristerías, restaurantes, ferreterías, peluquerías, veterinarias, papelerías, tiendas de barrio, consultorios, gimnasios, tiendas de ropa y emprendimientos">
   <div class="band-track" id="band" aria-hidden="true"></div>
 </div>
+
+<!-- ======================= PORTAFOLIO ======================= -->
+<section class="folio s-ultra" id="portafolio" aria-labelledby="folio-title">
+  <div class="wrap folio-head">
+    <div>
+      <p class="eyebrow" data-reveal>Portafolio · <span id="nWorks">15</span> giros</p>
+      <h2 class="h2" id="folio-title" data-split>¿No sabes qué pedir? <em>Mira nuestro</em> <span class="nw"><em>portafolio</em>.</span></h2>
+    </div>
+    <div data-reveal style="--i:2">
+      <p class="lead">Páginas completas, una por tipo de negocio. Encuentra la tuya y dinos “quiero una así”. Todos los negocios son ficticios: tu página se hace con tu marca, tus fotos y tus precios.</p>
+      <div class="rail-ctl"><button type="button" id="reelPrev" aria-label="Trabajo anterior">←</button><span class="mono" id="reelCount" aria-live="polite">01 / 13</span><button type="button" id="reelNext" aria-label="Trabajo siguiente">→</button></div>
+    </div>
+  </div>
+  <div class="reel" id="reel" tabindex="0" role="region" aria-label="Trabajos del portafolio; desliza para ver más"></div>
+  <div class="wrap folio-foot" data-reveal>
+    <a class="btn btn-light magnet" href="portafolio/"><span class="btn-in">Ver el portafolio completo <span class="arw">→</span></span></a>
+    <span>6 estilos de diseño · pedidos por WhatsApp en todos · listos para celular</span>
+  </div>
+</section>
 
 <!-- ======================= TIQUETE ======================= -->
 <section class="loss s-paper" id="problema" aria-labelledby="loss-title">
@@ -983,6 +946,85 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ======================= COTIZADOR ======================= -->
+<section class="quote s-paper" id="cotiza" aria-labelledby="quote-title">
+  <div class="wrap">
+    <div class="qhead" id="planes">
+      <p class="eyebrow" data-reveal>Planes y cotización</p>
+      <h2 class="h2" id="quote-title" data-split>Precios claros, <em>sin</em> <span class="nw"><em>sorpresas</em>.</span></h2>
+      <p class="lead" data-reveal>Elige tu plan, súmale lo que necesites y mándanos la cotización por WhatsApp. El precio final te lo confirmamos antes de empezar, sin compromiso.</p>
+      <button type="button" class="combo-tag" data-reveal data-combo><b>Combo app + página</b> Si compras una app, tu página Vitrina o Local va al <em>50%</em> <span aria-hidden="true">→</span></button>
+      <p class="pnote" data-reveal style="--i:2"><b>Así se paga:</b> una vez por diseñar y publicar tu página, y después un mensual pequeño que la mantiene en línea. El dominio propio es aparte y opcional.</p>
+    </div>
+    <p class="qlabel" id="ql-plan">1 · Elige tu plan</p>
+    <div class="seg" id="segPlan" role="group" aria-label="Ver plan"></div>
+    <div class="pcards" role="radiogroup" aria-labelledby="ql-plan" id="qplans"></div>
+    <div class="qmedida" data-reveal><p><b>¿Varias sedes, reservas, una app o algo especial?</b> Lo armamos a tu medida y te lo cotizamos aparte.</p><a class="btn btn-ghost" href="#contacto" data-pick="medida"><span class="btn-in">Hablemos <span class="arw">→</span></span></a></div>
+  </div>
+  <div class="wrap quote-grid">
+    <div>
+      <p class="qlabel" id="ql-add">2 · Suma lo que necesites</p>
+      <div class="addons" role="group" aria-labelledby="ql-add" id="addons"></div>
+      <a class="folio-link" href="#portafolio" data-reveal style="--i:2"><span><b>¿No sabes qué pedir?</b>Mira las páginas de ejemplo, una por giro</span><i aria-hidden="true">→</i></a>
+    </div>
+
+    <div class="qreceipt" data-reveal style="--i:2">
+      <p class="qlabel" id="ql-res">3 · Tu cotización</p>
+      <div class="qslip">
+        <h3>PAIRX · COTIZACIÓN</h3>
+        <p class="meta"><span id="qfolio">N.º 0000</span><span id="qdate">—</span></p>
+        <hr>
+        <div class="qlines" id="qlines" aria-live="polite"></div>
+        <hr>
+        <div class="qtot">
+          <p><span>Pago único desde</span><span class="big" id="qtotal">$0</span></p>
+          <p><span>Cada mes desde</span><span id="qmes">$0</span></p>
+          <p class="qyear"><span>Primer año (pago único + 12 meses)</span><span id="qyear">$0</span></p>
+        </div>
+        <p class="qnote" id="qnote">Los valores son “desde”: te confirmamos el precio final por WhatsApp antes de empezar, sin compromiso · <a href="legal/terminos/" style="color:inherit;text-decoration:underline">términos</a></p>
+        <div class="barcode" aria-hidden="true"></div>
+      </div>
+      <div class="qactions">
+        <a class="btn btn-wa magnet" href="#" id="qSend" target="_blank" rel="noopener"><span class="btn-in">Pedir cotización por WhatsApp <span class="arw">→</span></span></a>
+        <a class="btn btn-ghost" href="#contacto" id="qForm"><span class="btn-in">Prefiero llenar el formulario</span></a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap qmore">
+    <details class="cmp qmant" open data-reveal>
+      <summary>¿Qué cubre el pago mensual?<span class="pm" aria-hidden="true"></span></summary>
+      <p>Lo necesario para que tu página siga en línea y al día:</p>
+      <ul><li>Hosting y candado de seguridad (https)</li><li>Copias de seguridad</li><li>Actualizaciones de seguridad</li><li>Cambios pequeños de textos y precios</li><li>Soporte por WhatsApp</li></ul>
+    </details>
+    <details class="cmp" data-reveal>
+      <summary>Comparar planes a detalle <span class="pm" aria-hidden="true"></span></summary>
+      <div class="tbl" tabindex="0" role="region" aria-label="Tabla comparativa de planes">
+        <table>
+          <thead><tr><th scope="col">Incluye</th><th scope="col">Vitrina</th><th scope="col">Local</th><th scope="col">Tienda</th></tr></thead>
+          <tbody>
+            <tr><td>Secciones o páginas</td><td>1 página</td><td>Hasta 5</td><td>Las que necesites</td></tr>
+            <tr><td>Botón de WhatsApp y llamada</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Mapa, dirección y horario</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Candado de seguridad (https)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Dominio propio (tunegocio.co)</td><td>Opcional</td><td>Opcional</td><td>Opcional</td></tr>
+            <tr><td>Menú o catálogo con precios</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Ficha de Google Maps</td><td class="n">Adicional</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Formulario de pedidos o citas</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Identidad básica (colores y letra)</td><td class="y">Gratis</td><td class="y">Gratis</td><td class="y">Gratis</td></tr>
+            <tr><td>Fotos básicas de tu negocio</td><td class="y">Gratis</td><td class="y">Gratis</td><td class="y">Gratis</td></tr>
+            <tr><td>Sesión de fotos profesional</td><td>Adicional</td><td>Adicional</td><td>Adicional</td></tr>
+            <tr><td>Galería de fotos</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
+            <tr><td>Tienda en línea y pagos</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+            <tr><td>Panel de pedidos e inventario</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
+            <tr><td>Capacitación</td><td>Guía básica</td><td>Guía básica</td><td class="y">Para tu equipo</td></tr>
+            <tr><td>Soporte por WhatsApp</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </details>
   </div>
 </section>
 
@@ -1059,24 +1101,74 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
   </div>
 </section>
 
-<!-- ======================= PORTAFOLIO ======================= -->
-<section class="folio s-ultra" id="portafolio" aria-labelledby="folio-title">
-  <div class="wrap folio-head">
-    <div>
-      <p class="eyebrow" data-reveal>Portafolio · <span id="nWorks">15</span> giros</p>
-      <h2 class="h2" id="folio-title" data-split>¿No sabes qué pedir? <em>Mira nuestro</em> <span class="nw"><em>portafolio</em>.</span></h2>
-    </div>
-    <div data-reveal style="--i:2">
-      <p class="lead">Páginas completas, una por tipo de negocio. Encuentra la tuya y dinos “quiero una así”. Todos los negocios son ficticios: tu página se hace con tu marca, tus fotos y tus precios.</p>
-      <div class="rail-ctl"><button type="button" id="reelPrev" aria-label="Trabajo anterior">←</button><span class="mono" id="reelCount" aria-live="polite">01 / 13</span><button type="button" id="reelNext" aria-label="Trabajo siguiente">→</button></div>
-    </div>
-  </div>
-  <div class="reel" id="reel" tabindex="0" role="region" aria-label="Trabajos del portafolio; desliza para ver más"></div>
-  <div class="wrap folio-foot" data-reveal>
-    <a class="btn btn-light magnet" href="portafolio/"><span class="btn-in">Ver el portafolio completo <span class="arw">→</span></span></a>
-    <span>6 estilos de diseño · pedidos por WhatsApp en todos · listos para celular</span>
-  </div>
+<!-- ======================= APPS LISTAS ======================= -->
+<section class="suite s-dark" id="apps" aria-labelledby="suite-title">
   <div class="wrap">
+    <div class="suite-head">
+      <p class="eyebrow" data-reveal>Apps listas para usar</p>
+      <h2 class="h2" id="suite-title" data-split>Tres apps. <em>Tres palabras</em> cada una.</h2>
+      <p class="lead" data-reveal style="--i:2">Pruébalas sin crear cuenta: la demo solo te pregunta tu tipo de negocio, se arma para él y en 15 minutos ves todo lo que hace. Datos de ejemplo, no guarda nada.</p>
+    </div>
+    <div class="seg" id="segApp" role="group" aria-label="Ver app"></div>
+    <ul class="suite-grid" role="list">
+      <li class="suite-card" style="--app:#0a84ff;--app-2:#5ac8fa" data-reveal>
+        <div class="suite-top">
+          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-trazo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-trazo)"/><path d="M7 23.5V14.6L16 7.6l9 7v8.9H18.6v-5.2h-5.2v3.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="23.5" r="1.7" fill="#fff"/></svg>
+          <div><h3>Trazo</h3><p class="suite-lema">Diseña. Cotiza. Construye.</p></div>
+        </div>
+        <p class="suite-frase">Del plano a la obra, sin perder un peso en el camino.</p>
+        <p class="suite-desc">Presupuestos, compras, caja, cronograma y el portal del dueño de la obra.</p>
+        <details class="suite-story"><summary class="suite-story-k">Ejemplo · Fabián, arquitecto<span class="pm" aria-hidden="true"></span></summary>
+          <p>Fabián tenía un estudio pequeño. Perdía tardes enteras haciendo cotizaciones y yendo y viniendo entre la obra, las compras y la caja.</p>
+          <p>Con Trazo, presupuesto, compras y cronograma quedan en un solo lugar. Según nuestras cuentas, le devuelve unas <b>36 horas al mes</b>.</p>
+          <small>Caso ilustrativo. Cifra calculada por PairX, no un resultado garantizado.</small></details>
+        <p class="suite-fit">Para arquitectos y constructoras</p>
+        <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
+        <div class="suite-ctas">
+          <a class="btn btn-primary" href="https://trazo-eta.vercel.app/probar" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Trazo, se abre en otra pestaña</span></span></a>
+          <a class="btn btn-ghost" href="https://trazo-eta.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Trazo</span></span></a>
+        </div>
+      </li>
+      <li class="suite-card" style="--app:#ff7a1a;--app-2:#ffb340;--i:1" data-reveal>
+        <div class="suite-top">
+          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-faena" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb340"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-faena)"/><path d="M16 6.6 24.2 11.3v9.4L16 25.4 7.8 20.7v-9.4Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.2 16.3 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Faena</h3><p class="suite-lema">Recibe. Produce. Entrega.</p></div>
+        </div>
+        <p class="suite-frase">Cada pedido sabe en qué va, quién lo tiene y cuándo sale.</p>
+        <p class="suite-desc">Órdenes, cotizaciones, equipo y nómina en un tablero. Se adapta al giro: taller, restaurante, hotel, servicio técnico y más.</p>
+        <details class="suite-story"><summary class="suite-story-k">Ejemplo · un taller por pedido<span class="pm" aria-hidden="true"></span></summary>
+          <p>Un taller recibía pedidos por WhatsApp, en papel y en la cabeza del dueño. Nadie sabía en qué iba cada uno ni cuándo salía.</p>
+          <p>Con Faena, cada pedido tiene su estado, su responsable y su fecha. El dueño ve el tablero completo sin preguntar.</p>
+          <p>Estimado: unas <b>8 horas al mes</b> (120 pedidos al mes, 4 minutos menos por pedido).</p>
+          <small>Estimado con supuestos típicos. No es una garantía.</small></details>
+        <p class="suite-fit">Para negocios que trabajan por pedido</p>
+        <p class="suite-price"><b>Desde $90.000</b> al mes · 3 planes · 14 días gratis</p>
+        <div class="suite-ctas">
+          <a class="btn btn-primary" href="https://faena-henna.vercel.app/probar" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Faena, se abre en otra pestaña</span></span></a>
+          <a class="btn btn-ghost" href="https://faena-henna.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Faena</span></span></a>
+        </div>
+      </li>
+      <li class="suite-card" style="--app:#14b8a6;--app-2:#5eead4" data-reveal>
+        <div class="suite-top">
+          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-libra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-libra)"/><path d="M16 7.5v15.6M11.5 23.6h9M8 11.5h16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.5 5.4 17.6h5.2Zm16 0-2.6 6.1h5.2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <div><h3>Libra</h3><p class="suite-lema">Registra. Cuadra. Decide.</p></div>
+        </div>
+        <p class="suite-frase">Las cuentas claras para el gerente, no solo para el contador.</p>
+        <p class="suite-desc">Contabilidad y control gerencial: saldos, bancos, reportes y calendario de obligaciones, sin hojas de cálculo.</p>
+        <details class="suite-story"><summary class="suite-story-k">Ejemplo · gerente de una pyme<span class="pm" aria-hidden="true"></span></summary>
+          <p>Las cuentas las armaba el contador al cierre del mes, y el gerente decidía con cifras de semanas atrás.</p>
+          <p>Con Libra, saldos, bancos y obligaciones están al día. El gerente decide con las cuentas de hoy.</p>
+          <p>Estimado: unas <b>7 horas al mes</b> (de 12 horas de cierre manual, 60% menos).</p>
+          <small>Estimado con supuestos típicos. No es una garantía.</small></details>
+        <p class="suite-fit">Para pequeñas y medianas empresas</p>
+        <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
+        <div class="suite-ctas">
+          <a class="btn btn-primary" href="https://libra-psi-five.vercel.app/demo" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Libra, se abre en otra pestaña</span></span></a>
+          <a class="btn btn-ghost" href="https://libra-psi-five.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Libra</span></span></a>
+        </div>
+      </li>
+    </ul>
+    <p class="suite-note" data-reveal>El pago es mensual o anual (el anual paga 10 meses). Para activar tu plan nos escribes por WhatsApp.</p>
     <div class="apps" data-reveal>
       <div class="apps-tx">
         <p class="eyebrow">También hacemos apps</p>
@@ -1085,11 +1177,11 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
         <ul class="apps-tags"><li>Pedidos y caja</li><li>Inventario</li><li>Citas y turnos</li><li>Órdenes de trabajo</li><li>Clientes y cobros</li></ul>
         <div class="apps-price"><p><b>Desde $1.200.000</b><span>pago único</span></p><p><b>Desde $59.000</b><span>al mes · servidor, copias y soporte</span></p></div>
         <p class="apps-inc">Incluye diseño con tu marca, instalación en tus celulares y computadores, capacitación para tu equipo y un mes de ajustes.</p>
-        <p class="medida-tit">Dos que ya funcionan todos los días</p>
+        <details class="med"><summary class="medida-tit">Dos que ya funcionan todos los días<span class="pm" aria-hidden="true"></span></summary>
         <ul class="medida">
           <li><b>SMI Taller · mecanizado industrial</b><span>Órdenes del ingreso al despacho, cotizador con utilidad, planos y fotos por orden, operarios que entran con QR y nómina con prestaciones.</span></li>
           <li><b>Studio Bamboo · estudio de arquitectura</b><span>Obras con presupuesto y control de compras, cotizaciones con firma, QR en cada obra y grupos con chat. Su versión para cualquier estudio es <a href="#apps">Trazo</a>.</span></li>
-        </ul>
+        </ul></details>
         <a class="apps-combo" href="#cotiza" data-combo><b>Combo:</b> con tu app, la página Vitrina o Local va al <b>50%</b>. Ármalo en el cotizador →</a>
         <div class="apps-ctas">
           <button type="button" class="apps-play" id="appsPlay" aria-haspopup="dialog"><span class="pl" aria-hidden="true"><img src="media/apps/faena.jpg" alt="" width="54" height="96" loading="lazy"><i></i></span><span><b>¿Quieres ver una app real?</b>Mira Faena en video · 20 s</span></button>
@@ -1107,168 +1199,6 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
     </div>
   </div>
 </section>
-
-<!-- ======================= APPS LISTAS ======================= -->
-<section class="suite s-dark" id="apps" aria-labelledby="suite-title">
-  <div class="wrap">
-    <div class="suite-head">
-      <p class="eyebrow" data-reveal>Apps listas para usar</p>
-      <h2 class="h2" id="suite-title" data-split>Tres apps. <em>Tres palabras</em> cada una.</h2>
-      <p class="lead" data-reveal style="--i:2">Pruébalas sin crear cuenta: la demo solo te pregunta tu tipo de negocio, se arma para él y en 15 minutos ves todo lo que hace. Datos de ejemplo, no guarda nada.</p>
-    </div>
-    <ul class="suite-grid" role="list">
-      <li class="suite-card" style="--app:#0a84ff;--app-2:#5ac8fa" data-reveal>
-        <div class="suite-top">
-          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-trazo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-trazo)"/><path d="M7 23.5V14.6L16 7.6l9 7v8.9H18.6v-5.2h-5.2v3.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="23.5" r="1.7" fill="#fff"/></svg>
-          <div><h3>Trazo</h3><p class="suite-lema">Diseña. Cotiza. Construye.</p></div>
-        </div>
-        <p class="suite-frase">Del plano a la obra, sin perder un peso en el camino.</p>
-        <p class="suite-desc">Presupuestos, compras, caja, cronograma y el portal del dueño de la obra.</p>
-        <div class="suite-story">
-          <p class="suite-story-k">Ejemplo · Fabián, arquitecto</p>
-          <p>Fabián tenía un estudio pequeño. Perdía tardes enteras haciendo cotizaciones y yendo y viniendo entre la obra, las compras y la caja.</p>
-          <p>Con Trazo, presupuesto, compras y cronograma quedan en un solo lugar. Según nuestras cuentas, le devuelve unas <b>36 horas al mes</b>.</p>
-          <small>Caso ilustrativo. Cifra calculada por PairX, no un resultado garantizado.</small>
-        </div>
-        <p class="suite-fit">Para arquitectos y constructoras</p>
-        <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
-        <div class="suite-ctas">
-          <a class="btn btn-primary" href="https://trazo-eta.vercel.app/probar" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Trazo, se abre en otra pestaña</span></span></a>
-          <a class="btn btn-ghost" href="https://trazo-eta.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Trazo</span></span></a>
-        </div>
-      </li>
-      <li class="suite-card" style="--app:#ff7a1a;--app-2:#ffb340;--i:1" data-reveal>
-        <div class="suite-top">
-          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-faena" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb340"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-faena)"/><path d="M16 6.6 24.2 11.3v9.4L16 25.4 7.8 20.7v-9.4Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.2 16.3 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><h3>Faena</h3><p class="suite-lema">Recibe. Produce. Entrega.</p></div>
-        </div>
-        <p class="suite-frase">Cada pedido sabe en qué va, quién lo tiene y cuándo sale.</p>
-        <p class="suite-desc">Órdenes, cotizaciones, equipo y nómina en un tablero. Se adapta al giro: taller, restaurante, hotel, servicio técnico y más.</p>
-        <div class="suite-story">
-          <p class="suite-story-k">Ejemplo · un taller por pedido</p>
-          <p>Un taller recibía pedidos por WhatsApp, en papel y en la cabeza del dueño. Nadie sabía en qué iba cada uno ni cuándo salía.</p>
-          <p>Con Faena, cada pedido tiene su estado, su responsable y su fecha. El dueño ve el tablero completo sin preguntar.</p>
-          <p>Estimado: unas <b>8 horas al mes</b> (120 pedidos al mes, 4 minutos menos por pedido).</p>
-          <small>Estimado con supuestos típicos. No es una garantía.</small>
-        </div>
-        <p class="suite-fit">Para negocios que trabajan por pedido</p>
-        <p class="suite-price"><b>Desde $90.000</b> al mes · 3 planes · 14 días gratis</p>
-        <div class="suite-ctas">
-          <a class="btn btn-primary" href="https://faena-henna.vercel.app/probar" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Faena, se abre en otra pestaña</span></span></a>
-          <a class="btn btn-ghost" href="https://faena-henna.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Faena</span></span></a>
-        </div>
-      </li>
-      <li class="suite-card" style="--app:#14b8a6;--app-2:#5eead4" data-reveal>
-        <div class="suite-top">
-          <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-libra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-libra)"/><path d="M16 7.5v15.6M11.5 23.6h9M8 11.5h16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.5 5.4 17.6h5.2Zm16 0-2.6 6.1h5.2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-          <div><h3>Libra</h3><p class="suite-lema">Registra. Cuadra. Decide.</p></div>
-        </div>
-        <p class="suite-frase">Las cuentas claras para el gerente, no solo para el contador.</p>
-        <p class="suite-desc">Contabilidad y control gerencial: saldos, bancos, reportes y calendario de obligaciones, sin hojas de cálculo.</p>
-        <div class="suite-story">
-          <p class="suite-story-k">Ejemplo · gerente de una pyme</p>
-          <p>Las cuentas las armaba el contador al cierre del mes, y el gerente decidía con cifras de semanas atrás.</p>
-          <p>Con Libra, saldos, bancos y obligaciones están al día. El gerente decide con las cuentas de hoy.</p>
-          <p>Estimado: unas <b>7 horas al mes</b> (de 12 horas de cierre manual, 60% menos).</p>
-          <small>Estimado con supuestos típicos. No es una garantía.</small>
-        </div>
-        <p class="suite-fit">Para pequeñas y medianas empresas</p>
-        <p class="suite-price"><b>Desde $120.000</b> al mes · 3 planes · 14 días gratis</p>
-        <div class="suite-ctas">
-          <a class="btn btn-primary" href="https://libra-psi-five.vercel.app/demo" target="_blank" rel="noopener"><span class="btn-in">Probar demo (15 min)<span class="sr-only"> de Libra, se abre en otra pestaña</span></span></a>
-          <a class="btn btn-ghost" href="https://libra-psi-five.vercel.app/" target="_blank" rel="noopener"><span class="btn-in">Crear cuenta<span class="sr-only"> en Libra</span></span></a>
-        </div>
-      </li>
-    </ul>
-    <p class="suite-note" data-reveal>El pago es mensual o anual (el anual paga 10 meses). Para activar tu plan nos escribes por WhatsApp.</p>
-  </div>
-</section>
-
-<!-- ======================= COTIZADOR ======================= -->
-<section class="quote s-paper" id="cotiza" aria-labelledby="quote-title">
-  <div class="wrap">
-    <div class="qhead" id="planes">
-      <p class="eyebrow" data-reveal>Planes y cotización</p>
-      <h2 class="h2" id="quote-title" data-split>Precios claros, <em>sin</em> <span class="nw"><em>sorpresas</em>.</span></h2>
-      <p class="lead" data-reveal>Elige tu plan, súmale lo que necesites y mándanos la cotización por WhatsApp. El precio final te lo confirmamos antes de empezar, sin compromiso.</p>
-      <button type="button" class="combo-tag" data-reveal data-combo><b>Combo app + página</b> Si compras una app, tu página Vitrina o Local va al <em>50%</em> <span aria-hidden="true">→</span></button>
-      <p class="pnote" data-reveal style="--i:2"><b>Así se paga:</b> una vez por diseñar y publicar tu página, y después un mensual pequeño que la mantiene en línea. El dominio propio es aparte y opcional.</p>
-    </div>
-    <p class="qlabel" id="ql-plan">1 · Elige tu plan</p>
-    <div class="pcards" role="radiogroup" aria-labelledby="ql-plan" id="qplans"></div>
-    <div class="qmedida" data-reveal><p><b>¿Varias sedes, reservas, una app o algo especial?</b> Lo armamos a tu medida y te lo cotizamos aparte.</p><a class="btn btn-ghost" href="#contacto" data-pick="medida"><span class="btn-in">Hablemos <span class="arw">→</span></span></a></div>
-  </div>
-  <div class="wrap quote-grid">
-    <div>
-      <p class="qlabel" id="ql-add">2 · Suma lo que necesites</p>
-      <div class="addons" role="group" aria-labelledby="ql-add" id="addons"></div>
-      <a class="folio-link" href="#portafolio" data-reveal style="--i:2"><span><b>¿No sabes qué pedir?</b>Mira las páginas de ejemplo, una por giro</span><i aria-hidden="true">→</i></a>
-    </div>
-
-    <div class="qreceipt" data-reveal style="--i:2">
-      <p class="qlabel" id="ql-res">3 · Tu cotización</p>
-      <div class="qslip">
-        <h3>PAIRX · COTIZACIÓN</h3>
-        <p class="meta"><span id="qfolio">N.º 0000</span><span id="qdate">—</span></p>
-        <hr>
-        <div class="qlines" id="qlines" aria-live="polite"></div>
-        <hr>
-        <div class="qtot">
-          <p><span>Pago único desde</span><span class="big" id="qtotal">$0</span></p>
-          <p><span>Cada mes desde</span><span id="qmes">$0</span></p>
-          <p class="qyear"><span>Primer año (pago único + 12 meses)</span><span id="qyear">$0</span></p>
-        </div>
-        <p class="qnote" id="qnote">Los valores son “desde”: te confirmamos el precio final por WhatsApp antes de empezar, sin compromiso · <a href="legal/terminos/" style="color:inherit;text-decoration:underline">términos</a></p>
-        <div class="barcode" aria-hidden="true"></div>
-      </div>
-      <div class="qactions">
-        <a class="btn btn-wa magnet" href="#" id="qSend" target="_blank" rel="noopener"><span class="btn-in">Pedir cotización por WhatsApp <span class="arw">→</span></span></a>
-        <a class="btn btn-ghost" href="#contacto" id="qForm"><span class="btn-in">Prefiero llenar el formulario</span></a>
-      </div>
-    </div>
-  </div>
-  <div class="wrap qmore">
-    <div class="qmant" data-reveal>
-      <h3>¿Qué cubre el pago mensual?</h3>
-      <p>Lo necesario para que tu página siga en línea y al día:</p>
-      <ul><li>Hosting y candado de seguridad (https)</li><li>Copias de seguridad</li><li>Actualizaciones de seguridad</li><li>Cambios pequeños de textos y precios</li><li>Soporte por WhatsApp</li></ul>
-    </div>
-    <details class="cmp" data-reveal>
-      <summary>Comparar planes a detalle <span class="pm" aria-hidden="true"></span></summary>
-      <div class="tbl" tabindex="0" role="region" aria-label="Tabla comparativa de planes">
-        <table>
-          <thead><tr><th scope="col">Incluye</th><th scope="col">Vitrina</th><th scope="col">Local</th><th scope="col">Tienda</th></tr></thead>
-          <tbody>
-            <tr><td>Secciones o páginas</td><td>1 página</td><td>Hasta 5</td><td>Las que necesites</td></tr>
-            <tr><td>Botón de WhatsApp y llamada</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-            <tr><td>Mapa, dirección y horario</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-            <tr><td>Candado de seguridad (https)</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-            <tr><td>Dominio propio (tunegocio.co)</td><td>Opcional</td><td>Opcional</td><td>Opcional</td></tr>
-            <tr><td>Menú o catálogo con precios</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
-            <tr><td>Ficha de Google Maps</td><td class="n">Adicional</td><td class="y">✓</td><td class="y">✓</td></tr>
-            <tr><td>Formulario de pedidos o citas</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
-            <tr><td>Identidad básica (colores y letra)</td><td class="y">Gratis</td><td class="y">Gratis</td><td class="y">Gratis</td></tr>
-            <tr><td>Fotos básicas de tu negocio</td><td class="y">Gratis</td><td class="y">Gratis</td><td class="y">Gratis</td></tr>
-            <tr><td>Sesión de fotos profesional</td><td>Adicional</td><td>Adicional</td><td>Adicional</td></tr>
-            <tr><td>Galería de fotos</td><td class="n">–</td><td class="y">✓</td><td class="y">✓</td></tr>
-            <tr><td>Tienda en línea y pagos</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
-            <tr><td>Panel de pedidos e inventario</td><td class="n">–</td><td class="n">–</td><td class="y">✓</td></tr>
-            <tr><td>Capacitación</td><td>Guía básica</td><td>Guía básica</td><td class="y">Para tu equipo</td></tr>
-            <tr><td>Soporte por WhatsApp</td><td class="y">✓</td><td class="y">✓</td><td class="y">✓</td></tr>
-          </tbody>
-        </table>
-      </div>
-    </details>
-  </div>
-</section>
-
-<dialog class="appvid" id="appVid" aria-label="Video: Faena, una app hecha por PairX">
-  <div class="appvid-box">
-    <video id="appVidV" src="media/apps/faena.mp4" poster="media/apps/faena.jpg" controls playsinline preload="none"></video>
-    <p><b>Faena</b> · órdenes, cotizaciones, clientes y nómina. La adaptamos a tu negocio. <span>Demo con datos ficticios.</span></p>
-    <button type="button" class="appvid-x" id="appVidX" aria-label="Cerrar video">×</button>
-  </div>
-</dialog>
 
 <!-- ======================= PREGUNTAS ======================= -->
 <section class="faq s-dark" id="preguntas" aria-labelledby="faq-title">
@@ -1295,7 +1225,7 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
       <h2 class="h2" id="contact-title" data-split>Cuéntanos de <em>tu</em> <span class="nw"><em>negocio</em>.</span></h2>
       <p class="lead" data-reveal>Llena esto y se abre WhatsApp con tu mensaje listo; solo te falta enviarlo. Te responde una persona de PairX, no un robot.</p>
       <div class="alt" data-reveal style="--i:2">
-        <a class="btn btn-wa" href="https://wa.me/573106995632?text=Hola%20PairX%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><span class="btn-in">Prefiero escribir directo <span class="arw">→</span></span></a>
+        <a class="btn btn-wa" href="https://wa.me/573106995632?text=Hola%20PairX%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio." target="_blank" rel="noopener"><span class="btn-in"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>Prefiero escribir directo</span></a>
         <a class="btn btn-ghost" href="portafolio/"><span class="btn-in">Ver ejemplos por giro <span class="arw">→</span></span></a>
         <a class="btn btn-ghost" href="https://www.tiktok.com/@pairx00" target="_blank" rel="noopener"><span class="btn-in"><span class="tt-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M16.6 5.82A4.28 4.28 0 0 1 15.54 3h-3.09v12.4a2.59 2.59 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48z"/></svg></span> TikTok</span></a>
       </div>
@@ -1327,6 +1257,16 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
     </form>
   </div>
 </section>
+
+<dialog class="appvid" id="appVid" aria-label="Video: Faena, una app hecha por PairX">
+  <div class="appvid-box">
+    <video id="appVidV" src="media/apps/faena.mp4" poster="media/apps/faena.jpg" controls playsinline preload="none"></video>
+    <p><b>Faena</b> · órdenes, cotizaciones, clientes y nómina. La adaptamos a tu negocio. <span>Demo con datos ficticios.</span></p>
+    <button type="button" class="appvid-x" id="appVidX" aria-label="Cerrar video">×</button>
+  </div>
+</dialog>
+
+
 </main>
 
 <footer class="foot s-dark">
@@ -1341,8 +1281,10 @@ main>section.s-ultra{--bg:#3b3664;--bg-2:#2F4B35;--fg:#fff;--muted:rgba(255,255,
 </footer>
 
 <div class="stick-bar" id="stick" aria-label="Accesos rápidos">
-  <a class="btn btn-ghost" href="#cotiza" style="--fg:var(--cream);--ln-2:var(--night-line-2)"><span class="btn-in">Ver planes</span></a>
-  <a class="btn btn-primary" href="#contacto"><span class="btn-in">Pedir mi página</span></a>
+  <a class="tab" href="#portafolio"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h7v6H4zM13 5h7v6h-7zM4 13h7v6H4zM13 13h7v6h-7z"/></svg>Ejemplos</a>
+  <a class="tab" href="#cotiza"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13l-7 7-9-9V4h7zM8 8h.01"/></svg>Planes</a>
+  <a class="tab" href="#preguntas"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21a9 9 0 100-18 9 9 0 000 18zM9.5 9.5a2.5 2.5 0 113.5 2.3c-.7.3-1 .9-1 1.7M12 17h.01"/></svg>Dudas</a>
+  <a class="tab wa" href="https://wa.me/573106995632?text=Hola%20PairX%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20precios%20y%20tiempos%3F" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
 </div>
 
 <script src="analytics.js" defer></script>
@@ -1535,15 +1477,16 @@ const SHOTS = [
 const scene = $("#stage"), lapscreen = $("#lapscreen"), lapimg = $("#lapimg"), lapimg2 = $("#lapimg2"), chipsEl = $("#chips"), picked = $("#picked");
 /* La página real se proyecta sobre la pantalla del laptop de Blender (esquinas proyectadas desde la cámara) */
 const CORNERS = [[684.8, 319.7], [1246.9, 260.8], [1235.8, 698.2], [668.8, 694.1]], RW = 1600;
+const lapgroup = $(".lapgroup", scene);
 function fitScreen() {
-  const k = scene.clientWidth / RW, q = CORNERS.map(([x, y]) => [x * k, y * k]), w = 1024, h = 640;
+  const k = lapgroup.clientWidth / RW, q = CORNERS.map(([x, y]) => [x * k, y * k]), w = 1024, h = 640;
   const [x0, y0] = q[0], [x1, y1] = q[1], [x2, y2] = q[2], [x3, y3] = q[3];
   const dx1 = x1 - x2, dx2 = x3 - x2, dx3 = x0 - x1 + x2 - x3, dy1 = y1 - y2, dy2 = y3 - y2, dy3 = y0 - y1 + y2 - y3;
   const det = dx1 * dy2 - dx2 * dy1, g = (dx3 * dy2 - dx2 * dy3) / det, hh = (dx1 * dy3 - dx3 * dy1) / det;
   const a = x1 - x0 + g * x1, b = x3 - x0 + hh * x3, d = y1 - y0 + g * y1, e = y3 - y0 + hh * y3;
   lapscreen.style.transform = `matrix3d(${a / w},${d / w},0,${g / w},${b / h},${e / h},0,${hh / h},0,0,1,0,${x0},${y0},0,1)`;
 }
-fitScreen(); new ResizeObserver(fitScreen).observe(scene);
+fitScreen(); new ResizeObserver(fitScreen).observe(lapgroup);
 let current_img = null, current = 0, userPicked = false, autoT = 0, heroVisible = true;
 function show(i) {
   const b = SHOTS[i];
@@ -1964,19 +1907,6 @@ onScroll();
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;requestAnimationFrame(function(){b.classList.add("go")});});
 addEventListener("pageshow",function(){b.classList.remove("go")});})();
 </script>
-<script>
-(()=>{const hero=document.querySelector('.hero'),scene=document.getElementById('stage'),picked=document.getElementById('picked');
-if(!hero||!scene||!picked)return;
-const g=document.createElement('div');g.className='giant';g.setAttribute('aria-hidden','true');scene.prepend(g);
-let last='';
-const fit=()=>{g.style.fontSize='100px';const w=g.scrollWidth;if(w)g.style.fontSize=Math.min(100*scene.clientWidth*1.04/w,scene.clientWidth*.26)+'px'};
-const draw=()=>{const t=(picked.textContent.replace(/^[^\p{L}]+/u,'').trim()||'Tu negocio').toUpperCase();if(t===last)return;last=t;
-g.replaceChildren(...[...t].map((c,i)=>{const e=document.createElement('i');e.textContent=c===' '?'\u00a0':c;e.style.setProperty('--i',i);return e}));fit()};
-new MutationObserver(draw).observe(picked,{childList:true,characterData:true,subtree:true});
-draw();addEventListener('resize',fit);document.fonts&&document.fonts.ready.then(fit);
-if(matchMedia('(pointer:fine) and (prefers-reduced-motion:no-preference)').matches){
-hero.addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect();hero.style.setProperty('--mx',((e.clientX-r.left)/r.width*2-1).toFixed(3));hero.style.setProperty('--my',((e.clientY-r.top)/r.height*2-1).toFixed(3))});
-hero.addEventListener('pointerleave',()=>{hero.style.setProperty('--mx',0);hero.style.setProperty('--my',0)})}})();
-</script>
+<script src="v3.js?v=3"></script>
 </body>
 </html>

@@ -144,9 +144,70 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   .card,.card.enter{transform:none;transition:opacity .2s ease}
   .view img{transition:none}
 }
+/* v3: mismo vidrio y gelatina que el inicio */
+:root{--spring:cubic-bezier(.34,1.56,.5,1);--glass:linear-gradient(150deg,rgba(255,255,255,.78),rgba(255,255,255,.36) 55%,rgba(255,255,255,.52));--glass-sh:inset 0 1px 1px #fff,inset 1px 0 1px rgba(255,255,255,.7),inset 0 -1px 1px rgba(255,255,255,.55),0 22px 44px -22px rgba(59,54,100,.3)}
+html,body{overflow-x:clip}
+body::after,.ghost-num,.eyebrow{display:none}
+.aurora{position:fixed;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
+.aurora i{position:absolute;width:80vmax;height:80vmax;border-radius:50%}
+.aurora i:nth-child(1){right:-34vmax;top:-34vmax;background:radial-gradient(closest-side,rgba(110,135,255,.42),transparent)}
+.aurora i:nth-child(2){left:-42vmax;top:16vh;background:radial-gradient(closest-side,rgba(111,227,236,.5),transparent)}
+.aurora i:nth-child(3){right:-30vmax;bottom:-44vmax;background:radial-gradient(closest-side,rgba(150,140,255,.34),transparent)}
+.nav-in,.filters{background:linear-gradient(180deg,rgba(250,255,253,.88),rgba(240,253,249,.72));-webkit-backdrop-filter:blur(20px) saturate(190%);backdrop-filter:blur(20px) saturate(190%);box-shadow:inset 0 1px 1px #fff,inset 0 -1px 1px rgba(255,255,255,.7),0 14px 34px -14px rgba(59,54,100,.38)}
+.nav-in{height:62px;border-radius:99px;padding:0 9px 0 22px}
+.brand{font:700 1.22rem/1 var(--display)}
+.brand i{border-radius:7px;background:linear-gradient(160deg,#6f8aff,#3350ee);box-shadow:inset 0 1px 1px rgba(255,255,255,.8),inset 0 -3px 5px rgba(0,0,60,.25),0 4px 10px -3px rgba(64,95,250,.7)}
+.btn{justify-content:center;border-radius:99px;min-height:52px;transition:scale .7s var(--spring),background-color .2s}
+.btn:active,.chip:active{transform:none;scale:1.05 .88;transition-duration:.09s}
+.btn-primary{background:linear-gradient(180deg,#5b77ff,#3451ef);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),inset 0 -4px 9px rgba(10,10,110,.28),0 14px 26px -10px rgba(64,95,250,.75)}
+.hero{padding:clamp(40px,6vw,84px) 0 clamp(22px,3vw,40px)}
+.hero h1{font:750 clamp(2.9rem,1.4rem + 6vw,7rem)/.93 var(--display);margin-top:0}
+.hero h1 em,.cta h2 em{font:inherit;letter-spacing:inherit}
+.cta h2{font:750 clamp(2.35rem,1.3rem + 3.9vw,4.9rem)/.98 var(--display)}
+.stats{border:0;padding:0;margin-top:20px;font:400 .95rem/1.5 var(--sans)}
+.filters{top:86px;width:max-content;max-width:100%;padding:6px;margin-bottom:26px;border-radius:99px;flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+.filters::-webkit-scrollbar{display:none}
+.chip{flex:none;min-height:44px;background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transition:scale .7s var(--spring),background-color .2s,color .2s}
+.chip small{font-family:var(--sans)}
+.chip[aria-pressed="true"]{background:linear-gradient(180deg,#5b77ff,#3451ef);box-shadow:inset 0 1px 1px rgba(255,255,255,.75),0 8px 16px -8px rgba(64,95,250,.8)}
+.card{border-radius:32px;background:var(--glass);box-shadow:var(--glass-sh);transition:opacity .4s,transform .9s var(--spring),scale .7s var(--spring)}
+.card.enter{transform:translateY(34px) scale(.92)}
+.card:active{scale:.97}
+.shot{border-radius:20px;box-shadow:0 18px 34px -20px rgba(59,54,100,.6)}
+.chrome{background:rgba(255,255,255,.75);border:0}.url{background:rgba(59,54,100,.08)}
+.meta{border:0;padding-top:0;margin-top:16px}
+.meta h2{font-family:var(--display)}
+.meta .n,.meta .tag{display:none}
+.meta p{grid-column:1}.meta .side{grid-column:2}
+.meta{grid-template-columns:1fr auto}
+.open{background:rgba(255,255,255,.7)}
+.cta{margin:0 clamp(8px,1.4vw,20px);border-radius:clamp(36px,4vw,60px);background:radial-gradient(60% 70% at 92% 0,rgba(91,119,255,.85),transparent),radial-gradient(55% 60% at 4% 100%,rgba(111,227,236,.42),transparent),#3b3664;padding:clamp(48px,8vw,110px) 0;box-shadow:inset 0 1px 1px rgba(255,255,255,.5)}
+.cta .btn-primary{background:#fff;box-shadow:inset 0 -4px 9px rgba(59,54,100,.12),0 14px 26px -12px rgba(0,0,0,.5)}
+.cta .btn-ghost{background:rgba(255,255,255,.14);box-shadow:inset 0 1px 1px rgba(255,255,255,.6)}
+footer{font-family:var(--sans)}
+.solo-cel{display:none}
+@media (max-width:700px){
+  .wrap{padding-inline:16px}
+  .nav-in{width:calc(100% - 24px);height:58px;margin-top:8px}
+  .hero .wrap,.cta .wrap{padding-inline:22px}
+  .solo-pc{display:none}.solo-cel{display:inline}
+  .filters{top:76px;margin-bottom:16px}
+  /* dos por fila, con la captura de celular */
+  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px;padding:0 0 48px}
+  .card{padding:8px 8px 14px;border-radius:26px;min-width:0}
+  .shot{border-radius:19px}.chrome,.hint,.meta .side{display:none}
+  .view{aspect-ratio:3/4.3}
+  .meta{display:block;margin:12px 6px 0}
+  .meta h2{font-size:1.12rem;line-height:1.15}
+  .meta p{font-size:.86rem;line-height:1.35;margin-top:3px}.meta .lugar{display:none}
+  .cta .btn{flex:1}
+}
+@media (prefers-reduced-motion:reduce){.btn,.chip,.card{transition-duration:.01ms}}
+@media (prefers-reduced-transparency:reduce){.nav-in,.filters{background:#f1fff9;-webkit-backdrop-filter:none;backdrop-filter:none}}
 </style>
 </head>
 <body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
 <header class="nav">
   <div class="nav-in">
     <a class="brand" href="../" aria-label="PairX, inicio"><i aria-hidden="true"></i>PairX</a>
@@ -166,7 +227,7 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
     <div class="wrap">
       <p class="eyebrow" data-reveal>Portafolio PairX</p>
       <h1 data-split>Cada negocio, <span class="nw"><em>su vitrina</em>.</span></h1>
-      <p class="lead" data-reveal style="--i:2">Una página completa por giro, cada una con su propio estilo, su catálogo con precios y su botón de pedido por WhatsApp. Pasa el cursor sobre una para recorrerla, o ábrela y pruébala en tu celular.</p>
+      <p class="lead" data-reveal style="--i:2">Una página completa por giro, cada una con su propio estilo, su catálogo con precios y su botón de pedido por WhatsApp. <span class="solo-pc">Pasa el cursor sobre una para recorrerla, o ábrela y pruébala.</span><span class="solo-cel">Toca la tuya y pruébala.</span></p>
       <p class="stats" data-reveal style="--i:3"><span><b id="nGiros">13</b> giros</span><span><b>Pedido</b> directo por WhatsApp</span><span>Negocios ficticios (el restaurante es una propuesta real) · diseño y funciones reales</span></p>
     </div>
   </section>
@@ -225,8 +286,8 @@ footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px}
   const wHref = w => w.href ? ".." + w.href : w.slug + "/";
   grid.innerHTML = WORKS.map((w, i) => `<a class="card" data-cat="${w.cat}" href="${wHref(w)}" style="--c0:${w.colors[0]};--c1:${w.colors[1]};--c2:${w.colors[2]}">
     <div class="shot"><div class="chrome" aria-hidden="true"><span class="dots"><i></i><i></i><i></i></span><span class="url">${w.real ? "propuesta PairX · " + w.name : w.name.toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/[^a-z0-9]+/g, "") + ".co"}</span></div>
-      <div class="view"><span class="ph" aria-hidden="true"><small>${w.niche}</small><b>${w.name}</b></span><img src="../media/portafolio/${w.slug}-pc.webp" alt="" width="960" height="2533" loading="lazy" decoding="async"><span class="hint" aria-hidden="true">Recorriendo la página…</span></div></div>
-    <div class="meta"><span class="n">${String(i + 1).padStart(2, "0")}</span><h2>${w.name}</h2><p>${w.niche} · ${w.barrio}, ${w.city}</p>
+      <div class="view"><span class="ph" aria-hidden="true"><small>${w.niche}</small><b>${w.name}</b></span><picture><source media="(max-width:700px)" srcset="../media/portafolio/${w.slug}.webp" width="585" height="2850"><img src="../media/portafolio/${w.slug}-pc.webp" alt="" width="960" height="2533" loading="lazy" decoding="async"></picture><span class="hint" aria-hidden="true">Recorriendo la página…</span></div></div>
+    <div class="meta"><span class="n">${String(i + 1).padStart(2, "0")}</span><h2>${w.name}</h2><p>${w.niche}<span class="lugar"> · ${w.barrio}, ${w.city}</span></p>
       <span class="side"><span class="tag">${STYLE[w.layout] || ""}</span><span class="sw" aria-hidden="true"><i style="background:${w.colors[0]}"></i><i style="background:${w.colors[1]}"></i><i style="background:${w.colors[2]}"></i></span><span class="open" aria-hidden="true">→</span></span></div>
   </a>`).join("");
   const cards = $$(".card", grid);
