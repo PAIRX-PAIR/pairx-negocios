@@ -3,7 +3,7 @@
   var caja = document.getElementById("buyForm");
   if (!caja) return;
   var $ = function (s) { return document.querySelector(s); };
-  var CONFIG = window.PAIRX_CONFIG, planes = CONFIG.plans, tipo = "web";
+  var CONFIG = window.PAIRX_CONFIG, planes = CONFIG.plans, tipo = "web", ejemplo = "";
   var APP = { negocio: { n: "app para un negocio", p: 1200000 }, franquicia: { n: "app para franquicia o varios negocios", p: 3000000 } };
   var MES_APP = 59000;
   var plata = function (n) { return "$" + n.toLocaleString("es-CO"); };
@@ -28,12 +28,19 @@
       if (sigo) lineas.push("Los sigo en redes: 15% menos en la app.");
       if (combo) lineas.push("Con página web Local al 50%.");
     }
+    if (ejemplo && tipo === "web") lineas.push("La quiero parecida a: " + ejemplo);
     if (nombre) lineas.push("Mi negocio: " + nombre);
     lineas.push("Vi: desde " + plata(unico) + " de pago único y " + plata(mes) + " al mes.");
     $("#buyUnico").textContent = plata(unico);
     $("#buyMes").textContent = plata(mes);
     $("#buySend").href = "https://wa.me/" + CONFIG.whatsapp + "?text=" + encodeURIComponent(lineas.join("\n"));
   }
+  addEventListener("pairx:quiero", function (e) {
+    ejemplo = e.detail;
+    var r = $("#buyRef"); r.textContent = "La quieres como: " + ejemplo; r.hidden = false;
+    elegir("web");
+  });
+  document.querySelectorAll("[data-ir]").forEach(function (a) { a.addEventListener("click", function () { elegir(a.dataset.ir); }); });
   function elegir(t) {
     tipo = t;
     document.querySelectorAll(".buy [data-tipo]").forEach(function (b) { b.setAttribute("aria-pressed", String(b.dataset.tipo === t)); });
