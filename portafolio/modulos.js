@@ -65,7 +65,7 @@
       ".mx-sub,.mx-pag{position:fixed;z-index:41;left:50%;translate:-50% 0;display:flex;align-items:center;gap:4px;padding:4px;border-radius:99px;background:var(--mx-bg);color:var(--mx-fg);box-shadow:0 6px 20px rgba(0,0,0,.18);white-space:nowrap;max-width:96vw}" +
       ".mx-sub{top:calc(var(--mx-top) + 4px)}.mx-sub button{border-radius:99px;padding:5px 10px;font-size:12px;font-weight:700;max-width:30vw;overflow:hidden;text-overflow:ellipsis}" +
       ".mx-pag{bottom:calc(var(--mx-dock) + 6px);font-size:13px;font-weight:700;white-space:nowrap;max-width:calc(100vw - 16px)}.mx-pag button{min-width:34px;height:38px;font-size:22px}.mx-pag [data-d='1']{font-size:14px;font-weight:700;padding:0 16px;border-radius:99px;background:var(--mx-fg);color:var(--mx-bg)}.mx-pag [hidden],.mx-pag[hidden],.mx-sub[hidden]{display:none}.mx-foto .mx-pag{display:none}" +
-      ".mx-consub{padding-top:52px!important}";
+      ".mx-consub{padding-top:52px!important}body:has(header [aria-expanded=true]) :is(.mx-pasos,.mx-sigue){display:none}";
     document.head.appendChild(css);
 
     /* nombres y grupos */
@@ -95,7 +95,7 @@
       floristeria: ["Inicio", "Ramos", "Fechas", "Visítanos", "Pedir"],
       gimnasio: ["Inicio", "Clases", "Horario", "Probar", "Más"],
       papeleria: ["Inicio", "Servicios", "Tarifas", "Nosotros", "Pedir"],
-      peluqueria: ["Inicio", "Servicios", "Cuidados", "Visítanos", "Cita"],
+      peluqueria: ["Inicio", "Servicios", "Cuidados", "Reservar", "Horario"],
       taller: ["Inicio", "Cotizar", "Proceso", "Horario", "Cita"],
       tienda: ["Inicio", "Productos", "Vecinos", "Historia", "Visítanos"],
       veterinaria: ["Inicio", "Servicios", "Vacunas", "Agendar", "Más"]

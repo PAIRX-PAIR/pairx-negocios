@@ -460,3 +460,5 @@ html body .quote .qhead{margin-bottom:20px}
 .suite-shot{height:180px}
 .hphone{right:5%;bottom:13%;width:19%}
 @media (max-width:600px){.hphone{right:13%;bottom:8%;width:25%}.suite-shot{height:170px}}
+html body .fold>summary{margin-top:18px}
+.vit-card small{color:var(--muted);margin-top:-4px}

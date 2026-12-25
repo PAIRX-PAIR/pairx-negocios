@@ -99,3 +99,4 @@
   .cfg-txt .btn{min-height:46px;flex:1 1 100%}
 }
 @media (max-height:720px){.cfg-txt p.hero-sub,.cfg-txt .eyebrow{display:none}.cfg-top{max-height:22vh}}
+.cfg-colors button{opacity:.85}

@@ -98,3 +98,6 @@
   if(d.fonts) d.fonts.ready.then(layout);
   layout(); onScroll();
 })();
+
+/* precarga el interior para que no se vea negro al llegar */
+addEventListener("load", function () { ["cabina1","cabina2"].forEach(function (n) { new Image().src = "img/" + n + (innerWidth <= 760 ? "-m" : "") + ".webp?v=1"; }); });

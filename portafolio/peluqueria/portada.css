@@ -17,3 +17,6 @@
   .sr3-c{flex:0 0 86%;border-radius:18px;scroll-snap-align:center;padding:18px}.sr3-c h2{font-size:2.4rem}.sr3-op a{padding:11px 14px;font-size:.8rem}
   .sr3-top{padding-top:20px}.sr3-top p{display:none}
 }
+.sr3-c:first-child video{object-position:50% 22%;transform:scale(1.5);transform-origin:0 35%}
+@media (hover:hover){.sr3-c:first-child:hover video{transform:scale(1.55)}}
+@media (max-width:760px){.sr3-grid{height:calc(100svh - 420px);min-height:300px}}

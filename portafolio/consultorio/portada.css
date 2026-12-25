@@ -20,3 +20,6 @@
   .dq-grid{grid-template-columns:1fr 1fr;height:auto}
   .dq-grid>div{height:190px}.dq-grid>div:last-child{grid-column:1/-1;height:300px}
 }
+@media (max-width:760px){.dq-bar{background-image:none!important;background-color:#e3f0ee!important}.dq-main{background-size:auto 40%!important}.dq-s{height:calc(100svh - 200px)}}
+@media (max-width:760px){.dq-main .actions{display:flex!important;flex-direction:row!important;flex-wrap:nowrap;gap:8px}.dq-main .actions .btn{flex:1;width:auto!important;padding-inline:10px!important;font-size:.82rem!important}}
+@media (max-width:760px){.dq-main{padding-bottom:62px!important}}
