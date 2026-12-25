@@ -857,7 +857,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 .serv-price{font-weight:700;margin:0}
 .buy-ref{font-weight:700;margin:16px 0 0;color:var(--acc)}
 </style>
-<link rel="stylesheet" href="v3.css?v=4">
+<link rel="stylesheet" href="v3.css?v=6">
 </head>
 <body>
 <a class="skip" href="#main">Saltar al contenido</a>
@@ -913,6 +913,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       <div class="scene" id="stage" data-reveal style="--i:2" role="img" aria-label="Laptop con la página web de un negocio de ejemplo">
         <div class="lapgroup">
           <div class="lapscreen" id="lapscreen"><img id="lapimg" class="on" src="media/hero/panaderia.webp" alt="" width="1024" height="640" decoding="async"><img id="lapimg2" src="" alt="" width="1024" height="640" decoding="async"></div>
+          <div class="hphone" aria-hidden="true"><img id="phimg" src="media/portafolio/panaderia.webp?v=2" alt="" width="585" height="2850" decoding="async"></div>
           <img class="layer" src="media/hero/laptop.webp" alt="" width="1280" height="1024" fetchpriority="high" decoding="async">
         </div>
       </div>
@@ -955,10 +956,10 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
   <div class="wrap">
     <h2 class="h2" id="vit-title">Todo lo que <em>vendemos</em></h2>
     <ul class="vit-grid" role="list">
-      <li class="vit-card"><h3>Página web</h3><p>Tu negocio en internet, con botón a tu WhatsApp.</p><b>Desde $229.000</b><a class="btn btn-primary" href="#comprar" data-ir="web"><span class="btn-in">Pedir</span></a></li>
-      <li class="vit-card"><h3>App a tu medida</h3><p>Pedidos, inventario, citas o cuentas, con tu marca.</p><b>Desde $1.200.000</b><a class="btn btn-primary" href="#comprar" data-ir="app"><span class="btn-in">Pedir</span></a></li>
-      <li class="vit-card"><h3>Apps listas</h3><p>Trazo, Faena y Libra, con 14 días gratis.</p><b>Desde $90.000 al mes</b><a class="btn btn-ghost" href="#apps"><span class="btn-in">Verlas</span></a></li>
-      <li class="vit-card"><h3>Extras</h3><p>Menús, rediseños, bots y redes sociales.</p><b>Desde $49.000</b><a class="btn btn-ghost" href="#servicios"><span class="btn-in">Ver precios</span></a></li>
+      <li class="vit-card"><span class="vit-img"><img src="media/portafolio/floristeria.webp?v=2" alt="" loading="lazy" decoding="async"></span><h3>Página web</h3><p>Tu negocio en internet, con botón a tu WhatsApp.</p><b>Desde $229.000</b><a class="btn btn-primary" href="#comprar" data-ir="web"><span class="btn-in">Pedir</span></a></li>
+      <li class="vit-card"><span class="vit-img"><img src="media/app/faena.webp" alt="" loading="lazy" decoding="async"></span><h3>App a tu medida</h3><p>Pedidos, inventario, citas o cuentas, con tu marca.</p><b>Desde $1.200.000</b><a class="btn btn-primary" href="#comprar" data-ir="app"><span class="btn-in">Pedir</span></a></li>
+      <li class="vit-card"><span class="vit-img"><img src="media/app/trazo.webp" alt="" loading="lazy" decoding="async"></span><h3>Apps listas</h3><p>Trazo, Faena y Libra, con 14 días gratis.</p><b>Desde $90.000 al mes</b><a class="btn btn-ghost" href="#apps"><span class="btn-in">Verlas</span></a></li>
+      <li class="vit-card"><span class="vit-img"><img src="media/portafolio/restaurante.webp?v=2" alt="" loading="lazy" decoding="async"></span><h3>Extras</h3><p>Menús, rediseños, bots y redes sociales.</p><b>Desde $49.000</b><a class="btn btn-ghost" href="#servicios"><span class="btn-in">Ver precios</span></a></li>
     </ul>
   </div>
 </section>
@@ -993,36 +994,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 </section>
 
 <!-- ======================= TIQUETE ======================= -->
-<section class="loss s-paper" id="problema" aria-labelledby="loss-title">
-  <div class="wrap loss-grid">
-    <div>
-      <p class="eyebrow" data-reveal>El problema</p>
-      <h2 class="h2" id="loss-title" data-split>Tus clientes te buscan <em>primero</em> en internet</h2>
-      <p class="lead" data-reveal>Antes de ir, tu próximo cliente te busca en el celular. Si no te encuentra, le compra a otro. Este tiquete es un ejemplo ilustrativo de un día cualquiera, no una medición. Muestra dónde se pueden perder clientes y cómo te ayuda una página.</p>
-    </div>
-    <div class="printer" id="printer" aria-label="Tiquete ilustrativo de lo que pierde un negocio sin página web">
-      <div class="printer-mouth" aria-hidden="true"><i></i></div>
-      <div class="slip-clip">
-        <div class="slip">
-          <h3>UN DÍA SIN PÁGINA</h3>
-          <p class="sub" id="slip-date">Ejemplo ilustrativo</p>
-          <hr>
-          <p class="cols"><span>LO QUE PUDO PASAR</span><span>CLIENTES</span></p>
-          <ul>
-            <li><span>Buscó “panadería cerca” y llegó a otra<small>Con página: puedes aparecer en Google y en Maps.</small></span><b>−1</b></li>
-            <li><span>Preguntó el horario a las 11:40 p. m. y nadie respondió<small>Con página: tu horario siempre está a la vista.</small></span><b>−1</b></li>
-            <li><span>No vio el menú ni los precios y no pidió<small>Con página: puede ver tu catálogo y pedirte por WhatsApp.</small></span><b>−1</b></li>
-            <li><span>Quiso recomendarte y no tenía qué enlace mandar<small>Con página: comparte tu enlace en un toque.</small></span><b>−1</b></li>
-          </ul>
-          <hr>
-          <div class="tot"><span>TOTAL</span><span><b>−4</b> posibles clientes en un día de ejemplo</span></div>
-          <p class="slip-note">Una página no garantiza ventas, pero abre tu vitrina las 24 horas.</p>
-          <div class="barcode" aria-hidden="true"></div>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+
 
 <!-- ======================= COTIZADOR ======================= -->
 <section class="quote s-paper" id="cotiza" aria-labelledby="quote-title">
@@ -1039,6 +1011,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
     <div class="pcards" role="radiogroup" aria-labelledby="ql-plan" id="qplans"></div>
     <div class="qmedida" data-reveal><p><b>¿Varias sedes, reservas, una app o algo especial?</b> Lo armamos a tu medida y te lo cotizamos aparte.</p><a class="btn btn-ghost" href="#contacto" data-pick="medida"><span class="btn-in">Hablemos <span class="arw">→</span></span></a></div>
   </div>
+  <details class="fold" id="fold-extras"><summary class="wrap"><span>Sumar extras y ver mi cotización</span><i class="fold-pm" aria-hidden="true"></i></summary>
   <div class="wrap quote-grid">
     <div>
       <p class="qlabel" id="ql-add">2 · Suma lo que necesites</p>
@@ -1068,6 +1041,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       </div>
     </div>
   </div>
+  </details>
   <div class="wrap qmore">
     <details class="cmp qmant" open data-reveal>
       <summary>¿Qué cubre el pago mensual?<span class="pm" aria-hidden="true"></span></summary>
@@ -1105,6 +1079,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
 
 <!-- ======================= MÓDULO APP ======================= -->
 <section class="appmod s-dark" id="app" aria-label="Apps a la medida">
+  <details class="fold" id="fold-apps"><summary class="wrap"><span>Apps a tu medida: precios y ejemplos</span><i class="fold-pm" aria-hidden="true"></i></summary>
   <div class="wrap">
     <div class="apps" data-reveal>
       <div class="apps-tx">
@@ -1136,7 +1111,8 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       </div>
     </div>
   </div>
-</section>
+</details>
+  </section>
 
 <!-- ======================= QUÉ INCLUYE ======================= -->
 <section class="feats s-dark" id="incluye" aria-labelledby="feats-title">
@@ -1222,6 +1198,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
     <div class="seg" id="segApp" role="group" aria-label="Ver app"></div>
     <ul class="suite-grid" role="list">
       <li class="suite-card" style="--app:#0a84ff;--app-2:#5ac8fa" data-reveal>
+        <a class="suite-shot" href="https://trazo-eta.vercel.app/probar" target="_blank" rel="noopener"><img src="media/app/trazo.webp" alt="Pantalla real de la demo de Trazo" width="390" height="780" loading="lazy" decoding="async"></a>
         <div class="suite-top">
           <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-trazo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0a84ff"/><stop offset="1" stop-color="#5ac8fa"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-trazo)"/><path d="M7 23.5V14.6L16 7.6l9 7v8.9H18.6v-5.2h-5.2v3.6" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="23.5" r="1.7" fill="#fff"/></svg>
           <div><h3>Trazo</h3><p class="suite-lema">Diseña. Cotiza. Construye.</p></div>
@@ -1240,6 +1217,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         </div>
       </li>
       <li class="suite-card" style="--app:#ff7a1a;--app-2:#ffb340;--i:1" data-reveal>
+        <a class="suite-shot" href="https://faena-henna.vercel.app/probar" target="_blank" rel="noopener"><img src="media/app/faena.webp" alt="Pantalla real de la demo de Faena" width="390" height="780" loading="lazy" decoding="async"></a>
         <div class="suite-top">
           <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-faena" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff7a1a"/><stop offset="1" stop-color="#ffb340"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-faena)"/><path d="M16 6.6 24.2 11.3v9.4L16 25.4 7.8 20.7v-9.4Z" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="m12.2 16.3 2.6 2.6 5-5.4" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div><h3>Faena</h3><p class="suite-lema">Recibe. Produce. Entrega.</p></div>
@@ -1259,6 +1237,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
         </div>
       </li>
       <li class="suite-card" style="--app:#14b8a6;--app-2:#5eead4" data-reveal>
+        <a class="suite-shot" href="https://libra-psi-five.vercel.app/demo" target="_blank" rel="noopener"><img src="media/app/libra.webp" alt="Pantalla real de la demo de Libra" width="390" height="780" loading="lazy" decoding="async"></a>
         <div class="suite-top">
           <svg class="suite-logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><defs><linearGradient id="sg-libra" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#14b8a6"/><stop offset="1" stop-color="#5eead4"/></linearGradient></defs><rect width="32" height="32" rx="8" fill="url(#sg-libra)"/><path d="M16 7.5v15.6M11.5 23.6h9M8 11.5h16" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/><path d="M8 11.5 5.4 17.6h5.2Zm16 0-2.6 6.1h5.2Z" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           <div><h3>Libra</h3><p class="suite-lema">Registra. Cuadra. Decide.</p></div>
@@ -1577,6 +1556,7 @@ let current_img = null, current = 0, userPicked = false, autoT = 0, heroVisible 
 function show(i) {
   const b = SHOTS[i];
   picked.textContent = "· " + b.label;
+  $("#phimg").src = "media/portafolio/" + b.slug + ".webp?v=2";
   const sf = $("#seeFull"); sf.href = "portafolio/" + b.slug + "/"; sf.textContent = "Ver la página completa de " + b.name + " →";
   $$(".chip", chipsEl).forEach((c, k) => c.setAttribute("aria-pressed", k === i));
   if (!current_img) current_img = lapimg;
@@ -1641,7 +1621,6 @@ addEventListener("resize", () => { mq.half = 0; });
 
 
 /* ===================== Tiquete que se imprime ===================== */
-new IntersectionObserver(([e], o) => { if (e.isIntersecting) { $("#printer").classList.add("printing"); o.disconnect(); } }, { threshold: .35 }).observe($("#printer"));
 
 /* ===================== Vista previa que sigue al cursor ===================== */
 const preview = $("#preview"), previewIn = $("#preview-in");
@@ -1991,6 +1970,6 @@ onScroll();
 document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]");if(!a||e.defaultPrevented||e.button||e.metaKey||e.ctrlKey||e.shiftKey||a.target==="_blank")return;var u=new URL(a.href,location.href);if(u.origin!==location.origin||(u.pathname===location.pathname&&u.hash))return;requestAnimationFrame(function(){b.classList.add("go")});});
 addEventListener("pageshow",function(){b.classList.remove("go")});})();
 </script>
-<script src="v3.js?v=4"></script>
+<script src="v3.js?v=5"></script>
 </body>
 </html>

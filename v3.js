@@ -74,3 +74,12 @@
     tabs.forEach(function (a) { var s = $(a.hash); if (s) io.observe(s); });
   }
 })();
+
+/* los bloques plegados se abren solos cuando un enlace lleva a ellos */
+document.addEventListener("click", function (e) {
+  var a = e.target.closest('a[href="#app"],a[href="#cotiza"][data-combo],.buy-nota a');
+  if (!a) return;
+  var f = document.getElementById(a.getAttribute("href") === "#app" ? "fold-apps" : "fold-extras");
+  if (f) f.open = true;
+}, true);
+if (location.hash === "#app") { var fa = document.getElementById("fold-apps"); if (fa) fa.open = true; }
