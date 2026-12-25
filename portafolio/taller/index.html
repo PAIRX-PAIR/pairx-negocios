@@ -336,8 +336,7 @@ footer a:hover{color:var(--amber)}
   .scan{display:none}
 }
 </style>
-<link rel="stylesheet" href="../motion.css">
-<style>.mv{--mv-bg:#0f1e2e;--mv-ink:#EDF0F3;--mv-1:#E09A1A;--mv-2:#7a4d08;--mv-3:#EDF0F3;--mv-top:64px}.mv-txt h1{font-family:var(--display);font-size:clamp(2.6rem,5.2vw,4.6rem);line-height:.98;margin:12px 0 18px;text-transform:uppercase;color:#fff}.mv-txt h1 em{color:var(--amber);font-style:normal;background:none}.mv-txt .eyebrow,.mv-txt .hero-sub{color:#c6d2de}.mv-txt .btn-ghost{color:#fff;border-color:rgba(255,255,255,.45)}.mv-txt .cta-row{margin-top:20px}</style>
+<link rel="stylesheet" href="portada.css?v=1">
 </head>
 <body>
 <a class="skip" href="#inicio">Saltar al contenido</a>
@@ -371,19 +370,35 @@ footer a:hover{color:var(--amber)}
 
 <main id="inicio">
   <!-- 01 · hero -->
-  <section class="mv" data-mv="revoluciones" data-pasos="Nos mandas la placa|Diagnóstico con fotos|Apruebas el precio|Entrega con garantía" aria-label="Presentación">
-<div class="mv-pin">
-<div class="mv-txt">
-<p class="eyebrow">Taller de barrio · desde 1998</p>
-        <h1>Primero el <em>precio.</em><br>Después la llave.</h1>
-        <p class="hero-sub">Frenos, aceite, suspensión y diagnóstico computarizado. Mándanos la placa por WhatsApp y te respondemos hoy con el valor antes de que traigas el carro.</p>
-        <div class="cta-row">
-          <a class="btn btn-amber" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20mi%20carro%20es%20un%20Spark%20GT%20y%20suena%20al%20frenar.%20%C2%BFMe%20cotizan%20las%20pastillas%3F" target="_blank" rel="noopener">Cotizar por WhatsApp →</a>
-          <a class="btn btn-ghost" href="#cotizador">Armar mi cotización</a>
-        </div>
-</div>
-<canvas aria-hidden="true"></canvas>
-<p class="mv-paso"></p>
+  <section class="cfg" data-step="0" aria-label="Presentación">
+<div class="cfg-pin">
+  <div class="cfg-bar">
+    <div class="cfg-tabs"><i aria-hidden="true"></i><button type="button" aria-current="step">Tu carro</button><button type="button">Frenos</button><button type="button">Interior</button><button type="button">Precio</button></div>
+    <span class="cfg-total" aria-label="Total estimado">$0</span>
+    <button type="button" class="cfg-next">Siguiente →</button>
+  </div>
+  <div class="cfg-world" aria-hidden="true"><div class="cfg-paint on" style="background:#1a0809"><div class="cfg-box"><picture><source media="(max-width:900px)" srcset="img/auto1-m.webp?v=1"><img src="img/auto1.webp?v=1" alt="" fetchpriority="high" decoding="async"></picture></div></div><div class="cfg-paint" style="background:#1c0e08"><div class="cfg-box"><picture><source media="(max-width:900px)" srcset="img/auto2-m.webp?v=1"><img src="img/auto2.webp?v=1" alt="" loading="lazy" decoding="async"></picture></div></div><div class="cfg-paint" style="background:#111214"><div class="cfg-box"><picture><source media="(max-width:900px)" srcset="img/auto3-m.webp?v=1"><img src="img/auto3.webp?v=1" alt="" loading="lazy" decoding="async"></picture></div></div><div class="cfg-paint" style="background:#27231f"><div class="cfg-box"><picture><source media="(max-width:900px)" srcset="img/auto4-m.webp?v=1"><img src="img/auto4.webp?v=1" alt="" loading="lazy" decoding="async"></picture></div></div><div class="cfg-box cfg-rims"><div class="cfg-slot" style="left:23.516%;top:61.713%;width:12.099%"><img class="rin" src="img/rin.webp?v=1" alt=""><img src="img/mordaza.webp?v=1" alt=""></div><div class="cfg-slot" style="left:76.042%;top:61.713%;width:12.099%"><img class="rin" src="img/rin.webp?v=1" alt=""><img src="img/mordaza.webp?v=1" alt=""></div></div></div>
+  <div class="cfg-txt">
+    <p class="eyebrow">Taller de barrio · desde 1998</p>
+    <h1>Primero el <em>precio.</em><br>Después la llave.</h1>
+    <p class="hero-sub">Arma la cotización de tu carro y envíala por WhatsApp.</p>
+    <div class="cta-row"><a class="btn btn-amber" href="https://wa.me/573106995632?text=Hola%20Mec%C3%A1nica%20Ruiz%2C%20quiero%20cotizar%20una%20revisi%C3%B3n%20para%20mi%20carro." target="_blank" rel="noopener">Cotizar por WhatsApp →</a><a class="btn btn-ghost" href="#cotizador">Ver todos los precios</a></div>
+  </div>
+  <div class="cfg-colors" role="group" aria-label="Color del carro"><button type="button" style="--c:#b3171d" aria-pressed="true"><i></i>Rojo</button><button type="button" style="--c:#8a432d" aria-pressed="false"><i></i>Cobre</button><button type="button" style="--c:#55585c" aria-pressed="false"><i></i>Gris</button><button type="button" style="--c:#d8d2ca" aria-pressed="false"><i></i>Blanco</button></div>
+  <div class="cfg-inside" aria-hidden="true"><img class="on" src="img/cabina1-m.webp?v=1" srcset="img/cabina1-m.webp?v=1 900w, img/cabina1.webp?v=1 1600w" sizes="100vw" alt="" loading="lazy"><img src="img/cabina2-m.webp?v=1" srcset="img/cabina2-m.webp?v=1 900w, img/cabina2.webp?v=1 1600w" sizes="100vw" alt="" loading="lazy"><img src="img/cabina3-m.webp?v=1" srcset="img/cabina3-m.webp?v=1 900w, img/cabina3.webp?v=1 1600w" sizes="100vw" alt="" loading="lazy"></div>
+  <p class="cfg-title" hidden></p>
+  <div class="cfg-cards" id="cfgFrenos"><button type="button" data-svc="Pastillas de freno" aria-pressed="false"><b>Pastillas de freno</b><span>Delanteras, mano de obra · 2 h</span><em>$180.000</em></button><button type="button" data-svc="Suspensión" aria-pressed="false"><b>Suspensión</b><span>Amortiguadores · 3 h</span><em>$220.000</em></button><button type="button" data-svc="Revisión preventiva" aria-pressed="false"><b>Revisión preventiva</b><span>32 puntos · 40 min</span><em>$90.000</em></button></div>
+  <div class="cfg-cards" id="cfgCab"><button type="button" data-svc="Escáner computarizado" aria-pressed="false" data-shot="0"><b>Escáner computarizado</b><span>Reporte escrito · 20 min</span><em>$60.000</em></button><button type="button" data-svc="Aire acondicionado" aria-pressed="false" data-shot="1"><b>Aire acondicionado</b><span>Gas y fugas · 1 h 30</span><em>$130.000</em></button><button type="button" data-svc="Revisión antes de comprar usado" aria-pressed="false" data-shot="2"><b>Revisión de un usado</b><span>Informe con fotos · 1 h</span><em>$150.000</em></button></div>
+  <div class="cfg-light">
+    <div class="cfg-top" aria-hidden="true"><img class="on" src="img/arriba1.webp?v=1" alt="" loading="lazy"><img src="img/arriba2.webp?v=1" alt="" loading="lazy"><img src="img/arriba3.webp?v=1" alt="" loading="lazy"><img src="img/arriba4.webp?v=1" alt="" loading="lazy"></div>
+    <div class="cfg-res">
+      <h2>Tu cotización</h2>
+      <ul></ul>
+      <div class="sum"><span>Total estimado</span><b>$0</b></div>
+      <a class="btn btn-ink" href="https://wa.me/573106995632" target="_blank" rel="noopener">Enviar por WhatsApp</a>
+      <small>Precios de mano de obra; repuestos aparte. Negocio ficticio: ejemplo de página hecho por PairX.</small>
+    </div>
+  </div>
 </div>
 </section>
 
@@ -697,7 +712,7 @@ footer a:hover{color:var(--amber)}
   function onScroll(){
     var y=window.pageYOffset||d.documentElement.scrollTop||0;
     if(head) head.classList.toggle('stuck', y>8);
-    if(mbar) mbar.classList.toggle('on', y>520);
+    if(mbar) mbar.classList.toggle('on', y>(d.querySelector('.cfg')||{offsetHeight:520}).offsetHeight-200);
   }
   window.addEventListener('scroll', onScroll, {passive:true});
   onScroll();
@@ -778,6 +793,4 @@ footer a:hover{color:var(--amber)}
   render();
 })();
 </script>
-<script src="../motion.js"></script>
-
-<script src="/portafolio/modulos.js"></script>
+<script src="portada.js?v=1"></script>

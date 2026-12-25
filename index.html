@@ -1873,7 +1873,7 @@ if (reel && WORKS.length) {
   const wHref = w => w.href ? w.href.replace(/^\//, "") : "portafolio/" + w.slug + "/";
   reel.innerHTML = WORKS.map((w, i) => `<article class="work" style="--c0:${w.colors[0]};--c1:${w.colors[1]};--c2:${w.colors[2]}">
     <a class="dev" href="${wHref(w)}" aria-label="${w.niche} ${w.name}: abrir la página de ejemplo">
-      <span class="scr"><img class="shot" src="media/portafolio/${w.slug}.webp" alt="" width="585" height="2850" loading="lazy" decoding="async" draggable="false"></span>
+      <span class="scr"><img class="shot" src="media/portafolio/${w.slug}.webp?v=2" alt="" width="585" height="2850" loading="lazy" decoding="async" draggable="false"></span>
       <img class="frame" src="media/phone-frame.webp" alt="" width="792" height="1638" loading="lazy" decoding="async" draggable="false">
     </a>
     <div class="cap"><span class="num">${String(i + 1).padStart(2, "0")} · ${w.niche}</span><h3>${w.name}</h3><p>${w.real ? "Propuesta real · " : ""}${w.barrio}, ${w.city}</p>

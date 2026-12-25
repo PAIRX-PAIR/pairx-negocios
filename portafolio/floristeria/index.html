@@ -340,8 +340,10 @@ h2.sec-t em{color:var(--rose)}
   .mq{animation:none}
 }
 </style>
-<link rel="stylesheet" href="../motion.css">
 <style>.mv{--mv-bg:#FBF6ED;--mv-ink:#16281D;--mv-1:#f3b9c9;--mv-2:#AE2C50;--mv-3:#D9971F;--mv-top:64px}.mv-txt h1{font-size:clamp(2.6rem,5.4vw,4.8rem);line-height:.98;margin:12px 0 16px}.mv-txt .acciones{margin-top:18px}</style>
+
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,wght@0,400;1,300;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portada.css?v=1">
 </head>
 <body>
 <div class="aviso">
@@ -482,9 +484,8 @@ h2.sec-t em{color:var(--rose)}
 </div>
 
 <main id="inicio">
-  <section class="mv" data-mv="florecer" data-pasos="Escoges las flores|Las cortamos hoy|Armamos el ramo a mano|Sale para tu puerta" aria-label="Presentación">
-<div class="mv-pin">
-<div class="mv-txt">
+  <section class="lw" aria-label="Presentación"><div class="lw-pin"><div class="lw-capa"><span class="lw-word" aria-hidden="true">Rosas</span><i class="lw-pet" style="left:9%;top:20%;animation-delay:-0s" aria-hidden="true"></i><i class="lw-pet" style="left:33%;top:48%;animation-delay:-1s" aria-hidden="true"></i><i class="lw-pet" style="left:84%;top:50%;animation-delay:-2s" aria-hidden="true"></i><i class="lw-pet" style="left:72%;top:82%;animation-delay:-3s" aria-hidden="true"></i><i class="lw-pet" style="left:90%;top:16%;animation-delay:-4s" aria-hidden="true"></i><img class="lw-b" src="img/rose.webp" alt="Ramo de rosas" fetchpriority="high">
+<div class="lw-txt">
 <p class="eyebrow"><i aria-hidden="true"></i>Floristería · Laureles, Medellín</p>
       <h1 id="t-hero" style="--d:.05s">Flores cortadas<br><em>esta mañana</em>.</h1>
       <p class="lead" style="--d:.1s">Ramos armados a mano, arreglos en caja y plantas de interior. Subimos a Santa Elena dos veces por semana y entregamos en todo Medellín el mismo día.</p>
@@ -497,11 +498,8 @@ h2.sec-t em{color:var(--rose)}
         <a class="btn btn-ink" href="#ramo">Armar mi ramo <span class="ar" aria-hidden="true">→</span></a>
         <a class="btn" href="https://wa.me/573106995632?text=Hola%20Flor%20de%20Mayo%2C%20quiero%20pedir%20un%20ramo%20para%20hoy.">Pedir por WhatsApp</a>
       </div>
-</div>
-<canvas aria-hidden="true"></canvas>
-<p class="mv-paso"></p>
-</div>
-</section>
+</div><div class="lw-ctl"><span aria-live="polite">Rosas</span><button type="button" data-d="-1" aria-label="Ramo anterior">←</button><button type="button" data-d="1" aria-label="Ramo siguiente">→</button></div></div>
+<div class="lw-fin"><h2>Seis flores.<em>Un ramo para cada fecha.</em></h2><div class="lw-fila" aria-hidden="true"><img src="img/rose.webp" alt="" loading="lazy"><img src="img/tulip.webp" alt="" loading="lazy"><img src="img/daisy.webp" alt="" loading="lazy"><img src="img/lavender.webp" alt="" loading="lazy"><img src="img/sunflower.webp" alt="" loading="lazy"><img src="img/bluebell.webp" alt="" loading="lazy"></div></div></div></section>
 
   <div class="marquesina" aria-hidden="true">
     <div class="mq">
@@ -1074,7 +1072,7 @@ h2.sec-t em{color:var(--rose)}
   }
 })();
 </script>
-<script src="../motion.js"></script>
 <script src="/portafolio/modulos.js"></script>
+<script src="portada.js?v=1"></script>
 </body>
 </html>
