@@ -1,8 +1,18 @@
 /* Portada que avanza con el scroll, dibujada en canvas (sin fotos).
-   <section class="mv" data-mv="revoluciones|florecer|pestanas|palabras" data-pasos="uno|dos|tres"> */
+   <section class="mv" data-mv="revoluciones|florecer|carta|palabras" data-pasos="uno|dos|tres"> */
 (function () {
   var s = document.querySelector(".mv");
   if (!s) return;
+  var carta = s.querySelectorAll(".mv-carta li");
+  if (carta.length) {
+    var marcar = function () {
+      var r = s.getBoundingClientRect(), k = Math.floor(-r.top / Math.max(1, r.height - innerHeight) * carta.length);
+      k = Math.max(0, Math.min(carta.length - 1, k));
+      carta.forEach(function (li, i) { li.classList.toggle("on", i === k); });
+    };
+    addEventListener("scroll", marcar, { passive: true }); marcar();
+    return;
+  }
   var kind = s.dataset.mv, cv = s.querySelector("canvas"), x = cv.getContext("2d");
   var paso = s.querySelector(".mv-paso"), pasos = (s.dataset.pasos || "").split("|");
   var quieto = matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -74,28 +84,6 @@
     }
   }
 
-  function pestanas() {
-    var e = p * 2, tramo = Math.min(1, Math.floor(e)), f = suave((e - tramo - 0.3) / 0.4);
-    var E = [{ n: 62, l: 0.8, g: 1, ab: 1 }, { n: 104, l: 0.98, g: 1, ab: 2 }, { n: 170, l: 1.14, g: 0.85, ab: 3 }];
-    var A = E[tramo], B = E[tramo + 1] || A, mez = function (k) { return A[k] + (B[k] - A[k]) * f; };
-    var n = Math.round(mez("n")), L = mez("l"), ab = Math.round(mez("ab")), cx = W / 2, cy = H * 0.5, w = Math.min(W * 0.86, H * 1.35), i, j;
-    function q(t) { var u = 1 - t; return [u * u * (cx - w / 2) + 2 * u * t * cx + t * t * (cx + w / 2), u * u * cy + 2 * u * t * (cy + w * 0.3) + t * t * (cy - w * 0.04)]; }
-    x.strokeStyle = C1; x.lineCap = "round";
-    x.globalAlpha = 0.28; x.lineWidth = 2; x.beginPath(); x.moveTo(cx - w / 2, cy); x.quadraticCurveTo(cx, cy - w * 0.22, cx + w / 2, cy - w * 0.04); x.stroke();
-    for (i = 0; i < n; i++) {
-      var t = 0.04 + 0.92 * (i + az(i) * 0.7) / n, o = q(t);
-      var largo = w * 0.15 * L * (0.45 + 0.75 * Math.sin(Math.PI * Math.min(1, t * 0.82 + 0.06))) * (0.8 + 0.35 * az(i + 7));
-      for (j = 0; j < (ab > 1 && i % 2 === 0 ? ab : 1); j++) {
-        var dir = Math.PI / 2 + (0.5 - t) * 1.25 + (j - (ab - 1) / 2) * 0.1;
-        var ex = o[0] + Math.cos(dir) * largo, ey = o[1] + Math.sin(dir) * largo;
-        var mx = o[0] + Math.cos(dir + 0.12) * largo * 0.55, my = o[1] + Math.sin(dir + 0.12) * largo * 0.75;
-        x.globalAlpha = j ? 0.6 : 0.92; x.lineWidth = Math.max(0.8, w * 0.0042 * mez("g"));
-        x.beginPath(); x.moveTo(o[0], o[1]); x.quadraticCurveTo(mx, my, ex, ey - largo * 0.34); x.stroke();
-      }
-    }
-    x.globalAlpha = 1; x.lineWidth = w * 0.018; x.beginPath(); x.moveTo(cx - w / 2, cy); x.quadraticCurveTo(cx, cy + w * 0.3, cx + w / 2, cy - w * 0.04); x.stroke();
-  }
-
   function palabras() {
     var ws = ["Sin", "afán.", "Sin", "miedo.", "Con", "plan", "claro."], tam = Math.min(W * 0.17, H * 0.15), i;
     var filas = [[0, 1], [2, 3], [4, 5, 6]];
@@ -120,7 +108,7 @@
     });
   }
 
-  var DIBUJO = { revoluciones: revoluciones, florecer: florecer, pestanas: pestanas, palabras: palabras }[kind];
+  var DIBUJO = { revoluciones: revoluciones, florecer: florecer, palabras: palabras }[kind];
   function pintar() {
     x.clearRect(0, 0, W, H); DIBUJO();
     if (paso) { var t = pasos[Math.min(pasos.length - 1, Math.floor(p * pasos.length))]; if (paso.textContent !== t) paso.textContent = t; }
