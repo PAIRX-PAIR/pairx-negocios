@@ -32,8 +32,8 @@
     }
     if (sigo) {
       unico = CONFIG.menos(unico, promo.sigue);
-      lineas.push("Los sigo en redes: " + promo.sigue + "% más de descuento en el pago único.");
-      notas.push(promo.sigue + "% por seguirnos");
+      lineas.push(CONFIG.sigoTxt);
+      notas.push(promo.sigue + "% por seguirnos en Instagram y TikTok");
     }
     var nota = $("#buyPromo");
     nota.hidden = !notas.length;
