@@ -12,22 +12,32 @@
     return '<label><input type="radio" name="plan" value="' + id + '"' + (id === "local" ? " checked" : "") + "><b>" + p.name + "</b><span>" + plata(p.price) + " · " + plata(p.mant) + "/mes</span></label>";
   }).join("");
   function pintar() {
-    var unico, mes, lineas, nombre = $("#buyNombre").value.trim();
+    var unico, mes, lineas, nombre = $("#buyNombre").value.trim(), sigo = $("#buySigo").checked, promo = CONFIG.promo, normal, notas = [];
     if (tipo === "web") {
       var p = planes[caja.elements.plan.value];
-      unico = p.price; mes = p.mant;
+      normal = p.price; mes = p.mant;
+      unico = CONFIG.menos(p.price, promo.web);
       lineas = ["Hola PairX, quiero una página web.", "Plan: " + p.name];
+      if (promo.web) { lineas.push("Promo 2 primeros clientes: " + promo.web + "% menos."); notas.push(promo.web + "% para los 2 primeros clientes"); }
     } else {
       var a = APP[caja.elements.app.value];
       var hace = [].filter.call(caja.querySelectorAll("[name=hace]"), function (c) { return c.checked; }).map(function (c) { return c.value; });
-      var combo = $("#buyCombo").checked, sigo = $("#buySigo").checked;
-      unico = (sigo ? Math.round(a.p * 0.85) : a.p) + (combo ? Math.round(planes.local.price / 2) : 0);
+      var combo = $("#buyCombo").checked;
+      normal = a.p + (combo ? planes.local.price : 0);
+      unico = a.p + (combo ? Math.round(planes.local.price / 2) : 0);
       mes = MES_APP + (combo ? planes.local.mant : 0);
       lineas = ["Hola PairX, quiero una " + a.n + "."];
       if (hace.length) lineas.push("Que haga: " + hace.join(", "));
-      if (sigo) lineas.push("Los sigo en redes: 15% menos en la app.");
-      if (combo) lineas.push("Con página web Local al 50%.");
+      if (combo) { lineas.push("Con página web Local al 50%."); notas.push("50% en la página Local por llevar app"); }
     }
+    if (sigo) {
+      unico = CONFIG.menos(unico, promo.sigue);
+      lineas.push("Los sigo en redes: " + promo.sigue + "% más de descuento en el pago único.");
+      notas.push(promo.sigue + "% por seguirnos");
+    }
+    var nota = $("#buyPromo");
+    nota.hidden = !notas.length;
+    nota.textContent = "Precio normal: " + plata(normal) + ". Ya incluye: " + notas.join(" y ") + ". La mensualidad no tiene descuento.";
     if (ejemplo && tipo === "web") lineas.push("La quiero parecida a: " + ejemplo);
     if (nombre) lineas.push("Mi negocio: " + nombre);
     lineas.push("Vi: desde " + plata(unico) + " de pago único y " + plata(mes) + " al mes.");
