@@ -446,7 +446,6 @@ em{font-style:normal}
 .pcard-price{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px;margin-top:18px;font:700 clamp(2rem,1.6rem + 1vw,2.5rem)/1 var(--sans);letter-spacing:-.02em;font-variant-numeric:tabular-nums lining-nums}
 .pcard-sign{margin-right:-5px}
 .pcard-price small{font:500 .86rem/1 var(--sans);letter-spacing:0;color:var(--muted)}
-.pcard-promo{margin-top:10px;font-size:.88rem;line-height:1.35;color:var(--ink)}.pcard-promo b{color:var(--ultra);font-weight:700}.pcard-promo[hidden]{display:none}
 .pcard-sub{min-height:1.5em;margin-top:8px;color:var(--muted);font-size:.86rem}
 .pcard-pick{position:relative;display:grid;place-items:center;min-height:50px;margin-top:18px;border-radius:var(--radius-md);background:var(--night);color:var(--cream);font:600 1rem/1 var(--sans);cursor:pointer;transition:background-color .2s ease}
 .pcard-pick input{position:absolute;inset:0;margin:0;opacity:0;cursor:pointer}
@@ -1007,7 +1006,6 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
       <h2 class="h2" id="quote-title" data-split>Precios claros, <em>sin</em> <span class="nw"><em>sorpresas</em></span></h2>
       <p class="lead" data-reveal>Elige tu plan, súmale lo que necesites y mándanos la cotización por WhatsApp. El precio final te lo confirmamos antes de empezar, sin compromiso.</p>
       <button type="button" class="combo-tag" data-reveal data-combo><b>Combo app + página</b> Si compras una app, tu página Vitrina o Local va al <em>50%</em> <span aria-hidden="true">→</span></button>
-      <p class="pnote" data-reveal data-promo-web><b>¿Solo la página?</b> Los 2 primeros clientes tienen 30% menos en el pago único. No se suma con el combo.</p>
       <p class="pnote" data-reveal><b>¿Nos sigues en <a href="https://www.instagram.com/pairx.dev/" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">Instagram</a> y <a href="https://www.tiktok.com/@pairx00" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline">TikTok</a>?</b> Si nos sigues en las dos, tienes 10% menos sobre lo que quede del pago único, con o sin otro descuento. Con una sola no aplica. La mensualidad no tiene descuento.</p>
       <p class="pnote" data-reveal style="--i:2"><b>Así se paga:</b> una vez por diseñar y publicar tu página, y después un mensual pequeño que la mantiene en línea. El dominio propio es aparte y opcional.</p>
     </div>
@@ -1357,7 +1355,7 @@ main>section.s-paper,main>section.s-ultra{border-radius:clamp(22px,3vw,44px) cla
   <a class="tab wa" href="https://wa.me/573106995632?text=Hola%20PairX%2C%20quiero%20una%20p%C3%A1gina%20para%20mi%20negocio.%20%C2%BFMe%20cuentan%20precios%20y%20tiempos%3F" target="_blank" rel="noopener"><svg class="wa-i" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z"/></svg>WhatsApp</a>
 </div>
 
-<script src="comprar.js?v=4" defer></script>
+<script src="comprar.js?v=5" defer></script>
 <script src="analytics.js" defer></script>
 <script src="halftone.js?v=4" defer></script>
 <script src="portafolio/sitios.js?v=20"></script>
@@ -1401,12 +1399,10 @@ const CONFIG = {
 };
 
 /* Promos sobre el pago único (la mensualidad no tiene descuento).
-   web: 30% en la página sola, para los 2 primeros clientes; ponlo en 0 cuando se acaben los cupos y desaparece de la web.
-   sigue: 10% sobre lo que quede, solo si sigue las dos cuentas (Instagram y TikTok); vale con o sin otro descuento. Con una app aplica el 50% en Vitrina o Local, no el 30%. */
-CONFIG.promo = { web: 30, sigue: 10 };
+   sigue: 10% sobre lo que quede, solo si sigue las dos cuentas (Instagram y TikTok); vale con o sin otro descuento. Con una app aplica el 50% en Vitrina o Local. */
+CONFIG.promo = { sigue: 10 };
 CONFIG.sigoTxt = `Los sigo en las dos redes: ${CONFIG.promo.sigue}% menos en el pago único.\nInstagram: https://www.instagram.com/pairx.dev/\nTikTok: https://www.tiktok.com/@pairx00`;
 CONFIG.menos = (n, pct) => Math.round(n * (100 - pct) / 100);
-if (!CONFIG.promo.web) document.querySelectorAll("[data-promo-web]").forEach(e => { e.hidden = true; });
 
 window.PAIRX_CONFIG = CONFIG; // lo usa comprar.js
 
@@ -1676,7 +1672,6 @@ process();
 
 /* ===================== Cotizador ===================== */
 const qState = { plan: "local", add: new Set(), sigue: false };
-const webPromoOn = () => CONFIG.promo.web > 0 && !qState.add.has("app");
 const qplans = $("#qplans"), addonsEl = $("#addons"), qlines = $("#qlines");
 const ICONS = {
   page: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
@@ -1698,7 +1693,6 @@ Object.entries(CONFIG.plans).forEach(([id, p]) => {
     <p class="pcard-solves"><b>Resuelve:</b> ${p.solves}</p>
     <p class="pcard-price"><span class="pcard-sign">$</span><span class="pcard-n">${p.price.toLocaleString("es-CO")}</span><small class="pcard-per">desde · pago inicial</small></p>
     <p class="pcard-sub"></p>
-    <p class="pcard-promo"></p>
     <p class="pcard-ideal">Entrega: ${p.plazo}</p>
     <label class="pcard-pick"><input type="radio" name="qplan" value="${id}" ${id === qState.plan ? "checked" : ""}><span class="idle">Elegir ${p.name}</span><span class="on">Plan elegido ✓</span></label>
     <ul class="pcard-feat">${p.feat.map(([i, t]) => `<li>${svg(i)}<span>${t}</span></li>`).join("")}</ul>
@@ -1728,9 +1722,6 @@ function renderPrices() {
     $(".pcard-per", card).textContent = "pago único desde" + (combo ? " · 50% con app" : "");
     $(".pcard-sub", card).textContent = `+ mantenimiento desde ${cop(p.mant)}/mes`;
     card.classList.toggle("is-combo", combo);
-    const promo = $(".pcard-promo", card);
-    promo.hidden = !webPromoOn();
-    promo.innerHTML = `<b>${cop(CONFIG.menos(p.price, CONFIG.promo.web))}</b> para los 2 primeros clientes (−${CONFIG.promo.web}%)`;
   });
 }
 renderPrices();
@@ -1752,7 +1743,7 @@ $("#qdate").textContent = today;
 
 function quoteLines() {
   const p = CONFIG.plans[qState.plan];
-  const lines = [{ key: "plan", label: `Plan ${p.name}`, val: `Desde ${cop(p.price)}` }, ...(comboOn() ? [{ key: "combo", label: "Combo con app · 50% en tu página", val: `<span style="white-space:nowrap">−${cop(p.price - planPrice(qState.plan))}</span>` }] : []), ...(webPromoOn() ? [{ key: "promo", label: `2 primeros clientes · ${CONFIG.promo.web}% en tu página`, val: `<span style="white-space:nowrap">−${cop(quoteTotals().menosWeb)}</span>` }] : []), { key: "basico", label: "Identidad y fotos básicas", val: "Gratis", m: true }, { key: "mant", label: "Mantenimiento mensual", val: `Desde ${cop(p.mant)}/mes`, m: true }];
+  const lines = [{ key: "plan", label: `Plan ${p.name}`, val: `Desde ${cop(p.price)}` }, ...(comboOn() ? [{ key: "combo", label: "Combo con app · 50% en tu página", val: `<span style="white-space:nowrap">−${cop(p.price - planPrice(qState.plan))}</span>` }] : []), { key: "basico", label: "Identidad y fotos básicas", val: "Gratis", m: true }, { key: "mant", label: "Mantenimiento mensual", val: `Desde ${cop(p.mant)}/mes`, m: true }];
   CONFIG.addons.forEach(a => {
     if (!qState.add.has(a.id)) return;
     const inc = a.includedIn && a.includedIn.includes(qState.plan);
@@ -1794,13 +1785,12 @@ function renderQuote() {
 }
 function quoteTotals() {
   const p = CONFIG.plans[qState.plan], extras = CONFIG.addons.filter(a => qState.add.has(a.id) && !(a.includedIn && a.includedIn.includes(qState.plan)));
-  const plan = webPromoOn() ? CONFIG.menos(p.price, CONFIG.promo.web) : planPrice(qState.plan);
   /* el dominio se paga cada año: no es pago único y queda sin descuento */
-  const unico = plan + extras.filter(a => !a.per).reduce((n, a) => n + a.price, 0);
+  const unico = planPrice(qState.plan) + extras.filter(a => !a.per).reduce((n, a) => n + a.price, 0);
   const anual = extras.filter(a => a.per === "año").reduce((n, a) => n + a.price, 0);
   const queda = qState.sigue ? CONFIG.menos(unico, CONFIG.promo.sigue) : unico;
   return {
-    menosWeb: p.price - plan, menosSigue: unico - queda,
+    menosSigue: unico - queda,
     once: queda + anual,
     month: p.mant + extras.filter(a => a.per === "mes").reduce((n, a) => n + a.price, 0) + extras.reduce((n, a) => n + (a.mes || 0), 0)
   };
@@ -1809,7 +1799,7 @@ function quoteText() {
   const p = CONFIG.plans[qState.plan];
   const extras = CONFIG.addons.filter(a => qState.add.has(a.id) && !(a.includedIn && a.includedIn.includes(qState.plan))).map(a => "· " + a.name + " (" + addonPrice(a) + ")");
   const t = quoteTotals();
-  return [`Hola PairX, quiero cotizar ${qState.add.has("app") ? "una app y una página web" : "una página web"}.`, ``, `Plan: ${p.name}${comboOn() ? ` (combo con app: 50% → ${cop(planPrice(qState.plan))})` : ""}`, extras.length ? `Adicionales:\n${extras.join("\n")}` : `Sin adicionales`, ...(webPromoOn() ? [`Promo 2 primeros clientes: ${CONFIG.promo.web}% en la página (−${cop(t.menosWeb)})`] : []), ...(qState.sigue ? [CONFIG.sigoTxt.replace("pago único.", `pago único (−${cop(t.menosSigue)}).`)] : []), ``, `Pago único desde: ${cop(t.once)}`, `Cada mes desde: ${cop(t.month)}`, `Primer año (pago único + 12 meses): ${cop(t.once + t.month * 12)}`, ``, `¿Me pueden enviar la cotización?`].join("\n");
+  return [`Hola PairX, quiero cotizar ${qState.add.has("app") ? "una app y una página web" : "una página web"}.`, ``, `Plan: ${p.name}${comboOn() ? ` (combo con app: 50% → ${cop(planPrice(qState.plan))})` : ""}`, extras.length ? `Adicionales:\n${extras.join("\n")}` : `Sin adicionales`, ...(qState.sigue ? [CONFIG.sigoTxt.replace("pago único.", `pago único (−${cop(t.menosSigue)}).`)] : []), ``, `Pago único desde: ${cop(t.once)}`, `Cada mes desde: ${cop(t.month)}`, `Primer año (pago único + 12 meses): ${cop(t.once + t.month * 12)}`, ``, `¿Me pueden enviar la cotización?`].join("\n");
 }
 const waLink = text => `https://wa.me/${CONFIG.whatsapp}?text=${encodeURIComponent(text)}`;
 renderQuote();

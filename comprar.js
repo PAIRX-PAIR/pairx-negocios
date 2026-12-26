@@ -15,10 +15,8 @@
     var unico, mes, lineas, nombre = $("#buyNombre").value.trim(), sigo = $("#buySigo").checked, promo = CONFIG.promo, normal, notas = [];
     if (tipo === "web") {
       var p = planes[caja.elements.plan.value];
-      normal = p.price; mes = p.mant;
-      unico = CONFIG.menos(p.price, promo.web);
+      unico = normal = p.price; mes = p.mant;
       lineas = ["Hola PairX, quiero una página web.", "Plan: " + p.name];
-      if (promo.web) { lineas.push("Promo 2 primeros clientes: " + promo.web + "% menos."); notas.push(promo.web + "% para los 2 primeros clientes"); }
     } else {
       var a = APP[caja.elements.app.value];
       var hace = [].filter.call(caja.querySelectorAll("[name=hace]"), function (c) { return c.checked; }).map(function (c) { return c.value; });
