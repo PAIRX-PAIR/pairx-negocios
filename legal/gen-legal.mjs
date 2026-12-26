@@ -174,7 +174,9 @@ const PAGES = {
 <ul>
   <li>La forma de pago (de contado, por partes o en cuotas) y las fechas quedan en la cotización.</li>
   <li>El mantenimiento mensual, si lo contratas, se paga mes a mes según lo acordado.</li>
-  <li>Si un pago no se hace a tiempo, podemos pausar el trabajo o, en el caso del mantenimiento, suspender el servicio después de avisarte, hasta que se ponga al día.</li>
+  <li>Si un pago no se hace a tiempo, podemos pausar el trabajo hasta que se ponga al día.</li>
+  <li>Si te atrasas con la mensualidad del mantenimiento, te avisamos a los <b>3 días</b> de atraso. Desde ese aviso tienes <b>5 días</b> para ponerte al día antes de que suspendamos el servicio.</li>
+  <li>Si suspendemos el servicio, guardamos tu página durante <b>30 días</b>. Si te pones al día en ese tiempo, tu página vuelve.</li>
 </ul>
 </section>
 
@@ -209,7 +211,7 @@ const PAGES = {
 </section>
 
 <section><h2>11. Terminación</h2>
-<p>Puedes cancelar el mantenimiento cuando quieras avisándonos con anticipación; no se reembolsan los meses ya prestados. Si terminas el proyecto antes de entregarlo, se paga el trabajo hecho hasta ese momento según la cotización. Si cancelas el mantenimiento, te ayudamos a trasladar tu página y tu dominio a otro proveedor.</p>
+<p>Puedes cancelar el mantenimiento cuando quieras avisándonos con <b>15 días</b> de anticipación; no se reembolsan los meses ya prestados. Si terminas el proyecto antes de entregarlo, se paga el trabajo hecho hasta ese momento según la cotización. Si cancelas el mantenimiento, te ayudamos a trasladar tu página y tu dominio a otro proveedor.</p>
 </section>
 
 <section><h2>12. Limitación de responsabilidad</h2>
@@ -384,7 +386,7 @@ for (const [key, p] of Object.entries(PAGES)) {
 </head>
 <body>
 <header class="top"><div class="wrap"><a class="brand" href="${depth}../"><i aria-hidden="true"></i>PairX</a><nav aria-label="Legal">${NAV.map(([k, l]) => `<a href="${link(k)}"${k === key ? ' aria-current="page"' : ""}>${l}</a>`).join("")}</nav></div></header>
-<div class="hero"><div class="wrap"><p class="kick">${p.kicker}</p><h1>${p.h1}</h1><p class="lead">${p.lead}</p><p class="upd">Última actualización: ${UPDATED}</p></div></div>
+<div class="hero"><div class="wrap"><p class="kick">${p.kicker}</p><h1>${p.h1}</h1><p class="lead">${p.lead}</p><p class="upd">Última actualización: ${key === "terminos" ? "26 de diciembre de 2026" : UPDATED}</p></div></div>
 <main><div class="wrap">${p.body}
 </div></main>
 <footer class="foot"><div class="wrap"><span>© 2026 PairX · Páginas web para negocios y emprendedores</span><a href="${depth}../">Volver al sitio →</a></div></footer>
