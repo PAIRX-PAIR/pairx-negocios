@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Contrafilo — Citas de barbería en Cali · Ejemplo PairX</title>
+<meta name="description" content="Escoge barbero, servicio, día y hora, y la cita vuelve escrita al chat. Ejemplo ilustrativo de página web hecho por PairX; negocio ficticio.">
+<meta name="robots" content="noindex">
+<meta property="og:title" content="Contrafilo: agenda tu cita en menos de un minuto">
+<meta property="og:description" content="Ejemplo de página de citas para barberías, hecho por PairX. Negocio ficticio.">
+<meta property="og:image" content="https://pairx.dev/portafolio/citas/i/og.jpg">
+<meta property="og:type" content="website">
+<meta name="theme-color" content="#EFECE6">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M3 3h26v9L3 20z' fill='%23B85D3B'/%3E%3Cpath d='M29 15v14H3v-6z' fill='%23232528'/%3E%3C/svg%3E">
+<link rel="preload" href="f/titulo.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="citas.css?v=1">
+</head>
+<body>
+<div class="nota">
+  <span>Ejemplo de PairX, negocio ficticio</span>
+  <span class="nota-l"><a href="/portafolio/">Portafolio</a><a data-quiero href="https://wa.me/573106995632">Quiero una así</a></span>
+</div>
+
+<main id="app" data-paso="chat">
+  <section id="chat" aria-label="Chat de ejemplo con la barbería">
+    <header class="ch-cab">
+      <span class="sello" aria-hidden="true"></span>
+      <span><b>Contrafilo</b><small>San Antonio, Cali</small></span>
+      <em>Chat simulado</em>
+    </header>
+    <div id="hilo" aria-live="polite"></div>
+    <form id="enviar" class="ch-pie">
+      <span id="borrador">Hola, quiero motilarme</span>
+      <button type="submit" aria-label="Enviar: Hola, quiero motilarme"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button>
+    </form>
+  </section>
+
+  <section id="web" aria-label="Agendar cita" hidden>
+    <header class="cab">
+      <button type="button" id="atras" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 19l-7-7 7-7"/></svg></button>
+      <span class="marca filo"><i>Contrafilo</i><i aria-hidden="true">Contrafilo</i></span>
+      <span id="cuenta" aria-live="polite"></span>
+    </header>
+    <div id="escena">
+      <p id="nombron" class="filo" aria-hidden="true"><i></i><i></i></p>
+      <div id="figura"></div>
+    </div>
+    <div id="panel" tabindex="-1"></div>
+  </section>
+</main>
+
+<div id="corte" aria-hidden="true"><div><p></p></div><div><p></p></div></div>
+<noscript><p style="padding:24px">Este ejemplo necesita JavaScript para mostrar la agenda.</p></noscript>
+<script src="citas.js?v=1"></script>
+</body>
+</html>
