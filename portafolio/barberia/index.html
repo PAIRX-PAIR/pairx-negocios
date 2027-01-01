@@ -11,6 +11,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,600..900&amp;family=DM+Mono:wght@400;500&amp;family=Instrument+Serif:ital@1&amp;family=Inter:wght@400..700&amp;display=swap" rel="stylesheet">
 <link rel="stylesheet" href="walk.css">
+<link rel="stylesheet" href="turno.css?v=1">
 </head>
 <body>
 <div class="notice">
@@ -124,58 +125,28 @@
     <div class="after"></div>
 
     <section class="turno" id="turno">
-      <style>
-        .turno{padding:calc(var(--u)*90) calc(var(--u)*66);border-top:1px solid rgba(20,24,33,.14);color:var(--ink);background:var(--paper)}
-        .turno h2{font-size:clamp(30px,calc(var(--u)*52),64px);margin-bottom:10px}
-        .turno h3{margin:26px 0 10px;font-size:1rem;letter-spacing:.06em;text-transform:uppercase}
-        .turno .ops{display:flex;flex-wrap:wrap;gap:8px}
-        .turno button{font:600 .95rem Inter,system-ui,sans-serif;border:1px solid rgba(20,24,33,.25);border-radius:99px;padding:10px 16px;background:none;color:inherit;cursor:pointer}
-        .turno button[aria-pressed=true]{background:var(--ink);color:var(--bone);border-color:var(--ink)}
-        .turno button:disabled{opacity:.3;cursor:not-allowed}
-        .turno .res{margin-top:28px;display:flex;gap:18px;align-items:center;flex-wrap:wrap;font-size:1.1rem}
-        .turno .faq{margin-top:46px;max-width:720px}
-        .turno details{border-bottom:1px solid rgba(20,24,33,.18);padding:14px 0}
-        .turno summary{cursor:pointer;font-weight:600}
-        .turno p{line-height:1.6;margin-top:8px}
-        @media (max-width:760px){.turno{padding:56px 20px}}
-      </style>
       <h2>Aparta tu silla.</h2>
-      <p>Elige servicio, día y hora. El mensaje sale listo por WhatsApp y te confirmamos el turno.</p>
-      <h3>Servicio</h3><div class="ops" data-g="s"><button type="button" data-v="25000" aria-pressed="true">Corte clásico</button><button type="button" data-v="30000" aria-pressed="false">Fade</button><button type="button" data-v="40000" aria-pressed="false">Corte + barba</button><button type="button" data-v="22000" aria-pressed="false">Afeitada clásica</button></div>
-      <h3>Día</h3><div class="ops" data-g="d" id="tDias"></div>
-      <h3>Hora</h3><div class="ops" data-g="h" id="tHoras"></div>
-      <div class="res"><strong id="tRes" aria-live="polite"></strong><a class="btn btn-ink" id="tSend" target="_blank" rel="noopener">Pedir turno</a></div>
+      <p>Escoge barbero, servicio, día y hora. El turno sale escrito, listo para el chat.</p>
+      <figure class="banda" aria-label="Escoge tu barbero">
+        <button type="button" data-turno data-b="0" aria-label="Apartar con Yeison"><b>Yeison</b><img src="i/yeison.webp" alt="" loading="lazy" width="760" height="972"></button>
+        <button type="button" data-turno data-b="1" aria-label="Apartar con Abel"><b>Abel</b><img src="i/abel.webp" alt="" loading="lazy" width="760" height="972"></button>
+        <button type="button" data-turno data-b="2" aria-label="Apartar con Dayana"><b>Dayana</b><img src="i/dayana.webp" alt="" loading="lazy" width="760" height="972"></button>
+        <button type="button" data-turno data-b="3" aria-label="Apartar con Wilmar"><b>Wilmar</b><img src="i/wilmar.webp" alt="" loading="lazy" width="760" height="972"></button>
+        <button type="button" data-turno data-b="4" aria-label="Apartar con Teo"><b>Teo</b><img src="i/teo.webp" alt="" loading="lazy" width="760" height="972"></button>
+      </figure>
+      <div class="acc"><button type="button" class="btn btn-ink" data-turno>Apartar turno</button><button type="button" class="btn linea" data-turno="chat">Empezar desde el chat</button></div>
       <div class="faq">
         <details><summary>¿Tengo que llegar con cita?</summary><p>No, pero con cita no haces fila.</p></details>
         <details><summary>¿Cuánto dura un corte?</summary><p>Entre 30 y 45 minutos. Corte y barba, cerca de una hora.</p></details>
         <details><summary>¿Puedo cambiar mi turno?</summary><p>Sí, escríbenos con dos horas de anticipación.</p></details>
       </div>
-      <script>
-        (function(){
-          var box=document.getElementById('turno'),dias=document.getElementById('tDias'),horas=document.getElementById('tHoras');
-          function btn(txt,on){var b=document.createElement('button');b.type='button';b.textContent=txt;b.setAttribute('aria-pressed',!!on);return b}
-          var hoy=new Date(),n=0;
-          for(var i=1;n<6;i++){var d=new Date(hoy.getFullYear(),hoy.getMonth(),hoy.getDate()+i);if(d.getDay()===0)continue;var b=btn(d.toLocaleDateString('es-CO',{weekday:'short',day:'numeric',month:'short'}),n===0);b.dataset.dia=d.getDay();dias.appendChild(b);n++}
-          [['9:00 a. m.',9],['10:30 a. m.',10],['12:00 m.',12],['2:00 p. m.',14],['4:00 p. m.',16],['6:30 p. m.',18]].forEach(function(h){var b=btn(h[0],h[1]===10);b.dataset.h=h[1];horas.appendChild(b)});
-          function sel(g){return box.querySelector('[data-g='+g+'] [aria-pressed=true]')}
-          function upd(){
-            var sab=sel('d').dataset.dia==='6';
-            horas.querySelectorAll('button').forEach(function(b){var h=+b.dataset.h;b.disabled=sab?h>=19:h<10;if(b.disabled&&b.getAttribute('aria-pressed')==='true'){b.setAttribute('aria-pressed',false);horas.querySelector('button:not(:disabled)').setAttribute('aria-pressed',true)}});
-            var s=sel('s'),t=s.textContent+' · '+sel('d').textContent+' · '+sel('h').textContent,m='$'+(+s.dataset.v).toLocaleString('es-CO');
-            document.getElementById('tRes').textContent=t+' · '+m;
-            document.getElementById('tSend').href='https://wa.me/573106995632?text='+encodeURIComponent('Hola Harlow & Sons, quiero un turno: '+t+' ('+m+').');
-          }
-          box.addEventListener('click',function(e){var b=e.target.closest('.ops button');if(!b||b.disabled)return;b.parentNode.querySelectorAll('button').forEach(function(x){x.setAttribute('aria-pressed',x===b)});upd()});
-          upd();
-        })();
-      </script>
     </section>
 
     <section class="visit" id="horario">
       <div>
         <h2 class="rv">Te esperamos en la silla.</h2>
         <p class="rv" style="--d:.06s">Escríbenos por WhatsApp, di qué corte quieres y a qué hora. Con cita no haces fila.</p>
-        <a class="btn btn-ink rv" style="--d:.12s" href="https://wa.me/573106995632?text=Hola%20Harlow%20%26%20Sons%2C%20quiero%20reservar%20un%20turno." target="_blank" rel="noopener">Reservar por WhatsApp</a>
+        <a class="btn btn-ink rv" data-wa style="--d:.12s" href="https://wa.me/573106995632?text=Hola%20Harlow%20%26%20Sons%2C%20quiero%20reservar%20un%20turno." target="_blank" rel="noopener">Reservar por WhatsApp</a>
       </div>
       <div class="hours rv" style="--d:.1s">
         <div><span>Lunes a viernes</span><b>10:00 a. m. – 8:00 p. m.</b></div>
@@ -192,9 +163,24 @@
   </div>
 </main>
 
+<dialog id="cita" aria-label="Apartar turno en Harlow &amp; Sons" data-lenis-prevent>
+  <div class="chat" hidden>
+    <div class="ch-cab"><span class="sello" aria-hidden="true">H</span><span><b>HARLOW &amp; SONS</b><small>Usaquén, Bogotá</small></span><em>Chat simulado</em><button class="x cierra" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="hilo" aria-live="polite"></div>
+    <form class="ch-pie"><span class="borrador">Hola, quiero un turno</span><button type="submit" aria-label="Enviar: Hola, quiero un turno"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M12 5l7 7-7 7"/></svg></button></form>
+  </div>
+  <div class="web" hidden>
+    <div class="cab"><button class="x atras" type="button" aria-label="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H6M12 19l-7-7 7-7"/></svg></button><span class="marca">HARLOW &amp; SONS</span><span class="cuenta" aria-live="polite"></span><button class="x cierra" type="button" aria-label="Cerrar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+    <div class="escena"><p class="nombron" aria-hidden="true"><span></span></p><div class="figura"></div></div>
+    <div class="panel" tabindex="-1"></div>
+  </div>
+  <div class="corte" aria-hidden="true"><div><p></p></div><div><p></p></div></div>
+</dialog>
+
 <script src="https://cdn.jsdelivr.net/npm/lenis@1.3.31/dist/lenis.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/mp4box@0.5.4/dist/mp4box.all.min.js"></script>
 <script src="walk.js"></script>
+<script src="turno.js?v=1"></script>
 <script src="/portafolio/modulos.js?v=2"></script>
 </body>
 </html>
